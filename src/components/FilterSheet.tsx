@@ -20,7 +20,16 @@ interface FilterSheetProps {
   resultCount: number;
 }
 
-const CATEGORIES: EventCategory[] = ['live', 'seiyu', 'exhibition'];
+const CATEGORIES: EventCategory[] = [
+  'live',
+  'seiyu',
+  'stage',
+  'exhibition',
+  'collabo',
+  'goods',
+  'doujin',
+  'other',
+];
 
 export const FilterSheet: React.FC<FilterSheetProps> = ({
   open,

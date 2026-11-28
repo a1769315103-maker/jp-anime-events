@@ -27,15 +27,16 @@ ANIMEHACK_TAG_CATEGORY = {
     "音楽": "live",
     "トーク": "seiyu",
     "トークショー": "seiyu",
-    "舞台挨拶": "seiyu",
-    "上映会": "seiyu",
     "朗読劇": "seiyu",
     "サイン会": "seiyu",
     "お渡し会": "seiyu",
+    "舞台挨拶": "stage",
+    "上映会": "stage",
+    "舞台": "stage",
     "展示": "exhibition",
     "展示会": "exhibition",
-    "総合イベント": "exhibition",
-    "コラボ": "exhibition",
+    "コラボ": "collabo",
+    "総合イベント": "other",
 }
 
 

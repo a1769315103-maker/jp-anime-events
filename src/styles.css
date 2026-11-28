@@ -385,9 +385,34 @@ textarea {
   color: var(--pink);
 }
 
+.cat-badge--stage {
+  background: rgba(147, 51, 234, 0.13);
+  color: #9333ea;
+}
+
 .cat-badge--exhibition {
   background: var(--green-soft);
   color: var(--green);
+}
+
+.cat-badge--collabo {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.cat-badge--goods {
+  background: rgba(249, 115, 22, 0.14);
+  color: #ea580c;
+}
+
+.cat-badge--doujin {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.cat-badge--other {
+  background: var(--surface-muted);
+  color: var(--text-sub);
 }
 
 .pref-badge {

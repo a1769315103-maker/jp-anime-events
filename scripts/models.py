@@ -96,22 +96,47 @@ VENUE_HINTS: Dict[str, str] = {
     "広島": "広島県",
 }
 
-# 活动类型关键词
+# 8 大精细活动分类关键词
+VALID_CATEGORIES = {
+    "live",        # ライブ・コンサート
+    "seiyu",       # 声優・トーク・朗読
+    "stage",       # 舞台・上映会
+    "exhibition",  # 原画展・展示会
+    "collabo",     # コラボ・店舗イベント
+    "goods",       # グッズ・物販
+    "doujin",      # 同人・即売会
+    "other",       # 総合・その他
+}
+
+DOUJIN_KEYWORDS = [
+    "コミケ", "コミックマーケット", "即売会", "同人", "ワンフェス", "ワンダーフェスティバル",
+    "コミティア", "COMITIA", "オンリーイベント", "コスプレイベント", "コスサミ", "痛車",
+]
+STAGE_KEYWORDS = [
+    "舞台", "ミュージカル", "2.5次元", "演劇", "舞台挨拶", "先行上映会", "上映会",
+    "応援上映", "ライブビューイング", "ディレイビューイング", "劇場版", "映画祭",
+]
+COLLABO_KEYWORDS = [
+    "コラボカフェ", "ポップアップ", "POP UP", "POPUP", "オンリーショップ", "店舗イベント",
+    "フェア", "ゲーマーズ", "アニメイト", "スタンプラリー", "コラボ", "テーマパーク", "GiGO", "丸井",
+]
+GOODS_KEYWORDS = [
+    "グッズ", "物販", "先行販売", "受注販売", "一番くじ", "フィギュア", "限定販売",
+    "ショップ", "SHOP", "マルシェ", "マーケット", "通販", "予約開始",
+]
+EXHIBITION_KEYWORDS = [
+    "展示会", "展覧会", "原画展", "企画展", "ミュージアム", "博覧会", "アニメ展",
+    "漫画展", "画業", "ギャラリー", "AnimeJapan", "AGF", "ジャンフェス", "ジャンプフェスタ", "京まふ", "展 ",
+]
 LIVE_KEYWORDS = [
     "ライブ", "LIVE", "コンサート", "ツアー", "TOUR", "フェス", "FES",
     "音楽祭", "アニサマ", "リスアニ", "ワンマン", "単独公演", "リサイタル",
-    "オーケストラ", "シンフォニー", "フィルムコンサート", "バンド",
+    "オーケストラ", "シンフォニー", "フィルムコンサート", "バンド", "音楽会",
 ]
 SEIYU_KEYWORDS = [
     "声優", "トークショー", "トークイベント", "朗読劇", "ファンミーティング",
     "ファンミ", "お渡し会", "サイン会", "リリースイベント", "リリイベ",
-    "舞台挨拶", "先行上映会", "公開録音", "公録", "生放送", "バースデーイベント",
-]
-EXHIBITION_KEYWORDS = [
-    "展示会", "展覧会", "原画展", "ミュージアム", "ポップアップ", "POP UP",
-    "コラボカフェ", "博覧会", "AnimeJapan", "コミケ", "コミックマーケット",
-    "ワンフェス", "京まふ", "マチ★アソビ", "AGF", "ジャンフェス", "ジャンプフェスタ",
-    "アニメ展", "漫画展", "画業", "ギャラリー",
+    "公開録音", "公録", "生放送", "バースデーイベント", "ラジオ", "トークステージ",
 ]
 
 # 票务阶段识别关键词（按优先级排序）
@@ -234,19 +259,41 @@ def infer_prefecture_and_region(primary_text: str, fallback_text: str = "") -> T
 
 
 def infer_category(title: str, extra_text: str = "") -> str:
-    """推断活动类别：live / seiyu / exhibition。"""
-    combined = normalize_text(f"{title} {extra_text}")
-    upper = combined.upper()
-    # 先判断最明确的展览/漫展
-    if any(k.upper() in upper for k in EXHIBITION_KEYWORDS):
+    """按 8 大细分类别推断活动类型（优先看标题特征，再看辅助文本，未命中则归 other）。"""
+    t_upper = normalize_text(title).upper()
+    combined_upper = normalize_text(f"{title} {extra_text}").upper()
+
+    # 1. 同人・即売会（特征最明确）
+    if any(k.upper() in combined_upper for k in DOUJIN_KEYWORDS):
+        return "doujin"
+    # 2. 原画展・展示会（标题含「展」或展示会关键词）
+    if any(k.upper() in t_upper for k in EXHIBITION_KEYWORDS) or re.search(r"展(?:覧会)?(?:\s|$|[「『【（(])", title):
         return "exhibition"
-    # 再判断演唱会/Live
-    if any(k.upper() in upper for k in LIVE_KEYWORDS):
+    # 3. 舞台・上映会（2.5次元舞台、音乐剧、舞台挨拶、先行上映会）
+    if any(k.upper() in t_upper for k in STAGE_KEYWORDS):
+        return "stage"
+    # 4. ライブ・コンサート
+    if any(k.upper() in t_upper for k in LIVE_KEYWORDS):
         return "live"
-    # 声优/舞台挨拶/朗读剧等
-    if any(k.upper() in upper for k in SEIYU_KEYWORDS):
+    # 5. 声優・トーク・朗読
+    if any(k.upper() in t_upper for k in SEIYU_KEYWORDS):
         return "seiyu"
-    return "seiyu"
+    # 6. コラボ・店舗イベント
+    if any(k.upper() in combined_upper for k in COLLABO_KEYWORDS):
+        return "collabo"
+    # 7. グッズ・物販
+    if any(k.upper() in combined_upper for k in GOODS_KEYWORDS):
+        return "goods"
+    # 次级从正文补判
+    if any(k.upper() in combined_upper for k in STAGE_KEYWORDS):
+        return "stage"
+    if any(k.upper() in combined_upper for k in LIVE_KEYWORDS):
+        return "live"
+    if any(k.upper() in combined_upper for k in SEIYU_KEYWORDS):
+        return "seiyu"
+    if any(k.upper() in combined_upper for k in EXHIBITION_KEYWORDS):
+        return "exhibition"
+    return "other"
 
 
 def make_event_id(title: str, event_date: str, venue: str = "") -> str:

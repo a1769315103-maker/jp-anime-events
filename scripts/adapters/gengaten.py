@@ -19,7 +19,7 @@ from models import (
 
 
 class GengatenAdapter(BaseAdapter):
-    """抓取 原画展.info 首页全部近期与未来原画展/展覧会（robots.txt 完全允许）。"""
+    """抓取 原画展.info 首页全部近期与未来原画展/展覧会（Cocoon 主题 <a> 包裹 <article>）。"""
 
     name = "原画展.info"
     BASE_URL = "https://gengaten.info/"
@@ -31,16 +31,18 @@ class GengatenAdapter(BaseAdapter):
         events: List[Dict[str, Any]] = []
         seen_urls = set()
 
-        for m in re.finditer(r"<article[^>]*>(.*?)</article>", page_html, re.IGNORECASE | re.DOTALL):
-            block = m.group(1)
-            link_m = re.search(r'<a[^>]+href="([^"]+)"', block, re.IGNORECASE)
-            if not link_m:
-                continue
-            ev_url = urljoin(self.BASE_URL, html.unescape(link_m.group(1)))
-            if ev_url in seen_urls or not ev_url.startswith("https://gengaten.info/"):
+        # Cocoon 主题结构：<a href="https://gengaten.info/..." ...><article ...>...</article></a>
+        card_pattern = re.compile(
+            r'<a[^>]+href="(?P<href>https?://gengaten\.info/[^"]+)"[^>]*>\s*<article[^>]*>(?P<art>.*?)</article>\s*</a>',
+            re.IGNORECASE | re.DOTALL,
+        )
+
+        for m in card_pattern.finditer(page_html):
+            ev_url = urljoin(self.BASE_URL, html.unescape(m.group("href")))
+            if ev_url in seen_urls or "/category/" in ev_url or "/tag/" in ev_url:
                 continue
 
-            # 优先提取 <h2/h3> 标题
+            block = m.group("art")
             h_m = re.search(r"<h[1-4][^>]*>(.*?)</h[1-4]>", block, re.IGNORECASE | re.DOTALL)
             raw_title = (
                 html.unescape(re.sub(r"<[^>]+>", " ", h_m.group(1)))
@@ -49,13 +51,11 @@ class GengatenAdapter(BaseAdapter):
             )
             plain = normalize_text(html.unescape(re.sub(r"<[^>]+>", " ", block)))
 
-            # 典型格式：【大阪】古舘春一 ハイキュー!!展 挑戦者たち：2027年4月24日（土）- 6月20日（日）
             title_part = re.split(r"[：:]\s*20\d{2}年", raw_title)[0]
             title = clean_event_title(title_part)
             if len(title) < 4:
                 continue
 
-            # 提取开始日与结束日
             range_m = re.search(
                 r"(20\d{2})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日"
                 r"(?:\s*[（(][月火水木金土日祝][）)])?"

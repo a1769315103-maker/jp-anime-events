@@ -19,6 +19,7 @@ if str(SCRIPT_DIR) not in sys.path:
 from adapters import ALL_ADAPTERS
 from ics_generator import generate_ics_files
 from models import (
+    VALID_CATEGORIES,
     clean_event_title,
     infer_category,
     infer_prefecture_and_region,
@@ -51,7 +52,7 @@ def normalize_event(raw: Dict[str, Any], updated_fallback: str) -> Dict[str, Any
 
     event_id = raw.get("id") or make_event_id(title, event_date, venue)
     category = raw.get("category") or infer_category(title, raw.get("summary", ""))
-    if category not in {"live", "seiyu", "exhibition"}:
+    if category not in VALID_CATEGORIES:
         category = infer_category(title, raw.get("summary", ""))
 
     stages: List[Dict[str, Any]] = []

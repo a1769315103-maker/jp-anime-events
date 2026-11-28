@@ -1,4 +1,12 @@
-export type EventCategory = 'live' | 'seiyu' | 'exhibition';
+export type EventCategory =
+  | 'live'
+  | 'seiyu'
+  | 'stage'
+  | 'exhibition'
+  | 'collabo'
+  | 'goods'
+  | 'doujin'
+  | 'other';
 
 export type SortMode = 'start_asc' | 'end_asc' | 'date_asc';
 
@@ -88,8 +96,13 @@ export interface UserPreferences {
 
 export const CATEGORY_LABELS: Record<EventCategory, string> = {
   live: 'ライブ・コンサート',
-  seiyu: '声優イベント',
-  exhibition: 'アニメ・展示会',
+  seiyu: '声優・トーク・朗読',
+  stage: '舞台・上映会',
+  exhibition: '原画展・展示会',
+  collabo: 'コラボ・店舗イベント',
+  goods: 'グッズ・物販',
+  doujin: '同人・即売会',
+  other: '総合・その他',
 };
 
 export const JAPAN_REGIONS: { region: string; prefectures: string[] }[] = [

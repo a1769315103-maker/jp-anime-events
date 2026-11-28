@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""ゲーマーズ (gamers.co.jp) 门店活动・声优签售/お渡し会一手源适配器。"""
+"""ゲーマーズ (gamers.co.jp) 门店活动・声优签售/お渡し会/フェア一手源适配器。"""
 
 from __future__ import annotations
 
@@ -23,13 +23,13 @@ from models import (
 
 
 class GamersAdapter(BaseAdapter):
-    """抓取 ゲーマーズ 官方イベント・フェア列表与最新活动详情页（覆盖 LoveLive/BanG Dream/声优门店活动）。"""
+    """抓取 ゲーマーズ 官方イベント・フェア列表与最新活动详情页。"""
 
     name = "ゲーマーズ"
     LIST_URL = "https://www.gamers.co.jp/contents/event_fair/list.php"
     ORIGIN = "https://www.gamers.co.jp"
     MAX_DETAILS = 18
-    request_interval = 0.7
+    request_interval = 0.65
 
     def collect(self) -> List[Dict[str, Any]]:
         list_html = self.fetch_text(self.LIST_URL)
@@ -61,13 +61,9 @@ class GamersAdapter(BaseAdapter):
     def _parse_detail(
         self, url: str, page_html: str, updated: str, current_year: int, today_str: str
     ) -> Dict[str, Any] | None:
-        h1_m = re.search(r"<h1[^>]*>(.*?)</h1>", page_html, re.IGNORECASE | re.DOTALL)
+        # ゲーマーズ <h1> 通常是站点 Logo，真实活动标题在 <title> 或 <h2>
         t_m = re.search(r"<title>(.*?)</title>", page_html, re.IGNORECASE | re.DOTALL)
-        raw_t = (
-            html.unescape(re.sub(r"<[^>]+>", " ", h1_m.group(1)))
-            if h1_m
-            else (html.unescape(t_m.group(1)) if t_m else "")
-        )
+        raw_t = html.unescape(t_m.group(1)) if t_m else ""
         title = clean_event_title(re.sub(r"\s*[｜|]\s*ゲーマーズ.*$", "", raw_t))
         if len(title) < 4:
             return None
@@ -77,26 +73,37 @@ class GamersAdapter(BaseAdapter):
         )
         plain = normalize_text(html.unescape(re.sub(r"<[^>]+>", "\n", cleaned)))
 
-        date_m = re.search(
-            r"(?:開催日|開催期間|日時)[^0-9]{0,16}(?:(20\d{2})\s*年\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*日",
+        # 专门跳过文章顶部「2026年11月27日 公開」，精准提取「開催期間 / 開催日時 / 開催日」后的日期区间
+        range_m = re.search(
+            r"(?:開催期間|開催日時|開催日)\s*[:：]?\s*"
+            r"(?:(20\d{2})\s*年\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*日"
+            r"(?:\s*[（(][月火水木金土日祝][）)])?"
+            r"(?:\s*[〜～~\-ー－]\s*(?:(20\d{2})\s*年\s*)?(?:(\d{1,2})\s*月\s*)?(\d{1,2})\s*日)?",
             plain,
-        ) or re.search(r"(20\d{2})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日", plain)
-        if not date_m:
-            return None
-        y = int(date_m.group(1)) if date_m.group(1) else current_year
-        mo, d = int(date_m.group(2)), int(date_m.group(3))
-        if not date_m.group(1) and mo < now_jst().month - 2:
-            y += 1
-        event_date = f"{y:04d}-{mo:02d}-{d:02d}"
-        if event_date < today_str:
+        )
+        if not range_m:
             return None
 
-        venue_m = re.search(r"(?:開催場所|会場|対象店舗)\s*[:：]?\s*([^\n。]{2,45})", plain)
+        y1 = int(range_m.group(1)) if range_m.group(1) else current_year
+        mo1, d1 = int(range_m.group(2)), int(range_m.group(3))
+        event_date = f"{y1:04d}-{mo1:02d}-{d1:02d}"
+        if range_m.group(6):
+            mo2 = int(range_m.group(5)) if range_m.group(5) else mo1
+            d2 = int(range_m.group(6))
+            y2 = int(range_m.group(4)) if range_m.group(4) else (y1 + 1 if (mo2, d2) < (mo1, d1) else y1)
+            event_end_date = f"{y2:04d}-{mo2:02d}-{d2:02d}"
+        else:
+            event_end_date = event_date
+
+        if event_end_date < today_str:
+            return None
+
+        venue_m = re.search(r"(?:開催場所|会場|開催店舗|対象店舗)\s*[:：]?\s*([^\n。]{2,45})", plain)
         venue = normalize_text(venue_m.group(1)) if venue_m else "ゲーマーズ対象店舗"
         pref, region = infer_prefecture_and_region(f"{venue} {title}", plain[:900])
 
         cast = extract_cast_from_text(plain, limit=20)
-        category = infer_category(title, f"{' '.join(cast)} ゲーマーズ イベント")
+        category = infer_category(title, f"{' '.join(cast)} ゲーマーズ 店舗イベント")
         event_id = make_event_id(title, event_date)
         stages = parse_ticket_stages_from_text(
             plain, url, reference_year=current_year, event_id=event_id, event_date=event_date
@@ -113,7 +120,7 @@ class GamersAdapter(BaseAdapter):
             "title": title,
             "category": category,
             "event_date": event_date,
-            "event_end_date": event_date,
+            "event_end_date": event_end_date,
             "event_time": "開演・応募詳細はゲーマーズ公式参照",
             "region": region,
             "prefecture": pref,
