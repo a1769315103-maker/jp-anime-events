@@ -1,4 +1,4 @@
-import type { AnimeEvent, UserPreferences } from '../types';
+import type { UserPreferences } from '../types';
 
 const STORAGE_KEY = 'anievent_jp_prefs_v1';
 
@@ -8,6 +8,9 @@ export const DEFAULT_PREFS: UserPreferences = {
   prefectures: [],
   favorites: [],
   remindBeforeHours: [24, 2],
+  ignoredEventIds: [],
+  ignoredTitleKeys: [],
+  ignoredKeywords: [],
 };
 
 export function loadPreferences(): UserPreferences {
@@ -24,6 +27,9 @@ export function loadPreferences(): UserPreferences {
         Array.isArray(parsed.remindBeforeHours) && parsed.remindBeforeHours.length > 0
           ? parsed.remindBeforeHours
           : [24, 2],
+      ignoredEventIds: Array.isArray(parsed.ignoredEventIds) ? parsed.ignoredEventIds : [],
+      ignoredTitleKeys: Array.isArray(parsed.ignoredTitleKeys) ? parsed.ignoredTitleKeys : [],
+      ignoredKeywords: Array.isArray(parsed.ignoredKeywords) ? parsed.ignoredKeywords : [],
     };
   } catch {
     return { ...DEFAULT_PREFS };
@@ -38,14 +44,17 @@ export function savePreferences(prefs: UserPreferences): void {
   }
 }
 
-/** 编码为可跨设备/防清缓存恢复的备份码（UTF-8 安全 Base64） */
+/** 编码为可跨设备/防清缓存恢复的备份码（含マイ推し、收藏与興味なし配置） */
 export function encodeBackupCode(prefs: UserPreferences): string {
   const json = JSON.stringify({
-    v: 1,
+    v: 2,
     k: prefs.keywords,
     r: prefs.regions,
     p: prefs.prefectures,
     f: prefs.favorites,
+    ie: prefs.ignoredEventIds,
+    it: prefs.ignoredTitleKeys,
+    ik: prefs.ignoredKeywords,
   });
   const bytes = new TextEncoder().encode(json);
   let binary = '';
@@ -55,13 +64,12 @@ export function encodeBackupCode(prefs: UserPreferences): string {
   return 'ANIEVENT1:' + btoa(binary);
 }
 
-/** 解析备份码或 JSON 配置 */
+/** 解析备份码或 JSON 配置（向后兼容 v1 备份码） */
 export function decodeBackupCode(input: string): UserPreferences | null {
   const trimmed = input.trim();
   if (!trimmed) return null;
 
   try {
-    // 兼容直接粘贴 watchlist.json
     if (trimmed.startsWith('{')) {
       const obj = JSON.parse(trimmed) as Partial<UserPreferences>;
       return {
@@ -70,6 +78,9 @@ export function decodeBackupCode(input: string): UserPreferences | null {
         prefectures: Array.isArray(obj.prefectures) ? obj.prefectures.map(String) : [],
         favorites: Array.isArray(obj.favorites) ? obj.favorites.map(String) : [],
         remindBeforeHours: [24, 2],
+        ignoredEventIds: Array.isArray(obj.ignoredEventIds) ? obj.ignoredEventIds.map(String) : [],
+        ignoredTitleKeys: Array.isArray(obj.ignoredTitleKeys) ? obj.ignoredTitleKeys.map(String) : [],
+        ignoredKeywords: Array.isArray(obj.ignoredKeywords) ? obj.ignoredKeywords.map(String) : [],
       };
     }
 
@@ -77,13 +88,24 @@ export function decodeBackupCode(input: string): UserPreferences | null {
     const binary = atob(base64);
     const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
     const json = new TextDecoder().decode(bytes);
-    const obj = JSON.parse(json) as { k?: string[]; r?: string[]; p?: string[]; f?: string[] };
+    const obj = JSON.parse(json) as {
+      k?: string[];
+      r?: string[];
+      p?: string[];
+      f?: string[];
+      ie?: string[];
+      it?: string[];
+      ik?: string[];
+    };
     return {
       keywords: Array.isArray(obj.k) ? obj.k.map(String) : [],
       regions: Array.isArray(obj.r) ? obj.r.map(String) : [],
       prefectures: Array.isArray(obj.p) ? obj.p.map(String) : [],
       favorites: Array.isArray(obj.f) ? obj.f.map(String) : [],
       remindBeforeHours: [24, 2],
+      ignoredEventIds: Array.isArray(obj.ie) ? obj.ie.map(String) : [],
+      ignoredTitleKeys: Array.isArray(obj.it) ? obj.it.map(String) : [],
+      ignoredKeywords: Array.isArray(obj.ik) ? obj.ik.map(String) : [],
     };
   } catch {
     return null;
@@ -103,20 +125,4 @@ export function buildWatchlistJson(prefs: UserPreferences): string {
     null,
     2
   );
-}
-
-/** 判断活动是否命中用户的「マイ推し」关注关键词 */
-export function getMatchedOshiKeywords(event: AnimeEvent, prefs: UserPreferences): string[] {
-  if (!prefs.keywords.length) return [];
-  const haystack = [
-    event.title,
-    event.venue,
-    event.prefecture,
-    event.summary,
-    ...(event.tags || []),
-  ]
-    .join(' ')
-    .toLowerCase();
-
-  return prefs.keywords.filter((kw) => kw.trim() && haystack.includes(kw.trim().toLowerCase()));
 }

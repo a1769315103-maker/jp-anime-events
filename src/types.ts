@@ -30,10 +30,12 @@ export interface AnimeEvent {
   prefecture: string;
   venue: string;
   tags: string[];
+  cast?: string[];
   url: string;
   source: string;
   updated_at: string;
   summary: string;
+  search_text?: string;
   ticket_stages: TicketStage[];
 }
 
@@ -59,6 +61,9 @@ export interface UserPreferences {
   prefectures: string[];
   favorites: string[];
   remindBeforeHours: number[];
+  ignoredEventIds: string[];
+  ignoredTitleKeys: string[];
+  ignoredKeywords: string[];
 }
 
 export const CATEGORY_LABELS: Record<EventCategory, string> = {

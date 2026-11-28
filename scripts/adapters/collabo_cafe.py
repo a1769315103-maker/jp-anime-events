@@ -9,6 +9,8 @@ from typing import Any, Dict, List
 
 from adapters.base import BaseAdapter
 from models import (
+    extract_cast_from_text,
+    extract_search_snippet,
     infer_category,
     infer_prefecture_and_region,
     make_event_id,
@@ -67,6 +69,8 @@ class CollaboCafeAdapter(BaseAdapter):
             pref, region = infer_prefecture_and_region(title)
             venue = pref if pref != "未定" else "会場は詳細ページ参照"
             stages: List[Dict[str, Any]] = []
+            cast: List[str] = []
+            search_text = ""
 
             if enriched < self.DETAIL_ENRICH_LIMIT:
                 try:
@@ -78,6 +82,8 @@ class CollaboCafeAdapter(BaseAdapter):
                         flags=re.IGNORECASE | re.DOTALL,
                     )
                     plain = normalize_text(html.unescape(re.sub(r"<[^>]+>", "\n", cleaned)))
+                    cast = extract_cast_from_text(plain, limit=20)
+                    search_text = extract_search_snippet(plain, max_len=450)
                     v_m = re.search(r"(?:開催場所|会場)\s*[:：]?\s*([^\n。]{2,42})", plain)
                     if v_m:
                         venue = normalize_text(v_m.group(1))
@@ -121,10 +127,12 @@ class CollaboCafeAdapter(BaseAdapter):
                     "prefecture": pref,
                     "venue": venue,
                     "tags": tags[:8],
+                    "cast": cast,
                     "url": u,
                     "source": self.name,
                     "updated_at": updated,
                     "summary": "",
+                    "search_text": search_text,
                     "ticket_stages": stages,
                 }
             )

@@ -10,6 +10,8 @@ from urllib.parse import urljoin
 
 from adapters.base import BaseAdapter
 from models import (
+    extract_cast_from_text,
+    extract_search_snippet,
     infer_category,
     infer_prefecture_and_region,
     make_event_id,
@@ -107,6 +109,7 @@ class PiaAnimeAdapter(BaseAdapter):
             if t and t not in tags:
                 tags.append(t)
 
+        cast = extract_cast_from_text(plain, limit=20)
         return {
             "id": event_id,
             "title": title,
@@ -118,9 +121,11 @@ class PiaAnimeAdapter(BaseAdapter):
             "prefecture": pref,
             "venue": venue,
             "tags": tags[:8],
+            "cast": cast,
             "url": url,
             "source": self.name,
             "updated_at": updated,
             "summary": "",
+            "search_text": extract_search_snippet(plain, max_len=450),
             "ticket_stages": stages,
         }

@@ -84,7 +84,7 @@ class EventernoteAdapter(BaseAdapter):
                 actor = normalize_text(html.unescape(re.sub(r"<[^>]+>", " ", am.group(1))))
                 if actor and actor not in actors:
                     actors.append(actor)
-                if len(actors) >= 8:
+                if len(actors) >= 20:
                     break
 
             time_m = re.search(r"(開場[^<]{2,24}|開演[^<]{2,20})", block)
@@ -105,11 +105,13 @@ class EventernoteAdapter(BaseAdapter):
                     "region": region,
                     "prefecture": pref,
                     "venue": venue,
-                    "tags": actors or ["声優イベント"],
+                    "tags": actors[:8] or ["声優イベント"],
+                    "cast": actors,
                     "url": ev_url,
                     "source": self.name,
                     "updated_at": updated,
                     "summary": "",
+                    "search_text": " ".join(actors),
                     "ticket_stages": [],
                 }
             )

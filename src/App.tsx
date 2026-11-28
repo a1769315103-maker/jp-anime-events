@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   Calendar,
+  EyeOff,
   Flame,
   RefreshCw,
   Search,
@@ -23,12 +24,20 @@ import {
 } from './utils/time';
 import {
   decodeBackupCode,
-  getMatchedOshiKeywords,
   loadPreferences,
   savePreferences,
 } from './utils/storage';
+import {
+  getEventIgnoreReason,
+  getTitleFingerprint,
+  matchEventWithOshi,
+  matchEventWithSearch,
+  type IgnoreReason,
+  type OshiMatchResult,
+} from './utils/fuzzy';
 import { EventCard } from './components/EventCard';
 import { FilterSheet } from './components/FilterSheet';
+import { IgnoreSheet } from './components/IgnoreSheet';
 import { OshiView } from './components/OshiView';
 import { CalendarView } from './components/CalendarModal';
 
@@ -54,9 +63,11 @@ export const App: React.FC = () => {
   const [selectedPrefectures, setSelectedPrefectures] = useState<string[]>([]);
   const [onlyOpenOrSoon, setOnlyOpenOrSoon] = useState(false);
   const [onlyOshi, setOnlyOshi] = useState(false);
+  const [showIgnoredOnly, setShowIgnoredOnly] = useState(false);
   const [filterOpen, setFilterOpen] = useState(false);
+  const [ignoreTarget, setIgnoreTarget] = useState<AnimeEvent | null>(null);
 
-  // 本地用户关注与收藏
+  // 本地用户关注、收藏与興味なし配置
   const [prefs, setPrefs] = useState<UserPreferences>(() => loadPreferences());
   const [toast, setToast] = useState<string | null>(null);
 
@@ -88,7 +99,7 @@ export const App: React.FC = () => {
     return () => clearInterval(timer);
   }, []);
 
-  // 检查 URL Hash 备份恢复（#config=...），正常分享主页链接时互不干扰
+  // 检查 URL Hash 备份恢复（#config=...）
   useEffect(() => {
     const hash = window.location.hash;
     if (hash.startsWith('#config=')) {
@@ -97,7 +108,7 @@ export const App: React.FC = () => {
       if (restored) {
         setPrefs(restored);
         savePreferences(restored);
-        showToast('復元リンクからマイ推し設定を読み込みました');
+        showToast('復元リンクから設定を読み込みました');
         window.history.replaceState(null, '', window.location.pathname + window.location.search);
       }
     }
@@ -111,7 +122,7 @@ export const App: React.FC = () => {
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const data = (await resp.json()) as EventsPayload;
       setPayload(data);
-      if (showNotice) showToast('最新データに更新しました');
+      if (showNotice) showToast('最新データに更新しました（興味なし項目は自動スキップ）');
     } catch {
       if (showNotice) showToast('オフラインまたはデータ取得に失敗しました');
     } finally {
@@ -137,49 +148,119 @@ export const App: React.FC = () => {
     showToast(exists ? 'お気に入りから解除しました' : 'お気に入りに追加しました');
   };
 
+  // 单场屏蔽（同时记录 ID 与标准化标题指纹，下次数据更新绝不回流）
+  const handleIgnoreSingle = (ev: AnimeEvent) => {
+    const fp = getTitleFingerprint(ev.title);
+    const nextIds = prefs.ignoredEventIds.includes(ev.id)
+      ? prefs.ignoredEventIds
+      : [...prefs.ignoredEventIds, ev.id];
+    const nextTitles =
+      fp && !prefs.ignoredTitleKeys.includes(fp)
+        ? [...prefs.ignoredTitleKeys, fp]
+        : prefs.ignoredTitleKeys;
+    updatePrefs({
+      ...prefs,
+      ignoredEventIds: nextIds,
+      ignoredTitleKeys: nextTitles,
+    });
+    showToast('「興味なし」へ移動しました（次回更新時もスキップされます）');
+  };
+
+  // 按关键词批量屏蔽
+  const handleIgnoreKeyword = (kw: string) => {
+    const clean = kw.trim();
+    if (!clean) return;
+    if (prefs.ignoredKeywords.includes(clean)) {
+      showToast(`「${clean}」は既に非表示ワードに登録済みです`);
+      return;
+    }
+    updatePrefs({
+      ...prefs,
+      ignoredKeywords: [...prefs.ignoredKeywords, clean],
+    });
+    showToast(`「${clean}」を含むイベントをすべて興味なしに設定しました`);
+  };
+
+  // 解除屏蔽关键词
+  const handleRemoveIgnoreKeyword = (kw: string) => {
+    updatePrefs({
+      ...prefs,
+      ignoredKeywords: prefs.ignoredKeywords.filter((k) => k !== kw),
+    });
+    showToast(`非表示ワード「${kw}」を解除しました`);
+  };
+
+  // 从「興味なし」专属区域还原单场活动或对应关键词
+  const handleRestoreEvent = (ev: AnimeEvent, reason: IgnoreReason) => {
+    if (reason.type === 'keyword') {
+      handleRemoveIgnoreKeyword(reason.value);
+      return;
+    }
+    const fp = getTitleFingerprint(ev.title);
+    updatePrefs({
+      ...prefs,
+      ignoredEventIds: prefs.ignoredEventIds.filter((id) => id !== ev.id),
+      ignoredTitleKeys: prefs.ignoredTitleKeys.filter((t) => t !== fp),
+    });
+    showToast('イベント一覧に戻しました');
+  };
+
   const allEvents: AnimeEvent[] = payload?.events ?? [];
 
-  // 预先计算每个活动的マイ推し命中关键词
+  // 预计算每个活动的マイ推し模糊匹配结果（覆盖标题、参加人员、详情正文）
   const oshiMatchMap = useMemo(() => {
-    const map = new Map<string, string[]>();
+    const map = new Map<string, OshiMatchResult>();
     for (const ev of allEvents) {
-      map.set(ev.id, getMatchedOshiKeywords(ev, prefs));
+      map.set(ev.id, matchEventWithOshi(ev, prefs.keywords));
+    }
+    return map;
+  }, [allEvents, prefs.keywords]);
+
+  // 预计算每个活动的興味なし状态
+  const ignoreReasonMap = useMemo(() => {
+    const map = new Map<string, IgnoreReason | null>();
+    for (const ev of allEvents) {
+      map.set(ev.id, getEventIgnoreReason(ev, prefs));
     }
     return map;
   }, [allEvents, prefs]);
 
+  const ignoredTotalCount = useMemo(() => {
+    let count = 0;
+    for (const reason of ignoreReasonMap.values()) {
+      if (reason) count++;
+    }
+    return count;
+  }, [ignoreReasonMap]);
+
   const filteredEvents = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
     const list = allEvents.filter((ev) => {
+      const ignored = ignoreReasonMap.get(ev.id);
+      if (showIgnoredOnly) {
+        if (!ignored) return false;
+      } else {
+        if (ignored) return false;
+      }
+
       if (selectedCategories.length > 0 && !selectedCategories.includes(ev.category)) {
         return false;
       }
       if (selectedPrefectures.length > 0 && !selectedPrefectures.includes(ev.prefecture)) {
         return false;
       }
-      if (onlyOshi) {
-        const matched = oshiMatchMap.get(ev.id) ?? [];
+      if (onlyOshi && !showIgnoredOnly) {
+        const matched = oshiMatchMap.get(ev.id)?.keywords ?? [];
         const isFav = prefs.favorites.includes(ev.id);
         if (matched.length === 0 && !isFav) return false;
       }
-      if (onlyOpenOrSoon) {
+      if (onlyOpenOrSoon && !showIgnoredOnly) {
         const status = getPrimaryStageInfo(ev, nowMs).status;
         if (status !== 'open' && status !== 'upcoming_soon' && status !== 'closing_soon') {
           return false;
         }
       }
-      if (q) {
-        const text = [
-          ev.title,
-          ev.venue,
-          ev.prefecture,
-          ev.region,
-          ev.summary,
-          ...(ev.tags || []),
-        ]
-          .join(' ')
-          .toLowerCase();
-        if (!text.includes(q)) return false;
+      if (searchQuery.trim() && !matchEventWithSearch(ev, searchQuery)) {
+        return false;
       }
       return true;
     });
@@ -190,13 +271,15 @@ export const App: React.FC = () => {
         b,
         sortMode,
         nowMs,
-        (oshiMatchMap.get(a.id)?.length ?? 0) > 0,
-        (oshiMatchMap.get(b.id)?.length ?? 0) > 0,
-        true
+        (oshiMatchMap.get(a.id)?.keywords.length ?? 0) > 0,
+        (oshiMatchMap.get(b.id)?.keywords.length ?? 0) > 0,
+        !showIgnoredOnly
       )
     );
   }, [
     allEvents,
+    ignoreReasonMap,
+    showIgnoredOnly,
     searchQuery,
     selectedCategories,
     selectedPrefectures,
@@ -223,6 +306,7 @@ export const App: React.FC = () => {
     setSelectedPrefectures([]);
     setOnlyOpenOrSoon(false);
     setOnlyOshi(false);
+    setShowIgnoredOnly(false);
     setSearchQuery('');
   };
 
@@ -281,7 +365,7 @@ export const App: React.FC = () => {
                 <input
                   type="search"
                   className="search-box__input"
-                  placeholder="作品名・声優・歌手・会場で検索"
+                  placeholder="作品・声優・出演者・会場（あいまい検索対応）"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
@@ -311,14 +395,19 @@ export const App: React.FC = () => {
               </button>
             </div>
 
-            {/* 排序与快捷切换 */}
+            {/* 排序与快捷切换胶囊（含「推しのみ」与「興味なし」专属区域入口） */}
             <div className="sort-strip">
               {SORT_OPTIONS.map((opt) => (
                 <button
                   key={opt.value}
                   type="button"
-                  className={`sort-pill ${sortMode === opt.value ? 'sort-pill--active' : ''}`}
-                  onClick={() => setSortMode(opt.value)}
+                  className={`sort-pill ${
+                    !showIgnoredOnly && sortMode === opt.value ? 'sort-pill--active' : ''
+                  }`}
+                  onClick={() => {
+                    setShowIgnoredOnly(false);
+                    setSortMode(opt.value);
+                  }}
                 >
                   {opt.label}
                 </button>
@@ -326,13 +415,26 @@ export const App: React.FC = () => {
               {prefs.keywords.length > 0 && (
                 <button
                   type="button"
-                  className={`sort-pill ${onlyOshi ? 'sort-pill--oshi' : ''}`}
-                  onClick={() => setOnlyOshi((v) => !v)}
+                  className={`sort-pill ${onlyOshi && !showIgnoredOnly ? 'sort-pill--oshi' : ''}`}
+                  onClick={() => {
+                    setShowIgnoredOnly(false);
+                    setOnlyOshi((v) => !v);
+                  }}
                 >
                   <Sparkles size={12} />
                   <span>推しのみ</span>
                 </button>
               )}
+              <button
+                type="button"
+                className={`sort-pill ${showIgnoredOnly ? 'sort-pill--ignored' : ''}`}
+                onClick={() => setShowIgnoredOnly((v) => !v)}
+              >
+                <EyeOff size={12} />
+                <span>
+                  興味なし{ignoredTotalCount > 0 ? ` (${ignoredTotalCount})` : ''}
+                </span>
+              </button>
             </div>
           </div>
         )}
@@ -342,16 +444,56 @@ export const App: React.FC = () => {
       <main className="main-content">
         {activeTab === 'events' && (
           <>
+            {/* 处于「興味なし」专属区域时，展示屏蔽关键词管理条 */}
+            {showIgnoredOnly && (
+              <div className="ignored-zone-bar">
+                <div className="ignored-zone-bar__head">
+                  <span className="ignored-zone-bar__title">
+                    <EyeOff size={14} />
+                    <span>興味なしエリア（更新時も自動スキップ）</span>
+                  </span>
+                  <button
+                    type="button"
+                    className="link-reset"
+                    onClick={() => setShowIgnoredOnly(false)}
+                  >
+                    通常一覧へ戻る
+                  </button>
+                </div>
+                {prefs.ignoredKeywords.length > 0 && (
+                  <div className="ignored-kw-list">
+                    <span className="ignored-kw-label">非表示ワード：</span>
+                    {prefs.ignoredKeywords.map((kw) => (
+                      <span key={kw} className="ignored-kw-chip">
+                        <span>{kw}</span>
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveIgnoreKeyword(kw)}
+                          aria-label={`${kw}を解除`}
+                        >
+                          <X size={12} />
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
             <div className="summary-bar">
               <span>
-                全 <strong>{filteredEvents.length}</strong> 件
+                {showIgnoredOnly ? '非表示中 ' : '全 '}
+                <strong>{filteredEvents.length}</strong> 件
+                {!showIgnoredOnly && ignoredTotalCount > 0 && (
+                  <span className="summary-updated">（興味なし {ignoredTotalCount}件除外）</span>
+                )}
                 {payload?.generated_at && (
                   <span className="summary-updated">
                     ・更新 {formatJstUpdated(payload.generated_at)}
                   </span>
                 )}
               </span>
-              {(activeFilterCount > 0 || searchQuery || onlyOshi) && (
+              {(activeFilterCount > 0 || searchQuery || onlyOshi) && !showIgnoredOnly && (
                 <button type="button" className="link-reset" onClick={resetFilters}>
                   条件クリア
                 </button>
@@ -362,22 +504,34 @@ export const App: React.FC = () => {
               <div className="empty-state">イベント情報を読み込み中...</div>
             ) : filteredEvents.length === 0 ? (
               <div className="empty-state">
-                <p>条件に一致するイベントが見つかりませんでした。</p>
-                <button type="button" className="btn-outline" onClick={resetFilters}>
-                  絞り込み条件をリセット
-                </button>
+                {showIgnoredOnly ? (
+                  <p>現在「興味なし」に設定されているイベントはありません。</p>
+                ) : (
+                  <>
+                    <p>条件に一致するイベントが見つかりませんでした。</p>
+                    <button type="button" className="btn-outline" onClick={resetFilters}>
+                      絞り込み条件をリセット
+                    </button>
+                  </>
+                )}
               </div>
             ) : (
-              <div className="card-list">
+              <div className="card-list card-list--compact">
                 {filteredEvents.map((ev) => (
                   <EventCard
                     key={ev.id}
                     event={ev}
                     nowMs={nowMs}
                     isFavorite={prefs.favorites.includes(ev.id)}
-                    matchedKeywords={oshiMatchMap.get(ev.id) ?? []}
+                    oshiMatch={oshiMatchMap.get(ev.id) ?? { keywords: [], sources: [] }}
+                    ignoreReason={showIgnoredOnly ? ignoreReasonMap.get(ev.id) : null}
                     onToggleFavorite={toggleFavorite}
-                    onTagClick={(tag) => setSearchQuery(tag)}
+                    onTagClick={(tag) => {
+                      setShowIgnoredOnly(false);
+                      setSearchQuery(tag);
+                    }}
+                    onRequestIgnore={showIgnoredOnly ? undefined : (target) => setIgnoreTarget(target)}
+                    onRestoreEvent={showIgnoredOnly ? handleRestoreEvent : undefined}
                     onNotify={showToast}
                   />
                 ))}
@@ -393,6 +547,7 @@ export const App: React.FC = () => {
             onChangePrefs={updatePrefs}
             onNotify={showToast}
             onJumpToEvent={(kw) => {
+              setShowIgnoredOnly(false);
               setSearchQuery(kw);
               setActiveTab('events');
             }}
@@ -452,6 +607,14 @@ export const App: React.FC = () => {
         onReset={resetFilters}
         onClose={() => setFilterOpen(false)}
         resultCount={filteredEvents.length}
+      />
+
+      {/* 興味なし（单场或关键词屏蔽）底部动作抽屉 */}
+      <IgnoreSheet
+        event={ignoreTarget}
+        onClose={() => setIgnoreTarget(null)}
+        onIgnoreSingle={handleIgnoreSingle}
+        onIgnoreKeyword={handleIgnoreKeyword}
       />
 
       {toast && (

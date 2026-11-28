@@ -10,6 +10,8 @@ from typing import Any, Dict, List, Tuple
 
 from adapters.base import BaseAdapter
 from models import (
+    extract_cast_from_text,
+    extract_search_snippet,
     infer_category,
     infer_prefecture_and_region,
     make_event_id,
@@ -168,6 +170,7 @@ class AnimeNewsRssAdapter(BaseAdapter):
             if not tags:
                 tags.append(source_label)
 
+            cast = extract_cast_from_text(article_text, limit=20)
             items.append(
                 {
                     "id": event_id,
@@ -180,10 +183,12 @@ class AnimeNewsRssAdapter(BaseAdapter):
                     "prefecture": pref,
                     "venue": venue,
                     "tags": tags[:8],
+                    "cast": cast,
                     "url": link,
                     "source": source_label,
                     "updated_at": updated,
                     "summary": desc[:140],
+                    "search_text": extract_search_snippet(article_text, max_len=450),
                     "ticket_stages": stages,
                 }
             )

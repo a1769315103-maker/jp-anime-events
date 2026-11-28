@@ -10,6 +10,8 @@ from urllib.parse import urljoin
 
 from adapters.base import BaseAdapter
 from models import (
+    extract_cast_from_text,
+    extract_search_snippet,
     infer_category,
     infer_prefecture_and_region,
     make_event_id,
@@ -221,16 +223,16 @@ class AnimeHackAdapter(BaseAdapter):
             ev["prefecture"] = pref
             ev["region"] = region
 
-        cast_m = re.search(r"(?:出演|キャスト)\s*[:：]?\s*([^\n]{2,140})", plain)
-        if cast_m:
+        cast = extract_cast_from_text(plain, limit=20)
+        if cast:
+            ev["cast"] = cast
             tags = list(ev.get("tags") or [])
-            for p in re.split(r"[、,・/／\s]+", cast_m.group(1)):
-                p = p.strip()
-                if 2 <= len(p) <= 16 and p not in tags:
+            for p in cast[:6]:
+                if p not in tags:
                     tags.append(p)
-                if len(tags) >= 10:
-                    break
-            ev["tags"] = tags
+            ev["tags"] = tags[:10]
+
+        ev["search_text"] = extract_search_snippet(plain, max_len=450)
 
         ref_year = int(ev["event_date"][:4]) if re.match(r"^\d{4}", ev["event_date"]) else now_jst().year
         stages = parse_ticket_stages_from_text(plain, ev["url"], reference_year=ref_year, event_id=ev["id"])

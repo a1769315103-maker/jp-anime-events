@@ -75,6 +75,12 @@ def normalize_event(raw: Dict[str, Any], updated_fallback: str) -> Dict[str, Any
         if t_clean and t_clean not in tags:
             tags.append(t_clean)
 
+    cast = []
+    for c in raw.get("cast") or []:
+        c_clean = normalize_text(str(c))
+        if c_clean and c_clean not in cast:
+            cast.append(c_clean)
+
     return {
         "id": event_id,
         "title": title,
@@ -86,10 +92,12 @@ def normalize_event(raw: Dict[str, Any], updated_fallback: str) -> Dict[str, Any
         "prefecture": pref,
         "venue": venue,
         "tags": tags,
+        "cast": cast[:20],
         "url": raw.get("url", ""),
         "source": raw.get("source") or "不明",
         "updated_at": raw.get("updated_at") or updated_fallback,
         "summary": normalize_text(raw.get("summary") or ""),
+        "search_text": normalize_text(raw.get("search_text") or "")[:450],
         "ticket_stages": stages,
     }
 
@@ -107,12 +115,21 @@ def merge_events(existing: Dict[str, Any], incoming: Dict[str, Any]) -> Dict[str
     if not merged.get("summary") and incoming.get("summary"):
         merged["summary"] = incoming["summary"]
 
-    # 合并标签
+    # 合并标签与参加人员
     tags = list(merged.get("tags") or [])
     for t in incoming.get("tags") or []:
         if t not in tags:
             tags.append(t)
     merged["tags"] = tags[:12]
+
+    cast = list(merged.get("cast") or [])
+    for c in incoming.get("cast") or []:
+        if c not in cast:
+            cast.append(c)
+    merged["cast"] = cast[:20]
+
+    if len(incoming.get("search_text", "")) > len(merged.get("search_text", "")):
+        merged["search_text"] = incoming["search_text"]
 
     # 合并来源
     sources = [s.strip() for s in str(merged.get("source", "")).split("/") if s.strip()]

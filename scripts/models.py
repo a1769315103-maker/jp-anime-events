@@ -401,3 +401,106 @@ def parse_ticket_stages_from_text(
 
     stages.sort(key=lambda s: s["start_at"] or s["end_at"] or "9999-12-31T23:59:59+09:00")
     return stages
+
+
+# 常见动漫/声优/IP 别名词典（前后端保持一致，便于跨语言/简称精准命中）
+ALIAS_GROUPS: List[List[str]] = [
+    ["水瀬いのり", "inoriminase", "みなせいのり"],
+    ["花澤香菜", "hanazawakana", "はなざわかな"],
+    ["東山奈央", "toyamanao", "とうやまなお"],
+    ["南條愛乃", "nanjolno", "なんじょうよしの"],
+    ["内田真礼", "uchidamaaya", "うちだまあや"],
+    ["宮野真守", "miyanomamoru", "みやのまもる"],
+    ["水樹奈々", "mizukinana", "みずきなな"],
+    ["古川慎", "furukawamakoto", "ふるかわまこと"],
+    ["ラブライブ", "lovelive", "らぶらいぶ"],
+    ["バンドリ", "bangdream", "ばんどり"],
+    ["ホロライブ", "hololive", "ほろらいぶ"],
+    ["にじさんじ", "nijisanji", "ニジサンジ"],
+    ["ブルーアーカイブ", "ブルアカ", "bluearchive"],
+    ["アイドルマスター", "アイマス", "idolmaster"],
+    ["プロジェクトセカイ", "プロセカ", "proseka"],
+    ["初音ミク", "ボカロ", "hatsunemiku"],
+    ["鬼滅の刃", "鬼滅", "kimetsu"],
+    ["呪術廻戦", "呪術", "jujutsu"],
+    ["アニメジャパン", "animejapan"],
+    ["アニサマ", "animelosummerlive", "アニメロサマーライブ"],
+    ["ウマ娘", "umamusume", "うまむすめ"],
+    ["チェンソーマン", "chainsawman"],
+    ["推しの子", "oshinoko"],
+    ["葬送のフリーレン", "フリーレン", "frieren"],
+]
+
+CAST_STOPWORDS = {
+    "予定", "ほか", "他", "など", "敬称略", "順不同", "司会", "MC", "ゲスト",
+    "出演", "出演者", "キャスト", "アーティスト", "登壇", "登壇者", "未定", "調整中",
+}
+
+
+def to_hiragana(text: str) -> str:
+    """将片假名转为平假名，实现平/片假名无障碍互通匹配。"""
+    chars = []
+    for ch in text:
+        code = ord(ch)
+        if 0x30A1 <= code <= 0x30F6:
+            chars.append(chr(code - 0x60))
+        else:
+            chars.append(ch)
+    return "".join(chars)
+
+
+def normalize_for_match(text: str) -> str:
+    """规范化用于匹配的文本：NFKC 全半角统一、转小写、片假名转平假名、去除空格与标点。"""
+    if not text:
+        return ""
+    s = to_hiragana(normalize_text(text).lower())
+    return re.sub(r"[\s・･!！?？「」『』【】\[\]()（）\-ー―_.,、。:：/／&＆☆★♪♡]+", "", s)
+
+
+def expand_keyword_aliases(keyword: str) -> List[str]:
+    """根据内置别名词典扩展关键词的规范化变体列表。"""
+    base = normalize_for_match(keyword)
+    if not base:
+        return []
+    variants = {base}
+    for group in ALIAS_GROUPS:
+        norm_group = [normalize_for_match(item) for item in group]
+        if any(base == item or (len(base) >= 3 and (base in item or item in base)) for item in norm_group):
+            variants.update(norm_group)
+    return list(variants)
+
+
+def extract_cast_from_text(text: str, limit: int = 20) -> List[str]:
+    """从活动详情页正文中深度提取参加人员/出演声优/歌手名单。"""
+    if not text:
+        return []
+    cast: List[str] = []
+    seen = set()
+    patterns = [
+        r"(?:出演者|出演|キャスト|アーティスト|登壇者|登壇|ゲスト|声の出演|参加メンバー)\s*[:：]?\s*([^\n。]{2,220})",
+    ]
+    for pat in patterns:
+        for m in re.finditer(pat, text):
+            chunk = m.group(1)
+            # 去掉括号内角色名干扰，保留人名（同时人名本身也会保留）
+            chunk_clean = re.sub(r"[（(][^）)]{1,24}[）)]", " ", chunk)
+            for token in re.split(r"[、,・/／\s　]+", chunk_clean):
+                name = token.strip("・:：[]【】「」『』※* ")
+                if not (2 <= len(name) <= 18):
+                    continue
+                if name in CAST_STOPWORDS or re.match(r"^[0-9０-９年月日時間分円]+$", name):
+                    continue
+                if name not in seen:
+                    seen.add(name)
+                    cast.append(name)
+                if len(cast) >= limit:
+                    return cast
+    return cast
+
+
+def extract_search_snippet(text: str, max_len: int = 450) -> str:
+    """提取详情页精简正文用于前端与后台深度关键词检索（控制 JSON 体积）。"""
+    if not text:
+        return ""
+    norm = normalize_text(text)
+    return norm[:max_len]

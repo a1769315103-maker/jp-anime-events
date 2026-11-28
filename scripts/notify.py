@@ -18,7 +18,7 @@ PROJECT_ROOT = SCRIPT_DIR.parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from models import JST, normalize_text, now_jst
+from models import JST, expand_keyword_aliases, normalize_for_match, normalize_text, now_jst
 
 
 def load_json(path: Path, default: Any) -> Any:
@@ -66,19 +66,26 @@ def match_event(event: Dict[str, Any], watchlist: Dict[str, Any]) -> List[str]:
     if not keywords:
         return []
 
-    searchable = normalize_text(
-        " ".join(
-            [
-                event.get("title", ""),
-                event.get("venue", ""),
-                event.get("prefecture", ""),
-                event.get("summary", ""),
-                " ".join(event.get("tags") or []),
-            ]
-        )
-    ).lower()
+    # 后台主动推送保持高精度：深度检索标题、出演者(cast)、标签、场馆、摘要与详情正文，
+    # 并支持假名互通与日英别名匹配，但不启用容易误报的宽松编辑距离。
+    searchable_raw = " ".join(
+        [
+            event.get("title", ""),
+            event.get("venue", ""),
+            event.get("prefecture", ""),
+            event.get("summary", ""),
+            event.get("search_text", ""),
+            " ".join(event.get("cast") or []),
+            " ".join(event.get("tags") or []),
+        ]
+    )
+    searchable_norm = normalize_for_match(searchable_raw)
 
-    matched = [kw for kw in keywords if kw.lower() in searchable]
+    matched: List[str] = []
+    for kw in keywords:
+        variants = expand_keyword_aliases(kw)
+        if any(v and v in searchable_norm for v in variants):
+            matched.append(kw)
     return matched
 
 
