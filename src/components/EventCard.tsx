@@ -94,7 +94,9 @@ export const EventCard: React.FC<EventCardProps> = ({
 
   return (
     <article
-      className={`event-card event-card--banner ${isOshi ? 'event-card--oshi' : ''} ${
+      className={`event-card event-card--banner ${
+        isFavorite ? 'event-card--fav' : isOshi ? 'event-card--oshi' : ''
+      } ${isFavorite && isOshi ? 'event-card--fav-oshi' : ''} ${
         expanded ? 'event-card--expanded' : ''
       }`}
     >
@@ -113,9 +115,15 @@ export const EventCard: React.FC<EventCardProps> = ({
         }}
       >
         <div className="banner-main">
-          {(isNew || isOshi || ignoreReason) && (
+          {(isNew || isFavorite || isOshi || ignoreReason) && (
             <div className="banner-top-pills">
               {isNew && <span className="new-pill">NEW</span>}
+              {isFavorite && !ignoreReason && (
+                <div className="banner-fav-tag">
+                  <Heart size={10} fill="currentColor" />
+                  <span>お気に入り</span>
+                </div>
+              )}
               {isOshi && (
                 <div className="banner-oshi-tag">
                   <Sparkles size={11} />

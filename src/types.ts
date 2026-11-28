@@ -2,8 +2,10 @@ export type EventCategory =
   | 'live'
   | 'seiyu'
   | 'stage'
+  | 'movie'
   | 'exhibition'
   | 'collabo'
+  | 'figure'
   | 'other';
 
 export type SortMode = 'start_asc' | 'end_asc' | 'date_asc';
@@ -96,8 +98,10 @@ export const CATEGORY_LABELS: Record<EventCategory, string> = {
   live: 'ライブ・コンサート',
   seiyu: '声優・トーク・朗読',
   stage: '舞台・上映会',
+  movie: 'アニメ映画',
   exhibition: '原画展・展示会',
   collabo: 'コラボ・物販・同人',
+  figure: 'フィギュア',
   other: '総合・その他',
 };
 

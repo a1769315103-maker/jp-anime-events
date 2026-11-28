@@ -24,8 +24,10 @@ const CATEGORIES: EventCategory[] = [
   'live',
   'seiyu',
   'stage',
+  'movie',
   'exhibition',
   'collabo',
+  'figure',
   'other',
 ];
 

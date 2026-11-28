@@ -390,6 +390,11 @@ textarea {
   color: #9333ea;
 }
 
+.cat-badge--movie {
+  background: rgba(14, 165, 233, 0.14);
+  color: #0284c7;
+}
+
 .cat-badge--exhibition {
   background: var(--green-soft);
   color: var(--green);
@@ -400,14 +405,9 @@ textarea {
   color: var(--amber);
 }
 
-.cat-badge--goods {
-  background: rgba(249, 115, 22, 0.14);
-  color: #ea580c;
-}
-
-.cat-badge--doujin {
-  background: var(--red-soft);
-  color: var(--red);
+.cat-badge--figure {
+  background: rgba(217, 70, 239, 0.14);
+  color: #c026d3;
 }
 
 .cat-badge--other {
@@ -1305,9 +1305,14 @@ textarea {
   overflow: hidden;
 }
 
+.event-card--banner.event-card--fav {
+  border-color: color-mix(in srgb, var(--pink) 72%, var(--border));
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--pink) 16%, transparent);
+}
+
 .event-card--banner.event-card--oshi {
-  border-color: color-mix(in srgb, var(--pink) 65%, var(--border));
-  box-shadow: 0 2px 10px color-mix(in srgb, var(--pink) 14%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 68%, var(--border));
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--accent) 16%, transparent);
 }
 
 .banner-head {
@@ -1327,6 +1332,19 @@ textarea {
   gap: 4px;
 }
 
+.banner-fav-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  align-self: flex-start;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: var(--pink-soft);
+  color: var(--pink);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
 .banner-oshi-tag {
   display: inline-flex;
   align-items: center;
@@ -1334,8 +1352,8 @@ textarea {
   align-self: flex-start;
   padding: 1px 7px;
   border-radius: 99px;
-  background: var(--pink-soft);
-  color: var(--pink);
+  background: var(--accent-soft);
+  color: var(--accent);
   font-size: 10.5px;
   font-weight: 700;
   max-width: 100%;
@@ -1759,6 +1777,33 @@ textarea {
   font-weight: 800;
   min-width: 108px;
   text-align: center;
+}
+
+.cal-target-row,
+.cal-cat-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.cal-target-row::-webkit-scrollbar,
+.cal-cat-row::-webkit-scrollbar {
+  display: none;
+}
+
+.sort-pill--fav {
+  background: var(--pink);
+  color: #fff;
+  border-color: var(--pink);
+}
+
+.sort-pill--oshi-blue {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
 }
 
 .cal-filter-row {

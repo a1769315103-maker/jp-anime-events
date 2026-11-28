@@ -96,13 +96,15 @@ VENUE_HINTS: Dict[str, str] = {
     "広島": "広島県",
 }
 
-# 6 大精细活动分类（将物贩・同人并入 collabo，避免重叠与极少空分类）
+# 8 大精细活动分类（含独立的アニメ映画与フィギュア分类）
 VALID_CATEGORIES = {
     "live",        # ライブ・コンサート
     "seiyu",       # 声優・トーク・朗読
     "stage",       # 舞台・上映会
+    "movie",       # アニメ映画
     "exhibition",  # 原画展・展示会
     "collabo",     # コラボ・物販・同人
+    "figure",      # フィギュア
     "other",       # 総合・その他
 }
 

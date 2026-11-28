@@ -74,6 +74,8 @@ export const App: React.FC = () => {
   const [onlyOshi, setOnlyOshi] = useState(false);
   const [onlyNew, setOnlyNew] = useState(false);
   const [showIgnoredOnly, setShowIgnoredOnly] = useState(false);
+  // 展开 NEW 卡片后立刻消掉 NEW 徽章，但本次浏览期间在原位保持置顶不跳动；刷新或切换排序/筛选后重排
+  const [sessionStickyNewIds, setSessionStickyNewIds] = useState<string[]>([]);
   const [filterOpen, setFilterOpen] = useState(false);
   const [ignoreTarget, setIgnoreTarget] = useState<AnimeEvent | null>(null);
 
@@ -137,6 +139,7 @@ export const App: React.FC = () => {
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const data = (await resp.json()) as EventsPayload;
       setPayload(data);
+      setSessionStickyNewIds([]);
       if (showNotice) showToast('最新データに更新しました（興味なし項目は自動スキップ）');
     } catch {
       if (showNotice) showToast('オフラインまたはデータ取得に失敗しました');
@@ -234,7 +237,7 @@ export const App: React.FC = () => {
     showToast('振り返り履歴から削除しました');
   };
 
-  // 展开详情后自动消掉 NEW 标志（纯本地状态）
+  // 展开详情后自动消掉 NEW 标志，但本次浏览保持原位不跳动（刷新或切换筛选/排序后重排）
   const handleMarkSeen = (eventId: string) => {
     const nextSeen = prefs.seenEventIds.includes(eventId)
       ? prefs.seenEventIds
@@ -247,6 +250,7 @@ export const App: React.FC = () => {
     };
     setPrefs(next);
     savePreferences(next);
+    setSessionStickyNewIds((prev) => (prev.includes(eventId) ? prev : [...prev, eventId]));
   };
 
   // 用户手动重新标回 NEW
@@ -277,9 +281,23 @@ export const App: React.FC = () => {
     };
     setPrefs(next);
     savePreferences(next);
+    setSessionStickyNewIds([]);
     setOnlyNew(false);
     showToast(`${count}件のNEWをすべて既読にしました`);
   };
+
+  // 切换排序或筛选条件时清除本次会话 NEW 驻留，让已读卡片自然落回下方
+  useEffect(() => {
+    setSessionStickyNewIds([]);
+  }, [
+    sortMode,
+    selectedCategories,
+    selectedPrefectures,
+    onlyOpenOrSoon,
+    onlyOshi,
+    onlyNew,
+    showIgnoredOnly,
+  ]);
 
   // 单场屏蔽：最高优先级，自动移出收藏、消掉 NEW，归入「興味なし」分类区
   const handleIgnoreSingle = (ev: AnimeEvent) => {
@@ -495,7 +513,7 @@ export const App: React.FC = () => {
         if (matched.length === 0 && !isFav) return false;
       }
       if (onlyNew && !showIgnoredOnly) {
-        if (!newEventSet.has(ev.id)) return false;
+        if (!newEventSet.has(ev.id) && !sessionStickyNewIds.includes(ev.id)) return false;
       }
       if (onlyOpenOrSoon && !showIgnoredOnly) {
         const status = getPrimaryStageInfo(ev, nowMs).status;
@@ -509,13 +527,12 @@ export const App: React.FC = () => {
       return true;
     });
 
-    // 三层置顶：0 = NEW 新着 > 1 = 推し・お気に入り（同级混排） > 2 = 普通活动，同层内按所选时间排序
+    // 四层置顶：0 = NEW 新着（含本次展开原位驻留） > 1 = お気に入り（喜欢） > 2 = マイ推し（关键词） > 3 = 普通活动
     const getSortTier = (ev: AnimeEvent): number => {
-      if (newEventSet.has(ev.id)) return 0;
-      if ((oshiMatchMap.get(ev.id)?.keywords.length ?? 0) > 0 || prefs.favorites.includes(ev.id)) {
-        return 1;
-      }
-      return 2;
+      if (newEventSet.has(ev.id) || sessionStickyNewIds.includes(ev.id)) return 0;
+      if (prefs.favorites.includes(ev.id)) return 1;
+      if ((oshiMatchMap.get(ev.id)?.keywords.length ?? 0) > 0) return 2;
+      return 3;
     };
 
     return [...list].sort((a, b) =>
@@ -540,6 +557,7 @@ export const App: React.FC = () => {
     onlyOshi,
     onlyNew,
     newEventSet,
+    sessionStickyNewIds,
     sortMode,
     nowMs,
     oshiMatchMap,

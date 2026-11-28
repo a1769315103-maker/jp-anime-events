@@ -1,10 +1,12 @@
 # -*- coding: utf-8 -*-
-"""日本活动数据源适配器包（9大适配器，覆盖11个日本权威公开源）。"""
+"""日本活动数据源适配器包（11大适配器，覆盖14个日本权威公开源，含动画电影与手办）。"""
 
 from adapters.anime_eiga import AnimeHackAdapter
+from adapters.anime_movies import AnimeMovieAdapter
 from adapters.animatetimes import AnimeNewsRssAdapter
 from adapters.collabo_cafe import CollaboCafeAdapter
 from adapters.eventernote import EventernoteAdapter
+from adapters.figures import FigureAdapter
 from adapters.gamers import GamersAdapter
 from adapters.gengaten import GengatenAdapter
 from adapters.pia_anime import PiaAnimeAdapter
@@ -13,6 +15,7 @@ from adapters.spice import SpiceAdapter
 
 ALL_ADAPTERS = [
     AnimeHackAdapter,
+    AnimeMovieAdapter,
     PiaAnimeAdapter,
     SpiceAdapter,
     CollaboCafeAdapter,
@@ -21,4 +24,5 @@ ALL_ADAPTERS = [
     PirotoAdapter,
     AnimeNewsRssAdapter,
     EventernoteAdapter,
+    FigureAdapter,
 ]

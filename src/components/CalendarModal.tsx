@@ -10,7 +10,12 @@ import {
   Sparkles,
   Ticket,
 } from 'lucide-react';
-import type { AnimeEvent, TicketStage } from '../types';
+import {
+  CATEGORY_LABELS,
+  type AnimeEvent,
+  type EventCategory,
+  type TicketStage,
+} from '../types';
 import { exportToAppleCalendar } from '../utils/ics';
 import { formatJstShort } from '../utils/time';
 
@@ -37,6 +42,7 @@ interface CalendarViewProps {
 }
 
 type CalFilter = 'all' | 'ticket_start' | 'event_day';
+type CalTargetFilter = 'all' | 'favorite' | 'oshi';
 
 const WEEKDAYS_JA = ['日', '月', '火', '水', '木', '金', '土'];
 
@@ -73,6 +79,29 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
   // null 表示默认展示整月全部予定；点击某一天时切为单日筛选，再点一次恢复整月
   const [selectedYmd, setSelectedYmd] = useState<string | null>(null);
   const [calFilter, setCalFilter] = useState<CalFilter>('all');
+  const [targetFilter, setTargetFilter] = useState<CalTargetFilter>('all');
+  const [categoryFilter, setCategoryFilter] = useState<EventCategory | 'all'>('all');
+
+  // 统计当前追踪列表中各对象与各分类的件数，便于日历顶部快速切换
+  const targetCounts = useMemo(() => {
+    let fav = 0;
+    let oshi = 0;
+    for (const item of trackedItems) {
+      if (item.isFavorite) fav++;
+      if (item.oshiKeywords.length > 0) oshi++;
+    }
+    return { all: trackedItems.length, fav, oshi };
+  }, [trackedItems]);
+
+  const availableCategories = useMemo(() => {
+    const counts = new Map<EventCategory, number>();
+    for (const item of trackedItems) {
+      if (targetFilter === 'favorite' && !item.isFavorite) continue;
+      if (targetFilter === 'oshi' && item.oshiKeywords.length === 0) continue;
+      counts.set(item.event.category, (counts.get(item.event.category) || 0) + 1);
+    }
+    return Array.from(counts.entries());
+  }, [trackedItems, targetFilter]);
 
   const entriesByDate = useMemo(() => {
     const map = new Map<string, CalendarEntry[]>();
@@ -84,6 +113,9 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
 
     for (const item of trackedItems) {
       const { event, isFavorite, oshiKeywords } = item;
+      if (targetFilter === 'favorite' && !isFavorite) continue;
+      if (targetFilter === 'oshi' && oshiKeywords.length === 0) continue;
+      if (categoryFilter !== 'all' && event.category !== categoryFilter) continue;
 
       if (calFilter === 'all' || calFilter === 'ticket_start') {
         for (const st of event.ticket_stages || []) {
@@ -125,7 +157,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
       });
     }
     return map;
-  }, [trackedItems, calFilter]);
+  }, [trackedItems, calFilter, targetFilter, categoryFilter]);
 
   const monthCells = useMemo(() => {
     const firstDayOfWeek = new Date(Date.UTC(viewYear, viewMonth - 1, 1)).getUTCDay();
@@ -206,6 +238,65 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
             今月
           </button>
         </div>
+
+        {/* 对象切换：すべて / お気に入り / マイ推し */}
+        <div className="cal-target-row">
+          <button
+            type="button"
+            className={`sort-pill ${targetFilter === 'all' ? 'sort-pill--active' : ''}`}
+            onClick={() => {
+              setTargetFilter('all');
+              setCategoryFilter('all');
+            }}
+          >
+            すべて ({targetCounts.all})
+          </button>
+          <button
+            type="button"
+            className={`sort-pill ${targetFilter === 'favorite' ? 'sort-pill--fav' : ''}`}
+            onClick={() => {
+              setTargetFilter('favorite');
+              setCategoryFilter('all');
+            }}
+          >
+            <Heart size={11} />
+            <span>お気に入り ({targetCounts.fav})</span>
+          </button>
+          <button
+            type="button"
+            className={`sort-pill ${targetFilter === 'oshi' ? 'sort-pill--oshi-blue' : ''}`}
+            onClick={() => {
+              setTargetFilter('oshi');
+              setCategoryFilter('all');
+            }}
+          >
+            <Sparkles size={11} />
+            <span>マイ推し ({targetCounts.oshi})</span>
+          </button>
+        </div>
+
+        {/* 活动分类切换（仅展示当前有日程的分类） */}
+        {availableCategories.length > 1 && (
+          <div className="cal-cat-row">
+            <button
+              type="button"
+              className={`sort-pill ${categoryFilter === 'all' ? 'sort-pill--active' : ''}`}
+              onClick={() => setCategoryFilter('all')}
+            >
+              全種別
+            </button>
+            {availableCategories.map(([cat, cnt]) => (
+              <button
+                key={cat}
+                type="button"
+                className={`sort-pill ${categoryFilter === cat ? 'sort-pill--active' : ''}`}
+                onClick={() => setCategoryFilter(cat)}
+              >
+                {CATEGORY_LABELS[cat]} ({cnt})
+              </button>
+            ))}
+          </div>
+        )}
 
         <div className="cal-filter-row">
           <div className="cal-filter-pills">
