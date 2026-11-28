@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:スパイダーマン:ビヨンド・ザ・スパイダー
+ バース
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-c07fc32a624b-eventday@anievent.jp
+DTSTAMP:20261128T224952Z
+DTSTART;VALUE=DATE:20290101
+DTEND;VALUE=DATE:20290102
+SUMMARY:【開催】スパイダーマン:ビヨンド・ザ・スパイ
+ ダーバース
+LOCATION:全国の映画館(劇場公開) (全国・オンライン)
+DESCRIPTION:イベント: スパイダーマン:ビヨンド・ザ・ス
+ パイダーバース\n時間: 2029年公開予定\n会場: 全国の
+ 映画館(劇場公開) (全国・オンライン)\nURL: https://www.an
+ imatetimes.com/tag/details.php?id=25777
+URL:https://www.animatetimes.com/tag/details.php?id=25777
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: スパイダーマン:ビヨンド・ザ・ス
+ パイダーバース
+END:VALARM
+END:VEVENT
+END:VCALENDAR

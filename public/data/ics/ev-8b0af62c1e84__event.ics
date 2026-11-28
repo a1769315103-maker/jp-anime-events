@@ -20,17 +20,17 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-8b0af62c1e84-eventday@anievent.jp
-DTSTAMP:20261128T221730Z
+DTSTAMP:20261128T224952Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:【開催】ラブライブ!虹ヶ咲学園スクールアイド
  ル同好会 完結編 最終章
-LOCATION:全国の映画館(劇場公開) (全国・オンライン)
+LOCATION:全国の映画館(MOVIE WALKER掲載) (全国・オンライン)
 DESCRIPTION:イベント: ラブライブ!虹ヶ咲学園スクールア
- イドル同好会 完結編 最終章\n時間: 全国ロードショ
- ー\n会場: 全国の映画館(劇場公開) (全国・オンライン
- )\nURL: https://anime.eiga.com/movie/113045/
-URL:https://anime.eiga.com/movie/113045/
+ イドル同好会 完結編 最終章\n時間: 全国劇場公開\n会
+ 場: 全国の映画館(MOVIE WALKER掲載) (全国・オンライン)\
+ nURL: https://www.animatetimes.com/tag/details.php?id=23400
+URL:https://www.animatetimes.com/tag/details.php?id=23400
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D

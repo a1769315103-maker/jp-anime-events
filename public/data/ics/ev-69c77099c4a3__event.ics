@@ -19,16 +19,16 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-69c77099c4a3-eventday@anievent.jp
-DTSTAMP:20261128T221730Z
+DTSTAMP:20261128T224952Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:【開催】劇場版 薬屋のひとりごと 亡妃の秘宝
-LOCATION:全国の映画館(劇場公開) (全国・オンライン)
+LOCATION:全国の映画館(MOVIE WALKER掲載) (全国・オンライン)
 DESCRIPTION:イベント: 劇場版 薬屋のひとりごと 亡妃の
- 秘宝\n時間: 全国ロードショー\n会場: 全国の映画館(
- 劇場公開) (全国・オンライン)\nURL: https://anime.eiga.com/m
- ovie/112944/
-URL:https://anime.eiga.com/movie/112944/
+ 秘宝\n時間: 全国劇場公開\n会場: 全国の映画館(MOVIE WA
+ LKER掲載) (全国・オンライン)\nURL: https://www.animatetimes.c
+ om/tag/details.php?id=27001
+URL:https://www.animatetimes.com/tag/details.php?id=27001
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D

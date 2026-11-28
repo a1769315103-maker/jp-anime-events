@@ -19,15 +19,16 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-158596b806ef-eventday@anievent.jp
-DTSTAMP:20261128T221730Z
+DTSTAMP:20261128T224952Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:【開催】機動戦士ガンダムSEED FREEDOM ZERO
-LOCATION:全国の映画館(劇場公開) (全国・オンライン)
+LOCATION:全国の映画館(MOVIE WALKER掲載) (全国・オンライン)
 DESCRIPTION:イベント: 機動戦士ガンダムSEED FREEDOM ZERO\n時
- 間: 全国ロードショー\n会場: 全国の映画館(劇場公開)
-  (全国・オンライン)\nURL: https://anime.eiga.com/movie/112493/
-URL:https://anime.eiga.com/movie/112493/
+ 間: 全国劇場公開\n会場: 全国の映画館(MOVIE WALKER掲載)
+  (全国・オンライン)\nURL: https://www.animatetimes.com/tag/deta
+ ils.php?id=29178
+URL:https://www.animatetimes.com/tag/details.php?id=29178
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D

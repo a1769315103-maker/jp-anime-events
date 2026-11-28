@@ -1,0 +1,59 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:【アルター】ウマ娘 プリティーダービー オ
+ ルフェーヴル スケールフィギュア
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-8076122175bb-st-1933a1ff@anievent.jp
+DTSTAMP:20261128T224952Z
+DTSTART;TZID=Asia/Tokyo:20261126T120000
+DTEND;TZID=Asia/Tokyo:20261126T123000
+SUMMARY:【受付開始】【アルター】ウマ娘 プリティーダ
+ ービー オルフェーヴル スケールフィギュア（予約受
+ 付）
+LOCATION:あみあみ・アニメイト等 全国パートナーショ
+ ップ (全国・オンライン)
+DESCRIPTION:イベント: 【アルター】ウマ娘 プリティーダ
+ ービー オルフェーヴル スケールフィギュア\n受付段
+ 階: 予約受付\n開催日: 2028-01-01 2028年1月発売予定\n会
+ 場: あみあみ・アニメイト等 全国パートナーショッ
+ プ（全国・オンライン）\n受付開始: 2026/11/26 12:00 JST\n
+ 公式・チケットURL: https://alter-web.jp/products/663/
+URL:https://alter-web.jp/products/663/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 【アルター】ウマ娘 プリティ
+ ーダービー オルフェーヴル スケールフィギュア
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 【アルター】ウマ娘 プ
+ リティーダービー オルフェーヴル スケールフィギュ
+ ア
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 【アルター】
+ ウマ娘 プリティーダービー オルフェーヴル スケー
+ ルフィギュア
+END:VALARM
+END:VEVENT
+END:VCALENDAR

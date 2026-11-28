@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:【入場特典リスト 11月最新版】「タコピー
+ の原罪」「魔法使いの夜」「ボトムズ」に豪華特典 
+ 「映画ちいかわ」リバイバル配布開始
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-ffd050f57a59-eventday@anievent.jp
+DTSTAMP:20261128T224952Z
+DTSTART;VALUE=DATE:20261128
+DTEND;VALUE=DATE:20261206
+SUMMARY:【開催】【入場特典リスト 11月最新版】「タコ
+ ピーの原罪」「魔法使いの夜」「ボトムズ」に豪華
+ 特典 「映画ちいかわ」リバイバル配布開始
+LOCATION:全国の上映劇場(数量限定・なくなり次第終了) 
+ (全国・オンライン)
+DESCRIPTION:イベント: 【入場特典リスト 11月最新版】「
+ タコピーの原罪」「魔法使いの夜」「ボトムズ」に
+ 豪華特典 「映画ちいかわ」リバイバル配布開始\n時
+ 間: 今週の入場者特典配布\n会場: 全国の上映劇場(数
+ 量限定・なくなり次第終了) (全国・オンライン)\nURL: 
+ https://anime.eiga.com/news/column/tokuten_list/127958/
+URL:https://anime.eiga.com/news/column/tokuten_list/127958/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 【入場特典リスト 11月最新版】「
+ タコピーの原罪」「魔法使いの夜」「ボトムズ」に
+ 豪華特典 「映画ちいかわ」リバイバル配布開始
+END:VALARM
+END:VEVENT
+END:VCALENDAR

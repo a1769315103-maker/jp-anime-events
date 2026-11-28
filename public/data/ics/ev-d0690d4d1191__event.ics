@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:プライム1スタジオ、「楽園追放 -Expelled from 
+ Paradise-」より「アンジェラ・バルザック」を1/5スケ
+ ールスタチュー化決定!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-d0690d4d1191-eventday@anievent.jp
+DTSTAMP:20261128T224952Z
+DTSTART;VALUE=DATE:20261128
+DTEND;VALUE=DATE:20261129
+SUMMARY:【開催】プライム1スタジオ、「楽園追放 -Expelle
+ d from Paradise-」より「アンジェラ・バルザック」を1/5
+ スケールスタチュー化決定!
+LOCATION:各メーカー公式通販・ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: プライム1スタジオ、「楽園追放 -E
+ xpelled from Paradise-」より「アンジェラ・バルザック」
+ を1/5スケールスタチュー化決定!\n時間: 新作・予約情
+ 報\n会場: 各メーカー公式通販・ホビーショップ (全
+ 国・オンライン)\nURL: https://hobby.watch.impress.co.jp/docs/new
+ s/2160151.html
+URL:https://hobby.watch.impress.co.jp/docs/news/2160151.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: プライム1スタジオ、「楽園追放 -E
+ xpelled from Paradise-」より「アンジェラ・バルザック」
+ を1/5スケールスタチュー化決定!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

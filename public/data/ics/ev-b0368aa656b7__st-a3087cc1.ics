@@ -1,0 +1,65 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「タコピーの原罪」より、しずかちゃんと
+ まりなちゃんが「F:NEX」でフィギュア化!FURYU HOBBY MALL
+ 限定特典は「仲直りリボンセット」
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-b0368aa656b7-st-a3087cc1@anievent.jp
+DTSTAMP:20261128T224952Z
+DTSTART;TZID=Asia/Tokyo:20261128T100000
+DTEND;TZID=Asia/Tokyo:20261128T103000
+SUMMARY:【受付開始】「タコピーの原罪」より、しずか
+ ちゃんとまりなちゃんが「F:NEX」でフィギュア化!FURYU
+  HOBBY MALL限定特典は「仲直りリボンセット」（予約受
+ 付）
+LOCATION:各メーカー公式通販・ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: 「タコピーの原罪」より、しずか
+ ちゃんとまりなちゃんが「F:NEX」でフィギュア化!FURYU
+  HOBBY MALL限定特典は「仲直りリボンセット」\n受付段
+ 階: 予約受付\n開催日: 2027-08-01 2027年8月発売予定\n会
+ 場: 各メーカー公式通販・ホビーショップ（全国・オ
+ ンライン）\n受付開始: 2026/11/28 10:00 JST\n受付締切: 2027
+ /01/20 23:59 JST\n公式・チケットURL: https://hobby.watch.impress
+ .co.jp/docs/news/2157097.html
+URL:https://hobby.watch.impress.co.jp/docs/news/2157097.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 「タコピーの原罪」より、し
+ ずかちゃんとまりなちゃんが「F:NEX」でフィギュア化
+ !FURYU HOBBY MALL限定特典は「仲直りリボンセット」
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 「タコピーの原罪」より
+ 、しずかちゃんとまりなちゃんが「F:NEX」でフィギュ
+ ア化!FURYU HOBBY MALL限定特典は「仲直りリボンセット」
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 「タコピーの
+ 原罪」より、しずかちゃんとまりなちゃんが「F:NEX」
+ でフィギュア化!FURYU HOBBY MALL限定特典は「仲直りリボ
+ ンセット」
+END:VALARM
+END:VEVENT
+END:VCALENDAR

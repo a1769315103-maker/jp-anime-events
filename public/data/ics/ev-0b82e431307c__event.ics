@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「劇場版 魔法少女まどか☆マギカ〈ワルプ
+ ルギスの廻天〉」より「暁美ほむら」がPOP UP PARADE SP
+ シリーズで立体化
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-0b82e431307c-eventday@anievent.jp
+DTSTAMP:20261128T224952Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:【開催】「劇場版 魔法少女まどか☆マギカ〈ワ
+ ルプルギスの廻天〉」より「暁美ほむら」がPOP UP PARA
+ DE SPシリーズで立体化
+LOCATION:各メーカー公式通販・ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: 「劇場版 魔法少女まどか☆マギカ
+ 〈ワルプルギスの廻天〉」より「暁美ほむら」がPOP U
+ P PARADE SPシリーズで立体化\n時間: 2027年4月発売予定\n
+ 会場: 各メーカー公式通販・ホビーショップ (全国・
+ オンライン)\nURL: https://hobby.watch.impress.co.jp/docs/news/2160
+ 103.html
+URL:https://hobby.watch.impress.co.jp/docs/news/2160103.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 「劇場版 魔法少女まどか☆マギカ
+ 〈ワルプルギスの廻天〉」より「暁美ほむら」がPOP U
+ P PARADE SPシリーズで立体化
+END:VALARM
+END:VEVENT
+END:VCALENDAR
