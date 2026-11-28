@@ -27,7 +27,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-613a87f71ab2-st-6d947677@anievent.jp
-DTSTAMP:20261128T144002Z
+DTSTAMP:20261128T153958Z
 DTSTART;TZID=Asia/Tokyo:20261218T100000
 DTEND;TZID=Asia/Tokyo:20261218T103000
 SUMMARY:【受付開始】ニュース NIKKE オーケストラコンサ
@@ -53,7 +53,7 @@ DESCRIPTION:イベント: ニュース NIKKE オーケストラコンサ
  n開催日: 2027-01-09 詳細は記事・公式参照\n会場: パシ
  フィコ横浜 国立大ホール 神奈川県横浜市西区みなと
  みらい1-1-1 アクセス み（神奈川県）\n受付開始: 2026/1
- 2/18 10:00 JST\n受付締切: 2026/12/23 23:59 JST\n公式・チケッ
+ 2/18 10:00 JST\n受付締切: 2027/01/17 23:59 JST\n公式・チケッ
  トURL: https://collabo-cafe.com/events/collabo/nikke-event-orchestral-
  concert-pacifico-yokohama-2027/
 URL:https://collabo-cafe.com/events/collabo/nikke-event-orchestral-conce

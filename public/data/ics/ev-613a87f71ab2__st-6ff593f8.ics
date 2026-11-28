@@ -26,10 +26,10 @@ DTSTART:19700101T000000
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:ev-613a87f71ab2-st-0fe9c7c3@anievent.jp
-DTSTAMP:20261128T144002Z
-DTSTART;TZID=Asia/Tokyo:20261030T100000
-DTEND;TZID=Asia/Tokyo:20261030T103000
+UID:ev-613a87f71ab2-st-6ff593f8@anievent.jp
+DTSTAMP:20261128T153958Z
+DTSTART;TZID=Asia/Tokyo:20261127T100000
+DTEND;TZID=Asia/Tokyo:20261127T103000
 SUMMARY:【受付開始】ニュース NIKKE オーケストラコンサ
  ート 2027年1月9日 横浜で開催! 期間 : 2027年1月9日〜1月
  9日 2026/10/29 コラボカフェ編集部 (Sue) 「勝利の女神:NI
@@ -38,7 +38,7 @@ SUMMARY:【受付開始】ニュース NIKKE オーケストラコンサ
  大ホールで昼夜2回開催されます。チケットはS席14\,00
  0円・A席13\,000円(税込)で、先行抽選は11月8日まで受付
  中、すべての券種にゲーム内報酬と交換できるCDKEY付
- きの入場特典が付きます。（チケット受付）
+ きの入場特典が付きます。（一般発売）
 LOCATION:パシフィコ横浜 国立大ホール 神奈川県横浜市
  西区みなとみらい1-1-1 アクセス み (神奈川県)
 DESCRIPTION:イベント: ニュース NIKKE オーケストラコンサ
@@ -49,13 +49,13 @@ DESCRIPTION:イベント: ニュース NIKKE オーケストラコンサ
  大ホールで昼夜2回開催されます。チケットはS席14\,00
  0円・A席13\,000円(税込)で、先行抽選は11月8日まで受付
  中、すべての券種にゲーム内報酬と交換できるCDKEY付
- きの入場特典が付きます。\n受付段階: チケット受付\
- n開催日: 2027-01-09 詳細は記事・公式参照\n会場: パシ
- フィコ横浜 国立大ホール 神奈川県横浜市西区みなと
- みらい1-1-1 アクセス み（神奈川県）\n受付開始: 2026/1
- 0/30 10:00 JST\n受付締切: 2027/09/30 23:59 JST\n公式・チケッ
- トURL: https://collabo-cafe.com/events/collabo/nikke-event-orchestral-
- concert-pacifico-yokohama-2027/
+ きの入場特典が付きます。\n受付段階: 一般発売\n開
+ 催日: 2027-01-09 詳細は記事・公式参照\n会場: パシフィ
+ コ横浜 国立大ホール 神奈川県横浜市西区みなとみら
+ い1-1-1 アクセス み（神奈川県）\n受付開始: 2026/11/27 1
+ 0:00 JST\n受付締切: 2026/12/22 23:59 JST\n公式・チケットURL:
+  https://collabo-cafe.com/events/collabo/nikke-event-orchestral-concert
+ -pacifico-yokohama-2027/
 URL:https://collabo-cafe.com/events/collabo/nikke-event-orchestral-conce
  rt-pacifico-yokohama-2027/
 BEGIN:VALARM
