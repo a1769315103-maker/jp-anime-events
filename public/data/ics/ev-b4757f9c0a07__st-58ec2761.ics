@@ -1,0 +1,116 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ニュース ONE PIECE チョッパーのパーティー 
+ 渋谷で12月5日より開催! 期間 : 2026年12月5日〜12月6日 2
+ 026/11/03 コラボカフェ編集部 (Sue) 「ONE PIECE」のチョッ
+ パーが主役のスペシャルイベント「Chopper Chopper Chopper
+  – チョッパーのパーティーへようこそ -」が、2026年
+ 12月5日から12月6日までの2日間、渋谷 Park in Park(MIYASHIT
+ A PARK South 1F)で開催されます。漫画・アニメ・実写ド
+ ラマ版・CHOPPER’sのチョッパーが集まる展示やグリー
+ ティング、コラボフード、トークショーなどが楽し
+ め、入場無料の事前抽選は公式アプリ「ONE PIECE BASE」
+ で11月11日まで受け付けています。
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-b4757f9c0a07-st-58ec2761@anievent.jp
+DTSTAMP:20261128T132735Z
+DTSTART;TZID=Asia/Tokyo:20261205T100000
+DTEND;TZID=Asia/Tokyo:20261205T103000
+SUMMARY:【受付開始】ニュース ONE PIECE チョッパーのパ
+ ーティー 渋谷で12月5日より開催! 期間 : 2026年12月5日
+ 〜12月6日 2026/11/03 コラボカフェ編集部 (Sue) 「ONE PIECE
+ 」のチョッパーが主役のスペシャルイベント「Chopper 
+ Chopper Chopper – チョッパーのパーティーへようこそ -
+ 」が、2026年12月5日から12月6日までの2日間、渋谷 Park 
+ in Park(MIYASHITA PARK South 1F)で開催されます。漫画・アニ
+ メ・実写ドラマ版・CHOPPER’sのチョッパーが集まる展
+ 示やグリーティング、コラボフード、トークショー
+ などが楽しめ、入場無料の事前抽選は公式アプリ「ON
+ E PIECE BASE」で11月11日まで受け付けています。（チケ
+ ット受付）
+LOCATION:は渋谷 Park in Parkです ・入場無料の事前抽選制
+ で、公式アプリ「ONE (東京都)
+DESCRIPTION:イベント: ニュース ONE PIECE チョッパーのパ
+ ーティー 渋谷で12月5日より開催! 期間 : 2026年12月5日
+ 〜12月6日 2026/11/03 コラボカフェ編集部 (Sue) 「ONE PIECE
+ 」のチョッパーが主役のスペシャルイベント「Chopper 
+ Chopper Chopper – チョッパーのパーティーへようこそ -
+ 」が、2026年12月5日から12月6日までの2日間、渋谷 Park 
+ in Park(MIYASHITA PARK South 1F)で開催されます。漫画・アニ
+ メ・実写ドラマ版・CHOPPER’sのチョッパーが集まる展
+ 示やグリーティング、コラボフード、トークショー
+ などが楽しめ、入場無料の事前抽選は公式アプリ「ON
+ E PIECE BASE」で11月11日まで受け付けています。\n受付
+ 段階: チケット受付\n開催日: 2026-12-05 詳細は記事・公
+ 式参照\n会場: は渋谷 Park in Parkです ・入場無料の事
+ 前抽選制で、公式アプリ「ONE（東京都）\n受付開始: 2
+ 026/12/05 10:00 JST\n受付締切: 2026/12/06 23:59 JST\n公式・チ
+ ケットURL: https://collabo-cafe.com/events/collabo/one-piece-event-c
+ hopper-party-shibuya-park-in-park-2026/
+URL:https://collabo-cafe.com/events/collabo/one-piece-event-chopper-part
+ y-shibuya-park-in-park-2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: ニュース ONE PIECE チョッパー
+ のパーティー 渋谷で12月5日より開催! 期間 : 2026年12
+ 月5日〜12月6日 2026/11/03 コラボカフェ編集部 (Sue) 「ONE
+  PIECE」のチョッパーが主役のスペシャルイベント「Ch
+ opper Chopper Chopper – チョッパーのパーティーへようこ
+ そ -」が、2026年12月5日から12月6日までの2日間、渋谷 
+ Park in Park(MIYASHITA PARK South 1F)で開催されます。漫画・
+ アニメ・実写ドラマ版・CHOPPER’sのチョッパーが集ま
+ る展示やグリーティング、コラボフード、トークシ
+ ョーなどが楽しめ、入場無料の事前抽選は公式アプ
+ リ「ONE PIECE BASE」で11月11日まで受け付けています。
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: ニュース ONE PIECE チョッ
+ パーのパーティー 渋谷で12月5日より開催! 期間 : 2026
+ 年12月5日〜12月6日 2026/11/03 コラボカフェ編集部 (Sue) 
+ 「ONE PIECE」のチョッパーが主役のスペシャルイベン
+ ト「Chopper Chopper Chopper – チョッパーのパーティーへ
+ ようこそ -」が、2026年12月5日から12月6日までの2日間
+ 、渋谷 Park in Park(MIYASHITA PARK South 1F)で開催されます。
+ 漫画・アニメ・実写ドラマ版・CHOPPER’sのチョッパー
+ が集まる展示やグリーティング、コラボフード、ト
+ ークショーなどが楽しめ、入場無料の事前抽選は公
+ 式アプリ「ONE PIECE BASE」で11月11日まで受け付けてい
+ ます。
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: ニュース ONE PIE
+ CE チョッパーのパーティー 渋谷で12月5日より開催! 
+ 期間 : 2026年12月5日〜12月6日 2026/11/03 コラボカフェ編
+ 集部 (Sue) 「ONE PIECE」のチョッパーが主役のスペシャ
+ ルイベント「Chopper Chopper Chopper – チョッパーのパー
+ ティーへようこそ -」が、2026年12月5日から12月6日ま
+ での2日間、渋谷 Park in Park(MIYASHITA PARK South 1F)で開催
+ されます。漫画・アニメ・実写ドラマ版・CHOPPER’sの
+ チョッパーが集まる展示やグリーティング、コラボ
+ フード、トークショーなどが楽しめ、入場無料の事
+ 前抽選は公式アプリ「ONE PIECE BASE」で11月11日まで受
+ け付けています。
+END:VALARM
+END:VEVENT
+END:VCALENDAR

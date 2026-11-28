@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:高田憂希・千本木彩花のしゃかりきちゃん 
+ 〜今年もイエロ...
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-955ae5fa2e9b-eventday@anievent.jp
+DTSTAMP:20261128T132735Z
+DTSTART;VALUE=DATE:20261129
+DTEND;VALUE=DATE:20261130
+SUMMARY:【開催】高田憂希・千本木彩花のしゃかりきち
+ ゃん 〜今年もイエロ...
+LOCATION:会場は詳細ページ参照 (未定)
+DESCRIPTION:イベント: 高田憂希・千本木彩花のしゃかり
+ きちゃん 〜今年もイエロ...\n時間: 時間は公式情報参
+ 照\n会場: 会場は詳細ページ参照 (未定)\nURL: https://anim
+ e.eiga.com/event/174881/
+URL:https://anime.eiga.com/event/174881/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 高田憂希・千本木彩花のしゃかり
+ きちゃん 〜今年もイエロ...
+END:VALARM
+END:VEVENT
+END:VCALENDAR

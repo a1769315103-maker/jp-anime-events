@@ -1,0 +1,56 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:新サクラ大戦 the Stage ~誠剣歌仕合~
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-d10e9a9c7a5d-st-5470ea0f@anievent.jp
+DTSTAMP:20261128T132735Z
+DTSTART;TZID=Asia/Tokyo:20270213T100000
+DTEND;TZID=Asia/Tokyo:20270213T103000
+SUMMARY:【受付開始】新サクラ大戦 the Stage ~誠剣歌仕合~
+ （オフィシャル最終先行）
+LOCATION:THEATRE1010 (東京都) 出演者など [出演]太田夢莉 / 
+ 岩田陽葵 / 吉武千 (北海道)
+DESCRIPTION:イベント: 新サクラ大戦 the Stage ~誠剣歌仕合~
+ \n受付段階: オフィシャル最終先行\n開催日: 2027-02-13 
+ 開演・受付詳細はぴあ参照\n会場: THEATRE1010 (東京都) 
+ 出演者など [出演]太田夢莉 / 岩田陽葵 / 吉武千（北
+ 海道）\n受付開始: 2027/02/13 10:00 JST\n受付締切: 2027/02/14
+  23:59 JST\n公式・チケットURL: https://t.pia.jp/pia/event/event.
+ do?eventCd=2636810
+URL:https://t.pia.jp/pia/event/event.do?eventCd=2636810
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 新サクラ大戦 the Stage ~誠剣歌
+ 仕合~
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 新サクラ大戦 the Stage ~誠
+ 剣歌仕合~
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 新サクラ大戦 t
+ he Stage ~誠剣歌仕合~
+END:VALARM
+END:VEVENT
+END:VCALENDAR

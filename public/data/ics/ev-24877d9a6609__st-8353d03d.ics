@@ -1,0 +1,57 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ミュージカル『SPY×FAMILY 2 爆弾犬篇&豪華客
+ 船篇』
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-24877d9a6609-st-8353d03d@anievent.jp
+DTSTAMP:20261128T132735Z
+DTSTART;TZID=Asia/Tokyo:20260909T100000
+DTEND;TZID=Asia/Tokyo:20260909T103000
+SUMMARY:【受付開始】ミュージカル『SPY×FAMILY 2 爆弾犬
+ 篇&豪華客船篇』（チケット受付）
+LOCATION:やまぎん県民ホール (山形県) ウェスタ川越 ヤ
+ オコー大ホール (埼玉県) 東京建物ブリリ (北海道)
+DESCRIPTION:イベント: ミュージカル『SPY×FAMILY 2 爆弾犬
+ 篇&豪華客船篇』\n受付段階: チケット受付\n開催日: 20
+ 26-12-03 開演・受付詳細はぴあ参照\n会場: やまぎん県
+ 民ホール (山形県) ウェスタ川越 ヤオコー大ホール (
+ 埼玉県) 東京建物ブリリ（北海道）\n受付開始: 2026/09/
+ 09 10:00 JST\n受付締切: 2026/09/11 23:59 JST\n公式・チケット
+ URL: https://t.pia.jp/pia/event/event.do?eventBundleCd=b2667826
+URL:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2667826
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: ミュージカル『SPY×FAMILY 2 爆
+ 弾犬篇&豪華客船篇』
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: ミュージカル『SPY×FAMILY 
+ 2 爆弾犬篇&豪華客船篇』
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: ミュージカル
+ 『SPY×FAMILY 2 爆弾犬篇&豪華客船篇』
+END:VALARM
+END:VEVENT
+END:VCALENDAR

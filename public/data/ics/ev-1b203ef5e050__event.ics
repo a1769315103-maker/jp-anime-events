@@ -1,0 +1,43 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:となりのにゃんこ × サンリオ ストア in 4店
+ 舗 好評開催中!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-1b203ef5e050-eventday@anievent.jp
+DTSTAMP:20261128T132735Z
+DTSTART;VALUE=DATE:20261128
+DTEND;VALUE=DATE:20261129
+SUMMARY:【開催】となりのにゃんこ × サンリオ ストア i
+ n 4店舗 好評開催中!
+LOCATION:会場は詳細ページ参照 (未定)
+DESCRIPTION:イベント: となりのにゃんこ × サンリオ ス
+ トア in 4店舗 好評開催中!\n時間: 詳細は記事・公式参
+ 照\n会場: 会場は詳細ページ参照 (未定)\nURL: https://coll
+ abo-cafe.com/events/collabo/sanrio-charaforio-popup-store-tree-village-
+ 2026-2027/
+URL:https://collabo-cafe.com/events/collabo/sanrio-charaforio-popup-stor
+ e-tree-village-2026-2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: となりのにゃんこ × サンリオ ス
+ トア in 4店舗 好評開催中!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

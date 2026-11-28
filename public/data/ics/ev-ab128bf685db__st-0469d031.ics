@@ -1,0 +1,58 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Rain98 × ゲームバー UKIYO 11月27日よりコラボ
+ 開催!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-ab128bf685db-st-0469d031@anievent.jp
+DTSTAMP:20261128T132735Z
+DTSTART;TZID=Asia/Tokyo:20261127T100000
+DTEND;TZID=Asia/Tokyo:20261127T103000
+SUMMARY:【受付開始】Rain98 × ゲームバー UKIYO 11月27日よ
+ りコラボ開催!（チケット受付）
+LOCATION:UKIYO GAME BAR & CAFE 東京都千代田区有楽町1丁目3-8 
+ 3F・ (東京都)
+DESCRIPTION:イベント: Rain98 × ゲームバー UKIYO 11月27日よ
+ りコラボ開催!\n受付段階: チケット受付\n開催日: 2026-
+ 11-27 詳細は記事・公式参照\n会場: UKIYO GAME BAR & CAFE 東
+ 京都千代田区有楽町1丁目3-8 3F・（東京都）\n受付開
+ 始: 2026/11/27 10:00 JST\n受付締切: 2026/12/13 23:59 JST\n公式
+ ・チケットURL: https://collabo-cafe.com/events/collabo/rain98-cafe
+ -ukiyo-game-bar-yurakucho-2026/
+URL:https://collabo-cafe.com/events/collabo/rain98-cafe-ukiyo-game-bar-y
+ urakucho-2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: Rain98 × ゲームバー UKIYO 11月27
+ 日よりコラボ開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: Rain98 × ゲームバー UKIYO 1
+ 1月27日よりコラボ開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: Rain98 × ゲーム
+ バー UKIYO 11月27日よりコラボ開催!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

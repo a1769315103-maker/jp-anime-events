@@ -1,0 +1,48 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:東京シティ・フィルPresents ジルベスターコ
+ ンサート すぎやまこういち 交響組曲「ドラゴンクエ
+ ストVII」エデンの戦士たち | チケッ
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-45af1d371008-eventday@anievent.jp
+DTSTAMP:20261128T132735Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:【開催】東京シティ・フィルPresents ジルベスタ
+ ーコンサート すぎやまこういち 交響組曲「ドラゴン
+ クエストVII」エデンの戦士たち | チケッ
+LOCATION:東京オペラシティ コンサートホール:タケミツ
+ メモリアル (東京都) 出演者など [指揮]井 (北海道)
+DESCRIPTION:イベント: 東京シティ・フィルPresents ジルベ
+ スターコンサート すぎやまこういち 交響組曲「ドラ
+ ゴンクエストVII」エデンの戦士たち | チケッ\n時間: 
+ 開演・受付詳細はぴあ参照\n会場: 東京オペラシティ 
+ コンサートホール:タケミツメモリアル (東京都) 出演
+ 者など [指揮]井 (北海道)\nURL: https://t.pia.jp/pia/event/even
+ t.do?eventBundleCd=b2670863
+URL:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670863
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 東京シティ・フィルPresents ジルベ
+ スターコンサート すぎやまこういち 交響組曲「ドラ
+ ゴンクエストVII」エデンの戦士たち | チケッ
+END:VALARM
+END:VEVENT
+END:VCALENDAR
