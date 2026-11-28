@@ -1,0 +1,403 @@
+# -*- coding: utf-8 -*-
+"""日本动漫活动数据模型、47 都道府県映射、活动分类与日语多阶段票务解析器。"""
+
+from __future__ import annotations
+
+import hashlib
+import re
+import unicodedata
+from datetime import datetime, timedelta, timezone
+from typing import Any, Dict, List, Optional, Tuple
+
+JST = timezone(timedelta(hours=9), name="JST")
+
+# 日本 8 大地方与 47 都道府県标准映射
+JAPAN_REGIONS: Dict[str, List[str]] = {
+    "北海道": ["北海道"],
+    "東北": ["青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県"],
+    "関東": ["茨城県", "栃木県", "群馬県", "埼玉県", "千葉県", "東京都", "神奈川県"],
+    "中部": ["新潟県", "富山県", "石川県", "福井県", "山梨県", "長野県", "岐阜県", "静岡県", "愛知県"],
+    "近畿": ["三重県", "滋賀県", "京都府", "大阪府", "兵庫県", "奈良県", "和歌山県"],
+    "中国": ["鳥取県", "島根県", "岡山県", "広島県", "山口県"],
+    "四国": ["徳島県", "香川県", "愛媛県", "高知県"],
+    "九州・沖縄": ["福岡県", "佐賀県", "長崎県", "熊本県", "大分県", "宮崎県", "鹿児島県", "沖縄県"],
+}
+
+PREF_TO_REGION: Dict[str, str] = {}
+PREF_SHORT_TO_FULL: Dict[str, str] = {}
+for _region, _prefs in JAPAN_REGIONS.items():
+    for _pref in _prefs:
+        PREF_TO_REGION[_pref] = _region
+        PREF_SHORT_TO_FULL[_pref] = _pref
+        if _pref == "北海道":
+            PREF_SHORT_TO_FULL["北海道"] = "北海道"
+        else:
+            PREF_SHORT_TO_FULL[_pref[:-1]] = _pref
+
+# 常见日本动漫/声优/演唱会场馆与地标 -> 都道府県快速映射
+VENUE_HINTS: Dict[str, str] = {
+    "東京ビッグサイト": "東京都",
+    "日本武道館": "東京都",
+    "東京ドーム": "東京都",
+    "国立代々木競技場": "東京都",
+    "東京ガーデンシアター": "東京都",
+    "有明アリーナ": "東京都",
+    "立川ステージガーデン": "東京都",
+    "豊洲PIT": "東京都",
+    "Zepp DiverCity": "東京都",
+    "Zepp Haneda": "東京都",
+    "Zepp Shinjuku": "東京都",
+    "中野サンプラザ": "東京都",
+    "東京国際フォーラム": "東京都",
+    "サンシャインシティ": "東京都",
+    "池袋": "東京都",
+    "秋葉原": "東京都",
+    "新宿": "東京都",
+    "渋谷": "東京都",
+    "幕張メッセ": "千葉県",
+    "ららアリーナ": "千葉県",
+    "舞浜アンフィシアター": "千葉県",
+    "さいたまスーパーアリーナ": "埼玉県",
+    "ベルーナドーム": "埼玉県",
+    "大宮ソニックシティ": "埼玉県",
+    "ぴあアリーナMM": "神奈川県",
+    "Kアリーナ横浜": "神奈川県",
+    "横浜アリーナ": "神奈川県",
+    "パシフィコ横浜": "神奈川県",
+    "KT Zepp Yokohama": "神奈川県",
+    "川崎": "神奈川県",
+    "横浜": "神奈川県",
+    "インテックス大阪": "大阪府",
+    "大阪城ホール": "大阪府",
+    "京セラドーム": "大阪府",
+    "グランキューブ大阪": "大阪府",
+    "Zepp Namba": "大阪府",
+    "Zepp Osaka": "大阪府",
+    "梅田": "大阪府",
+    "なんば": "大阪府",
+    "心斎橋": "大阪府",
+    "ワールド記念ホール": "兵庫県",
+    "神戸国際会館": "兵庫県",
+    "みやこめっせ": "京都府",
+    "ロームシアター京都": "京都府",
+    "ポートメッセなごや": "愛知県",
+    "日本ガイシホール": "愛知県",
+    "Aichi Sky Expo": "愛知県",
+    "Zepp Nagoya": "愛知県",
+    "名古屋": "愛知県",
+    "マリンメッセ福岡": "福岡県",
+    "Zepp Fukuoka": "福岡県",
+    "博多": "福岡県",
+    "天神": "福岡県",
+    "Zepp Sapporo": "北海道",
+    "札幌": "北海道",
+    "仙台": "宮城県",
+    "ゼビオアリーナ仙台": "宮城県",
+    "広島": "広島県",
+}
+
+# 活动类型关键词
+LIVE_KEYWORDS = [
+    "ライブ", "LIVE", "コンサート", "ツアー", "TOUR", "フェス", "FES",
+    "音楽祭", "アニサマ", "リスアニ", "ワンマン", "単独公演", "リサイタル",
+    "オーケストラ", "シンフォニー", "フィルムコンサート", "バンド",
+]
+SEIYU_KEYWORDS = [
+    "声優", "トークショー", "トークイベント", "朗読劇", "ファンミーティング",
+    "ファンミ", "お渡し会", "サイン会", "リリースイベント", "リリイベ",
+    "舞台挨拶", "先行上映会", "公開録音", "公録", "生放送", "バースデーイベント",
+]
+EXHIBITION_KEYWORDS = [
+    "展示会", "展覧会", "原画展", "ミュージアム", "ポップアップ", "POP UP",
+    "コラボカフェ", "博覧会", "AnimeJapan", "コミケ", "コミックマーケット",
+    "ワンフェス", "京まふ", "マチ★アソビ", "AGF", "ジャンフェス", "ジャンプフェスタ",
+    "アニメ展", "漫画展", "画業", "ギャラリー",
+]
+
+# 票务阶段识别关键词（按优先级排序）
+STAGE_PATTERNS: List[Tuple[str, str]] = [
+    (r"最速先行[^\s、。・\n]{0,12}", "最速先行抽選"),
+    (r"CD封入先行[^\s、。・\n]{0,12}|Blu-ray[^、。\n]{0,12}先行|BD[^、。\n]{0,10}先行", "CD・BD封入先行"),
+    (r"ファンクラブ先行|FC先行[^\s、。・\n]{0,10}", "FC先行抽選"),
+    (r"オフィシャル[^\s、。・\n]{0,10}先行|公式[^\s、。・\n]{0,10}先行", "オフィシャル先行"),
+    (r"プレオーダー[^\s、。・\n]{0,8}|プレイガイド先行[^\s、。・\n]{0,8}", "プレオーダー"),
+    (r"一次先行|1次先行|第1弾先行", "1次先行抽選"),
+    (r"二次先行|2次先行|第2弾先行", "2次先行抽選"),
+    (r"抽選先行|先行抽選|先行受付|先行販売", "先行抽選受付"),
+    (r"一般発売|一般販売|一般受付", "一般発売"),
+]
+
+
+def now_jst() -> datetime:
+    return datetime.now(JST)
+
+
+def normalize_text(text: str) -> str:
+    """将全角数字/字母/常见符号标准化，去除多余空白。"""
+    if not text:
+        return ""
+    text = unicodedata.normalize("NFKC", text)
+    text = text.replace("\u3000", " ").replace("\xa0", " ")
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def infer_prefecture_and_region(text: str) -> Tuple[str, str]:
+    """从文本（场馆、地址、标题）中推断日本都道府県与 8 大地方。"""
+    if not text:
+        return "未定", "全国・その他"
+    norm = normalize_text(text)
+
+    # 1. 优先精确匹配完整都道府県名
+    for pref, region in PREF_TO_REGION.items():
+        if pref in norm:
+            return pref, region
+
+    # 2. 匹配知名场馆/城市关键词
+    for hint, pref in VENUE_HINTS.items():
+        if hint.lower() in norm.lower():
+            return pref, PREF_TO_REGION[pref]
+
+    # 3. 匹配简称（如 東京、大阪、京都、福岡 等）
+    for short, full in PREF_SHORT_TO_FULL.items():
+        if len(short) >= 2 and short in norm:
+            return full, PREF_TO_REGION[full]
+
+    if any(k in norm for k in ["オンライン", "配信", "全国", "各地"]):
+        return "全国・オンライン", "全国・その他"
+
+    return "未定", "全国・その他"
+
+
+def infer_category(title: str, extra_text: str = "") -> str:
+    """推断活动类别：live / seiyu / exhibition。"""
+    combined = normalize_text(f"{title} {extra_text}")
+    upper = combined.upper()
+    # 先判断最明确的展览/漫展
+    if any(k.upper() in upper for k in EXHIBITION_KEYWORDS):
+        return "exhibition"
+    # 再判断演唱会/Live
+    if any(k.upper() in upper for k in LIVE_KEYWORDS):
+        return "live"
+    # 声优/舞台挨拶/朗读剧等
+    if any(k.upper() in upper for k in SEIYU_KEYWORDS):
+        return "seiyu"
+    return "seiyu"
+
+
+def make_event_id(title: str, event_date: str, venue: str = "") -> str:
+    """基于规范化标题+举办日期生成稳定去重 ID。"""
+    key = normalize_text(title).lower()
+    key = re.sub(r"[\[\]【】「」『』()（）・!！?？\s\-_]+", "", key)
+    raw = f"{key[:48]}|{event_date[:10]}"
+    digest = hashlib.sha1(raw.encode("utf-8")).hexdigest()[:12]
+    return f"ev-{digest}"
+
+
+def make_stage_id(event_id: str, stage_name: str, start_at: Optional[str]) -> str:
+    raw = f"{event_id}|{normalize_text(stage_name)}|{start_at or ''}"
+    digest = hashlib.sha1(raw.encode("utf-8")).hexdigest()[:8]
+    return f"st-{digest}"
+
+
+def _parse_single_dt(
+    year: int,
+    month: int,
+    day: int,
+    hour: int = 10,
+    minute: int = 0,
+) -> Optional[datetime]:
+    try:
+        return datetime(year, month, day, hour, minute, tzinfo=JST)
+    except ValueError:
+        return None
+
+
+def parse_ticket_stages_from_text(
+    text: str,
+    default_url: str,
+    reference_year: Optional[int] = None,
+    event_id: str = "ev",
+) -> List[Dict[str, Any]]:
+    """
+    从日语活动介绍/新闻正文中解析多阶段票务受付时间线。
+    支持：
+      - 2026年12月5日(土) 12:00～12月15日(火) 23:59
+      - 12/5(土)10:00〜12/20(日)23:59
+      - 当落発表：2026年12月20日(日) 15:00
+    """
+    if not text:
+        return []
+
+    norm = normalize_text(text)
+    base_year = reference_year or now_jst().year
+
+    # 日期时间区间正则（支持有无年份、有无星期、全半角波浪线/连字符）
+    dt_range_re = re.compile(
+        r"(?:(?P<y1>20\d{2})\s*[年/\.-]\s*)?"
+        r"(?P<m1>\d{1,2})\s*[月/\.-]\s*(?P<d1>\d{1,2})\s*日?"
+        r"(?:\s*[（(][月火水木金土日祝][）)])?"
+        r"(?:\s*(?P<h1>\d{1,2})\s*[:：時]\s*(?P<min1>\d{1,2})?分?)?"
+        r"\s*[〜～~\-ー－→]\s*"
+        r"(?:(?P<y2>20\d{2})\s*[年/\.-]\s*)?"
+        r"(?:(?P<m2>\d{1,2})\s*[月/\.-]\s*)?"
+        r"(?P<d2>\d{1,2})\s*日?"
+        r"(?:\s*[（(][月火水木金土日祝][）)])?"
+        r"(?:\s*(?P<h2>\d{1,2})\s*[:：時]\s*(?P<min2>\d{1,2})?分?)?"
+    )
+
+    stages: List[Dict[str, Any]] = []
+    seen_ranges = set()
+
+    for m in dt_range_re.finditer(norm):
+        start_pos = max(0, m.start() - 50)
+        end_pos = min(len(norm), m.end() + 50)
+        context_before = norm[start_pos : m.start()]
+        context_around = norm[start_pos:end_pos]
+
+        # 过滤掉明显是「開催期間」「展示期間」「公演日時」而不是售票时间的区间
+        if any(w in context_before[-16:] for w in ["開催期間", "開催日時", "展示期間", "会期", "公演日程", "放送日時"]):
+            if not any(w in context_around for w in ["受付", "先行", "発売", "抽選", "チケット", "申込"]):
+                continue
+
+        # 判断是否像票务阶段
+        stage_name = None
+        for pat, fallback_label in STAGE_PATTERNS:
+            sm = re.search(pat, context_before)
+            if sm:
+                matched_str = sm.group(0).strip("：:・[]【】()（） ")
+                stage_name = matched_str if 2 <= len(matched_str) <= 24 else fallback_label
+                break
+
+        if not stage_name:
+            if any(w in context_around for w in ["チケット", "受付", "先行", "抽選", "発売", "申込", "応募"]):
+                stage_name = "チケット受付"
+            else:
+                continue
+
+        y1 = int(m.group("y1")) if m.group("y1") else base_year
+        m1 = int(m.group("m1"))
+        d1 = int(m.group("d1"))
+        h1 = int(m.group("h1")) if m.group("h1") else 10
+        min1 = int(m.group("min1")) if m.group("min1") else 0
+
+        m2 = int(m.group("m2")) if m.group("m2") else m1
+        d2 = int(m.group("d2"))
+        y2 = int(m.group("y2")) if m.group("y2") else (y1 + 1 if m2 < m1 else y1)
+        h2 = int(m.group("h2")) if m.group("h2") else 23
+        min2 = int(m.group("min2")) if m.group("min2") else 59
+
+        # 处理日语常见 24:00 写法
+        if h1 >= 24:
+            h1 = 23
+            min1 = 59
+        if h2 >= 24:
+            h2 = 23
+            min2 = 59
+
+        dt1 = _parse_single_dt(y1, m1, d1, h1, min1)
+        dt2 = _parse_single_dt(y2, m2, d2, h2, min2)
+        if not dt1 or not dt2 or dt2 < dt1:
+            continue
+
+        range_key = (dt1.isoformat(), dt2.isoformat())
+        if range_key in seen_ranges:
+            continue
+        seen_ranges.add(range_key)
+
+        # 尝试在区间后面提取当落発表日
+        result_at: Optional[str] = None
+        after_text = norm[m.end() : min(len(norm), m.end() + 70)]
+        res_m = re.search(
+            r"(?:当落|当選発表|結果発表|抽選結果)[^0-9]{0,12}"
+            r"(?:(?P<ry>20\d{2})\s*[年/\.-]\s*)?"
+            r"(?P<rm>\d{1,2})\s*[月/\.-]\s*(?P<rd>\d{1,2})\s*日?"
+            r"(?:\s*[（(][月火水木金土日祝][）)])?"
+            r"(?:\s*(?P<rh>\d{1,2})\s*[:：時]\s*(?P<rmin>\d{1,2})?分?)?",
+            after_text,
+        )
+        if res_m:
+            rm = int(res_m.group("rm"))
+            rd = int(res_m.group("rd"))
+            ry = int(res_m.group("ry")) if res_m.group("ry") else (y2 + 1 if rm < m2 else y2)
+            rh = int(res_m.group("rh")) if res_m.group("rh") else 15
+            rmin = int(res_m.group("rmin")) if res_m.group("rmin") else 0
+            rdt = _parse_single_dt(ry, rm, rd, min(rh, 23), min(rmin, 59))
+            if rdt:
+                result_at = rdt.isoformat()
+
+        stages.append(
+            {
+                "id": make_stage_id(event_id, stage_name, dt1.isoformat()),
+                "name": stage_name,
+                "start_at": dt1.isoformat(),
+                "end_at": dt2.isoformat(),
+                "result_at": result_at,
+                "url": default_url,
+            }
+        )
+
+    # 补充解析「单边票务时间」（仅写开始日，例如：一般発売 2026年12月5日(土) 10:00〜）
+    single_start_re = re.compile(
+        r"(?P<label>最速先行[^\s、。・\n:：]{0,10}|CD封入先行[^\s、。・\n:：]{0,10}|FC先行[^\s、。・\n:：]{0,8}|"
+        r"オフィシャル[^\s、。・\n:：]{0,8}先行|プレオーダー|先行抽選|先行受付|先行発売|一般発売|一般販売|チケット発売)"
+        r"[^0-9]{0,18}"
+        r"(?:(?P<y>20\d{2})\s*[年/\.-]\s*)?"
+        r"(?P<mo>\d{1,2})\s*[月/\.-]\s*(?P<d>\d{1,2})\s*日?"
+        r"(?:\s*[（(][月火水木金土日祝][）)])?"
+        r"(?:\s*(?P<h>\d{1,2})\s*[:：時]\s*(?P<mi>\d{1,2})?分?)?"
+    )
+    existing_starts = {s["start_at"][:10] for s in stages if s.get("start_at")}
+    for m in single_start_re.finditer(norm):
+        y = int(m.group("y")) if m.group("y") else base_year
+        mo, d = int(m.group("mo")), int(m.group("d"))
+        h = min(int(m.group("h")), 23) if m.group("h") else 10
+        mi = min(int(m.group("mi")), 59) if m.group("mi") else 0
+        dt = _parse_single_dt(y, mo, d, h, mi)
+        if not dt or dt.isoformat()[:10] in existing_starts:
+            continue
+        existing_starts.add(dt.isoformat()[:10])
+        label = m.group("label").strip("：:・[]【】()（） ")
+        stages.append(
+            {
+                "id": make_stage_id(event_id, label, dt.isoformat()),
+                "name": label,
+                "start_at": dt.isoformat(),
+                "end_at": None,
+                "result_at": None,
+                "url": default_url,
+            }
+        )
+
+    # 补充解析「仅写截止日」（例如：販売期間中 ～ 2026/12/3(木) 16:30 / 応募締切：12月15日 23:59）
+    single_end_re = re.compile(
+        r"(?P<label>販売期間中|受付中|申込締切|応募締切|受付締切|販売終了)"
+        r"[^0-9]{0,16}"
+        r"(?:(?P<y>20\d{2})\s*[年/\.-]\s*)?"
+        r"(?P<mo>\d{1,2})\s*[月/\.-]\s*(?P<d>\d{1,2})\s*日?"
+        r"(?:\s*[（(][月火水木金土日祝][）)])?"
+        r"(?:\s*(?P<h>\d{1,2})\s*[:：時]\s*(?P<mi>\d{1,2})?分?)?"
+    )
+    existing_ends = {s["end_at"][:10] for s in stages if s.get("end_at")}
+    for m in single_end_re.finditer(norm):
+        y = int(m.group("y")) if m.group("y") else base_year
+        mo, d = int(m.group("mo")), int(m.group("d"))
+        h = min(int(m.group("h")), 23) if m.group("h") else 23
+        mi = min(int(m.group("mi")), 59) if m.group("mi") else 59
+        dt = _parse_single_dt(y, mo, d, h, mi)
+        if not dt or dt.isoformat()[:10] in existing_ends:
+            continue
+        existing_ends.add(dt.isoformat()[:10])
+        label = "一般販売（受付中）" if m.group("label") in {"販売期間中", "受付中"} else "チケット受付"
+        stages.append(
+            {
+                "id": make_stage_id(event_id, label, dt.isoformat()),
+                "name": label,
+                "start_at": None,
+                "end_at": dt.isoformat(),
+                "result_at": None,
+                "url": default_url,
+            }
+        )
+
+    stages.sort(key=lambda s: s["start_at"] or s["end_at"] or "9999-12-31T23:59:59+09:00")
+    return stages

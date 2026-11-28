@@ -1,0 +1,43 @@
+[
+  {
+    "id": "manual-animejapan-2027",
+    "title": "AnimeJapan 2027 パブリックデイ",
+    "category": "exhibition",
+    "event_date": "2027-03-27",
+    "event_end_date": "2027-03-28",
+    "event_time": "09:00〜17:00",
+    "region": "関東",
+    "prefecture": "東京都",
+    "venue": "東京ビッグサイト 東展示棟",
+    "tags": ["AnimeJapan", "アニメイベント", "展示会", "東京ビッグサイト"],
+    "url": "https://www.anime-japan.jp/",
+    "source": "手動登録",
+    "summary": "世界最大級のアニメイベント。ステージ応募権付入場券の先行受付を順次実施。",
+    "ticket_stages": [
+      {
+        "id": "stage-aj-fast",
+        "name": "ステージ応募権付入場券（最速先行抽選）",
+        "start_at": "2026-12-05T12:00:00+09:00",
+        "end_at": "2026-12-20T23:59:00+09:00",
+        "result_at": "2026-12-25T15:00:00+09:00",
+        "url": "https://www.anime-japan.jp/tickets/"
+      },
+      {
+        "id": "stage-aj-official",
+        "name": "オフィシャル先行（抽選）",
+        "start_at": "2027-01-10T10:00:00+09:00",
+        "end_at": "2027-01-25T23:59:00+09:00",
+        "result_at": "2027-01-30T13:00:00+09:00",
+        "url": "https://www.anime-japan.jp/tickets/"
+      },
+      {
+        "id": "stage-aj-general",
+        "name": "一般発売（先着）",
+        "start_at": "2027-02-15T10:00:00+09:00",
+        "end_at": "2027-03-26T23:59:00+09:00",
+        "result_at": null,
+        "url": "https://www.anime-japan.jp/tickets/"
+      }
+    ]
+  }
+]

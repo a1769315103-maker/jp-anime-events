@@ -1,0 +1,26 @@
+{
+  "name": "アニイベ｜アニメ・声優イベント＆チケット追跡",
+  "short_name": "アニイベ",
+  "description": "日本のライブ・コンサート、声優イベント、アニメ・漫画展示会のチケット先行・一般受付スケジュールを追跡",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f6fa",
+  "theme_color": "#6366f1",
+  "icons": [
+    {
+      "src": "./icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
