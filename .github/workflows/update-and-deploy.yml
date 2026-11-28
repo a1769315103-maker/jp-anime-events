@@ -1,0 +1,88 @@
+name: Update Anime Events & Deploy PWA
+
+on:
+  schedule:
+    - cron: '0 */2 * * *'
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'state/notified.json'
+      - 'public/data/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  collect-notify-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Collect Japan anime/seiyu events & generate ICS
+        run: python scripts/collect.py
+
+      - name: Run keyword-matched proactive notifications (Bark / optional QQ Bot)
+        env:
+          BARK_URL: ${{ secrets.BARK_URL }}
+          QQ_BOT_APP_ID: ${{ secrets.QQ_BOT_APP_ID }}
+          QQ_BOT_APP_SECRET: ${{ secrets.QQ_BOT_APP_SECRET }}
+          QQ_BOT_TARGET_OPENID: ${{ secrets.QQ_BOT_TARGET_OPENID }}
+          QQ_BOT_TARGET_TYPE: ${{ secrets.QQ_BOT_TARGET_TYPE }}
+          QQ_BOT_SANDBOX: ${{ secrets.QQ_BOT_SANDBOX }}
+          PWA_BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: python scripts/notify.py
+
+      - name: Persist updated data & notification dedup state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/ state/notified.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update anime events and notification state [skip ci]"
+            git push
+          fi
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build PWA
+        run: npm run build
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: collect-notify-build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
