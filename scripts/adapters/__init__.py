@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""日本活动数据源适配器包（11大适配器，覆盖14个日本权威公开源，含动画电影与手办）。"""
+"""日本活动・映画・フィギュア数据源适配器包（11大适配器，覆盖20个日本合规公开源）。"""
 
 from adapters.anime_eiga import AnimeHackAdapter
 from adapters.anime_movies import AnimeMovieAdapter

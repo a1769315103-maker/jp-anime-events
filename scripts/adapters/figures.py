@@ -1,5 +1,12 @@
 # -*- coding: utf-8 -*-
-"""日本人物类手办新作・预约情报采集适配器（fig速 RSS + 電撃ホビーウェブ RSS）。"""
+"""
+日本人物类手办精品多源采集适配器（严格遵循 robots.txt 合规要求，已移除電撃ホビー）：
+  1) fig速 RSS（最快开订/今日发售提醒，标题自带【予約開始】【本日発売】）
+  2) HOBBY Watch RDF（Impress官方，正文提取「受注期間：開始～締切」生成予約受付倒计时）
+  3) にじめん RSS（补齐女性向角色手办与精确开订时刻）
+  4) メガホビ MegaHouse 発売カレンダー（G.E.M. / るかっぷ Lookup / P.O.P 按月发售日程）
+  5) ALTER アルター 公式サイト（高精度收藏级比例手办新作与开订情報）
+"""
 
 from __future__ import annotations
 
@@ -7,49 +14,52 @@ import email.utils
 import html
 import re
 import xml.etree.ElementTree as ET
-from datetime import timedelta
-from typing import Any, Dict, List, Tuple
+from datetime import datetime, timedelta
+from typing import Any, Dict, List, Optional, Tuple
+from urllib.parse import urljoin
 
 from adapters.base import BaseAdapter
 from models import (
     JST,
     clean_event_title,
     make_event_id,
+    make_stage_id,
     normalize_text,
     now_jst,
 )
 
-# 人物类手办（含比例手办、可动手办、景品、一番赏手办）白名单
+# 人物类手办（比例手办、可动手办、粘土人、Lookup、大热景品/一番赏手办）白名单
 FIGURE_INCLUDE_KEYWORDS = [
     "フィギュア", "スケール", "美少女", "男・美少年", "可動フィギュア",
     "ねんどろいど", "FIGMA", "POP UP PARADE", "S.H.FIGUARTS", "超像可動",
-    "プライズ", "クレーンゲーム景品", "景品", "一番くじ", "1/7", "1/8", "1/6", "1/4",
-    "バニー", "デフォルメフィギュア", "スタチュー",
+    "るかっぷ", "G.E.M.", "PORTRAIT.OF.PIRATES", "P.O.P", "LUMINASTA",
+    "ぬーどるストッパー", "プライズフィギュア", "一番くじ", "1/7", "1/8", "1/6", "1/4",
+    "バニー", "デフォルメフィギュア", "スタチュー", "F:NEX", "TENITOL", "KDcolle",
 ]
 
-# 严格排除：高达拼装、机甲、食玩、扭蛋、特摄、成人向与电商促销杂讯
+# 严格排除：高达拼装、机甲、食玩、扭蛋、特摄、工具素体、毛绒杂货、成人向与促销杂讯
 FIGURE_EXCLUDE_KEYWORDS = [
     "ガンダム", "ガンプラ", "ロボット", "ロボ魂", "プラモ", "プラモデル",
     "超合金", "メタルビルド", "METAL BUILD", "HG ", "MG ", "RG ", "PG ",
     "食玩", "ガチャ", "カプセルトイ", "仮面ライダー", "ウルトラマン", "戦隊",
     "特撮", "ゴジラ", "トランスフォーマー", "ミニ四駆", "ゾイド", "ZOIDS",
+    "フットモデル", "ハンドモデル", "ARTIST SUPPORT ITEM", "工具", "塗料",
+    "ぬいぐるみ", "ちびぐるみ", "缶バッジ", "アクリルスタンド", "アパレル",
     "アダルトフィギュア", "R18", "R-18", "Amazonセール", "ブラックフライデー",
     "Kindle本", "ワンフェス", "入場券", "福袋",
 ]
 
 
 class FigureAdapter(BaseAdapter):
-    """
-    从 fig速 与 電撃ホビーウェブ 官方 RSS 采集最新人物类手办（含比例/可动/景品/一番赏手办）
-    预约与发售情报，统一归入独立分类 `figure`（フィギュア）。
-    """
+    """聚合 5 个合规手办媒体与大厂官网，自动提取「予約受付（開始～締切）」多阶段时间线。"""
 
-    name = "fig速・電撃ホビー"
-    FEEDS: List[Tuple[str, str]] = [
-        ("fig速", "https://figsoku.net/feed"),
-        ("電撃ホビー", "https://hobby.dengeki.com/feed/"),
-    ]
-    MAX_PER_FEED = 25
+    name = "フィギュア統合（fig速・HOBBY Watch・にじめん・メガホビ・ALTER）"
+    FIGSOKU_FEED = "https://figsoku.net/feed"
+    HOBBY_WATCH_RDF = "https://hobby.watch.impress.co.jp/data/rss/1.0/hbw/feed.rdf"
+    NIJIMEN_FEED = "https://nijimen.kusuguru.co.jp/feed"
+    MEGAHOBBY_URL = "https://www.megahobby.jp/products/sale_calender/"
+    ALTER_ORIGIN = "https://alter-web.jp"
+    request_interval = 0.55
 
     def collect(self) -> List[Dict[str, Any]]:
         now = now_jst()
@@ -57,59 +67,303 @@ class FigureAdapter(BaseAdapter):
         today_str = now.strftime("%Y-%m-%d")
 
         results: List[Dict[str, Any]] = []
-        seen_urls: set[str] = set()
-        success_feeds = 0
+        ok_sources = 0
 
-        for src_label, feed_url in self.FEEDS:
+        for fn in (
+            self._collect_figsoku,
+            self._collect_hobby_watch,
+            self._collect_nijimen,
+            self._collect_megahobby,
+            self._collect_alter,
+        ):
             try:
-                xml_text = self.fetch_text(feed_url)
-                root = ET.fromstring(xml_text)
-                success_feeds += 1
+                items = fn(now, updated, today_str)
+                if items is not None:
+                    results.extend(items)
+                    ok_sources += 1
             except Exception:
                 continue
 
-            count = 0
-            for item in root.findall(".//item"):
-                if count >= self.MAX_PER_FEED:
-                    break
-                raw_title = (item.findtext("title") or "").strip()
-                link = (item.findtext("link") or "").strip()
-                pub_raw = (item.findtext("pubDate") or "").strip()
-                desc_raw = (item.findtext("description") or "").strip()
-                cats = [normalize_text(c.text or "") for c in item.findall("category") if c.text]
+        if ok_sources == 0:
+            raise RuntimeError("すべてのフィギュアデータソースの取得に失敗しました")
 
-                if not raw_title or not link or link in seen_urls:
+        return results
+
+    def _is_valid_character_figure(self, text: str, require_include: bool = True) -> bool:
+        up = text.upper()
+        if any(ex.upper() in up for ex in FIGURE_EXCLUDE_KEYWORDS):
+            return False
+        if require_include and not any(inc.upper() in up for inc in FIGURE_INCLUDE_KEYWORDS):
+            return False
+        return True
+
+    # 1. fig速 RSS
+    def _collect_figsoku(
+        self, now: datetime, updated: str, today_str: str
+    ) -> List[Dict[str, Any]]:
+        items: List[Dict[str, Any]] = []
+        xml_text = self.fetch_text(self.FIGSOKU_FEED)
+        root = ET.fromstring(xml_text)
+
+        for item in root.findall(".//item")[:25]:
+            raw_title = (item.findtext("title") or "").strip()
+            link = (item.findtext("link") or "").strip()
+            pub_raw = (item.findtext("pubDate") or "").strip()
+            desc_raw = (item.findtext("description") or "").strip()
+            cats = [normalize_text(c.text or "") for c in item.findall("category") if c.text]
+            if not raw_title or not link:
+                continue
+
+            title = clean_event_title(html.unescape(raw_title))
+            desc_clean = normalize_text(html.unescape(re.sub(r"<[^>]+>", " ", desc_raw)))
+            if not self._is_valid_character_figure(f"{title} {' '.join(cats)} {desc_clean[:120]}"):
+                continue
+
+            pub_dt = self._parse_rfc822_dt(pub_raw) or now
+            pub_ymd = pub_dt.strftime("%Y-%m-%d")
+            combined = f"{title} {desc_clean}"
+            event_date, time_label = self._extract_release_date(combined, pub_ymd, now)
+            if event_date < today_str:
+                event_date = today_str
+
+            event_id = make_event_id(title, event_date, "fig速")
+            stages = self._extract_preorder_stages(combined, link, event_id, pub_dt, now)
+
+            tags = ["フィギュア"]
+            # 提取 fig速 标题首部【作品名】作为精准标签，便于マイ推し匹配
+            work_m = re.match(r"^【([^】]{2,30})】", title)
+            if work_m:
+                tags.append(work_m.group(1))
+            for c in cats:
+                if c and c not in {"News", "ニュース"} and c not in tags:
+                    tags.append(c)
+
+            items.append(
+                {
+                    "id": event_id,
+                    "title": title,
+                    "category": "figure",
+                    "event_date": event_date,
+                    "event_end_date": event_date,
+                    "event_time": time_label,
+                    "region": "全国・その他",
+                    "prefecture": "全国・オンライン",
+                    "venue": "全国ホビーショップ・オンライン通販",
+                    "tags": tags[:6],
+                    "cast": [],
+                    "url": link,
+                    "source": "fig速",
+                    "updated_at": updated,
+                    "summary": desc_clean[:180],
+                    "search_text": f"{title} {' '.join(cats)} {desc_clean[:220]}"[:420],
+                    "ticket_stages": stages,
+                }
+            )
+        return items
+
+    # 2. HOBBY Watch RDF（提取正文「受注期間：開始～締切」生成予約受付倒计时）
+    def _collect_hobby_watch(
+        self, now: datetime, updated: str, today_str: str
+    ) -> List[Dict[str, Any]]:
+        items: List[Dict[str, Any]] = []
+        xml_text = self.fetch_text(self.HOBBY_WATCH_RDF)
+        root = ET.fromstring(xml_text)
+        ns = {
+            "rss": "http://purl.org/rss/1.0/",
+            "dc": "http://purl.org/dc/elements/1.1/",
+        }
+
+        detail_fetched = 0
+        for item in root.findall("rss:item", ns)[:30]:
+            raw_title = (item.findtext("rss:title", default="", namespaces=ns) or "").strip()
+            link = (item.findtext("rss:link", default="", namespaces=ns) or "").strip()
+            dc_date = (item.findtext("dc:date", default="", namespaces=ns) or "").strip()
+            desc_raw = (item.findtext("rss:description", default="", namespaces=ns) or "").strip()
+            if not raw_title or not link:
+                continue
+
+            title = clean_event_title(html.unescape(raw_title))
+            desc_clean = normalize_text(html.unescape(re.sub(r"<[^>]+>", " ", desc_raw)))
+            if not self._is_valid_character_figure(f"{title} {desc_clean}"):
+                continue
+
+            pub_dt = self._parse_iso_dt(dc_date) or now
+            pub_ymd = pub_dt.strftime("%Y-%m-%d")
+
+            # 抓取详情页 <article> 正文（最多10篇，耗时<5秒），避开页眉导航栏干扰，精准提取「受注期間 / 予約受付期間 / 発売予定」
+            article_plain = desc_clean
+            if detail_fetched < 10:
+                try:
+                    art_html = self.fetch_text(link)
+                    detail_fetched += 1
+                    art_m = re.search(r"<article\b[^>]*>(.*?)</article>", art_html, re.I | re.S)
+                    core_html = art_m.group(1) if art_m else art_html
+                    cleaned = re.sub(
+                        r"<(script|style|noscript)[^>]*>.*?</\1>", " ", core_html, flags=re.I | re.S
+                    )
+                    article_plain = normalize_text(html.unescape(re.sub(r"<[^>]+>", " ", cleaned)))
+                except Exception:
+                    pass
+
+            combined = f"{title} {article_plain[:1500]}"
+            event_date, time_label = self._extract_release_date(combined, pub_ymd, now)
+            if event_date < today_str:
+                event_date = today_str
+
+            event_id = make_event_id(title, event_date, "HOBBY Watch")
+            stages = self._extract_preorder_stages(combined, link, event_id, pub_dt, now)
+
+            tags = ["フィギュア"]
+            for qm in re.finditer(r"[『「]([^』」]{2,24})[』」]", title):
+                w = qm.group(1).strip()
+                if w and w not in tags:
+                    tags.append(w)
+
+            items.append(
+                {
+                    "id": event_id,
+                    "title": title,
+                    "category": "figure",
+                    "event_date": event_date,
+                    "event_end_date": event_date,
+                    "event_time": time_label,
+                    "region": "全国・その他",
+                    "prefecture": "全国・オンライン",
+                    "venue": "各メーカー公式通販・ホビーショップ",
+                    "tags": tags[:6],
+                    "cast": [],
+                    "url": link,
+                    "source": "HOBBY Watch",
+                    "updated_at": updated,
+                    "summary": desc_clean[:180],
+                    "search_text": f"{title} {desc_clean[:240]}"[:420],
+                    "ticket_stages": stages,
+                }
+            )
+        return items
+
+    # 3. にじめん RSS（内含完整 content:encoded，零额外请求即可提取女性向手办精确开订时刻）
+    def _collect_nijimen(
+        self, now: datetime, updated: str, today_str: str
+    ) -> List[Dict[str, Any]]:
+        items: List[Dict[str, Any]] = []
+        xml_text = self.fetch_text(self.NIJIMEN_FEED)
+        root = ET.fromstring(xml_text)
+        content_tag = "{http://purl.org/rss/1.0/modules/content/}encoded"
+
+        # にじめん包含大量普通周边新闻，故手办词必须在标题或分类中明确命中
+        strict_fig_words = ["フィギュア", "ねんどろいど", "るかっぷ", "スケール", "POP UP PARADE", "てのひら", "S.H.Figuarts"]
+
+        for item in root.findall(".//item")[:30]:
+            raw_title = (item.findtext("title") or "").strip()
+            link = (item.findtext("link") or "").strip()
+            pub_raw = (item.findtext("pubDate") or "").strip()
+            cats = [normalize_text(c.text or "") for c in item.findall("category") if c.text]
+            body_raw = (item.findtext(content_tag) or item.findtext("description") or "").strip()
+            if not raw_title or not link:
+                continue
+
+            title = clean_event_title(html.unescape(raw_title))
+            head_check = f"{title} {' '.join(cats)}"
+            if not any(w.upper() in head_check.upper() for w in strict_fig_words):
+                continue
+            if not self._is_valid_character_figure(head_check, require_include=False):
+                continue
+
+            body_clean = normalize_text(html.unescape(re.sub(r"<[^>]+>", " ", body_raw)))
+            pub_dt = self._parse_rfc822_dt(pub_raw) or now
+            pub_ymd = pub_dt.strftime("%Y-%m-%d")
+
+            combined = f"{title} {body_clean[:1500]}"
+            event_date, time_label = self._extract_release_date(combined, pub_ymd, now)
+            if event_date < today_str:
+                event_date = today_str
+
+            event_id = make_event_id(title, event_date, "にじめん")
+            stages = self._extract_preorder_stages(combined, link, event_id, pub_dt, now)
+
+            tags = ["フィギュア"] + [c for c in cats if c and c not in {"ニュース", "グッズ"}][:5]
+            items.append(
+                {
+                    "id": event_id,
+                    "title": title,
+                    "category": "figure",
+                    "event_date": event_date,
+                    "event_end_date": event_date,
+                    "event_time": time_label,
+                    "region": "全国・その他",
+                    "prefecture": "全国・オンライン",
+                    "venue": "アニメイト・各メーカー公式通販",
+                    "tags": tags[:6],
+                    "cast": [],
+                    "url": link,
+                    "source": "にじめん",
+                    "updated_at": updated,
+                    "summary": body_clean[:180],
+                    "search_text": f"{title} {' '.join(cats)} {body_clean[:200]}"[:420],
+                    "ticket_stages": stages,
+                }
+            )
+        return items
+
+    # 4. メガホビ MegaHouse 発売カレンダー（G.E.M. / るかっぷ / P.O.P）
+    def _collect_megahobby(
+        self, now: datetime, updated: str, today_str: str
+    ) -> List[Dict[str, Any]]:
+        items: List[Dict[str, Any]] = []
+        seen_urls: set[str] = set()
+        page_html = self.fetch_text(self.MEGAHOBBY_URL)
+
+        # 同时发现次月日历链接（如 /products/sale_calender/?ym=202612 等）
+        extra_urls = []
+        for href in re.findall(r'href="(/products/sale_calender/[^"]+)"', page_html):
+            u = urljoin("https://www.megahobby.jp", html.unescape(href))
+            if u != self.MEGAHOBBY_URL and u not in extra_urls:
+                extra_urls.append(u)
+
+        pages = [page_html]
+        for u in extra_urls[:2]:
+            try:
+                pages.append(self.fetch_text(u))
+            except Exception:
+                continue
+
+        for html_doc in pages:
+            for li in re.findall(r'<li[^>]+class="[^"]*products[^"]*"[^>]*>(.*?)</li>', html_doc, re.I | re.S):
+                link_m = re.search(r'href="(/products/item/\d+/)"', li)
+                name_m = re.search(r'<dd[^>]+class="[^"]*p_name[^"]*"[^>]*>(.*?)</dd>', li, re.I | re.S)
+                rel_m = re.search(r'<dd[^>]+class="[^"]*release[^"]*"[^>]*>(.*?)</dd>', li, re.I | re.S)
+                if not link_m or not name_m:
                     continue
 
-                title = clean_event_title(html.unescape(raw_title))
-                desc_clean = normalize_text(html.unescape(re.sub(r"<[^>]+>", " ", desc_raw)))
-                judge_text = f"{title} {' '.join(cats)} {desc_clean[:120]}".upper()
-
-                # 先排除高达/机甲/食玩/扭蛋/特摄/成人/促销
-                if any(ex.upper() in judge_text for ex in FIGURE_EXCLUDE_KEYWORDS):
-                    continue
-                # 再确认属于人物类手办
-                if not any(inc.upper() in judge_text for inc in FIGURE_INCLUDE_KEYWORDS):
+                ev_url = urljoin("https://www.megahobby.jp", link_m.group(1))
+                if ev_url in seen_urls:
                     continue
 
-                pub_date_str = self._parse_pub_date(pub_raw) or today_str
-                event_date, time_label = self._extract_release_or_pub_date(
-                    f"{title} {desc_clean[:200]}", pub_date_str, now.year
-                )
+                raw_name = normalize_text(html.unescape(re.sub(r"<[^>]+>", " ", name_m.group(1))))
+                if not self._is_valid_character_figure(f"{raw_name} フィギュア", require_include=False):
+                    continue
+                # 排除纯钥匙扣/橡胶挂件类小周边，聚焦手办与るかっぷ/G.E.M./P.O.P
+                if any(skip in raw_name for skip in ["ラバーマスコット", "アクリル", "缶バッジ", "チャーム"]):
+                    continue
+
+                rel_txt = normalize_text(html.unescape(re.sub(r"<[^>]+>", " ", rel_m.group(1)))) if rel_m else ""
+                ym_m = re.search(r"(20\d{2})年(\d{1,2})月(上旬|中旬|下旬)?", rel_txt)
+                if not ym_m:
+                    continue
+                yr, mo, jun = int(ym_m.group(1)), int(ym_m.group(2)), ym_m.group(3) or ""
+                day = 8 if jun == "上旬" else (18 if jun == "中旬" else 27)
+                event_date = f"{yr:04d}-{mo:02d}-{day:02d}"
                 if event_date < today_str:
-                    event_date = today_str
+                    continue
 
-                seen_urls.add(link)
-                tags = ["フィギュア"]
-                for c in cats:
-                    if c and c not in {"News", "ニュース"} and c not in tags:
-                        tags.append(c)
-                tags = tags[:6]
+                seen_urls.add(ev_url)
+                title = clean_event_title(f"【メガハウス】{raw_name}")
+                time_label = f"{yr}年{mo}月{jun}発売予定"
 
-                event_id = make_event_id(title, event_date, src_label)
-                results.append(
+                items.append(
                     {
-                        "id": event_id,
+                        "id": make_event_id(title, event_date, "メガホビ"),
                         "title": title,
                         "category": "figure",
                         "event_date": event_date,
@@ -117,63 +371,299 @@ class FigureAdapter(BaseAdapter):
                         "event_time": time_label,
                         "region": "全国・その他",
                         "prefecture": "全国・オンライン",
-                        "venue": "全国ホビーショップ・オンライン通販",
-                        "tags": tags,
+                        "venue": "全国ホビーショップ・プレミアムバンダイ等",
+                        "tags": ["フィギュア", "メガハウス"],
                         "cast": [],
-                        "url": link,
-                        "source": src_label,
+                        "url": ev_url,
+                        "source": "メガホビ",
                         "updated_at": updated,
-                        "summary": desc_clean[:180],
-                        "search_text": f"{title} {' '.join(cats)} {desc_clean[:220]}"[:400],
+                        "summary": f"{raw_name}（{time_label}）",
+                        "search_text": f"{title} メガハウス るかっぷ G.E.M. P.O.P",
                         "ticket_stages": [],
                     }
                 )
-                count += 1
+                if len(items) >= 35:
+                    return items
+        return items
 
-        if success_feeds == 0:
-            raise RuntimeError("フィギュアRSS（fig速・電撃ホビー）の取得に失敗しました")
+    # 5. ALTER（アルター）公式サイト NEW ITEM
+    def _collect_alter(
+        self, now: datetime, updated: str, today_str: str
+    ) -> List[Dict[str, Any]]:
+        items: List[Dict[str, Any]] = []
+        seen_urls: set[str] = set()
+        home_html = self.fetch_text(f"{self.ALTER_ORIGIN}/")
 
-        return results
+        pickup_m = re.search(
+            r'<div[^>]+class="[^"]*list-pickup-home[^"]*"[^>]*>(.*?)</div>',
+            home_html,
+            re.I | re.S,
+        )
+        block = pickup_m.group(1) if pickup_m else home_html
 
-    def _parse_pub_date(self, raw: str) -> str:
+        candidates: List[Tuple[str, str, str, bool]] = []
+        for fig_m in re.finditer(
+            r'<figure(?P<cls>[^>]*)>\s*<a[^>]+href="(?P<href>/products/\d+/)"[^>]*>\s*<img[^>]+alt="(?P<alt>[^"]+)"[^>]+src="(?P<src>[^"]+)"',
+            block,
+            re.I | re.S,
+        ):
+            is_new = "new" in (fig_m.group("cls") or "").lower()
+            href = fig_m.group("href")
+            alt = normalize_text(html.unescape(fig_m.group("alt")))
+            src = fig_m.group("src")
+            if alt and href not in seen_urls:
+                seen_urls.add(href)
+                candidates.append((href, alt, src, is_new))
+
+        # 聚焦最新公开开订的前 6 款高精度比例手办
+        for href, alt, src, is_new in candidates[:6]:
+            ev_url = urljoin(self.ALTER_ORIGIN, href)
+            up_m = re.search(r"/(\d{4})(\d{2})(\d{2})\d{6}_", src)
+            pub_dt = (
+                datetime(int(up_m.group(1)), int(up_m.group(2)), int(up_m.group(3)), 12, 0, tzinfo=JST)
+                if up_m
+                else now
+            )
+            pub_ymd = pub_dt.strftime("%Y-%m-%d")
+
+            # 轻量读取单品详情提取「発売月」与作品名
+            work_title = ""
+            rel_text = ""
+            try:
+                prod_html = self.fetch_text(ev_url)
+                plain_prod = normalize_text(html.unescape(re.sub(r"<[^>]+>", " ", prod_html)))
+                rel_m = re.search(r"発売月\s*(20\d{2}年\d{1,2}月)\s*発売", plain_prod)
+                if rel_m:
+                    rel_text = rel_m.group(1) + "発売予定"
+                wt_m = re.search(r"作品名\s*([^\n]{2,40}?)\s*(?:発売月|価格|サイズ|スケール)", plain_prod)
+                if wt_m:
+                    work_title = wt_m.group(1).strip()
+            except Exception:
+                pass
+
+            display_name = f"【{work_title}】アルター「{alt}」フィギュア" if work_title and work_title not in alt else f"【アルター】{alt} スケールフィギュア"
+            title = clean_event_title(display_name)
+            event_date, time_label = self._extract_release_date(
+                f"{title} {rel_text}", max(pub_ymd, today_str), now
+            )
+            if event_date < today_str:
+                event_date = today_str
+            if is_new and time_label == "新作・予約情報":
+                time_label = "予約受付中（新作）"
+
+            event_id = make_event_id(title, event_date, "ALTER")
+            stages: List[Dict[str, Any]] = []
+            if is_new:
+                stages.append(
+                    {
+                        "id": make_stage_id(event_id, "予約受付", pub_dt.isoformat()),
+                        "name": "予約受付",
+                        "start_at": pub_dt.isoformat(),
+                        "end_at": None,
+                        "result_at": None,
+                        "url": ev_url,
+                    }
+                )
+
+            tags = ["フィギュア", "アルター", "スケール"]
+            if work_title:
+                tags.insert(1, work_title)
+
+            items.append(
+                {
+                    "id": event_id,
+                    "title": title,
+                    "category": "figure",
+                    "event_date": event_date,
+                    "event_end_date": event_date,
+                    "event_time": time_label,
+                    "region": "全国・その他",
+                    "prefecture": "全国・オンライン",
+                    "venue": "あみあみ・アニメイト等 全国パートナーショップ",
+                    "tags": tags[:6],
+                    "cast": [],
+                    "url": ev_url,
+                    "source": "ALTER",
+                    "updated_at": updated,
+                    "summary": f"{display_name}（{rel_text or time_label}）",
+                    "search_text": f"{title} {work_title} ALTER アルター",
+                    "ticket_stages": stages,
+                }
+            )
+        return items
+
+    # ---------------- 时间解析与「予約受付」阶段提取辅助函数 ----------------
+
+    def _parse_rfc822_dt(self, raw: str) -> Optional[datetime]:
         if not raw:
-            return ""
+            return None
         try:
             dt = email.utils.parsedate_to_datetime(raw)
             if dt.tzinfo is None:
                 dt = dt.replace(tzinfo=JST)
-            return dt.astimezone(JST).strftime("%Y-%m-%d")
+            return dt.astimezone(JST)
         except Exception:
-            return ""
+            return None
 
-    def _extract_release_or_pub_date(
-        self, text: str, fallback_ymd: str, base_year: int
+    def _parse_iso_dt(self, raw: str) -> Optional[datetime]:
+        if not raw:
+            return None
+        try:
+            dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=JST)
+            return dt.astimezone(JST)
+        except Exception:
+            return None
+
+    def _extract_release_date(
+        self, text: str, fallback_ymd: str, now: datetime
     ) -> Tuple[str, str]:
-        # 优先识别明确年月日（如 2027年1月15日発売 / 2026年12月10日予約開始）
+        # 1) 明确发售/发送年月日
         m_full = re.search(
-            r"(20\d{2})年(\d{1,2})月(\d{1,2})日\s*(発売|予約|販売|締切|発送)?",
+            r"(20\d{2})年(\d{1,2})月(\d{1,2})日\s*(発売|発送|販売開始)",
             text,
         )
         if m_full:
             y, mo, d = int(m_full.group(1)), int(m_full.group(2)), int(m_full.group(3))
-            suffix = m_full.group(4) or "予定"
             if 1 <= mo <= 12 and 1 <= d <= 31:
-                return f"{y:04d}-{mo:02d}-{d:02d}", f"{mo}/{d} {suffix}"
+                return f"{y:04d}-{mo:02d}-{d:02d}", f"{mo}/{d} {m_full.group(4)}"
 
-        # 其次识别发售月份（如 2027年5月発売予定 / 2026年12月予約開始予定）
-        m_ym = re.search(r"(20\d{2})年(\d{1,2})月\s*(発売|予約|発送|登場)?", text)
+        # 2) 发售/发送年月（如 2027年6月発売予定 / 2027年6月～7月発送予定）
+        m_ym = re.search(
+            r"(20\d{2})年(\d{1,2})月(?:[～~・]\d{1,2}月)?\s*(発売予定|発送予定|発売|発送|登場)",
+            text,
+        )
         if m_ym:
             y, mo = int(m_ym.group(1)), int(m_ym.group(2))
-            suffix = m_ym.group(3) or "発売予定"
             if 1 <= mo <= 12:
-                return f"{y:04d}-{mo:02d}-01", f"{y}年{mo}月{suffix}"
+                return f"{y:04d}-{mo:02d}-01", f"{y}年{mo}月{m_ym.group(3)}"
 
-        # 识别当日发售/预约开始标签
         if "本日発売" in text:
             return fallback_ymd, "本日発売"
-        if "予約開始" in text or "予約受付中" in text:
+        if "予約開始" in text or "予約受付" in text or "受注期間" in text:
             return fallback_ymd, "予約受付中"
         if "彩色原型" in text or "原型公開" in text:
             return fallback_ymd, "新作発表・原型公開"
 
         return fallback_ymd, "新作・予約情報"
+
+    def _extract_preorder_stages(
+        self,
+        text: str,
+        url: str,
+        event_id: str,
+        pub_dt: datetime,
+        now: datetime,
+    ) -> List[Dict[str, Any]]:
+        """
+        从正文中提取手办「受注期間 / 予約期間 / 予約締切」生成标准 ticket_stages（名称：予約受付），
+        使手办卡片直接支持「受付締切まで あとX日」倒计时、小鱼截止前提醒与日历导出。
+        """
+        stages: List[Dict[str, Any]] = []
+
+        # 模式 A：受注期間 / 予約受付期間 / 予約期間：YYYY年M月D日(HH時MM分) ～ YYYY年M月D日(HH時MM分)
+        range_m = re.search(
+            r"(?:受注期間|予約受付期間|予約期間|受付期間)\s*[:：は]?\s*"
+            r"(?:(?P<y1>20\d{2})年)?(?P<m1>\d{1,2})月(?P<d1>\d{1,2})日[^\d～~〜\-]{0,6}(?:(?P<h1>\d{1,2})(?:時(?:\s*(?P<min1a>\d{1,2})分)?|:(?P<min1b>\d{2})))?[^～~〜\-]{0,12}[～~〜\-]\s*"
+            r"(?:(?P<y2>20\d{2})年)?(?P<m2>\d{1,2})月(?P<d2>\d{1,2})日[^\d]{0,6}(?:(?P<h2>\d{1,2})(?:時(?:\s*(?P<min2a>\d{1,2})分)?|:(?P<min2b>\d{2})))?",
+            text,
+        )
+        if range_m:
+            m1, d1 = int(range_m.group("m1")), int(range_m.group("d1"))
+            y1 = int(range_m.group("y1")) if range_m.group("y1") else pub_dt.year
+            h1 = int(range_m.group("h1")) if range_m.group("h1") else 12
+            min1_s = range_m.group("min1a") or range_m.group("min1b")
+            min1 = int(min1_s) if min1_s else 0
+
+            m2, d2 = int(range_m.group("m2")), int(range_m.group("d2"))
+            if range_m.group("y2"):
+                y2 = int(range_m.group("y2"))
+            else:
+                y2 = y1 + (1 if (m2, d2) < (m1, d1) else 0)
+            h2 = int(range_m.group("h2")) if range_m.group("h2") else 23
+            min2_s = range_m.group("min2a") or range_m.group("min2b")
+            min2 = int(min2_s) if min2_s else 59
+
+            try:
+                st_dt = datetime(y1, m1, d1, min(h1, 23), min(min1, 59), tzinfo=JST)
+                ed_dt = datetime(y2, m2, d2, min(h2, 23), min(min2, 59), tzinfo=JST)
+                stages.append(
+                    {
+                        "id": make_stage_id(event_id, "予約受付", st_dt.isoformat()),
+                        "name": "予約受付",
+                        "start_at": st_dt.isoformat(),
+                        "end_at": ed_dt.isoformat(),
+                        "result_at": None,
+                        "url": url,
+                    }
+                )
+                return stages
+            except ValueError:
+                pass
+
+        # 模式 B：单侧截止日（如「2027年1月20日まで予約受付」「【29日予約締切】」）
+        end_m = re.search(
+            r"(?:(?P<y>20\d{2})年)?(?P<m>\d{1,2})月(?P<d>\d{1,2})日[^\n。]{0,10}?(?:まで予約|予約締切|受注終了|締切)",
+            text,
+        )
+        if end_m:
+            mo, da = int(end_m.group("m")), int(end_m.group("d"))
+            yr = int(end_m.group("y")) if end_m.group("y") else (
+                now.year + (1 if now.month >= 11 and mo <= 4 else 0)
+            )
+            try:
+                ed_dt = datetime(yr, mo, da, 23, 59, tzinfo=JST)
+                stages.append(
+                    {
+                        "id": make_stage_id(event_id, "予約受付", pub_dt.isoformat()),
+                        "name": "予約受付",
+                        "start_at": pub_dt.isoformat(),
+                        "end_at": ed_dt.isoformat(),
+                        "result_at": None,
+                        "url": url,
+                    }
+                )
+                return stages
+            except ValueError:
+                pass
+
+        # 模式 C：明确开订（如「11月27日20時から予約受付」或 fig速【予約開始】）
+        start_m = re.search(
+            r"(?:(?P<y>20\d{2})年)?(?P<m>\d{1,2})月(?P<d>\d{1,2})日[^\d]{0,4}(?:(?P<h>\d{1,2})(?:時|:(?P<min>\d{2})))?[^\n。]{0,8}?(?:から予約|より予約|予約開始|予約受付開始)",
+            text,
+        )
+        if start_m:
+            mo, da = int(start_m.group("m")), int(start_m.group("d"))
+            yr = int(start_m.group("y")) if start_m.group("y") else pub_dt.year
+            hr = int(start_m.group("h")) if start_m.group("h") else 12
+            mn = int(start_m.group("min")) if start_m.group("min") else 0
+            try:
+                st_dt = datetime(yr, mo, da, min(hr, 23), min(mn, 59), tzinfo=JST)
+                stages.append(
+                    {
+                        "id": make_stage_id(event_id, "予約受付", st_dt.isoformat()),
+                        "name": "予約受付",
+                        "start_at": st_dt.isoformat(),
+                        "end_at": None,
+                        "result_at": None,
+                        "url": url,
+                    }
+                )
+                return stages
+            except ValueError:
+                pass
+
+        if "予約開始" in text or "予約受付開始" in text or "予約受付中" in text:
+            stages.append(
+                {
+                    "id": make_stage_id(event_id, "予約受付", pub_dt.isoformat()),
+                    "name": "予約受付",
+                    "start_at": pub_dt.isoformat(),
+                    "end_at": None,
+                    "result_at": None,
+                    "url": url,
+                }
+            )
+
+        return stages
