@@ -11,7 +11,9 @@
   ],
   "ignored_event_ids": [],
   "ignored_title_keys": [],
-  "ignored_keywords": [],
+  "ignored_keywords": [
+    "僕のヒーローアカデミア"
+  ],
   "regions": [],
   "prefectures": [],
   "categories": [],
