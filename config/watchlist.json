@@ -1,21 +1,22 @@
 {
   "keywords": [
-    "ラブライブ",
-    "ホロライブ",
     "BanG Dream",
-    "水瀬いのり",
-    "花澤香菜",
-    "鬼滅の刃",
-    "呪術廻戦",
+    "ホロライブ",
     "AnimeJapan",
-    "アニサマ"
+    "京アニ",
+    "響け"
   ],
-  "favorite_event_ids": [],
+  "favorite_event_ids": [
+    "manual-animejapan-2027"
+  ],
   "ignored_event_ids": [],
   "ignored_title_keys": [],
   "ignored_keywords": [],
   "regions": [],
   "prefectures": [],
   "categories": [],
-  "remind_before_hours": [24, 2]
+  "remind_before_hours": [
+    24,
+    2
+  ]
 }
