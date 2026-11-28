@@ -20,19 +20,19 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-5f2a7d4448ce-st-b1ef8063@anievent.jp
-DTSTAMP:20261128T205046Z
+DTSTAMP:20261128T213048Z
 DTSTART;TZID=Asia/Tokyo:20261121T100000
 DTEND;TZID=Asia/Tokyo:20261121T103000
 SUMMARY:【受付開始】映画『タコピーの原罪-ありがとう
  、また明日-』公開記念舞台挨拶【1回目】（一般販売
  ）
-LOCATION:会場は詳細ページ参照 (東京都)
+LOCATION:会場は詳細ページ参照 (未定)
 DESCRIPTION:イベント: 映画『タコピーの原罪-ありがとう
  、また明日-』公開記念舞台挨拶【1回目】\n受付段階:
   一般販売\n開催日: 2026-11-29 8:40〜\n会場: 会場は詳細
- ページ参照（東京都）\n受付開始: 2026/11/21 10:00 JST\n受
- 付締切: 2026/11/27 16:00 JST\n公式・チケットURL: https://anim
- e.eiga.com/event/174975/
+ ページ参照（未定）\n受付開始: 2026/11/21 10:00 JST\n受付
+ 締切: 2026/11/27 16:00 JST\n公式・チケットURL: https://anime.e
+ iga.com/event/174975/
 URL:https://anime.eiga.com/event/174975/
 BEGIN:VALARM
 ACTION:DISPLAY

@@ -20,18 +20,18 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-b9e9daff8573-st-f4981b26@anievent.jp
-DTSTAMP:20261128T205046Z
+DTSTAMP:20261128T213048Z
 DTSTART;TZID=Asia/Tokyo:20260503T170000
 DTEND;TZID=Asia/Tokyo:20260503T173000
 SUMMARY:【受付開始】東山奈央「OVER THE RAINBOW」全国8ヶ
  所リリースイベント【福岡】（チケット受付）
-LOCATION:会場は詳細ページ参照 (福岡県)
+LOCATION:会場は詳細ページ参照 (全国・オンライン)
 DESCRIPTION:イベント: 東山奈央「OVER THE RAINBOW」全国8ヶ
  所リリースイベント【福岡】\n受付段階: チケット受
  付\n開催日: 2026-11-28 15:00〜\n会場: 会場は詳細ページ
- 参照（福岡県）\n受付開始: 2026/05/03 17:00 JST\n受付締切
- : 2026/08/16 23:59 JST\n公式・チケットURL: https://anime.eiga.co
- m/event/174607/
+ 参照（全国・オンライン）\n受付開始: 2026/05/03 17:00 JS
+ T\n受付締切: 2026/08/16 23:59 JST\n公式・チケットURL: https:
+ //anime.eiga.com/event/174607/
 URL:https://anime.eiga.com/event/174607/
 BEGIN:VALARM
 ACTION:DISPLAY

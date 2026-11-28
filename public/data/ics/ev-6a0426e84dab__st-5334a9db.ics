@@ -20,18 +20,18 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-6a0426e84dab-st-5334a9db@anievent.jp
-DTSTAMP:20261128T205046Z
+DTSTAMP:20261128T213048Z
 DTSTART;TZID=Asia/Tokyo:20261024T110000
 DTEND;TZID=Asia/Tokyo:20261024T113000
 SUMMARY:【受付開始】『最終楽章 響け!ユーフォニアム
  』後編 フィナーレ舞台挨拶【1回目】（一般販売）
-LOCATION:会場は詳細ページ参照 (東京都)
+LOCATION:会場は詳細ページ参照 (未定)
 DESCRIPTION:イベント: 『最終楽章 響け!ユーフォニアム
  』後編 フィナーレ舞台挨拶【1回目】\n受付段階: 一
  般販売\n開催日: 2026-11-29 12:10〜\n会場: 会場は詳細ペ
- ージ参照（東京都）\n受付開始: 2026/10/24 11:00 JST\n受付
- 締切: 2026/11/03 23:59 JST\n公式・チケットURL: https://anime.e
- iga.com/event/174955/
+ ージ参照（未定）\n受付開始: 2026/10/24 11:00 JST\n受付締
+ 切: 2026/11/03 23:59 JST\n公式・チケットURL: https://anime.eiga
+ .com/event/174955/
 URL:https://anime.eiga.com/event/174955/
 BEGIN:VALARM
 ACTION:DISPLAY
