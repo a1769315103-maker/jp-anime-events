@@ -777,6 +777,7 @@ export const App: React.FC = () => {
         {activeTab === 'oshi' && (
           <OshiView
             prefs={prefs}
+            allEvents={allEvents}
             upcomingFavorites={favoriteEvents}
             pastFavorites={pastFavoriteSnapshots}
             syncCfg={syncCfg}
@@ -797,7 +798,6 @@ export const App: React.FC = () => {
         {activeTab === 'calendar' && (
           <CalendarView
             trackedItems={calendarTrackedItems}
-            updatedAtLabel={formatJstUpdated(payload?.generated_at)}
             onNotify={showToast}
           />
         )}

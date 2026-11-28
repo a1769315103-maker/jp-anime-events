@@ -1,16 +1,19 @@
 import React, { useMemo, useState } from 'react';
 import {
   Check,
+  ChevronDown,
   Cloud,
   CloudDownload,
   CloudUpload,
   Copy,
   Download,
   ExternalLink,
+  HardDrive,
   Heart,
   History,
   KeyRound,
   Plus,
+  RefreshCw,
   Share2,
   Sparkles,
   Trash2,
@@ -36,6 +39,7 @@ import {
 
 interface OshiViewProps {
   prefs: UserPreferences;
+  allEvents: AnimeEvent[];
   upcomingFavorites: AnimeEvent[];
   pastFavorites: FavoriteSnapshot[];
   syncCfg: GitHubSyncConfig;
@@ -48,17 +52,21 @@ interface OshiViewProps {
   onJumpToEvent: (keyword: string) => void;
 }
 
-const PRESET_KEYWORDS = [
-  'ラブライブ',
-  'BanG Dream',
-  'ホロライブ',
-  '水瀬いのり',
-  '花澤香菜',
-  '鬼滅の刃',
-  '呪術廻戦',
-  'AnimeJapan',
-  'アニサマ',
-];
+const GENERIC_SKIP_TAGS = new Set([
+  'アニメイベント',
+  '声優イベント',
+  'アニメ展示会',
+  '総合イベント',
+  'チケットぴあ',
+  'SPICE',
+  'コミックナタリー',
+  'アニメ！アニメ！',
+  'ライブ',
+  'トークショー',
+  '上映会',
+  '展示',
+  '舞台挨拶',
+]);
 
 const ATTENDANCE_OPTIONS: { value: AttendanceStatus; label: string }[] = [
   { value: 'attended', label: '参戦済み' },
@@ -68,6 +76,7 @@ const ATTENDANCE_OPTIONS: { value: AttendanceStatus; label: string }[] = [
 
 export const OshiView: React.FC<OshiViewProps> = ({
   prefs,
+  allEvents,
   upcomingFavorites,
   pastFavorites,
   syncCfg,
@@ -84,6 +93,39 @@ export const OshiView: React.FC<OshiViewProps> = ({
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [favTab, setFavTab] = useState<'upcoming' | 'past'>('upcoming');
+  // 每次打开应用生成随机种子，也可手动点刷新换一批推荐词
+  const [shuffleSeed, setShuffleSeed] = useState(() => Math.random());
+
+  // 从当前真实抓取的日本活动 tags + cast 中动态随机抽 8 个推荐词
+  const randomSuggestions = useMemo(() => {
+    const pool = new Set<string>();
+    for (const ev of allEvents) {
+      for (const t of ev.tags || []) {
+        const clean = t.trim();
+        if (clean.length >= 2 && clean.length <= 16 && !GENERIC_SKIP_TAGS.has(clean)) {
+          pool.add(clean);
+        }
+      }
+      for (const c of ev.cast || []) {
+        const clean = c.trim();
+        if (clean.length >= 2 && clean.length <= 14 && !GENERIC_SKIP_TAGS.has(clean)) {
+          pool.add(clean);
+        }
+      }
+    }
+    const candidates = Array.from(pool).filter((k) => !prefs.keywords.includes(k));
+    // Fisher-Yates 洗牌（依赖 shuffleSeed，每次打开或点换一批都会随机刷新）
+    let s = Math.floor(shuffleSeed * 1_000_000) || 1;
+    const nextRand = () => {
+      s = (s * 1664525 + 1013904223) % 4294967296;
+      return s / 4294967296;
+    };
+    for (let i = candidates.length - 1; i > 0; i--) {
+      const j = Math.floor(nextRand() * (i + 1));
+      [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+    }
+    return candidates.slice(0, 8);
+  }, [allEvents, prefs.keywords, shuffleSeed]);
 
   const stats = useMemo(() => {
     let attended = 0;
@@ -131,7 +173,6 @@ export const OshiView: React.FC<OshiViewProps> = ({
     setBusy(true);
     try {
       const restored = await pullWatchlistFromGitHub(syncCfg);
-      // 保留本地已有的回顾快照与已读状态
       onChangePrefs({
         ...restored,
         seenEventIds: prefs.seenEventIds,
@@ -228,21 +269,33 @@ export const OshiView: React.FC<OshiViewProps> = ({
           <div className="empty-hint">まだキーワードが登録されていません</div>
         )}
 
-        <div className="preset-block">
-          <span className="preset-label">定番キーワードから追加：</span>
-          <div className="preset-chips">
-            {PRESET_KEYWORDS.filter((k) => !prefs.keywords.includes(k)).map((kw) => (
+        {randomSuggestions.length > 0 && (
+          <div className="preset-block">
+            <div className="preset-head">
+              <span className="preset-label">開催予定からランダム提案：</span>
               <button
-                key={kw}
                 type="button"
-                className="preset-chip"
-                onClick={() => addKeyword(kw)}
+                className="preset-shuffle-btn"
+                onClick={() => setShuffleSeed(Math.random())}
               >
-                + {kw}
+                <RefreshCw size={11} />
+                <span>シャッフル</span>
               </button>
-            ))}
+            </div>
+            <div className="preset-chips">
+              {randomSuggestions.map((kw) => (
+                <button
+                  key={kw}
+                  type="button"
+                  className="preset-chip"
+                  onClick={() => addKeyword(kw)}
+                >
+                  + {kw}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </section>
 
       {/* 2. お気に入り（開催予定 + 終了後の永久振り返りログ） */}
@@ -372,76 +425,94 @@ export const OshiView: React.FC<OshiViewProps> = ({
         )}
       </section>
 
-      {/* 3. 手机端一键直连云端同步 */}
-      <section className="panel-card">
-        <div className="panel-title">
-          <Cloud size={18} />
-          <h2>通知設定ワンタップ同期（自分専用）</h2>
-        </div>
-        <p className="panel-desc">
-          この端末だけに GitHub トークンを保存すると、マイ推し・お気に入り・興味なしをワンタップ（または自動）で通知設定へ反映できます。友達とURLを共有しても一切干渉しません。
-        </p>
-
-        <div className="sync-field">
-          <label className="import-label" htmlFor="gh-token-input">
-            <KeyRound size={12} style={{ verticalAlign: '-2px', marginRight: 4 }} />
-            GitHub Fine-grained Token（この端末内のみ保存）
-          </label>
-          <input
-            id="gh-token-input"
-            type="password"
-            className="text-input"
-            placeholder="github_pat_...（未設定時はローカル専用動作）"
-            value={syncCfg.token}
-            onChange={(e) => onChangeSyncCfg({ ...syncCfg, token: e.target.value })}
-          />
-        </div>
-
-        <label className="switch-row">
-          <span>変更時に自動でクラウド同期する</span>
-          <input
-            type="checkbox"
-            checked={syncCfg.autoSync}
-            disabled={!hasToken}
-            onChange={(e) => onChangeSyncCfg({ ...syncCfg, autoSync: e.target.checked })}
-          />
-        </label>
-
-        <div className="action-row-2">
-          <button
-            type="button"
-            className="btn-sync-primary"
-            style={{ height: 40, fontSize: 13 }}
-            disabled={!hasToken || busy || syncing}
-            onClick={handleManualPush}
-          >
-            <CloudUpload size={15} />
-            <span>{busy || syncing ? '同期中...' : '今すぐ同期'}</span>
-          </button>
-          <button
-            type="button"
-            className="btn-outline"
-            disabled={busy || syncing}
-            onClick={handlePull}
-          >
-            <CloudDownload size={15} />
-            <span>クラウドから復元</span>
-          </button>
-        </div>
-
-        {syncCfg.lastSyncedAt && (
-          <div className="meta-foot">
-            最終同期：{new Date(syncCfg.lastSyncedAt).toLocaleString('ja-JP')}
-          </div>
-        )}
-      </section>
-
-      {/* 4. 折叠收起：给无 Token 的朋友使用的手动备份/导入与 JSON 复制 */}
+      {/* 3. 折叠收起：手机端自动云端同步（标题字体与上方所有卡片完全统一） */}
       <details className="panel-card panel-details">
         <summary className="panel-details__summary">
-          その他のバックアップ・手動同期（友人共有・機種変更向け）
+          <div className="panel-title">
+            <Cloud size={18} />
+            <h2>通知設定ワンタップ同期</h2>
+          </div>
+          <div className="details-right">
+            <span className={`sync-status-pill ${hasToken && syncCfg.autoSync ? 'sync-status-pill--on' : ''}`}>
+              {hasToken ? (syncCfg.autoSync ? '自動同期 ON' : '設定済み') : '未設定'}
+            </span>
+            <ChevronDown size={16} className="details-chevron" />
+          </div>
+        </summary>
+
+        <div className="panel-details__body">
+          <p className="panel-desc">
+            この端末だけに GitHub トークンを保存すると、マイ推し・お気に入り・興味なしを自動で通知設定へ反映します。友達とURLを共有しても一切干渉しません。
+          </p>
+
+          <div className="sync-field">
+            <label className="import-label" htmlFor="gh-token-input">
+              <KeyRound size={12} style={{ verticalAlign: '-2px', marginRight: 4 }} />
+              GitHub Fine-grained Token（この端末内のみ保存）
+            </label>
+            <input
+              id="gh-token-input"
+              type="password"
+              className="text-input"
+              placeholder="github_pat_...（未設定時はローカル専用動作）"
+              value={syncCfg.token}
+              onChange={(e) => onChangeSyncCfg({ ...syncCfg, token: e.target.value })}
+            />
+          </div>
+
+          <label className="switch-row">
+            <span>変更時に自動でクラウド同期する</span>
+            <input
+              type="checkbox"
+              checked={syncCfg.autoSync}
+              disabled={!hasToken}
+              onChange={(e) => onChangeSyncCfg({ ...syncCfg, autoSync: e.target.checked })}
+            />
+          </label>
+
+          <div className="action-row-2">
+            <button
+              type="button"
+              className="btn-sync-primary"
+              style={{ height: 40, fontSize: 13 }}
+              disabled={!hasToken || busy || syncing}
+              onClick={handleManualPush}
+            >
+              <CloudUpload size={15} />
+              <span>{busy || syncing ? '同期中...' : '今すぐ同期'}</span>
+            </button>
+            <button
+              type="button"
+              className="btn-outline"
+              disabled={busy || syncing}
+              onClick={handlePull}
+            >
+              <CloudDownload size={15} />
+              <span>クラウドから復元</span>
+            </button>
+          </div>
+
+          {syncCfg.lastSyncedAt && (
+            <div className="meta-foot">
+              最終同期：{new Date(syncCfg.lastSyncedAt).toLocaleString('ja-JP')}
+            </div>
+          )}
+        </div>
+      </details>
+
+      {/* 4. 折叠收起：手动备份与导入（标题字体与上方卡片完全统一） */}
+      <details className="panel-card panel-details">
+        <summary className="panel-details__summary">
+          <div className="panel-title">
+            <HardDrive size={18} />
+            <h2>その他のバックアップ・手動同期</h2>
+          </div>
+          <ChevronDown size={16} className="details-chevron" />
         </summary>
         <div className="panel-details__body">
+          <p className="panel-desc">
+            トークンを使わない友人との共有や、機種変更・キャッシュ消去に備えた手動バックアップ用です。
+          </p>
           <div className="action-stack">
             <button
               type="button"

@@ -2,10 +2,8 @@ import React, { useMemo, useState } from 'react';
 import {
   Calendar,
   CalendarPlus,
-  Check,
   ChevronLeft,
   ChevronRight,
-  Copy,
   ExternalLink,
   Heart,
   MapPin,
@@ -13,7 +11,7 @@ import {
   Ticket,
 } from 'lucide-react';
 import type { AnimeEvent, TicketStage } from '../types';
-import { exportToAppleCalendar, getCalendarSubscribeUrls } from '../utils/ics';
+import { exportToAppleCalendar } from '../utils/ics';
 import { formatJstShort } from '../utils/time';
 
 export interface CalendarTrackedItem {
@@ -35,7 +33,6 @@ interface CalendarEntry {
 
 interface CalendarViewProps {
   trackedItems: CalendarTrackedItem[];
-  updatedAtLabel: string;
   onNotify: (msg: string) => void;
 }
 
@@ -58,21 +55,25 @@ function getTodayJstYmd(): string {
   return toJstYmd(new Date().toISOString()) || new Date().toISOString().slice(0, 10);
 }
 
+function formatShortDateWithWeekday(ymd: string): string {
+  const ms = Date.parse(`${ymd}T00:00:00+09:00`);
+  if (Number.isNaN(ms)) return ymd;
+  const d = new Date(ms + 9 * 3600 * 1000);
+  const w = WEEKDAYS_JA[d.getUTCDay()];
+  return `${d.getUTCMonth() + 1}/${d.getUTCDate()}(${w})`;
+}
+
 export const CalendarView: React.FC<CalendarViewProps> = ({
   trackedItems,
-  updatedAtLabel,
   onNotify,
 }) => {
   const todayYmd = useMemo(() => getTodayJstYmd(), []);
   const [viewYear, setViewYear] = useState(() => Number(todayYmd.slice(0, 4)));
   const [viewMonth, setViewMonth] = useState(() => Number(todayYmd.slice(5, 7))); // 1-12
-  const [selectedYmd, setSelectedYmd] = useState(todayYmd);
+  // null 表示默认展示整月全部予定；点击某一天时切为单日筛选，再点一次恢复整月
+  const [selectedYmd, setSelectedYmd] = useState<string | null>(null);
   const [calFilter, setCalFilter] = useState<CalFilter>('all');
-  const [copied, setCopied] = useState(false);
 
-  const { httpsUrl, webcalUrl } = getCalendarSubscribeUrls();
-
-  // 将所有「お気に入り」和「マイ推し」（已自动排除興味なし）展开为按日索引的日程项
   const entriesByDate = useMemo(() => {
     const map = new Map<string, CalendarEntry[]>();
     const push = (entry: CalendarEntry) => {
@@ -84,7 +85,6 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
     for (const item of trackedItems) {
       const { event, isFavorite, oshiKeywords } = item;
 
-      // 1) 各个票务阶段的受付開始日
       if (calFilter === 'all' || calFilter === 'ticket_start') {
         for (const st of event.ticket_stages || []) {
           const ymd = toJstYmd(st.start_at);
@@ -102,8 +102,10 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
         }
       }
 
-      // 2) 活动举办日
-      if ((calFilter === 'all' || calFilter === 'event_day') && /^\d{4}-\d{2}-\d{2}$/.test(event.event_date)) {
+      if (
+        (calFilter === 'all' || calFilter === 'event_day') &&
+        /^\d{4}-\d{2}-\d{2}$/.test(event.event_date)
+      ) {
         push({
           key: `${event.id}-day`,
           dateYmd: event.event_date,
@@ -116,7 +118,6 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
       }
     }
 
-    // 同一天内：开票开始日排前面，其次举办日
     for (const list of map.values()) {
       list.sort((a, b) => {
         if (a.kind !== b.kind) return a.kind === 'ticket_start' ? -1 : 1;
@@ -126,7 +127,6 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
     return map;
   }, [trackedItems, calFilter]);
 
-  // 生成当前月份的 6×7 日历网格
   const monthCells = useMemo(() => {
     const firstDayOfWeek = new Date(Date.UTC(viewYear, viewMonth - 1, 1)).getUTCDay();
     const daysInMonth = new Date(Date.UTC(viewYear, viewMonth, 0)).getUTCDate();
@@ -152,40 +152,38 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
     }
     setViewYear(y);
     setViewMonth(m);
+    setSelectedYmd(null);
   };
 
   const jumpToday = () => {
     setViewYear(Number(todayYmd.slice(0, 4)));
     setViewMonth(Number(todayYmd.slice(5, 7)));
-    setSelectedYmd(todayYmd);
+    setSelectedYmd(null);
   };
 
-  // 本月日程总数统计
   const monthPrefix = `${viewYear}-${String(viewMonth).padStart(2, '0')}-`;
-  const monthTotalCount = useMemo(() => {
-    let cnt = 0;
-    for (const [k, list] of entriesByDate.entries()) {
-      if (k.startsWith(monthPrefix)) cnt += list.length;
+
+  // 当前月份全部予定（按日期升序排列）
+  const monthEntries = useMemo(() => {
+    const all: CalendarEntry[] = [];
+    for (const [ymd, list] of entriesByDate.entries()) {
+      if (ymd.startsWith(monthPrefix)) {
+        all.push(...list);
+      }
     }
-    return cnt;
+    all.sort((a, b) => {
+      if (a.dateYmd !== b.dateYmd) return a.dateYmd.localeCompare(b.dateYmd);
+      if (a.kind !== b.kind) return a.kind === 'ticket_start' ? -1 : 1;
+      return a.event.title.localeCompare(b.event.title, 'ja');
+    });
+    return all;
   }, [entriesByDate, monthPrefix]);
 
-  const selectedEntries = entriesByDate.get(selectedYmd) || [];
+  const displayedEntries = selectedYmd ? entriesByDate.get(selectedYmd) || [] : monthEntries;
 
   const handleAddIcs = async (ev: AnimeEvent, st?: TicketStage) => {
     await exportToAppleCalendar(ev, st || null);
     onNotify('カレンダーファイル（.ics）を開きました');
-  };
-
-  const handleCopySubUrl = async () => {
-    try {
-      await navigator.clipboard.writeText(httpsUrl);
-      setCopied(true);
-      onNotify('購読用 .ics URL をコピーしました');
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      onNotify('URLのコピーに失敗しました');
-    }
   };
 
   return (
@@ -209,7 +207,6 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
           </button>
         </div>
 
-        {/* 筛选：全部 / 受付開始 / 開催日 + 图例 */}
         <div className="cal-filter-row">
           <div className="cal-filter-pills">
             {(
@@ -229,7 +226,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
               </button>
             ))}
           </div>
-          <span className="cal-month-count">今月 {monthTotalCount}件</span>
+          <span className="cal-month-count">今月 {monthEntries.length}件</span>
         </div>
 
         <div className="cal-legend">
@@ -243,7 +240,6 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
           </span>
         </div>
 
-        {/* 7 列星期头 */}
         <div className="cal-grid cal-grid--head">
           {WEEKDAYS_JA.map((w, idx) => (
             <div
@@ -257,7 +253,6 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
           ))}
         </div>
 
-        {/* 日期网格 */}
         <div className="cal-grid">
           {monthCells.map((cell, idx) => {
             if (!cell) {
@@ -276,7 +271,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                 className={`cal-cell ${isToday ? 'cal-cell--today' : ''} ${
                   isSelected ? 'cal-cell--selected' : ''
                 } ${dayItems.length > 0 ? 'cal-cell--has-items' : ''}`}
-                onClick={() => setSelectedYmd(cell.ymd)}
+                onClick={() => setSelectedYmd((prev) => (prev === cell.ymd ? null : cell.ymd))}
               >
                 <span className="cal-cell__num">{cell.day}</span>
                 <span className="cal-cell__dots">
@@ -289,26 +284,44 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
         </div>
       </section>
 
-      {/* 选中日期的活动与开票日程列表 */}
+      {/* 默认展示整月全部予定；点击日期时展示单日，并可一键恢复月全体 */}
       <section className="panel-card">
         <div className="cal-day-head">
-          <h3 className="panel-subtitle">{selectedYmd.replace(/-/g, '/')} の予定</h3>
-          <span className="cal-month-count">{selectedEntries.length}件</span>
+          <h3 className="panel-subtitle">
+            {selectedYmd
+              ? `${selectedYmd.replace(/-/g, '/')} の予定`
+              : `${viewYear}年${viewMonth}月 の予定一覧`}
+          </h3>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span className="cal-month-count">{displayedEntries.length}件</span>
+            {selectedYmd && (
+              <button
+                type="button"
+                className="link-reset"
+                onClick={() => setSelectedYmd(null)}
+              >
+                月全体を表示
+              </button>
+            )}
+          </div>
         </div>
 
         {trackedItems.length === 0 ? (
           <div className="empty-hint">
             「マイ推し」キーワードまたは「お気に入り」を登録すると、受付開始日と開催日が自動でカレンダーに表示されます。
           </div>
-        ) : selectedEntries.length === 0 ? (
+        ) : displayedEntries.length === 0 ? (
           <div className="empty-hint">
-            この日のマイ推し・お気に入り予定はありません（ドット付きの別の日付をタップしてください）。
+            {selectedYmd
+              ? 'この日の予定はありません（「月全体を表示」またはドット付きの日付をタップしてください）。'
+              : `${viewYear}年${viewMonth}月のマイ推し・お気に入り予定はありません。`}
           </div>
         ) : (
           <div className="cal-day-list">
-            {selectedEntries.map((entry) => (
+            {displayedEntries.map((entry) => (
               <div key={entry.key} className="cal-entry-card">
                 <div className="cal-entry-badges">
+                  <span className="cal-date-pill">{formatShortDateWithWeekday(entry.dateYmd)}</span>
                   <span
                     className={`cal-kind-pill ${
                       entry.kind === 'ticket_start'
@@ -383,27 +396,6 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
           </div>
         )}
       </section>
-
-      {/* 底部折叠小栏：原 iPhone 日历订阅设置，不占主版面 */}
-      <details className="panel-card panel-details">
-        <summary className="panel-details__summary">
-          iPhone標準カレンダー自動購読（.ics 設定）
-        </summary>
-        <div className="panel-details__body">
-          <div className="action-stack">
-            <a href={webcalUrl} className="btn-outline btn-full" style={{ textDecoration: 'none' }}>
-              <Calendar size={15} />
-              <span>iPhoneカレンダーで購読する</span>
-              <ExternalLink size={13} />
-            </a>
-            <button type="button" className="btn-outline btn-full" onClick={handleCopySubUrl}>
-              {copied ? <Check size={15} /> : <Copy size={15} />}
-              <span>購読用 .ics URL をコピー</span>
-            </button>
-          </div>
-          <div className="meta-foot">最終データ更新：{updatedAtLabel}</div>
-        </div>
-      </details>
     </div>
   );
 };
