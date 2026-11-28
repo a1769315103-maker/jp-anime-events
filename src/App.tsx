@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Calendar,
   EyeOff,
@@ -28,6 +28,12 @@ import {
   savePreferences,
 } from './utils/storage';
 import {
+  loadGitHubSyncConfig,
+  pushWatchlistToGitHub,
+  saveGitHubSyncConfig,
+  type GitHubSyncConfig,
+} from './utils/githubSync';
+import {
   getEventIgnoreReason,
   getTitleFingerprint,
   matchEventWithOshi,
@@ -39,7 +45,7 @@ import { EventCard } from './components/EventCard';
 import { FilterSheet } from './components/FilterSheet';
 import { IgnoreSheet } from './components/IgnoreSheet';
 import { OshiView } from './components/OshiView';
-import { CalendarView } from './components/CalendarModal';
+import { CalendarView, type CalendarTrackedItem } from './components/CalendarModal';
 
 type TabKey = 'events' | 'oshi' | 'calendar';
 
@@ -67,8 +73,11 @@ export const App: React.FC = () => {
   const [filterOpen, setFilterOpen] = useState(false);
   const [ignoreTarget, setIgnoreTarget] = useState<AnimeEvent | null>(null);
 
-  // 本地用户关注、收藏与興味なし配置
+  // 本地用户关注、收藏、興味なし与 GitHub 直连同步配置
   const [prefs, setPrefs] = useState<UserPreferences>(() => loadPreferences());
+  const [syncCfg, setSyncCfg] = useState<GitHubSyncConfig>(() => loadGitHubSyncConfig());
+  const [autoSyncing, setAutoSyncing] = useState(false);
+  const autoSyncTimerRef = useRef<number | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
   const showToast = (msg: string) => {
@@ -134,9 +143,30 @@ export const App: React.FC = () => {
     fetchEvents(false);
   }, []);
 
+  const updateSyncCfg = (next: GitHubSyncConfig) => {
+    setSyncCfg(next);
+    saveGitHubSyncConfig(next);
+  };
+
   const updatePrefs = (next: UserPreferences) => {
     setPrefs(next);
     savePreferences(next);
+
+    // 若本机已配置 GitHub Token 且开启自动同步，1.5 秒防抖后自动同步到云端 watchlist.json
+    if (syncCfg.token.trim() && syncCfg.autoSync && navigator.onLine) {
+      if (autoSyncTimerRef.current) window.clearTimeout(autoSyncTimerRef.current);
+      autoSyncTimerRef.current = window.setTimeout(async () => {
+        setAutoSyncing(true);
+        try {
+          const ts = await pushWatchlistToGitHub(syncCfg, next);
+          updateSyncCfg({ ...syncCfg, lastSyncedAt: ts });
+        } catch {
+          // 静默失败，用户可在「マイ推し」手动重试
+        } finally {
+          setAutoSyncing(false);
+        }
+      }, 1500);
+    }
   };
 
   const toggleFavorite = (eventId: string) => {
@@ -145,10 +175,10 @@ export const App: React.FC = () => {
       ? prefs.favorites.filter((id) => id !== eventId)
       : [...prefs.favorites, eventId];
     updatePrefs({ ...prefs, favorites: nextFavs });
-    showToast(exists ? 'お気に入りから解除しました' : 'お気に入りに追加しました');
+    showToast(exists ? 'お気に入りから解除しました' : 'お気に入りに追加しました（通知・カレンダー対象）');
   };
 
-  // 单场屏蔽（同时记录 ID 与标准化标题指纹，下次数据更新绝不回流）
+  // 单场屏蔽：最高优先级，同时从收藏中移出，确保所有地方都不再收集
   const handleIgnoreSingle = (ev: AnimeEvent) => {
     const fp = getTitleFingerprint(ev.title);
     const nextIds = prefs.ignoredEventIds.includes(ev.id)
@@ -160,10 +190,11 @@ export const App: React.FC = () => {
         : prefs.ignoredTitleKeys;
     updatePrefs({
       ...prefs,
+      favorites: prefs.favorites.filter((id) => id !== ev.id),
       ignoredEventIds: nextIds,
       ignoredTitleKeys: nextTitles,
     });
-    showToast('「興味なし」へ移動しました（次回更新時もスキップされます）');
+    showToast('「興味なし」へ移動しました（お気に入り・カレンダー・通知からも除外）');
   };
 
   // 按关键词批量屏蔽
@@ -190,7 +221,7 @@ export const App: React.FC = () => {
     showToast(`非表示ワード「${kw}」を解除しました`);
   };
 
-  // 从「興味なし」专属区域还原单场活动或对应关键词
+  // 从「興味なし」专属区域还原
   const handleRestoreEvent = (ev: AnimeEvent, reason: IgnoreReason) => {
     if (reason.type === 'keyword') {
       handleRemoveIgnoreKeyword(reason.value);
@@ -207,16 +238,7 @@ export const App: React.FC = () => {
 
   const allEvents: AnimeEvent[] = payload?.events ?? [];
 
-  // 预计算每个活动的マイ推し模糊匹配结果（覆盖标题、参加人员、详情正文）
-  const oshiMatchMap = useMemo(() => {
-    const map = new Map<string, OshiMatchResult>();
-    for (const ev of allEvents) {
-      map.set(ev.id, matchEventWithOshi(ev, prefs.keywords));
-    }
-    return map;
-  }, [allEvents, prefs.keywords]);
-
-  // 预计算每个活动的興味なし状态
+  // 1) 最高优先级：先计算每个活动的「興味なし」状态
   const ignoreReasonMap = useMemo(() => {
     const map = new Map<string, IgnoreReason | null>();
     for (const ev of allEvents) {
@@ -225,6 +247,19 @@ export const App: React.FC = () => {
     return map;
   }, [allEvents, prefs]);
 
+  // 2) 仅对非「興味なし」的活动计算マイ推し匹配（只要不感兴趣，其他地方都不收集）
+  const oshiMatchMap = useMemo(() => {
+    const map = new Map<string, OshiMatchResult>();
+    for (const ev of allEvents) {
+      if (ignoreReasonMap.get(ev.id)) {
+        map.set(ev.id, { keywords: [], sources: [] });
+      } else {
+        map.set(ev.id, matchEventWithOshi(ev, prefs.keywords));
+      }
+    }
+    return map;
+  }, [allEvents, prefs.keywords, ignoreReasonMap]);
+
   const ignoredTotalCount = useMemo(() => {
     let count = 0;
     for (const reason of ignoreReasonMap.values()) {
@@ -232,6 +267,26 @@ export const App: React.FC = () => {
     }
     return count;
   }, [ignoreReasonMap]);
+
+  // 收藏列表严格排除「興味なし」
+  const favoriteEvents = useMemo(
+    () => allEvents.filter((ev) => !ignoreReasonMap.get(ev.id) && prefs.favorites.includes(ev.id)),
+    [allEvents, prefs.favorites, ignoreReasonMap]
+  );
+
+  // 月历数据源：仅收集「お気に入り」或「マイ推し」，且严格排除「興味なし」
+  const calendarTrackedItems = useMemo<CalendarTrackedItem[]>(() => {
+    const items: CalendarTrackedItem[] = [];
+    for (const ev of allEvents) {
+      if (ignoreReasonMap.get(ev.id)) continue;
+      const isFavorite = prefs.favorites.includes(ev.id);
+      const oshiKeywords = oshiMatchMap.get(ev.id)?.keywords ?? [];
+      if (isFavorite || oshiKeywords.length > 0) {
+        items.push({ event: ev, isFavorite, oshiKeywords });
+      }
+    }
+    return items;
+  }, [allEvents, ignoreReasonMap, prefs.favorites, oshiMatchMap]);
 
   const filteredEvents = useMemo(() => {
     const list = allEvents.filter((ev) => {
@@ -271,8 +326,8 @@ export const App: React.FC = () => {
         b,
         sortMode,
         nowMs,
-        (oshiMatchMap.get(a.id)?.keywords.length ?? 0) > 0,
-        (oshiMatchMap.get(b.id)?.keywords.length ?? 0) > 0,
+        (oshiMatchMap.get(a.id)?.keywords.length ?? 0) > 0 || prefs.favorites.includes(a.id),
+        (oshiMatchMap.get(b.id)?.keywords.length ?? 0) > 0 || prefs.favorites.includes(b.id),
         !showIgnoredOnly
       )
     );
@@ -290,11 +345,6 @@ export const App: React.FC = () => {
     oshiMatchMap,
     prefs.favorites,
   ]);
-
-  const favoriteEvents = useMemo(
-    () => allEvents.filter((ev) => prefs.favorites.includes(ev.id)),
-    [allEvents, prefs.favorites]
-  );
 
   const activeFilterCount =
     selectedCategories.length +
@@ -333,7 +383,6 @@ export const App: React.FC = () => {
 
   return (
     <div className="app-shell">
-      {/* 顶部栏（适配刘海屏/灵动岛安全区） */}
       <header className="top-bar">
         <div className="top-bar__row">
           <div className="brand">
@@ -395,7 +444,6 @@ export const App: React.FC = () => {
               </button>
             </div>
 
-            {/* 排序与快捷切换胶囊（含「推しのみ」与「興味なし」专属区域入口） */}
             <div className="sort-strip">
               {SORT_OPTIONS.map((opt) => (
                 <button
@@ -412,7 +460,7 @@ export const App: React.FC = () => {
                   {opt.label}
                 </button>
               ))}
-              {prefs.keywords.length > 0 && (
+              {(prefs.keywords.length > 0 || favoriteEvents.length > 0) && (
                 <button
                   type="button"
                   className={`sort-pill ${onlyOshi && !showIgnoredOnly ? 'sort-pill--oshi' : ''}`}
@@ -422,7 +470,7 @@ export const App: React.FC = () => {
                   }}
                 >
                   <Sparkles size={12} />
-                  <span>推しのみ</span>
+                  <span>推し・お気に入り</span>
                 </button>
               )}
               <button
@@ -440,17 +488,15 @@ export const App: React.FC = () => {
         )}
       </header>
 
-      {/* 主内容区 */}
       <main className="main-content">
         {activeTab === 'events' && (
           <>
-            {/* 处于「興味なし」专属区域时，展示屏蔽关键词管理条 */}
             {showIgnoredOnly && (
               <div className="ignored-zone-bar">
                 <div className="ignored-zone-bar__head">
                   <span className="ignored-zone-bar__title">
                     <EyeOff size={14} />
-                    <span>興味なしエリア（更新時も自動スキップ）</span>
+                    <span>興味なしエリア（他タブ・通知から完全除外）</span>
                   </span>
                   <button
                     type="button"
@@ -522,7 +568,7 @@ export const App: React.FC = () => {
                     key={ev.id}
                     event={ev}
                     nowMs={nowMs}
-                    isFavorite={prefs.favorites.includes(ev.id)}
+                    isFavorite={!showIgnoredOnly && prefs.favorites.includes(ev.id)}
                     oshiMatch={oshiMatchMap.get(ev.id) ?? { keywords: [], sources: [] }}
                     ignoreReason={showIgnoredOnly ? ignoreReasonMap.get(ev.id) : null}
                     onToggleFavorite={toggleFavorite}
@@ -544,7 +590,10 @@ export const App: React.FC = () => {
           <OshiView
             prefs={prefs}
             favoriteEvents={favoriteEvents}
+            syncCfg={syncCfg}
+            syncing={autoSyncing}
             onChangePrefs={updatePrefs}
+            onChangeSyncCfg={updateSyncCfg}
             onNotify={showToast}
             onJumpToEvent={(kw) => {
               setShowIgnoredOnly(false);
@@ -556,14 +605,13 @@ export const App: React.FC = () => {
 
         {activeTab === 'calendar' && (
           <CalendarView
-            totalEvents={allEvents.length}
+            trackedItems={calendarTrackedItems}
             updatedAtLabel={formatJstUpdated(payload?.generated_at)}
             onNotify={showToast}
           />
         )}
       </main>
 
-      {/* 底部 iPhone 单手友好 Tab 导航栏 */}
       <nav className="bottom-nav" aria-label="メインナビゲーション">
         <button
           type="button"
@@ -591,10 +639,12 @@ export const App: React.FC = () => {
         >
           <Calendar size={21} />
           <span>カレンダー</span>
+          {calendarTrackedItems.length > 0 && (
+            <span className="nav-dot">{calendarTrackedItems.length}</span>
+          )}
         </button>
       </nav>
 
-      {/* 筛选底部抽屉 */}
       <FilterSheet
         open={filterOpen}
         selectedCategories={selectedCategories}
@@ -609,7 +659,6 @@ export const App: React.FC = () => {
         resultCount={filteredEvents.length}
       />
 
-      {/* 興味なし（单场或关键词屏蔽）底部动作抽屉 */}
       <IgnoreSheet
         event={ignoreTarget}
         onClose={() => setIgnoreTarget(null)}

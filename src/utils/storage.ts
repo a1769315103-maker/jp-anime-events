@@ -112,13 +112,17 @@ export function decodeBackupCode(input: string): UserPreferences | null {
   }
 }
 
-/** 生成可直接粘贴到 GitHub config/watchlist.json 的标准 JSON 文本 */
+/** 生成可直接同步到 GitHub config/watchlist.json 的标准 JSON 文本（含推し・お気に入り・興味なし） */
 export function buildWatchlistJson(prefs: UserPreferences): string {
   return JSON.stringify(
     {
       keywords: prefs.keywords,
-      regions: prefs.regions,
-      prefectures: prefs.prefectures,
+      favorite_event_ids: prefs.favorites,
+      ignored_event_ids: prefs.ignoredEventIds,
+      ignored_title_keys: prefs.ignoredTitleKeys,
+      ignored_keywords: prefs.ignoredKeywords,
+      regions: [],
+      prefectures: [],
       categories: [],
       remind_before_hours: prefs.remindBeforeHours,
     },

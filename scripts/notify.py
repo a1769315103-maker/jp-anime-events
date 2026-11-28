@@ -45,43 +45,84 @@ def parse_iso_jst(iso_str: Optional[str]) -> Optional[datetime]:
         return None
 
 
+def is_event_ignored(event: Dict[str, Any], watchlist: Dict[str, Any]) -> bool:
+    """
+    最高优先级规则：只要命中「興味なし」（单场 ID / 标题指纹 / 屏蔽词），
+    无论是否收藏或命中推し关键词，一律直接跳过不收集、不推送。
+    """
+    ignored_ids = set(watchlist.get("ignored_event_ids") or [])
+    if event.get("id") in ignored_ids:
+        return True
+
+    ignored_titles = set(watchlist.get("ignored_title_keys") or [])
+    title_fp = normalize_for_match(event.get("title", ""))[:36]
+    if title_fp and title_fp in ignored_titles:
+        return True
+
+    ignored_kws = [k for k in (watchlist.get("ignored_keywords") or []) if str(k).strip()]
+    if ignored_kws:
+        haystack = normalize_for_match(
+            " ".join(
+                [
+                    event.get("title", ""),
+                    event.get("venue", ""),
+                    event.get("summary", ""),
+                    " ".join(event.get("cast") or []),
+                    " ".join(event.get("tags") or []),
+                ]
+            )
+        )
+        for kw in ignored_kws:
+            if any(v and v in haystack for v in expand_keyword_aliases(str(kw))):
+                return True
+
+    return False
+
+
 def match_event(event: Dict[str, Any], watchlist: Dict[str, Any]) -> List[str]:
     """
-    判断活动是否命中关注配置（关键词 + 可选地区/都道府県/分类）。
-    返回命中的关键词列表；为空表示不命中。
+    判断活动是否需要推送：
+      1) 先校验「興味なし」最高优先级（命中则直接返回空）
+      2) 检查是否属于「お気に入りイベント」（favorite_event_ids）
+      3) 检查是否命中「マイ推し」关键词（标题、出演者、标签、场馆、摘要，含假名与别名）
     """
+    if is_event_ignored(event, watchlist):
+        return []
+
+    matched: List[str] = []
+    fav_ids = set(watchlist.get("favorite_event_ids") or [])
+    if event.get("id") in fav_ids:
+        matched.append("お気に入り")
+
     keywords = [normalize_text(k) for k in (watchlist.get("keywords") or []) if normalize_text(k)]
     regions = set(watchlist.get("regions") or [])
     prefectures = set(watchlist.get("prefectures") or [])
     categories = set(watchlist.get("categories") or [])
 
     if categories and event.get("category") not in categories:
-        return []
+        return matched
     if regions and event.get("region") not in regions:
         if not (prefectures and event.get("prefecture") in prefectures):
-            return []
+            return matched
     elif prefectures and event.get("prefecture") not in prefectures:
-        return []
+        return matched
 
     if not keywords:
-        return []
+        return matched
 
-    # 后台主动推送保持高精度：深度检索标题、出演者(cast)、标签、场馆、摘要与详情正文，
-    # 并支持假名互通与日英别名匹配，但不启用容易误报的宽松编辑距离。
+    # 后台主动推送保持高精度：深度检索标题、出演者(cast)、标签、场馆与摘要（排除新闻尾部的无关推荐文本）
     searchable_raw = " ".join(
         [
             event.get("title", ""),
             event.get("venue", ""),
             event.get("prefecture", ""),
             event.get("summary", ""),
-            event.get("search_text", ""),
             " ".join(event.get("cast") or []),
             " ".join(event.get("tags") or []),
         ]
     )
     searchable_norm = normalize_for_match(searchable_raw)
 
-    matched: List[str] = []
     for kw in keywords:
         variants = expand_keyword_aliases(kw)
         if any(v and v in searchable_norm for v in variants):
