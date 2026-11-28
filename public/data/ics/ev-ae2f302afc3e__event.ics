@@ -19,14 +19,14 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-ae2f302afc3e-eventday@anievent.jp
-DTSTAMP:20261128T233830Z
+DTSTAMP:20261129T013725Z
 DTSTART;VALUE=DATE:20261129
 DTEND;VALUE=DATE:20261130
 SUMMARY:【開催】北九州にKAETTEKITA powered by Y...
-LOCATION:会場は詳細ページ参照 (未定)
+LOCATION:会場は詳細ページ参照 (福岡県)
 DESCRIPTION:イベント: 北九州にKAETTEKITA powered by Y...\n時間
  : 時間は公式情報参照\n会場: 会場は詳細ページ参照 (
- 未定)\nURL: https://anime.eiga.com/event/174902/
+ 福岡県)\nURL: https://anime.eiga.com/event/174902/
 URL:https://anime.eiga.com/event/174902/
 BEGIN:VALARM
 ACTION:DISPLAY
