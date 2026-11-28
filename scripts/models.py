@@ -96,47 +96,83 @@ VENUE_HINTS: Dict[str, str] = {
     "広島": "広島県",
 }
 
-# 8 大精细活动分类关键词
+# 6 大精细活动分类（将物贩・同人并入 collabo，避免重叠与极少空分类）
 VALID_CATEGORIES = {
     "live",        # ライブ・コンサート
     "seiyu",       # 声優・トーク・朗読
     "stage",       # 舞台・上映会
     "exhibition",  # 原画展・展示会
-    "collabo",     # コラボ・店舗イベント
-    "goods",       # グッズ・物販
-    "doujin",      # 同人・即売会
+    "collabo",     # コラボ・物販・同人
     "other",       # 総合・その他
 }
 
-DOUJIN_KEYWORDS = [
+# 旧分类兼容映射（兼容历史缓存数据）
+LEGACY_CATEGORY_MAP = {
+    "goods": "collabo",
+    "doujin": "collabo",
+}
+
+EXHIBITION_STRONG = [
+    "原画展", "展示会", "展覧会", "企画展", "ミュージアム", "博覧会",
+    "アニメ展", "漫画展", "イラスト展", "資料展", "画業", "ギャラリー", "展覧",
+]
+STAGE_STRONG = [
+    "舞台挨拶", "先行上映会", "上映会", "応援上映", "ライブビューイング",
+    "ディレイビューイング", "舞台", "ミュージカル", "2.5次元", "演劇", "映画祭",
+]
+STAGE_WEAK = [
+    "劇場版", "シネマ", "映画",
+]
+COLLABO_STRONG = [
+    "コラボカフェ", "ポップアップ", "POP UP", "POP-UP", "POPUP", "オンリーショップ",
+    "店舗イベント", "スタンプラリー", "一番くじ", "物販", "先行販売", "受注販売",
+    "限定販売", "グッズ", "コラボ", "フェア", "テーマパーク", "マルシェ", "マーケット",
     "コミケ", "コミックマーケット", "即売会", "同人", "ワンフェス", "ワンダーフェスティバル",
-    "コミティア", "COMITIA", "オンリーイベント", "コスプレイベント", "コスサミ", "痛車",
+    "コミティア", "COMITIA", "オンリーイベント", "コスプレ", "コスサミ", "痛車",
+    "SHOP", "ショップ", "通販", "くじ",
 ]
-STAGE_KEYWORDS = [
-    "舞台", "ミュージカル", "2.5次元", "演劇", "舞台挨拶", "先行上映会", "上映会",
-    "応援上映", "ライブビューイング", "ディレイビューイング", "劇場版", "映画祭",
+COLLABO_MEDIUM = [
+    "ゲーマーズ", "アニメイト", "GiGO", "丸井", "マルイ", "ロフト", "LOFT",
+    "パルコ", "PARCO", "スイパラ", "極楽湯", "タワレコ", "ナムコ", "ドンキ",
 ]
-COLLABO_KEYWORDS = [
-    "コラボカフェ", "ポップアップ", "POP UP", "POPUP", "オンリーショップ", "店舗イベント",
-    "フェア", "ゲーマーズ", "アニメイト", "スタンプラリー", "コラボ", "テーマパーク", "GiGO", "丸井",
+LIVE_STRONG = [
+    "ライブ", "ライヴ", "LIVE", "コンサート", "ツアー", "TOUR", "フェス", "FES",
+    "FESTIVAL", "音楽祭", "アニサマ", "リスアニ", "ワンマン", "単独公演", "単独ライブ",
+    "リサイタル", "オーケストラ", "シンフォニー", "フィルムコンサート", "バンド",
+    "音楽会", "2マン", "対バン", "DJ", "カウントダウン", "COUNTDOWN", "卒業公演",
+    "歌います", "アコースティック", "紅白歌合戦", "ロマンスポルノ", "列島激震",
 ]
-GOODS_KEYWORDS = [
-    "グッズ", "物販", "先行販売", "受注販売", "一番くじ", "フィギュア", "限定販売",
-    "ショップ", "SHOP", "マルシェ", "マーケット", "通販", "予約開始",
+LIVE_MEDIUM = [
+    "公演", "CARNIVAL", "PARADE", "AFTER PARTY", "SOUND", "RIOT", "MUSIC",
+    "SONGS", "ROCK", "GIRLS★", "IDOL",
 ]
-EXHIBITION_KEYWORDS = [
-    "展示会", "展覧会", "原画展", "企画展", "ミュージアム", "博覧会", "アニメ展",
-    "漫画展", "画業", "ギャラリー", "AnimeJapan", "AGF", "ジャンフェス", "ジャンプフェスタ", "京まふ", "展 ",
+SEIYU_STRONG = [
+    "声優", "トークショー", "トークイベント", "トークステージ", "スペシャルトーク",
+    "朗読劇", "ファンミーティング", "ファンミ", "お渡し会", "サイン会", "お話し会",
+    "チェキ会", "特典会", "握手会", "リリースイベント", "リリイベ", "公開録音",
+    "公録", "生放送", "バースデーイベント", "生誕祭", "お誕生日", "誕生祭",
+    "発売記念", "記念イベント", "ラジオ", "トーク", "発表会", "スペシャルイベント",
+    "スペシャルステージ", "ファン感謝祭", "感謝祭",
 ]
-LIVE_KEYWORDS = [
-    "ライブ", "LIVE", "コンサート", "ツアー", "TOUR", "フェス", "FES",
-    "音楽祭", "アニサマ", "リスアニ", "ワンマン", "単独公演", "リサイタル",
-    "オーケストラ", "シンフォニー", "フィルムコンサート", "バンド", "音楽会",
+SEIYU_MEDIUM = [
+    "ステージ", "会える夜", "出張版", "後夜祭", "前夜祭", "決起集会", "鑑賞会",
+    "ゲゲゲ忌", "YATTEKURU", "KAETTEKURU", "KAETTEKITA", "AnimeJapan",
+    "AGF", "ジャンフェス", "ジャンプフェスタ", "京まふ", "KPF", "ブシロード",
+    "ほほん学校", "ゆく年くる年",
 ]
-SEIYU_KEYWORDS = [
-    "声優", "トークショー", "トークイベント", "朗読劇", "ファンミーティング",
-    "ファンミ", "お渡し会", "サイン会", "リリースイベント", "リリイベ",
-    "公開録音", "公録", "生放送", "バースデーイベント", "ラジオ", "トークステージ",
+
+VENUE_LIVE_HINTS = [
+    "ZEPP", "武道館", "ドーム", "アリーナ", "豊洲PIT", "QUATTRO", "LIQUIDROOM",
+    "O-EAST", "O-WEST", "WWW", "ライブハウス", "LIVE HOUSE", "CLUB", "HALL", "ホール",
+]
+VENUE_STAGE_HINTS = [
+    "シネマ", "映画館", "TOHO", "バルト9", "ピカデリー", "MOVIX", "劇場", "シアター", "THEATRE",
+]
+VENUE_EXHIBITION_HINTS = [
+    "美術館", "博物館", "ギャラリー", "ミュージアム", "MUSEUM",
+]
+VENUE_COLLABO_HINTS = [
+    "アニメイト", "ゲーマーズ", "マルイ", "丸井", "ロフト", "パルコ", "カフェ", "CAFE", "ストア", "STORE",
 ]
 
 # 票务阶段识别关键词（按优先级排序）
@@ -258,41 +294,101 @@ def infer_prefecture_and_region(primary_text: str, fallback_text: str = "") -> T
     return "未定", "全国・その他"
 
 
-def infer_category(title: str, extra_text: str = "") -> str:
-    """按 8 大细分类别推断活动类型（优先看标题特征，再看辅助文本，未命中则归 other）。"""
-    t_upper = normalize_text(title).upper()
-    combined_upper = normalize_text(f"{title} {extra_text}").upper()
+def infer_category(
+    title: str,
+    extra_text: str = "",
+    source: str = "",
+    venue: str = "",
+    cast: Optional[List[str]] = None,
+) -> str:
+    """
+    多信号加权评分分类器（6 大类）：
+      1) 标题强特征词（+10~12）与中特征词（+6）主导判断；
+      2) 辅助文本/标签/摘要提供弱信号（+3），避免正文顺带提及「劇場版」「グッズ」抢占主分类；
+      3) 结合来源站点先验（原画展.info / コラボカフェ / ゲーマーズ）、场馆特征与出演者信息综合打分。
+    """
+    t_norm = normalize_text(title)
+    t_upper = t_norm.upper()
+    extra_upper = normalize_text(extra_text).upper()
+    venue_upper = normalize_text(venue).upper()
+    src_norm = normalize_text(source)
 
-    # 1. 同人・即売会（特征最明确）
-    if any(k.upper() in combined_upper for k in DOUJIN_KEYWORDS):
-        return "doujin"
-    # 2. 原画展・展示会（标题含「展」或展示会关键词）
-    if any(k.upper() in t_upper for k in EXHIBITION_KEYWORDS) or re.search(r"展(?:覧会)?(?:\s|$|[「『【（(])", title):
-        return "exhibition"
-    # 3. 舞台・上映会（2.5次元舞台、音乐剧、舞台挨拶、先行上映会）
-    if any(k.upper() in t_upper for k in STAGE_KEYWORDS):
-        return "stage"
-    # 4. ライブ・コンサート
-    if any(k.upper() in t_upper for k in LIVE_KEYWORDS):
-        return "live"
-    # 5. 声優・トーク・朗読
-    if any(k.upper() in t_upper for k in SEIYU_KEYWORDS):
-        return "seiyu"
-    # 6. コラボ・店舗イベント
-    if any(k.upper() in combined_upper for k in COLLABO_KEYWORDS):
-        return "collabo"
-    # 7. グッズ・物販
-    if any(k.upper() in combined_upper for k in GOODS_KEYWORDS):
-        return "goods"
-    # 次级从正文补判
-    if any(k.upper() in combined_upper for k in STAGE_KEYWORDS):
-        return "stage"
-    if any(k.upper() in combined_upper for k in LIVE_KEYWORDS):
-        return "live"
-    if any(k.upper() in combined_upper for k in SEIYU_KEYWORDS):
-        return "seiyu"
-    if any(k.upper() in combined_upper for k in EXHIBITION_KEYWORDS):
-        return "exhibition"
+    scores: Dict[str, int] = {
+        "live": 0,
+        "seiyu": 0,
+        "stage": 0,
+        "exhibition": 0,
+        "collabo": 0,
+    }
+
+    # 1. 标题强特征匹配
+    if any(k.upper() in t_upper for k in EXHIBITION_STRONG) or re.search(
+        r"展(?:覧会)?(?:\s|$|[「『【（(〈<「!！・~〜])", t_norm
+    ):
+        scores["exhibition"] += 11
+    if any(k.upper() in t_upper for k in COLLABO_STRONG):
+        scores["collabo"] += 12
+    elif any(k.upper() in t_upper for k in COLLABO_MEDIUM):
+        scores["collabo"] += 6
+
+    if any(k.upper() in t_upper for k in STAGE_STRONG):
+        scores["stage"] += 11
+    elif any(k.upper() in t_upper for k in STAGE_WEAK):
+        scores["stage"] += 4
+
+    if any(k.upper() in t_upper for k in LIVE_STRONG):
+        scores["live"] += 11
+    elif any(k.upper() in t_upper for k in LIVE_MEDIUM):
+        scores["live"] += 6
+
+    if any(k.upper() in t_upper for k in SEIYU_STRONG):
+        scores["seiyu"] += 11
+    elif any(k.upper() in t_upper for k in SEIYU_MEDIUM):
+        scores["seiyu"] += 6
+
+    # 2. 辅助文本（tags / summary / search_text）弱特征补判
+    if extra_upper:
+        if any(k.upper() in extra_upper for k in EXHIBITION_STRONG):
+            scores["exhibition"] += 3
+        if any(k.upper() in extra_upper for k in COLLABO_STRONG):
+            scores["collabo"] += 3
+        if any(k.upper() in extra_upper for k in STAGE_STRONG):
+            scores["stage"] += 3
+        if any(k.upper() in extra_upper for k in LIVE_STRONG):
+            scores["live"] += 3
+        if any(k.upper() in extra_upper for k in SEIYU_STRONG):
+            scores["seiyu"] += 3
+
+    # 3. 来源站点先验加权
+    if "原画展" in src_norm:
+        scores["exhibition"] += 10
+    if "コラボカフェ" in src_norm:
+        scores["collabo"] += 8
+    if "ゲーマーズ" in src_norm:
+        scores["collabo"] += 6
+
+    # 4. 场馆特征加权
+    if venue_upper and "未定" not in venue_upper and "詳細" not in venue_upper:
+        if any(h in venue_upper for h in VENUE_EXHIBITION_HINTS):
+            scores["exhibition"] += 5
+        if any(h in venue_upper for h in VENUE_STAGE_HINTS):
+            scores["stage"] += 4
+        if any(h in venue_upper for h in VENUE_LIVE_HINTS):
+            scores["live"] += 4
+        if any(h in venue_upper for h in VENUE_COLLABO_HINTS):
+            scores["collabo"] += 4
+
+    # 5. 出演者/Eventernote 兜底先验（仅在尚未命中强信号时辅助归类）
+    max_so_far = max(scores.values())
+    if max_so_far < 6 and (bool(cast) or "Eventernote" in src_norm):
+        if scores["live"] > 0:
+            scores["live"] += 4
+        else:
+            scores["seiyu"] += 4
+
+    best_cat = max(scores.items(), key=lambda kv: kv[1])
+    if best_cat[1] >= 4:
+        return best_cat[0]
     return "other"
 
 

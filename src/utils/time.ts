@@ -227,12 +227,12 @@ export function compareEvents(
   b: AnimeEvent,
   sortMode: SortMode,
   nowMs: number,
-  aMatched: boolean,
-  bMatched: boolean,
-  prioritizeOshi: boolean
+  aTier: number,
+  bTier: number,
+  prioritizeTiers: boolean
 ): number {
-  if (prioritizeOshi && aMatched !== bMatched) {
-    return aMatched ? -1 : 1;
+  if (prioritizeTiers && aTier !== bTier) {
+    return aTier - bTier;
   }
 
   const infoA = getPrimaryStageInfo(a, nowMs);

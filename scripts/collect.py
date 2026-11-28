@@ -19,6 +19,7 @@ if str(SCRIPT_DIR) not in sys.path:
 from adapters import ALL_ADAPTERS
 from ics_generator import generate_ics_files
 from models import (
+    LEGACY_CATEGORY_MAP,
     VALID_CATEGORIES,
     clean_event_title,
     infer_category,
@@ -51,9 +52,23 @@ def normalize_event(raw: Dict[str, Any], updated_fallback: str) -> Dict[str, Any
         pref, region = infer_prefecture_and_region(f"{venue} {title}")
 
     event_id = raw.get("id") or make_event_id(title, event_date, venue)
-    category = raw.get("category") or infer_category(title, raw.get("summary", ""))
-    if category not in VALID_CATEGORIES:
-        category = infer_category(title, raw.get("summary", ""))
+    raw_cat = LEGACY_CATEGORY_MAP.get(raw.get("category") or "", raw.get("category") or "")
+    extra_for_cat = " ".join(
+        [
+            str(raw.get("summary") or ""),
+            " ".join(str(t) for t in (raw.get("tags") or [])),
+        ]
+    )
+    if not raw_cat or raw_cat == "other" or raw_cat not in VALID_CATEGORIES:
+        category = infer_category(
+            title,
+            extra_text=extra_for_cat,
+            source=str(raw.get("source") or ""),
+            venue=venue,
+            cast=raw.get("cast") or [],
+        )
+    else:
+        category = raw_cat
 
     stages: List[Dict[str, Any]] = []
     for st in raw.get("ticket_stages") or []:

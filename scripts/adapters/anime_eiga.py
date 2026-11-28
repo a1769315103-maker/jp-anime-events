@@ -36,7 +36,7 @@ ANIMEHACK_TAG_CATEGORY = {
     "展示": "exhibition",
     "展示会": "exhibition",
     "コラボ": "collabo",
-    "総合イベント": "other",
+    # 「総合イベント」不硬编码为 other，交由多信号 infer_category 按标题/场馆/出演者细分
 }
 
 
@@ -235,6 +235,16 @@ class AnimeHackAdapter(BaseAdapter):
             ev["tags"] = tags[:10]
 
         ev["search_text"] = extract_search_snippet(plain, max_len=450)
+
+        # 拿到完整 h1 标题、场馆与出演者后，若当前为 other 则重新按多信号精准分类
+        if ev.get("category") in {"", "other"}:
+            ev["category"] = infer_category(
+                ev["title"],
+                extra_text=" ".join(ev.get("tags") or []),
+                source=self.name,
+                venue=ev.get("venue", ""),
+                cast=ev.get("cast") or [],
+            )
 
         ref_year = int(ev["event_date"][:4]) if re.match(r"^\d{4}", ev["event_date"]) else now_jst().year
         stages = parse_ticket_stages_from_text(

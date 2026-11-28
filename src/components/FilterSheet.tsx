@@ -26,8 +26,6 @@ const CATEGORIES: EventCategory[] = [
   'stage',
   'exhibition',
   'collabo',
-  'goods',
-  'doujin',
   'other',
 ];
 

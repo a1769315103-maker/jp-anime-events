@@ -10,13 +10,14 @@ import {
   WifiOff,
   X,
 } from 'lucide-react';
-import type {
-  AnimeEvent,
-  EventCategory,
-  EventsPayload,
-  FavoriteSnapshot,
-  SortMode,
-  UserPreferences,
+import {
+  normalizeCategory,
+  type AnimeEvent,
+  type EventCategory,
+  type EventsPayload,
+  type FavoriteSnapshot,
+  type SortMode,
+  type UserPreferences,
 } from './types';
 import {
   compareEvents,
@@ -264,6 +265,22 @@ export const App: React.FC = () => {
     showToast('「NEW」マークを付け直しました');
   };
 
+  // 一键清除当前所有 NEW 标志（仅在 NEWのみ 专属视图中触发，防误触）
+  const handleClearAllNew = () => {
+    const count = newEventSet.size;
+    if (count === 0) return;
+    const mergedSeen = Array.from(new Set([...prefs.seenEventIds, ...Array.from(newEventSet)]));
+    const next: UserPreferences = {
+      ...prefs,
+      seenEventIds: mergedSeen,
+      forcedNewEventIds: [],
+    };
+    setPrefs(next);
+    savePreferences(next);
+    setOnlyNew(false);
+    showToast(`${count}件のNEWをすべて既読にしました`);
+  };
+
   // 单场屏蔽：最高优先级，自动移出收藏、消掉 NEW，归入「興味なし」分类区
   const handleIgnoreSingle = (ev: AnimeEvent) => {
     const fp = getTitleFingerprint(ev.title);
@@ -339,10 +356,12 @@ export const App: React.FC = () => {
     return `${y}-${m}-${day}`;
   }, [Math.floor(nowMs / 60000)]);
 
-  // 只保留今天及未来的有效活动进入主流程（过期普通与不感兴趣自动清理）
+  // 只保留今天及未来的有效活动进入主流程（并兼容旧版 goods/doujin 归一化到 6 大分类）
   const allEvents: AnimeEvent[] = useMemo(() => {
     const raw = payload?.events ?? [];
-    return raw.filter((ev) => (ev.event_end_date || ev.event_date || '9999-12-31') >= todayJstYmd);
+    return raw
+      .filter((ev) => (ev.event_end_date || ev.event_date || '9999-12-31') >= todayJstYmd)
+      .map((ev) => ({ ...ev, category: normalizeCategory(ev.category) }));
   }, [payload, todayJstYmd]);
 
   // 自动将已收藏活动的最新信息同步保存到本地 favoriteSnapshots（保障过期后永久可回顾）
@@ -490,14 +509,23 @@ export const App: React.FC = () => {
       return true;
     });
 
+    // 三层置顶：0 = NEW 新着 > 1 = 推し・お気に入り（同级混排） > 2 = 普通活动，同层内按所选时间排序
+    const getSortTier = (ev: AnimeEvent): number => {
+      if (newEventSet.has(ev.id)) return 0;
+      if ((oshiMatchMap.get(ev.id)?.keywords.length ?? 0) > 0 || prefs.favorites.includes(ev.id)) {
+        return 1;
+      }
+      return 2;
+    };
+
     return [...list].sort((a, b) =>
       compareEvents(
         a,
         b,
         sortMode,
         nowMs,
-        (oshiMatchMap.get(a.id)?.keywords.length ?? 0) > 0 || prefs.favorites.includes(a.id),
-        (oshiMatchMap.get(b.id)?.keywords.length ?? 0) > 0 || prefs.favorites.includes(b.id),
+        getSortTier(a),
+        getSortTier(b),
         !showIgnoredOnly
       )
     );
@@ -708,6 +736,35 @@ export const App: React.FC = () => {
                     ))}
                   </div>
                 )}
+              </div>
+            )}
+
+            {onlyNew && !showIgnoredOnly && (
+              <div className="new-zone-bar">
+                <div className="new-zone-bar__head">
+                  <span className="new-zone-bar__title">
+                    <span className="new-zone-bar__dot">NEW</span>
+                    <span>新着イベント（{newEventSet.size}件）</span>
+                  </span>
+                  <div className="new-zone-bar__actions">
+                    {newEventSet.size > 0 && (
+                      <button
+                        type="button"
+                        className="btn-clear-all-new"
+                        onClick={handleClearAllNew}
+                      >
+                        すべて既読にする
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      className="link-reset"
+                      onClick={() => setOnlyNew(false)}
+                    >
+                      通常一覧へ戻る
+                    </button>
+                  </div>
+                </div>
               </div>
             )}
 

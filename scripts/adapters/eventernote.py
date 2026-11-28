@@ -91,7 +91,13 @@ class EventernoteAdapter(BaseAdapter):
             event_time = normalize_text(html.unescape(time_m.group(1))) if time_m else "時間は公式情報参照"
 
             pref, region = infer_prefecture_and_region(f"{venue} {title}")
-            category = infer_category(title, " ".join(actors))
+            category = infer_category(
+                title,
+                extra_text=" ".join(actors),
+                source=self.name,
+                venue=venue,
+                cast=actors,
+            )
             event_id = make_event_id(title, event_date, venue)
 
             results.append(

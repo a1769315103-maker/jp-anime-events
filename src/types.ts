@@ -4,8 +4,6 @@ export type EventCategory =
   | 'stage'
   | 'exhibition'
   | 'collabo'
-  | 'goods'
-  | 'doujin'
   | 'other';
 
 export type SortMode = 'start_asc' | 'end_asc' | 'date_asc';
@@ -99,11 +97,16 @@ export const CATEGORY_LABELS: Record<EventCategory, string> = {
   seiyu: '声優・トーク・朗読',
   stage: '舞台・上映会',
   exhibition: '原画展・展示会',
-  collabo: 'コラボ・店舗イベント',
-  goods: 'グッズ・物販',
-  doujin: '同人・即売会',
+  collabo: 'コラボ・物販・同人',
   other: '総合・その他',
 };
+
+/** 兼容旧版缓存中的 goods / doujin，统一归一化为 6 大标准分类 */
+export function normalizeCategory(cat: string | undefined): EventCategory {
+  if (cat === 'goods' || cat === 'doujin') return 'collabo';
+  if (cat && cat in CATEGORY_LABELS) return cat as EventCategory;
+  return 'other';
+}
 
 export const JAPAN_REGIONS: { region: string; prefectures: string[] }[] = [
   { region: '北海道', prefectures: ['北海道'] },
