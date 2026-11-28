@@ -72,31 +72,38 @@ export async function pushWatchlistToGitHub(
     'Content-Type': 'application/json',
   };
 
-  // 先查现有文件 sha
-  let sha: string | undefined;
-  const getResp = await fetch(endpoint, { headers, cache: 'no-cache' });
-  if (getResp.ok) {
-    const meta = (await getResp.json()) as { sha?: string };
-    sha = meta.sha;
-  } else if (getResp.status !== 404) {
-    throw new Error(`読み込み失敗 (HTTP ${getResp.status})。トークン権限をご確認ください`);
-  }
-
   const contentText = buildWatchlistJson(prefs) + '\n';
-  const putResp = await fetch(endpoint, {
-    method: 'PUT',
-    headers,
-    body: JSON.stringify({
-      message: 'chore: sync watchlist from iPhone PWA [skip ci]',
-      content: toBase64Utf8(contentText),
-      ...(sha ? { sha } : {}),
-    }),
-  });
+  for (let attempt = 0; attempt < 2; attempt++) {
+    let sha: string | undefined;
+    const getResp = await fetch(endpoint, { headers, cache: 'no-cache' });
+    if (getResp.ok) {
+      const meta = (await getResp.json()) as { sha?: string };
+      sha = meta.sha;
+    } else if (getResp.status !== 404) {
+      throw new Error(`読み込み失敗 (HTTP ${getResp.status})。トークン権限をご確認ください`);
+    }
 
-  if (!putResp.ok) {
-    throw new Error(`同期失敗 (HTTP ${putResp.status})。トークンに Contents: Read and write 権限が必要です`);
+    const putResp = await fetch(endpoint, {
+      method: 'PUT',
+      headers,
+      body: JSON.stringify({
+        message: 'chore: sync watchlist from iPhone PWA [skip ci]',
+        content: toBase64Utf8(contentText),
+        ...(sha ? { sha } : {}),
+      }),
+    });
+
+    if (putResp.ok) {
+      return new Date().toISOString();
+    }
+    // 409 Conflict 表示并发更新导致 sha 过期，自动重拉重试一次
+    if (putResp.status === 409 && attempt === 0) {
+      continue;
+    }
+    throw new Error(
+      `同期失敗 (HTTP ${putResp.status})。トークンに Contents: Read and write 権限が必要です`
+    );
   }
-
   return new Date().toISOString();
 }
 

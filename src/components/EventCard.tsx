@@ -20,6 +20,7 @@ import {
 } from '../types';
 import {
   formatEventDateJa,
+  formatJstEnd,
   formatJstShort,
   getPrimaryStageInfo,
   getStageStatus,
@@ -72,7 +73,7 @@ export const EventCard: React.FC<EventCardProps> = ({
   const hasCountdown =
     primary.status === 'upcoming_soon' ||
     primary.status === 'closing_soon' ||
-    primary.status === 'open' ||
+    (primary.status === 'open' && Boolean(primary.stage?.end_at)) ||
     primary.status === 'upcoming';
 
   return (
@@ -263,7 +264,8 @@ export const EventCard: React.FC<EventCardProps> = ({
             </div>
             {primary.stage && (
               <div className="stage-highlight__period">
-                受付：{formatJstShort(primary.stage.start_at)} 〜 {formatJstShort(primary.stage.end_at)} JST
+                受付：{formatJstShort(primary.stage.start_at)} 〜{' '}
+                {formatJstEnd(primary.stage.end_at, primary.stage.start_at)}
               </div>
             )}
           </div>
@@ -275,7 +277,7 @@ export const EventCard: React.FC<EventCardProps> = ({
             {stages.length > 0 ? (
               <ol className="stage-timeline">
                 {stages.map((st) => {
-                  const stStatus = getStageStatus(st, nowMs);
+                  const stStatus = getStageStatus(st, nowMs, event.event_end_date || event.event_date);
                   return (
                     <li key={st.id} className={`timeline-item timeline-item--${stStatus}`}>
                       <div className="timeline-dot" />
@@ -288,7 +290,7 @@ export const EventCard: React.FC<EventCardProps> = ({
                         </div>
                         <div className="timeline-dates">
                           <div>開始：{formatJstShort(st.start_at)} JST</div>
-                          <div>締切：{formatJstShort(st.end_at)} JST</div>
+                          <div>締切：{formatJstEnd(st.end_at, st.start_at)}</div>
                           {st.result_at && <div>当落：{formatJstShort(st.result_at)} JST</div>}
                         </div>
                         <div className="timeline-btns">

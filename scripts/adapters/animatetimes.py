@@ -152,14 +152,14 @@ class AnimeNewsRssAdapter(BaseAdapter):
             venue_m = re.search(r"(?:会場|場所|開催場所)\s*[:：]?\s*([^\n。]{2,42})", article_text)
             venue = normalize_text(venue_m.group(1)) if venue_m else ""
 
-            pref, region = infer_prefecture_and_region(f"{venue} {title} {article_text[:800]}")
+            pref, region = infer_prefecture_and_region(f"{venue} {title}", article_text[:800])
             if not venue:
                 venue = pref if pref != "未定" else "公式記事参照"
 
             category = infer_category(title, desc)
             event_id = make_event_id(title, event_date)
             stages = parse_ticket_stages_from_text(
-                article_text, link, reference_year=current_year, event_id=event_id
+                article_text, link, reference_year=current_year, event_id=event_id, event_date=event_date
             )
 
             tags: List[str] = []

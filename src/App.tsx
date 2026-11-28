@@ -76,6 +76,8 @@ export const App: React.FC = () => {
   // 本地用户关注、收藏、興味なし与 GitHub 直连同步配置
   const [prefs, setPrefs] = useState<UserPreferences>(() => loadPreferences());
   const [syncCfg, setSyncCfg] = useState<GitHubSyncConfig>(() => loadGitHubSyncConfig());
+  const syncCfgRef = useRef<GitHubSyncConfig>(syncCfg);
+  syncCfgRef.current = syncCfg;
   const [autoSyncing, setAutoSyncing] = useState(false);
   const autoSyncTimerRef = useRef<number | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -152,14 +154,17 @@ export const App: React.FC = () => {
     setPrefs(next);
     savePreferences(next);
 
-    // 若本机已配置 GitHub Token 且开启自动同步，1.5 秒防抖后自动同步到云端 watchlist.json
-    if (syncCfg.token.trim() && syncCfg.autoSync && navigator.onLine) {
+    // 若本机已配置 GitHub Token 且开启自动同步，1.5 秒防抖后读取最新 syncCfgRef 自动同步到云端
+    const latestCfg = syncCfgRef.current;
+    if (latestCfg.token.trim() && latestCfg.autoSync && navigator.onLine) {
       if (autoSyncTimerRef.current) window.clearTimeout(autoSyncTimerRef.current);
       autoSyncTimerRef.current = window.setTimeout(async () => {
+        const currentCfg = syncCfgRef.current;
+        if (!currentCfg.token.trim() || !currentCfg.autoSync) return;
         setAutoSyncing(true);
         try {
-          const ts = await pushWatchlistToGitHub(syncCfg, next);
-          updateSyncCfg({ ...syncCfg, lastSyncedAt: ts });
+          const ts = await pushWatchlistToGitHub(currentCfg, next);
+          updateSyncCfg({ ...syncCfgRef.current, lastSyncedAt: ts });
         } catch {
           // 静默失败，用户可在「マイ推し」手动重试
         } finally {

@@ -141,28 +141,65 @@ def normalize_text(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def infer_prefecture_and_region(text: str) -> Tuple[str, str]:
-    """从文本（场馆、地址、标题）中推断日本都道府県与 8 大地方。"""
-    if not text:
-        return "未定", "全国・その他"
-    norm = normalize_text(text)
+def _match_location_in_single_text(norm: str) -> Tuple[str, str]:
+    """在单段文本中按「最早出现位置」匹配都道府県或知名场馆，避免字典首项『北海道』截胡导航栏文本。"""
+    if not norm:
+        return "", ""
 
-    # 1. 优先精确匹配完整都道府県名
-    for pref, region in PREF_TO_REGION.items():
-        if pref in norm:
+    # 1. 优先匹配知名场馆地标（最精准，按文本最早出现位置）
+    best_pos = 10**9
+    best_pref = ""
+    norm_lower = norm.lower()
+    for hint, pref in VENUE_HINTS.items():
+        pos = norm_lower.find(hint.lower())
+        if pos != -1 and pos < best_pos:
+            best_pos = pos
+            best_pref = pref
+    if best_pref:
+        return best_pref, PREF_TO_REGION[best_pref]
+
+    # 2. 匹配完整都道府県名（按最早出现位置）
+    for pref, _region in PREF_TO_REGION.items():
+        pos = norm.find(pref)
+        if pos != -1 and pos < best_pos:
+            best_pos = pos
+            best_pref = pref
+    if best_pref:
+        return best_pref, PREF_TO_REGION[best_pref]
+
+    # 3. 匹配简称（東京、大阪、京都、福岡 等，按最早出现位置）
+    for short, full in PREF_SHORT_TO_FULL.items():
+        if len(short) >= 2:
+            pos = norm.find(short)
+            if pos != -1 and pos < best_pos:
+                best_pos = pos
+                best_pref = full
+    if best_pref:
+        return best_pref, PREF_TO_REGION[best_pref]
+
+    return "", ""
+
+
+def infer_prefecture_and_region(primary_text: str, fallback_text: str = "") -> Tuple[str, str]:
+    """
+    先从高置信文本（场馆+标题）推断都道府県；
+    未命中时再从清洗掉页眉页脚导航词的正文摘要推断。
+    """
+    norm_primary = normalize_text(primary_text)
+    pref, region = _match_location_in_single_text(norm_primary)
+    if pref:
+        return pref, region
+
+    if fallback_text:
+        norm_fb = normalize_text(fallback_text)
+        # 剔除常见的全站地区导航条干扰（如「北海道・東北 関東 中部...」「北海道・沖縄」）
+        norm_fb = re.sub(r"北海道[・/／\s]*(?:東北|沖縄)", " ", norm_fb)
+        pref, region = _match_location_in_single_text(norm_fb)
+        if pref:
             return pref, region
 
-    # 2. 匹配知名场馆/城市关键词
-    for hint, pref in VENUE_HINTS.items():
-        if hint.lower() in norm.lower():
-            return pref, PREF_TO_REGION[pref]
-
-    # 3. 匹配简称（如 東京、大阪、京都、福岡 等）
-    for short, full in PREF_SHORT_TO_FULL.items():
-        if len(short) >= 2 and short in norm:
-            return full, PREF_TO_REGION[full]
-
-    if any(k in norm for k in ["オンライン", "配信", "全国", "各地"]):
+    combined = f"{norm_primary} {normalize_text(fallback_text)}"
+    if any(k in combined for k in ["オンライン", "配信", "全国", "各地"]):
         return "全国・オンライン", "全国・その他"
 
     return "未定", "全国・その他"
@@ -212,11 +249,47 @@ def _parse_single_dt(
         return None
 
 
+def _infer_smart_year(
+    explicit_year: Optional[str],
+    month: int,
+    day: int,
+    base_year: int,
+    event_date: Optional[str] = None,
+) -> int:
+    """
+    针对未写年份的票务日期智能推断年份：
+    1) 若有明确年份直接采用；
+    2) 若已知活动举办日 event_date，票务受付不应晚于活动举办日（例如 2027-02 举办的活动，11月开票应为 2026-11）；
+    3) 若当前处于年末(10-12月)且票务月份为年初(1-5月)，自动顺延至次年。
+    """
+    if explicit_year:
+        return int(explicit_year)
+
+    now = now_jst()
+    year = base_year
+
+    if event_date and re.match(r"^20\d{2}-\d{2}-\d{2}$", event_date):
+        ev_y, ev_m, ev_d = int(event_date[:4]), int(event_date[5:7]), int(event_date[8:10])
+        year = ev_y
+        if (month, day) > (ev_m, ev_d):
+            year = ev_y - 1
+        # 同时防止在年末把明年春季活动的明年春季票务误减到今年年初
+        if year < now.year or (year == now.year and now.month >= 10 and month <= 4 and ev_y > now.year):
+            if (ev_y, month, day) <= (ev_y, ev_m, ev_d):
+                year = ev_y
+        return year
+
+    if now.month >= 10 and month <= 5 and year == now.year:
+        year = now.year + 1
+    return year
+
+
 def parse_ticket_stages_from_text(
     text: str,
     default_url: str,
     reference_year: Optional[int] = None,
     event_id: str = "ev",
+    event_date: Optional[str] = None,
 ) -> List[Dict[str, Any]]:
     """
     从日语活动介绍/新闻正文中解析多阶段票务受付时间线。
@@ -274,15 +347,15 @@ def parse_ticket_stages_from_text(
             else:
                 continue
 
-        y1 = int(m.group("y1")) if m.group("y1") else base_year
         m1 = int(m.group("m1"))
         d1 = int(m.group("d1"))
+        y1 = _infer_smart_year(m.group("y1"), m1, d1, base_year, event_date)
         h1 = int(m.group("h1")) if m.group("h1") else 10
         min1 = int(m.group("min1")) if m.group("min1") else 0
 
         m2 = int(m.group("m2")) if m.group("m2") else m1
         d2 = int(m.group("d2"))
-        y2 = int(m.group("y2")) if m.group("y2") else (y1 + 1 if m2 < m1 else y1)
+        y2 = int(m.group("y2")) if m.group("y2") else (y1 + 1 if (m2, d2) < (m1, d1) else y1)
         h2 = int(m.group("h2")) if m.group("h2") else 23
         min2 = int(m.group("min2")) if m.group("min2") else 59
 
@@ -348,8 +421,8 @@ def parse_ticket_stages_from_text(
     )
     existing_starts = {s["start_at"][:10] for s in stages if s.get("start_at")}
     for m in single_start_re.finditer(norm):
-        y = int(m.group("y")) if m.group("y") else base_year
         mo, d = int(m.group("mo")), int(m.group("d"))
+        y = _infer_smart_year(m.group("y"), mo, d, base_year, event_date)
         h = min(int(m.group("h")), 23) if m.group("h") else 10
         mi = min(int(m.group("mi")), 59) if m.group("mi") else 0
         dt = _parse_single_dt(y, mo, d, h, mi)
@@ -379,8 +452,8 @@ def parse_ticket_stages_from_text(
     )
     existing_ends = {s["end_at"][:10] for s in stages if s.get("end_at")}
     for m in single_end_re.finditer(norm):
-        y = int(m.group("y")) if m.group("y") else base_year
         mo, d = int(m.group("mo")), int(m.group("d"))
+        y = _infer_smart_year(m.group("y"), mo, d, base_year, event_date)
         h = min(int(m.group("h")), 23) if m.group("h") else 23
         mi = min(int(m.group("mi")), 59) if m.group("mi") else 59
         dt = _parse_single_dt(y, mo, d, h, mi)

@@ -87,7 +87,7 @@ class CollaboCafeAdapter(BaseAdapter):
                     v_m = re.search(r"(?:開催場所|会場)\s*[:：]?\s*([^\n。]{2,42})", plain)
                     if v_m:
                         venue = normalize_text(v_m.group(1))
-                    p2, r2 = infer_prefecture_and_region(f"{venue} {title} {plain[:800]}")
+                    p2, r2 = infer_prefecture_and_region(f"{venue} {title}", plain[:800])
                     if p2 != "未定":
                         pref, region = p2, r2
                     d2 = re.search(
@@ -98,7 +98,11 @@ class CollaboCafeAdapter(BaseAdapter):
                         yy = int(d2.group(1)) if d2.group(1) else current_year
                         event_date = f"{yy:04d}-{int(d2.group(2)):02d}-{int(d2.group(3)):02d}"
                     stages = parse_ticket_stages_from_text(
-                        plain, u, reference_year=current_year, event_id=make_event_id(title, event_date)
+                        plain,
+                        u,
+                        reference_year=current_year,
+                        event_id=make_event_id(title, event_date),
+                        event_date=event_date,
                     )
                     enriched += 1
                 except Exception:

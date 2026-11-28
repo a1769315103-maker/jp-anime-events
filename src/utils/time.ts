@@ -54,17 +54,37 @@ export function formatJstShort(iso: string | null | undefined): string {
   return JST_FORMATTER_SHORT_DT.format(new Date(ms));
 }
 
+export function formatJstEnd(iso: string | null | undefined, startIso?: string | null): string {
+  const ms = parseMs(iso);
+  if (ms !== null) return `${JST_FORMATTER_SHORT_DT.format(new Date(ms))} JST`;
+  if (parseMs(startIso) !== null) return 'なくなり次第終了';
+  return '未定';
+}
+
 export function formatJstUpdated(iso: string | null | undefined): string {
   const ms = parseMs(iso);
   if (ms === null) return '未更新';
   return `${JST_FORMATTER_FULL_DT.format(new Date(ms))} JST`;
 }
 
-export function getStageStatus(stage: TicketStage, nowMs: number): StageStatus {
+export function getStageStatus(
+  stage: TicketStage,
+  nowMs: number,
+  eventEndDate?: string
+): StageStatus {
   const startMs = parseMs(stage.start_at);
-  const endMs = parseMs(stage.end_at);
+  let endMs = parseMs(stage.end_at);
 
   if (startMs === null && endMs === null) return 'tbd';
+
+  // 若未明确写截止日（如「一般発売 12/5 10:00〜」），以活动举办结束日 23:59:59 JST 作为隐式截止边界
+  if (endMs === null && eventEndDate && /^\d{4}-\d{2}-\d{2}$/.test(eventEndDate)) {
+    const fallbackEnd = Date.parse(`${eventEndDate}T23:59:59+09:00`);
+    if (!Number.isNaN(fallbackEnd)) {
+      if (nowMs > fallbackEnd) return 'closed';
+      endMs = null; // 活动未结束前不误触发 48h まもなく締切，保持 open
+    }
+  }
 
   const HOUR = 3600 * 1000;
   if (startMs !== null && nowMs < startMs) {
@@ -128,11 +148,12 @@ export function getPrimaryStageInfo(event: AnimeEvent, nowMs: number): PrimarySt
     };
   }
 
+  const evEndDate = event.event_end_date || event.event_date;
   let bestStage = stages[0];
-  let bestStatus = getStageStatus(bestStage, nowMs);
+  let bestStatus = getStageStatus(bestStage, nowMs, evEndDate);
 
   for (const st of stages.slice(1)) {
-    const status = getStageStatus(st, nowMs);
+    const status = getStageStatus(st, nowMs, evEndDate);
     if (STATUS_PRIORITY[status] < STATUS_PRIORITY[bestStatus]) {
       bestStage = st;
       bestStatus = status;
@@ -163,6 +184,9 @@ export function getPrimaryStageInfo(event: AnimeEvent, nowMs: number): PrimarySt
   } else if ((bestStatus === 'open' || bestStatus === 'closing_soon') && endMs !== null) {
     countdownPrefix = '受付締切まで';
     countdownText = formatCountdownJa(endMs, nowMs);
+  } else if (bestStatus === 'open' && endMs === null) {
+    countdownPrefix = '';
+    countdownText = '先着・好評受付中（なくなり次第終了）';
   } else if (bestStatus === 'closed') {
     countdownPrefix = '';
     countdownText = 'この受付段階は終了しました';

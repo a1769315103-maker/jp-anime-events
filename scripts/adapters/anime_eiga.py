@@ -218,7 +218,7 @@ class AnimeHackAdapter(BaseAdapter):
             if venue and venue not in {"未定", "その他"}:
                 ev["venue"] = venue
 
-        pref, region = infer_prefecture_and_region(f"{ev['venue']} {ev['title']} {plain[:600]}")
+        pref, region = infer_prefecture_and_region(f"{ev['venue']} {ev['title']}", plain[:600])
         if pref != "未定":
             ev["prefecture"] = pref
             ev["region"] = region
@@ -235,6 +235,8 @@ class AnimeHackAdapter(BaseAdapter):
         ev["search_text"] = extract_search_snippet(plain, max_len=450)
 
         ref_year = int(ev["event_date"][:4]) if re.match(r"^\d{4}", ev["event_date"]) else now_jst().year
-        stages = parse_ticket_stages_from_text(plain, ev["url"], reference_year=ref_year, event_id=ev["id"])
+        stages = parse_ticket_stages_from_text(
+            plain, ev["url"], reference_year=ref_year, event_id=ev["id"], event_date=ev["event_date"]
+        )
         if stages:
             ev["ticket_stages"] = stages

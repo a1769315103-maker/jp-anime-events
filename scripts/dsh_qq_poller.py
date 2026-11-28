@@ -200,6 +200,7 @@ def main() -> None:
     parser.add_argument("--watchlist", default="")
     parser.add_argument("--state", default=str(PROJECT_ROOT / "state" / "dsh_notified.json"))
     parser.add_argument("--test-ping", action="store_true", help="立即发送一条小鱼风格的连通测试消息到 QQ")
+    parser.add_argument("--init-silent", action="store_true", help="静默将当前存量匹配项写入去重记录，仅对后续新增和临近开票发送通知")
     parser.add_argument("--dry-run", action="store_true", help="仅打印小鱼口吻文案，不实际发 QQ")
     args = parser.parse_args()
 
@@ -221,12 +222,15 @@ def main() -> None:
             print("[OK] 小鱼测试消息已发送至 QQ")
         return
 
-    # 遵守夜间免打扰（0:00 - 8:00 不打扰，醒来后下一轮自动补推）
+    # 遵守夜间免打扰（兼容 0:00-8:00 与跨午夜如 23:00-8:00 两种设置）
     now = now_jst()
-    # 本地中国时间(UTC+8)近似比 JST 早 1 小时，这里直接按本机系统小时判断
     from datetime import datetime
     local_hour = datetime.now().hour
-    if not args.dry_run and quiet_from <= local_hour < quiet_to:
+    in_quiet = (
+        (quiet_from < quiet_to and quiet_from <= local_hour < quiet_to)
+        or (quiet_from > quiet_to and (local_hour >= quiet_from or local_hour < quiet_to))
+    )
+    if not args.dry_run and not args.init_silent and in_quiet:
         print(f"[INFO] 夜间免打扰时段 ({quiet_from}:00-{quiet_to}:00)，本轮静默跳过")
         return
 
@@ -257,6 +261,16 @@ def main() -> None:
     pending = build_pending_notifications(events, watchlist, state)
     if not pending:
         print("[DSH Xiaoyu Poller] 暂无新的关注活动或临近开票提醒。")
+        return
+
+    if args.init_silent:
+        now_iso = now.isoformat()
+        for item in pending:
+            # 仅对存量 new_event 建立基线，不屏蔽即将到来的 before_24h / before_2h 开票提醒
+            if item.get("type") == "new_event":
+                state[item["dedup_key"]] = now_iso
+        save_json(state_path, prune_old_state(state))
+        print(f"[OK] 已完成基线初始化（记录存量活动 {len(state)} 条，后续新增与开票前提醒将正常推送）")
         return
 
     xiaoyu_msg = format_xiaoyu_message(pending)
