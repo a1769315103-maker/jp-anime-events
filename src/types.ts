@@ -27,6 +27,12 @@ export interface TicketStage {
   url: string;
 }
 
+export interface EventUpdateLog {
+  at: string;
+  note: string;
+  source?: string;
+}
+
 export interface AnimeEvent {
   id: string;
   title: string;
@@ -46,6 +52,8 @@ export interface AnimeEvent {
   summary: string;
   search_text?: string;
   ticket_stages: TicketStage[];
+  updates?: EventUpdateLog[];
+  last_meaningful_update_at?: string;
 }
 
 export interface SourceReport {
@@ -91,6 +99,7 @@ export interface UserPreferences {
   ignoredKeywords: string[];
   seenEventIds: string[];
   forcedNewEventIds: string[];
+  seenUpdateAt: Record<string, string>;
   favoriteSnapshots: Record<string, FavoriteSnapshot>;
 }
 

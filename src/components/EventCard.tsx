@@ -33,6 +33,7 @@ interface EventCardProps {
   nowMs: number;
   isFavorite: boolean;
   isNew?: boolean;
+  isUpdated?: boolean;
   oshiMatch: OshiMatchResult;
   ignoreReason?: IgnoreReason | null;
   onToggleFavorite: (eventId: string) => void;
@@ -49,6 +50,7 @@ export const EventCard: React.FC<EventCardProps> = ({
   nowMs,
   isFavorite,
   isNew = false,
+  isUpdated = false,
   oshiMatch,
   ignoreReason,
   onToggleFavorite,
@@ -65,7 +67,7 @@ export const EventCard: React.FC<EventCardProps> = ({
   const toggleExpand = () => {
     setExpanded((prev) => {
       const next = !prev;
-      if (next && isNew && onMarkSeen) {
+      if (next && (isNew || isUpdated) && onMarkSeen) {
         onMarkSeen(event.id);
       }
       return next;
@@ -81,9 +83,13 @@ export const EventCard: React.FC<EventCardProps> = ({
     onNotify('カレンダーファイル（.ics）を開きました（開始1日前・1時間前・15分前通知付）');
   };
 
-  // 紧凑日期格式（如 2/7）
+  // 紧凑日期格式（如 2/7 或 12/24〜12/27）
+  const fmtCompactYmd = (ymd: string) =>
+    ymd.replace(/^\d{4}-0?/, '').replace(/-0?/, '/');
   const compactDate = event.event_date
-    ? event.event_date.replace(/^\d{4}-0?/, '').replace(/-0?/, '/')
+    ? event.event_end_date && event.event_end_date !== event.event_date
+      ? `${fmtCompactYmd(event.event_date)}〜${fmtCompactYmd(event.event_end_date)}`
+      : fmtCompactYmd(event.event_date)
     : '未定';
 
   const hasCountdown =
@@ -115,9 +121,10 @@ export const EventCard: React.FC<EventCardProps> = ({
         }}
       >
         <div className="banner-main">
-          {(isNew || isFavorite || isOshi || ignoreReason) && (
+          {(isNew || isUpdated || isFavorite || isOshi || ignoreReason) && (
             <div className="banner-top-pills">
               {isNew && <span className="new-pill">NEW</span>}
+              {!isNew && isUpdated && <span className="update-pill">更新</span>}
               {isFavorite && !ignoreReason && (
                 <div className="banner-fav-tag">
                   <Heart size={10} fill="currentColor" />
@@ -260,6 +267,20 @@ export const EventCard: React.FC<EventCardProps> = ({
               <span className="meta-value">{event.venue}</span>
             </div>
           </div>
+
+          {event.updates && event.updates.length > 0 && (
+            <div className="update-log-box">
+              <div className="update-log-box__title">更新履歴（最新情報）</div>
+              <ul className="update-log-list">
+                {event.updates.slice(0, 4).map((u, idx) => (
+                  <li key={`${u.at}-${idx}`}>
+                    <span className="update-log-date">{formatJstShort(u.at)}</span>
+                    <span>{u.note}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {/* 参加人员 / 出演者列表 */}
           {cast.length > 0 && (

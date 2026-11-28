@@ -260,16 +260,21 @@ class AnimeMovieAdapter(BaseAdapter):
             except Exception:
                 continue
 
-            wraps = re.split(r'<div[^>]+class="[^"]*scheListWrap[^"]*"[^>]*>', page_html, flags=re.I)
-            for block in wraps[1:]:
-                date_m = re.search(r"(\d{4})年(\d{1,2})月(\d{1,2})日", block)
+            # 按每个日期块 <div class="scheListDate"> 切分，确保每部电影匹配到自己所属的准确上映日
+            date_blocks = re.split(r'<div[^>]+class="[^"]*scheListDate[^"]*"[^>]*>', page_html, flags=re.I)
+            for block in date_blocks[1:]:
+                date_m = re.search(r"(\d{4})年(\d{1,2})月(\d{1,2})日", block[:260])
                 if not date_m:
                     continue
                 event_date = f"{int(date_m.group(1)):04d}-{int(date_m.group(2)):02d}-{int(date_m.group(3)):02d}"
                 if event_date < today_str:
                     continue
 
-                for li in re.findall(r"<li[^>]*>(.*?)</li>", block, re.I | re.S):
+                # 截断到当前日期块的 </ul> 为止，避免串入下一个日期块
+                ul_end = block.find("</ul>")
+                scoped = block[:ul_end] if ul_end != -1 else block
+
+                for li in re.findall(r"<li[^>]*>(.*?)</li>", scoped, re.I | re.S):
                     link_m = re.search(r'<a[^>]+href="(/movie/\d+/)"[^>]*>(.*?)</a>', li, re.I | re.S)
                     if not link_m:
                         continue

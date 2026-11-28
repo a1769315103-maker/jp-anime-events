@@ -13,6 +13,7 @@ export const DEFAULT_PREFS: UserPreferences = {
   ignoredKeywords: [],
   seenEventIds: [],
   forcedNewEventIds: [],
+  seenUpdateAt: {},
   favoriteSnapshots: {},
 };
 
@@ -35,6 +36,10 @@ export function loadPreferences(): UserPreferences {
       ignoredKeywords: Array.isArray(parsed.ignoredKeywords) ? parsed.ignoredKeywords : [],
       seenEventIds: Array.isArray(parsed.seenEventIds) ? parsed.seenEventIds : [],
       forcedNewEventIds: Array.isArray(parsed.forcedNewEventIds) ? parsed.forcedNewEventIds : [],
+      seenUpdateAt:
+        parsed.seenUpdateAt && typeof parsed.seenUpdateAt === 'object'
+          ? (parsed.seenUpdateAt as Record<string, string>)
+          : {},
       favoriteSnapshots:
         parsed.favoriteSnapshots && typeof parsed.favoriteSnapshots === 'object'
           ? (parsed.favoriteSnapshots as Record<string, FavoriteSnapshot>)

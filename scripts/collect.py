@@ -22,8 +22,10 @@ from models import (
     LEGACY_CATEGORY_MAP,
     VALID_CATEGORIES,
     clean_event_title,
+    extract_canonical_parts,
     infer_category,
     infer_prefecture_and_region,
+    is_same_event,
     make_event_id,
     make_stage_id,
     normalize_text,
@@ -117,22 +119,67 @@ def normalize_event(raw: Dict[str, Any], updated_fallback: str) -> Dict[str, Any
         "summary": normalize_text(raw.get("summary") or ""),
         "search_text": normalize_text(raw.get("search_text") or "")[:450],
         "ticket_stages": stages,
+        "updates": list(raw.get("updates") or [])[:8],
+        "last_meaningful_update_at": raw.get("last_meaningful_update_at") or "",
     }
 
 
-def merge_events(existing: Dict[str, Any], incoming: Dict[str, Any]) -> Dict[str, Any]:
-    """合并同一活动的去重记录，优先保留更完整无截断的标题、最早的 first_seen_at 与多阶段票务。"""
-    merged = dict(existing)
+def _append_update_log(
+    merged: Dict[str, Any], note: str, now_iso: str, source: str = ""
+) -> bool:
+    """向活动的更新履歴追加一条不重复的实质更新记录，返回是否新增成功。"""
+    note_clean = normalize_text(note)
+    if not note_clean:
+        return False
+    updates = list(merged.get("updates") or [])
+    if any(u.get("note") == note_clean for u in updates):
+        return False
+    updates.insert(0, {"at": now_iso, "note": note_clean, "source": source})
+    merged["updates"] = updates[:8]
+    merged["last_meaningful_update_at"] = now_iso
+    return True
 
-    # 标题优先保留未截断（不以 ... / … 结尾）且更完整的版本
+
+def merge_events(
+    existing: Dict[str, Any],
+    incoming: Dict[str, Any],
+    reason: str = "",
+    now_iso: str = "",
+    is_historical: bool = False,
+) -> Dict[str, Any]:
+    """
+    合并同一活动的重复记录或历史更新：
+      - 保留原 id（保护用户的爱心收藏、已读状态与興味なし）；
+      - 同城多场次合并为日期区间（min(start) ~ max(end)）并清洗单场次尾巴；
+      - 对比历史情报与新情报，若有实质更新（新票务阶段、截止时间、日程变更、新出演者、手办状态推进），
+        自动追加到 updates（更新履歴）并更新 last_meaningful_update_at。
+    """
+    merged = dict(existing)
+    ts = now_iso or incoming.get("updated_at") or existing.get("updated_at") or now_jst().isoformat()
+    inc_src = incoming.get("source") or ""
+
     ex_t = merged.get("title", "")
     in_t = incoming.get("title", "")
-    ex_trunc = ex_t.endswith("...") or ex_t.endswith("…")
-    in_trunc = in_t.endswith("...") or in_t.endswith("…")
-    if (ex_trunc and not in_trunc) or (ex_trunc == in_trunc and len(in_t) > len(ex_t) and len(in_t) <= 85):
-        merged["title"] = in_t
+    ex_cat = merged.get("category") or incoming.get("category") or "other"
 
-    # first_seen_at 始终保留最早的首次发现时间
+    # 1. 标题合并：多场次合并时采用干净基标题；否则优先无截断、无(仮)且信息更完整的版本
+    _, _, ex_show, ex_base = extract_canonical_parts(ex_t, ex_cat)
+    _, _, in_show, in_base = extract_canonical_parts(in_t, ex_cat)
+    if reason == "multi_show" and (ex_show or in_show):
+        merged["title"] = ex_base if len(ex_base) >= len(in_base) else in_base
+    else:
+        ex_trunc = ex_t.endswith("...") or ex_t.endswith("…")
+        in_trunc = in_t.endswith("...") or in_t.endswith("…")
+        ex_kari = "(仮)" in ex_t or "（仮）" in ex_t
+        in_kari = "(仮)" in in_t or "（仮）" in in_t
+        if (
+            (ex_trunc and not in_trunc)
+            or (ex_kari and not in_kari)
+            or (ex_trunc == in_trunc and len(in_t) > len(ex_t) and len(in_t) <= 85)
+        ):
+            merged["title"] = in_t
+
+    # 2. first_seen_at 始终保留最早的首次发现时间
     ex_fs = merged.get("first_seen_at") or ""
     in_fs = incoming.get("first_seen_at") or ""
     if ex_fs and in_fs:
@@ -140,16 +187,52 @@ def merge_events(existing: Dict[str, Any], incoming: Dict[str, Any]) -> Dict[str
     else:
         merged["first_seen_at"] = ex_fs or in_fs
 
-    # 优先保留更完整的场馆与地区
-    if merged.get("prefecture") in {"未定", ""} and incoming.get("prefecture") not in {"未定", ""}:
+    # 3. 日期与多场次区间合并 + 实质日程更新检测
+    ex_d1 = merged.get("event_date") or ""
+    ex_d2 = merged.get("event_end_date") or ex_d1
+    in_d1 = incoming.get("event_date") or ""
+    in_d2 = incoming.get("event_end_date") or in_d1
+    if reason == "multi_show":
+        if in_d1 and (not ex_d1 or in_d1 < ex_d1):
+            merged["event_date"] = in_d1
+        if in_d2 and (not ex_d2 or in_d2 > ex_d2):
+            merged["event_end_date"] = in_d2
+        # 记录合并后的场次信息
+        show_tag = f"{in_d1[5:].replace('-', '/')} {in_show}".strip() if in_d1 else in_show
+        if show_tag and show_tag not in (merged.get("summary") or ""):
+            cur_sum = merged.get("summary") or ""
+            merged["summary"] = (f"{cur_sum} / {show_tag}" if cur_sum else f"開催回：{show_tag}")[:240]
+            if is_historical:
+                _append_update_log(merged, f"公演回追加：{show_tag}", ts, inc_src)
+    elif ex_cat == "figure":
+        # 手办优先采用更具体的未来发售日，且状态推进（原型公開→予約開始→本日発売）记录为实质更新
+        if in_d1 and ex_d1 and in_d1 > ex_d1 and "発売予定" in (incoming.get("event_time") or ""):
+            merged["event_date"] = in_d1
+            merged["event_end_date"] = in_d2
+            if is_historical:
+                _append_update_log(merged, f"発売時期更新：{incoming.get('event_time')}", ts, inc_src)
+        ex_time = merged.get("event_time") or ""
+        in_time = incoming.get("event_time") or ""
+        status_rank = {"新作・予約情報": 0, "新作発表・原型公開": 1, "予約受付中": 2, "本日発売": 3}
+        if status_rank.get(in_time, 0) > status_rank.get(ex_time, 0):
+            merged["event_time"] = in_time
+            if is_historical:
+                _append_update_log(merged, f"ステータス更新：{in_time}", ts, inc_src)
+    elif is_historical and in_d1 and ex_d1 and in_d1 != ex_d1 and reason == "rescheduled_update":
+        merged["event_date"] = in_d1
+        merged["event_end_date"] = in_d2
+        _append_update_log(merged, f"日程変更：{ex_d1} → {in_d1}", ts, inc_src)
+
+    # 4. 场馆、地区与摘要补全
+    if merged.get("prefecture") in {"未定", "", "全国・オンライン"} and incoming.get("prefecture") not in {"未定", "", "全国・オンライン"}:
         merged["prefecture"] = incoming["prefecture"]
         merged["region"] = incoming["region"]
-    if len(incoming.get("venue", "")) > len(merged.get("venue", "")) and "未定" not in incoming.get("venue", ""):
+    if len(incoming.get("venue", "")) > len(merged.get("venue", "")) and "未定" not in incoming.get("venue", "") and "詳細" not in incoming.get("venue", ""):
         merged["venue"] = incoming["venue"]
     if not merged.get("summary") and incoming.get("summary"):
         merged["summary"] = incoming["summary"]
 
-    # 合并标签与参加人员
+    # 5. 标签与出演者合并（历史活动新增出演者记入更新履歴）
     tags = list(merged.get("tags") or [])
     for t in incoming.get("tags") or []:
         if t not in tags:
@@ -157,35 +240,55 @@ def merge_events(existing: Dict[str, Any], incoming: Dict[str, Any]) -> Dict[str
     merged["tags"] = tags[:12]
 
     cast = list(merged.get("cast") or [])
-    for c in incoming.get("cast") or []:
-        if c not in cast:
-            cast.append(c)
-    merged["cast"] = cast[:20]
+    new_cast = [c for c in (incoming.get("cast") or []) if c not in cast]
+    if new_cast:
+        cast.extend(new_cast)
+        merged["cast"] = cast[:20]
+        if is_historical and len(merged.get("cast") or []) > len(new_cast):
+            _append_update_log(merged, f"出演者追加：{'・'.join(new_cast[:3])}", ts, inc_src)
 
     if len(incoming.get("search_text", "")) > len(merged.get("search_text", "")):
         merged["search_text"] = incoming["search_text"]
 
-    # 合并来源
+    # 6. 来源合并
     sources = [s.strip() for s in str(merged.get("source", "")).split("/") if s.strip()]
-    if incoming.get("source") and incoming["source"] not in sources:
-        sources.append(incoming["source"])
-    merged["source"] = " / ".join(sources)
+    for s_part in str(inc_src).split("/"):
+        s_clean = s_part.strip()
+        if s_clean and s_clean not in sources:
+            sources.append(s_clean)
+    merged["source"] = " / ".join(sources[:5])
 
-    # 合并多阶段票务（按 start_at + name 去重）
+    # 7. 多阶段票务/手办预约期合并 + 实质更新检测
+    existing_stages = list(merged.get("ticket_stages") or [])
     stage_map: Dict[str, Dict[str, Any]] = {}
-    for st in (merged.get("ticket_stages") or []) + (incoming.get("ticket_stages") or []):
+    for st in existing_stages:
+        s_key = f"{st.get('start_at') or ''}|{normalize_text(st.get('name', ''))}"
+        stage_map[s_key] = dict(st)
+
+    for st in incoming.get("ticket_stages") or []:
         s_key = f"{st.get('start_at') or ''}|{normalize_text(st.get('name', ''))}"
         if s_key not in stage_map:
-            stage_map[s_key] = st
+            stage_map[s_key] = dict(st)
+            if is_historical:
+                _append_update_log(merged, f"新受付追加：{st.get('name', 'チケット受付')}", ts, inc_src)
         else:
-            # 补齐当落日与结束时间
-            if not stage_map[s_key].get("result_at") and st.get("result_at"):
-                stage_map[s_key]["result_at"] = st["result_at"]
+            changed_bits = []
             if not stage_map[s_key].get("end_at") and st.get("end_at"):
                 stage_map[s_key]["end_at"] = st["end_at"]
+                changed_bits.append("締切日時")
+            if not stage_map[s_key].get("result_at") and st.get("result_at"):
+                stage_map[s_key]["result_at"] = st["result_at"]
+                changed_bits.append("当落日")
+            if changed_bits and is_historical:
+                _append_update_log(
+                    merged,
+                    f"{st.get('name', '受付')}の{'・'.join(changed_bits)}を更新",
+                    ts,
+                    inc_src,
+                )
 
     merged["ticket_stages"] = sorted(
-        stage_map.values(), key=lambda s: s.get("start_at") or "9999-12-31T23:59:59+09:00"
+        stage_map.values(), key=lambda s: s.get("start_at") or s.get("end_at") or "9999-12-31T23:59:59+09:00"
     )
     merged["updated_at"] = max(merged.get("updated_at", ""), incoming.get("updated_at", ""))
     return merged
@@ -263,34 +366,72 @@ def run_collection(
         collected.extend(build_fallback_events())
         print("[INFO] 組み込みサンプルデータ（多段階チケット例）を補完しました")
 
-    # 规范化、传承历史 first_seen_at 与已补全的完整标题/详情、过滤已过举办日活动、合并去重
-    dedup_map: Dict[str, Dict[str, Any]] = {}
+    # 规范化、与历史记录智能语义比对（合并新情报并保留原 ID）、过滤已过举办日活动、本轮智能去重合并
+    active_prev_events: List[Dict[str, Any]] = [
+        e for e in prev_events
+        if isinstance(e, dict) and (e.get("event_end_date") or e.get("event_date") or "") >= cutoff_date
+    ]
+
+    dedup_list: List[Dict[str, Any]] = []
+    merged_hist_count = 0
+    merged_dup_count = 0
+
     for raw in collected:
         ev = normalize_event(raw, now_iso)
         if not ev["title"]:
             continue
         if (ev.get("event_end_date") or ev.get("event_date") or "") < cutoff_date:
             continue
-        # 若历史上见过同一 URL 或 ID，保留最初的 first_seen_at，并复用更完整的历史标题/详情
+
+        # 阶段 A：优先在本轮已收录列表中查找重复/同城多场次，直接合一
+        matched_in_batch = False
+        for idx, cur in enumerate(dedup_list):
+            same, reason = is_same_event(cur, ev)
+            if same:
+                dedup_list[idx] = merge_events(cur, ev, reason=reason, now_iso=now_iso, is_historical=False)
+                matched_in_batch = True
+                merged_dup_count += 1
+                break
+        if matched_in_batch:
+            continue
+
+        # 阶段 B：与历史 events.json 做精确 + 语义比对，若命中已有记录则沿用原 ID 并追加新情报
         prev = prev_by_url.get(ev.get("url", "")) or prev_by_id.get(ev["id"])
+        hist_reason = "exact_id" if prev else ""
+        if not prev:
+            for pe in active_prev_events:
+                same, r = is_same_event(pe, ev)
+                if same:
+                    prev = pe
+                    hist_reason = r
+                    break
+
         if prev:
-            ev["first_seen_at"] = prev.get("first_seen_at") or prev.get("updated_at") or ev["first_seen_at"]
-            prev_t = clean_event_title(prev.get("title", ""))
-            if (ev["title"].endswith("...") or ev["title"].endswith("…")) and prev_t and not (prev_t.endswith("...") or prev_t.endswith("…")):
-                ev["title"] = prev_t
-            if not ev.get("ticket_stages") and prev.get("ticket_stages"):
-                ev["ticket_stages"] = prev["ticket_stages"]
-            if not ev.get("cast") and prev.get("cast"):
-                ev["cast"] = prev["cast"]
-            if len(prev.get("search_text", "")) > len(ev.get("search_text", "")):
-                ev["search_text"] = prev["search_text"]
-        if ev["id"] in dedup_map:
-            dedup_map[ev["id"]] = merge_events(dedup_map[ev["id"]], ev)
+            # 再次确认该历史 ID 尚未出现在本轮 dedup_list 中（避免跨源多条同时命中同一历史活动）
+            existing_idx = next((i for i, cur in enumerate(dedup_list) if cur["id"] == prev["id"]), None)
+            if existing_idx is not None:
+                dedup_list[existing_idx] = merge_events(
+                    dedup_list[existing_idx], ev, reason=hist_reason, now_iso=now_iso, is_historical=True
+                )
+                merged_dup_count += 1
+            else:
+                base_prev = normalize_event(prev, prev.get("first_seen_at") or prev.get("updated_at") or now_iso)
+                base_prev["id"] = prev["id"]
+                base_prev["first_seen_at"] = prev.get("first_seen_at") or prev.get("updated_at") or now_iso
+                merged_ev = merge_events(
+                    base_prev, ev, reason=hist_reason, now_iso=now_iso, is_historical=True
+                )
+                dedup_list.append(merged_ev)
+                merged_hist_count += 1
         else:
-            dedup_map[ev["id"]] = ev
+            dedup_list.append(ev)
+
+    print(
+        f"[INFO] スマート重複排除完了: 本回重複統合 {merged_dup_count} 件 / 履歴突き合わせ継続 {merged_hist_count} 件"
+    )
 
     final_events = sorted(
-        dedup_map.values(),
+        dedup_list,
         key=lambda e: (
             e["ticket_stages"][0]["start_at"] if e.get("ticket_stages") and e["ticket_stages"][0].get("start_at") else "9999-12-31T23:59:59+09:00",
             e.get("event_date", "9999-12-31"),

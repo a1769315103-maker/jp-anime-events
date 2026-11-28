@@ -3,10 +3,11 @@
 
 from __future__ import annotations
 
+import difflib
 import hashlib
 import re
 import unicodedata
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
 JST = timezone(timedelta(hours=9), name="JST")
@@ -401,6 +402,167 @@ def make_event_id(title: str, event_date: str, venue: str = "") -> str:
     raw = f"{key[:48]}|{event_date[:10]}"
     digest = hashlib.sha1(raw.encode("utf-8")).hexdigest()[:12]
     return f"ev-{digest}"
+
+
+_CITY_TAGS = [
+    "東京", "大阪", "名古屋", "愛知", "福岡", "博多", "札幌", "北海道",
+    "仙台", "宮城", "横浜", "神奈川", "千葉", "幕張", "埼玉", "京都", "兵庫", "神戸", "広島",
+]
+
+
+def extract_canonical_parts(title: str, category: str = "") -> Tuple[str, str, str, str]:
+    """
+    提取用于语义去重与多场次合并的 4 个核心要素：
+      (core_key, city_tag, show_label, clean_display_base)
+    - core_key: 去除前缀标签、场次编号、手办状态标签与标点后的小写核心指纹
+    - city_tag: 标题中明确标注的城市/巡演分站（如 東京 / 大阪），用于防止不同城市分站误合并
+    - show_label: 场次标签（如 1回目 / DAY1 / 昼の部 / 11/28~12/4），合并多场次时记录到详情
+    - clean_display_base: 去掉单场次尾巴后的干净展示标题（合并多场次时作为统一主标题）
+    """
+    t = normalize_text(title)
+    city_tag = ""
+    show_label = ""
+
+    # 1. 提取标题中的城市/巡演分站标签（如 【東京・1回目】 / 【大阪・DAY1】 / 【東京】）
+    for bracket_m in re.finditer(r"【([^】]{1,24})】", t):
+        inner = bracket_m.group(1)
+        for c in _CITY_TAGS:
+            if c in inner:
+                city_tag = c
+                break
+        if re.search(r"(?:回目|DAY\s*\d+|昼|夜|部|千秋楽|追加公演)", inner, re.I):
+            show_label = inner
+
+    # 2. 提取尖括号日期档期（如 〈11/28(土)~12/4(金)〉）
+    if not show_label:
+        angle_m = re.search(r"[〈<]([^〉>]{3,24}\d{1,2}/\d{1,2}[^〉>]{0,16})[〉>]", t)
+        if angle_m:
+            show_label = angle_m.group(1)
+
+    # 3. 构造去掉单场次尾巴的干净展示基标题
+    display_base = t
+    display_base = re.sub(
+        r"\s*【[^】]*(?:回目|DAY\s*\d+|昼の部|夜の部|昼公演|夜公演|第\d+部)[^】]*】\s*",
+        " ",
+        display_base,
+        flags=re.I,
+    )
+    display_base = re.sub(r"\s*[〈<][^〉>]*\d{1,2}/\d{1,2}[^〉>]*[〉>]\s*", " ", display_base)
+    display_base = re.sub(r"\s+(?:DAY\s*\d+|昼の部|夜の部|\d+回目)\s*$", "", display_base, flags=re.I)
+    display_base = re.sub(r"\s+", " ", display_base).strip(" -・|｜")
+    if city_tag and f"【{city_tag}】" not in display_base and city_tag not in display_base:
+        display_base = f"{display_base}【{city_tag}】"
+
+    # 4. 构造高度归一化的语义核心指纹 core_key
+    core = display_base.lower()
+    # 去掉电影/番剧/手办常见修饰前缀与后缀
+    core = re.sub(r"^(?:劇場版|映画|tvアニメ|アニメ)\s*", "", core)
+    core = re.sub(r"\(仮\)|（仮）", "", core)
+    if category == "movie":
+        core = re.sub(r"(?:リバイバル上映|再上映|劇場先行上映|全国ロードショー|特別上映)$", "", core)
+        # 去掉括号内片假名读音注释（如 DEAD APPLE(デッドアップル)）
+        core = re.sub(r"[（(][ァ-ヶー・\s]{3,20}[）)]", "", core)
+    if category == "figure":
+        core = re.sub(
+            r"【(?:本日発売[!！]?|予約開始|予約受付開始|予約受付中|彩色原型公開|原型公開|\d+日予約締切|メガハウス|アルター)[^】]*】",
+            "",
+            core,
+        )
+        core = re.sub(r"(?:スケールフィギュア|可動フィギュア|デフォルメフィギュア|フィギュア|予約開始|本日発売)", "", core)
+    # 去掉所有标点、空白、省略号
+    core = re.sub(r"[\s　・\-_!！?？「」『』【】\[\]()（）〈〉《》〜~:：,、。\.…\"'“”]+", "", core)
+    return core, city_tag, show_label, display_base
+
+
+def _parse_ymd_safe(ymd: str) -> Optional[date]:
+    if not ymd or not re.match(r"^\d{4}-\d{2}-\d{2}", ymd):
+        return None
+    try:
+        return date(int(ymd[:4]), int(ymd[5:7]), int(ymd[8:10]))
+    except ValueError:
+        return None
+
+
+def _date_range_gap_days(a: Dict[str, Any], b: Dict[str, Any]) -> int:
+    """计算两个活动日期区间的最小相隔天数（重叠则为 0）。"""
+    a1 = _parse_ymd_safe(a.get("event_date", ""))
+    a2 = _parse_ymd_safe(a.get("event_end_date") or a.get("event_date", "")) or a1
+    b1 = _parse_ymd_safe(b.get("event_date", ""))
+    b2 = _parse_ymd_safe(b.get("event_end_date") or b.get("event_date", "")) or b1
+    if not a1 or not b1 or not a2 or not b2:
+        return 999
+    if a2 < b1:
+        return (b1 - a2).days
+    if b2 < a1:
+        return (a1 - b2).days
+    return 0
+
+
+def is_same_event(a: Dict[str, Any], b: Dict[str, Any]) -> Tuple[bool, str]:
+    """
+    多维度语义重复判断（返回 (是否同一活动, 匹配原因)）：
+      - 严格保护巡演不同城市分站（如 東京 vs 大阪）不被误合并；
+      - 合并同城连续多场次（1回目~7回目 / DAY1-2 / 相邻7天内）；
+      - 合并跨源不同写法的同一活动/电影（35天内）；
+      - 合并同一款手办的不同生命周期阶段（原型公開 → 予約開始 → 本日発売）。
+    """
+    if a.get("id") and a.get("id") == b.get("id"):
+        return True, "exact_id"
+    if a.get("url") and a.get("url") == b.get("url"):
+        return True, "exact_url"
+
+    cat_a = a.get("category") or "other"
+    cat_b = b.get("category") or "other"
+    core_a, city_a, show_a, _ = extract_canonical_parts(a.get("title", ""), cat_a)
+    core_b, city_b, show_b, _ = extract_canonical_parts(b.get("title", ""), cat_b)
+    if len(core_a) < 4 or len(core_b) < 4:
+        return False, ""
+
+    # 城市/都道府県硬隔离：若双方都有明确且不同的城市/都道府県，绝不合并（保护巡演与双城巡展）
+    if city_a and city_b and city_a != city_b:
+        return False, ""
+    pref_a = a.get("prefecture") or ""
+    pref_b = b.get("prefecture") or ""
+    generic_prefs = {"", "未定", "全国・オンライン"}
+    if pref_a not in generic_prefs and pref_b not in generic_prefs and pref_a != pref_b:
+        return False, ""
+
+    # 计算核心标题相似度与包含关系
+    ratio = difflib.SequenceMatcher(None, core_a[:50], core_b[:50]).ratio()
+    shorter = min(len(core_a), len(core_b))
+    contains = shorter >= 6 and (core_a in core_b or core_b in core_a)
+    gap = _date_range_gap_days(a, b)
+
+    # 1. 手办生命周期合并（同一款手办：原型公開 / 予約開始 / 发售月 / 本日発売）
+    if cat_a == "figure" and cat_b == "figure":
+        if ratio >= 0.78 or (contains and shorter >= 8):
+            return True, "figure_lifecycle"
+        return False, ""
+
+    # 2. 动画电影跨源合并（35天内高度相似或包含，兼容改档/副标题/再上映差异）
+    if cat_a == "movie" and cat_b == "movie":
+        # 入场特典每周独立清单不与普通电影本体合并
+        is_tok_a = "入場特典" in a.get("title", "")
+        is_tok_b = "入場特典" in b.get("title", "")
+        if is_tok_a != is_tok_b:
+            return False, ""
+        if gap <= 35 and (ratio >= 0.78 or (contains and gap <= 7)):
+            return True, "movie_cross_source"
+        return False, ""
+
+    # 3. 同城多场次连续公演合并（7天内，核心标题一致或极高相似，如 1回目~7回目 / DAY1-2）
+    if gap <= 7 and (core_a == core_b or ratio >= 0.88):
+        return True, "multi_show" if (show_a or show_b or a.get("event_date") != b.get("event_date")) else "high_sim"
+
+    # 4. 跨源同日/近3日同一活动（如 舞台挨拶 与 舞台挨拶ライブビューイング）
+    if gap <= 3 and (ratio >= 0.72 or (contains and shorter >= 8)):
+        return True, "cross_source"
+
+    # 5. 14天内同分类改档/更新（标题去掉(仮)或微调）
+    if gap <= 14 and cat_a == cat_b and ratio >= 0.86:
+        return True, "rescheduled_update"
+
+    return False, ""
 
 
 def make_stage_id(event_id: str, stage_name: str, start_at: Optional[str]) -> str:

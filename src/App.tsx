@@ -74,8 +74,8 @@ export const App: React.FC = () => {
   const [onlyOshi, setOnlyOshi] = useState(false);
   const [onlyNew, setOnlyNew] = useState(false);
   const [showIgnoredOnly, setShowIgnoredOnly] = useState(false);
-  // 展开 NEW 卡片后立刻消掉 NEW 徽章，但本次浏览期间在原位保持置顶不跳动；刷新或切换排序/筛选后重排
-  const [sessionStickyNewIds, setSessionStickyNewIds] = useState<string[]>([]);
+  // 展开 NEW/更新 或点击爱心「お気に入り」时，冻结该卡片当前页的排序层级防跳动；刷新或切换筛选/排序后重排
+  const [sessionFrozenTiers, setSessionFrozenTiers] = useState<Record<string, number>>({});
   const [filterOpen, setFilterOpen] = useState(false);
   const [ignoreTarget, setIgnoreTarget] = useState<AnimeEvent | null>(null);
 
@@ -139,7 +139,7 @@ export const App: React.FC = () => {
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const data = (await resp.json()) as EventsPayload;
       setPayload(data);
-      setSessionStickyNewIds([]);
+      setSessionFrozenTiers({});
       if (showNotice) showToast('最新データに更新しました（興味なし項目は自動スキップ）');
     } catch {
       if (showNotice) showToast('オフラインまたはデータ取得に失敗しました');
@@ -182,6 +182,19 @@ export const App: React.FC = () => {
   };
 
   const toggleFavorite = (eventId: string) => {
+    // 点爱心「お気に入り」时冻结当前页排序层级，避免卡片立刻跳到列表顶部打断浏览
+    const targetEv = (payload?.events ?? []).find((e) => e.id === eventId);
+    if (targetEv) {
+      const curTier = newEventSet.has(eventId) || updatedEventSet.has(eventId)
+        ? 0
+        : prefs.favorites.includes(eventId)
+          ? 1
+          : (oshiMatchMap.get(eventId)?.keywords.length ?? 0) > 0
+            ? 2
+            : 3;
+      setSessionFrozenTiers((prev) => (eventId in prev ? prev : { ...prev, [eventId]: curTier }));
+    }
+
     const exists = prefs.favorites.includes(eventId);
     const nextFavs = exists
       ? prefs.favorites.filter((id) => id !== eventId)
@@ -237,20 +250,26 @@ export const App: React.FC = () => {
     showToast('振り返り履歴から削除しました');
   };
 
-  // 展开详情后自动消掉 NEW 标志，但本次浏览保持原位不跳动（刷新或切换筛选/排序后重排）
+  // 展开详情后自动消掉 NEW / 更新 标志，但本次浏览保持原位不跳动（刷新或切换筛选/排序后重排）
   const handleMarkSeen = (eventId: string) => {
     const nextSeen = prefs.seenEventIds.includes(eventId)
       ? prefs.seenEventIds
       : [...prefs.seenEventIds, eventId];
     const nextForced = prefs.forcedNewEventIds.filter((id) => id !== eventId);
+    const targetEv = (payload?.events ?? []).find((e) => e.id === eventId);
+    const nextSeenUpdateAt = { ...prefs.seenUpdateAt };
+    if (targetEv?.last_meaningful_update_at) {
+      nextSeenUpdateAt[eventId] = targetEv.last_meaningful_update_at;
+    }
     const next: UserPreferences = {
       ...prefs,
       seenEventIds: nextSeen,
       forcedNewEventIds: nextForced,
+      seenUpdateAt: nextSeenUpdateAt,
     };
     setPrefs(next);
     savePreferences(next);
-    setSessionStickyNewIds((prev) => (prev.includes(eventId) ? prev : [...prev, eventId]));
+    setSessionFrozenTiers((prev) => (eventId in prev ? prev : { ...prev, [eventId]: 0 }));
   };
 
   // 用户手动重新标回 NEW
@@ -281,14 +300,14 @@ export const App: React.FC = () => {
     };
     setPrefs(next);
     savePreferences(next);
-    setSessionStickyNewIds([]);
+    setSessionFrozenTiers({});
     setOnlyNew(false);
     showToast(`${count}件のNEWをすべて既読にしました`);
   };
 
-  // 切换排序或筛选条件时清除本次会话 NEW 驻留，让已读卡片自然落回下方
+  // 切换排序或筛选条件时清除本次会话原位冻结，让已读/已收藏卡片自然重排到位
   useEffect(() => {
-    setSessionStickyNewIds([]);
+    setSessionFrozenTiers({});
   }, [
     sortMode,
     selectedCategories,
@@ -457,6 +476,28 @@ export const App: React.FC = () => {
     return map;
   }, [allEvents, prefs.keywords, ignoreReasonMap]);
 
+  // 4) 仅对「お気に入り」或「マイ推し」的活动计算 48h 内未读的实质「更新」状态
+  const updatedEventSet = useMemo(() => {
+    const set = new Set<string>();
+    const WINDOW_MS = 48 * 3600 * 1000;
+    for (const ev of allEvents) {
+      if (ignoreReasonMap.get(ev.id)) continue;
+      if (newEventSet.has(ev.id)) continue;
+      const isFav = prefs.favorites.includes(ev.id);
+      const isOshi = (oshiMatchMap.get(ev.id)?.keywords.length ?? 0) > 0;
+      if (!isFav && !isOshi) continue;
+      const updIso = ev.last_meaningful_update_at;
+      if (!updIso) continue;
+      const seenIso = prefs.seenUpdateAt[ev.id] || '';
+      if (seenIso >= updIso) continue;
+      const updMs = parseMs(updIso);
+      if (updMs !== null && nowMs - updMs <= WINDOW_MS) {
+        set.add(ev.id);
+      }
+    }
+    return set;
+  }, [allEvents, ignoreReasonMap, newEventSet, prefs.favorites, prefs.seenUpdateAt, oshiMatchMap, Math.floor(nowMs / 60000)]);
+
   const ignoredTotalCount = useMemo(() => {
     let count = 0;
     for (const reason of ignoreReasonMap.values()) {
@@ -513,7 +554,7 @@ export const App: React.FC = () => {
         if (matched.length === 0 && !isFav) return false;
       }
       if (onlyNew && !showIgnoredOnly) {
-        if (!newEventSet.has(ev.id) && !sessionStickyNewIds.includes(ev.id)) return false;
+        if (!newEventSet.has(ev.id) && sessionFrozenTiers[ev.id] !== 0) return false;
       }
       if (onlyOpenOrSoon && !showIgnoredOnly) {
         const status = getPrimaryStageInfo(ev, nowMs).status;
@@ -527,9 +568,11 @@ export const App: React.FC = () => {
       return true;
     });
 
-    // 四层置顶：0 = NEW 新着（含本次展开原位驻留） > 1 = お気に入り（喜欢） > 2 = マイ推し（关键词） > 3 = 普通活动
+    // 四层置顶：0 = NEW / お気に入り・推しの更新 > 1 = お気に入り（喜欢） > 2 = マイ推し（关键词） > 3 = 普通活动
+    // 若当前浏览会话中已冻结该卡片位置（展开 NEW/更新 或点击爱心），则严格保持冻结层级不跳动
     const getSortTier = (ev: AnimeEvent): number => {
-      if (newEventSet.has(ev.id) || sessionStickyNewIds.includes(ev.id)) return 0;
+      if (ev.id in sessionFrozenTiers) return sessionFrozenTiers[ev.id];
+      if (newEventSet.has(ev.id) || updatedEventSet.has(ev.id)) return 0;
       if (prefs.favorites.includes(ev.id)) return 1;
       if ((oshiMatchMap.get(ev.id)?.keywords.length ?? 0) > 0) return 2;
       return 3;
@@ -557,7 +600,8 @@ export const App: React.FC = () => {
     onlyOshi,
     onlyNew,
     newEventSet,
-    sessionStickyNewIds,
+    updatedEventSet,
+    sessionFrozenTiers,
     sortMode,
     nowMs,
     oshiMatchMap,
@@ -830,6 +874,7 @@ export const App: React.FC = () => {
                     nowMs={nowMs}
                     isFavorite={!showIgnoredOnly && prefs.favorites.includes(ev.id)}
                     isNew={!showIgnoredOnly && newEventSet.has(ev.id)}
+                    isUpdated={!showIgnoredOnly && updatedEventSet.has(ev.id)}
                     oshiMatch={oshiMatchMap.get(ev.id) ?? { keywords: [], sources: [] }}
                     ignoreReason={showIgnoredOnly ? ignoreReasonMap.get(ev.id) : null}
                     onToggleFavorite={toggleFavorite}
