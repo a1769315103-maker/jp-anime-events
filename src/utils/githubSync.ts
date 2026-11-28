@@ -150,5 +150,8 @@ export async function pullWatchlistFromGitHub(cfg: GitHubSyncConfig): Promise<Us
     ignoredEventIds: Array.isArray(parsed.ignored_event_ids) ? parsed.ignored_event_ids.map(String) : [],
     ignoredTitleKeys: Array.isArray(parsed.ignored_title_keys) ? parsed.ignored_title_keys.map(String) : [],
     ignoredKeywords: Array.isArray(parsed.ignored_keywords) ? parsed.ignored_keywords.map(String) : [],
+    seenEventIds: [],
+    forcedNewEventIds: [],
+    favoriteSnapshots: {},
   };
 }

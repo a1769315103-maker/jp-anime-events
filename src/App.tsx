@@ -14,6 +14,7 @@ import type {
   AnimeEvent,
   EventCategory,
   EventsPayload,
+  FavoriteSnapshot,
   SortMode,
   UserPreferences,
 } from './types';
@@ -21,6 +22,7 @@ import {
   compareEvents,
   formatJstUpdated,
   getPrimaryStageInfo,
+  parseMs,
 } from './utils/time';
 import {
   decodeBackupCode,
@@ -69,6 +71,7 @@ export const App: React.FC = () => {
   const [selectedPrefectures, setSelectedPrefectures] = useState<string[]>([]);
   const [onlyOpenOrSoon, setOnlyOpenOrSoon] = useState(false);
   const [onlyOshi, setOnlyOshi] = useState(false);
+  const [onlyNew, setOnlyNew] = useState(false);
   const [showIgnoredOnly, setShowIgnoredOnly] = useState(false);
   const [filterOpen, setFilterOpen] = useState(false);
   const [ignoreTarget, setIgnoreTarget] = useState<AnimeEvent | null>(null);
@@ -179,11 +182,89 @@ export const App: React.FC = () => {
     const nextFavs = exists
       ? prefs.favorites.filter((id) => id !== eventId)
       : [...prefs.favorites, eventId];
-    updatePrefs({ ...prefs, favorites: nextFavs });
-    showToast(exists ? 'お気に入りから解除しました' : 'お気に入りに追加しました（通知・カレンダー対象）');
+    const nextSnapshots = { ...prefs.favoriteSnapshots };
+    if (!exists) {
+      const target = (payload?.events ?? []).find((e) => e.id === eventId);
+      if (target) {
+        nextSnapshots[eventId] = {
+          id: target.id,
+          title: target.title,
+          category: target.category,
+          event_date: target.event_date,
+          event_end_date: target.event_end_date || target.event_date,
+          prefecture: target.prefecture,
+          venue: target.venue,
+          url: target.url,
+          cast: target.cast,
+          attendance: nextSnapshots[eventId]?.attendance || 'planned',
+          memo: nextSnapshots[eventId]?.memo || '',
+        };
+      }
+    } else {
+      delete nextSnapshots[eventId];
+    }
+    updatePrefs({ ...prefs, favorites: nextFavs, favoriteSnapshots: nextSnapshots });
+    showToast(exists ? 'お気に入りから解除しました' : 'お気に入りに追加しました（通知・カレンダー・振り返り対象）');
   };
 
-  // 单场屏蔽：最高优先级，同时从收藏中移出，确保所有地方都不再收集
+  // 更新回顾状态或一句话感想メモ（纯本地保存，无需触发云端 watchlist 同步）
+  const handleUpdateSnapshot = (eventId: string, patch: Partial<FavoriteSnapshot>) => {
+    const cur = prefs.favoriteSnapshots[eventId];
+    if (!cur) return;
+    const next: UserPreferences = {
+      ...prefs,
+      favoriteSnapshots: {
+        ...prefs.favoriteSnapshots,
+        [eventId]: { ...cur, ...patch },
+      },
+    };
+    setPrefs(next);
+    savePreferences(next);
+  };
+
+  const handleRemovePastFavorite = (eventId: string) => {
+    const nextSnapshots = { ...prefs.favoriteSnapshots };
+    delete nextSnapshots[eventId];
+    updatePrefs({
+      ...prefs,
+      favorites: prefs.favorites.filter((id) => id !== eventId),
+      favoriteSnapshots: nextSnapshots,
+    });
+    showToast('振り返り履歴から削除しました');
+  };
+
+  // 展开详情后自动消掉 NEW 标志（纯本地状态）
+  const handleMarkSeen = (eventId: string) => {
+    const nextSeen = prefs.seenEventIds.includes(eventId)
+      ? prefs.seenEventIds
+      : [...prefs.seenEventIds, eventId];
+    const nextForced = prefs.forcedNewEventIds.filter((id) => id !== eventId);
+    const next: UserPreferences = {
+      ...prefs,
+      seenEventIds: nextSeen,
+      forcedNewEventIds: nextForced,
+    };
+    setPrefs(next);
+    savePreferences(next);
+  };
+
+  // 用户手动重新标回 NEW
+  const handleRestoreNew = (eventId: string) => {
+    const nextForced = prefs.forcedNewEventIds.includes(eventId)
+      ? prefs.forcedNewEventIds
+      : [...prefs.forcedNewEventIds, eventId];
+    const nextSeen = prefs.seenEventIds.filter((id) => id !== eventId);
+    const next: UserPreferences = {
+      ...prefs,
+      seenEventIds: nextSeen,
+      forcedNewEventIds: nextForced,
+    };
+    setPrefs(next);
+    savePreferences(next);
+    showToast('「NEW」マークを付け直しました');
+  };
+
+  // 单场屏蔽：最高优先级，自动移出收藏、消掉 NEW，归入「興味なし」分类区
   const handleIgnoreSingle = (ev: AnimeEvent) => {
     const fp = getTitleFingerprint(ev.title);
     const nextIds = prefs.ignoredEventIds.includes(ev.id)
@@ -193,13 +274,21 @@ export const App: React.FC = () => {
       fp && !prefs.ignoredTitleKeys.includes(fp)
         ? [...prefs.ignoredTitleKeys, fp]
         : prefs.ignoredTitleKeys;
+    const nextSnapshots = { ...prefs.favoriteSnapshots };
+    delete nextSnapshots[ev.id];
+    const nextSeen = prefs.seenEventIds.includes(ev.id)
+      ? prefs.seenEventIds
+      : [...prefs.seenEventIds, ev.id];
     updatePrefs({
       ...prefs,
       favorites: prefs.favorites.filter((id) => id !== ev.id),
+      favoriteSnapshots: nextSnapshots,
+      seenEventIds: nextSeen,
+      forcedNewEventIds: prefs.forcedNewEventIds.filter((id) => id !== ev.id),
       ignoredEventIds: nextIds,
       ignoredTitleKeys: nextTitles,
     });
-    showToast('「興味なし」へ移動しました（お気に入り・カレンダー・通知からも除外）');
+    showToast('「興味なし」エリアへ移動しました（お気に入り・カレンダー・通知からも除外）');
   };
 
   // 按关键词批量屏蔽
@@ -241,7 +330,52 @@ export const App: React.FC = () => {
     showToast('イベント一覧に戻しました');
   };
 
-  const allEvents: AnimeEvent[] = payload?.events ?? [];
+  // 当前 JST 日期（YYYY-MM-DD）：举办日已过的普通/不感兴趣活动自动过滤清理
+  const todayJstYmd = useMemo(() => {
+    const d = new Date(nowMs + 9 * 3600 * 1000);
+    const y = d.getUTCFullYear();
+    const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+    const day = String(d.getUTCDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }, [Math.floor(nowMs / 60000)]);
+
+  // 只保留今天及未来的有效活动进入主流程（过期普通与不感兴趣自动清理）
+  const allEvents: AnimeEvent[] = useMemo(() => {
+    const raw = payload?.events ?? [];
+    return raw.filter((ev) => (ev.event_end_date || ev.event_date || '9999-12-31') >= todayJstYmd);
+  }, [payload, todayJstYmd]);
+
+  // 自动将已收藏活动的最新信息同步保存到本地 favoriteSnapshots（保障过期后永久可回顾）
+  useEffect(() => {
+    if (!payload?.events?.length || prefs.favorites.length === 0) return;
+    let changed = false;
+    const nextSnapshots = { ...prefs.favoriteSnapshots };
+    for (const ev of payload.events) {
+      if (!prefs.favorites.includes(ev.id)) continue;
+      const existing = nextSnapshots[ev.id];
+      if (!existing || existing.title !== ev.title || existing.venue !== ev.venue) {
+        nextSnapshots[ev.id] = {
+          id: ev.id,
+          title: ev.title,
+          category: ev.category,
+          event_date: ev.event_date,
+          event_end_date: ev.event_end_date || ev.event_date,
+          prefecture: ev.prefecture,
+          venue: ev.venue,
+          url: ev.url,
+          cast: ev.cast,
+          attendance: existing?.attendance || 'planned',
+          memo: existing?.memo || '',
+        };
+        changed = true;
+      }
+    }
+    if (changed) {
+      const next = { ...prefs, favoriteSnapshots: nextSnapshots };
+      setPrefs(next);
+      savePreferences(next);
+    }
+  }, [payload, prefs.favorites]);
 
   // 1) 最高优先级：先计算每个活动的「興味なし」状态
   const ignoreReasonMap = useMemo(() => {
@@ -252,7 +386,28 @@ export const App: React.FC = () => {
     return map;
   }, [allEvents, prefs]);
 
-  // 2) 仅对非「興味なし」的活动计算マイ推し匹配（只要不感兴趣，其他地方都不收集）
+  // 2) 计算每条活动的 NEW 状态（最近 48 小时入库且未读，或用户手动「NEWに戻す」）
+  const newEventSet = useMemo(() => {
+    const set = new Set<string>();
+    const WINDOW_MS = 48 * 3600 * 1000;
+    const seenSet = new Set(prefs.seenEventIds);
+    const forcedSet = new Set(prefs.forcedNewEventIds);
+    for (const ev of allEvents) {
+      if (ignoreReasonMap.get(ev.id)) continue;
+      if (forcedSet.has(ev.id)) {
+        set.add(ev.id);
+        continue;
+      }
+      if (seenSet.has(ev.id)) continue;
+      const firstMs = parseMs(ev.first_seen_at || ev.updated_at);
+      if (firstMs !== null && nowMs - firstMs <= WINDOW_MS) {
+        set.add(ev.id);
+      }
+    }
+    return set;
+  }, [allEvents, ignoreReasonMap, prefs.seenEventIds, prefs.forcedNewEventIds, Math.floor(nowMs / 60000)]);
+
+  // 3) 仅对非「興味なし」的活动计算マイ推し匹配
   const oshiMatchMap = useMemo(() => {
     const map = new Map<string, OshiMatchResult>();
     for (const ev of allEvents) {
@@ -273,11 +428,18 @@ export const App: React.FC = () => {
     return count;
   }, [ignoreReasonMap]);
 
-  // 收藏列表严格排除「興味なし」
+  // 即将举办的收藏列表（严格排除興味なし）
   const favoriteEvents = useMemo(
     () => allEvents.filter((ev) => !ignoreReasonMap.get(ev.id) && prefs.favorites.includes(ev.id)),
     [allEvents, prefs.favorites, ignoreReasonMap]
   );
+
+  // 已过举办日的永久喜欢回顾列表（按举办日倒序）
+  const pastFavoriteSnapshots = useMemo(() => {
+    return Object.values(prefs.favoriteSnapshots)
+      .filter((snap) => (snap.event_end_date || snap.event_date) < todayJstYmd)
+      .sort((a, b) => b.event_date.localeCompare(a.event_date));
+  }, [prefs.favoriteSnapshots, todayJstYmd]);
 
   // 月历数据源：仅收集「お気に入り」或「マイ推し」，且严格排除「興味なし」
   const calendarTrackedItems = useMemo<CalendarTrackedItem[]>(() => {
@@ -313,6 +475,9 @@ export const App: React.FC = () => {
         const isFav = prefs.favorites.includes(ev.id);
         if (matched.length === 0 && !isFav) return false;
       }
+      if (onlyNew && !showIgnoredOnly) {
+        if (!newEventSet.has(ev.id)) return false;
+      }
       if (onlyOpenOrSoon && !showIgnoredOnly) {
         const status = getPrimaryStageInfo(ev, nowMs).status;
         if (status !== 'open' && status !== 'upcoming_soon' && status !== 'closing_soon') {
@@ -345,6 +510,8 @@ export const App: React.FC = () => {
     selectedPrefectures,
     onlyOpenOrSoon,
     onlyOshi,
+    onlyNew,
+    newEventSet,
     sortMode,
     nowMs,
     oshiMatchMap,
@@ -361,6 +528,7 @@ export const App: React.FC = () => {
     setSelectedPrefectures([]);
     setOnlyOpenOrSoon(false);
     setOnlyOshi(false);
+    setOnlyNew(false);
     setShowIgnoredOnly(false);
     setSearchQuery('');
   };
@@ -465,6 +633,18 @@ export const App: React.FC = () => {
                   {opt.label}
                 </button>
               ))}
+              {newEventSet.size > 0 && (
+                <button
+                  type="button"
+                  className={`sort-pill ${onlyNew && !showIgnoredOnly ? 'sort-pill--new' : ''}`}
+                  onClick={() => {
+                    setShowIgnoredOnly(false);
+                    setOnlyNew((v) => !v);
+                  }}
+                >
+                  <span>NEWのみ ({newEventSet.size})</span>
+                </button>
+              )}
               {(prefs.keywords.length > 0 || favoriteEvents.length > 0) && (
                 <button
                   type="button"
@@ -544,7 +724,7 @@ export const App: React.FC = () => {
                   </span>
                 )}
               </span>
-              {(activeFilterCount > 0 || searchQuery || onlyOshi) && !showIgnoredOnly && (
+              {(activeFilterCount > 0 || searchQuery || onlyOshi || onlyNew) && !showIgnoredOnly && (
                 <button type="button" className="link-reset" onClick={resetFilters}>
                   条件クリア
                 </button>
@@ -574,6 +754,7 @@ export const App: React.FC = () => {
                     event={ev}
                     nowMs={nowMs}
                     isFavorite={!showIgnoredOnly && prefs.favorites.includes(ev.id)}
+                    isNew={!showIgnoredOnly && newEventSet.has(ev.id)}
                     oshiMatch={oshiMatchMap.get(ev.id) ?? { keywords: [], sources: [] }}
                     ignoreReason={showIgnoredOnly ? ignoreReasonMap.get(ev.id) : null}
                     onToggleFavorite={toggleFavorite}
@@ -581,6 +762,8 @@ export const App: React.FC = () => {
                       setShowIgnoredOnly(false);
                       setSearchQuery(tag);
                     }}
+                    onMarkSeen={showIgnoredOnly ? undefined : handleMarkSeen}
+                    onRestoreNew={showIgnoredOnly ? undefined : handleRestoreNew}
                     onRequestIgnore={showIgnoredOnly ? undefined : (target) => setIgnoreTarget(target)}
                     onRestoreEvent={showIgnoredOnly ? handleRestoreEvent : undefined}
                     onNotify={showToast}
@@ -594,10 +777,13 @@ export const App: React.FC = () => {
         {activeTab === 'oshi' && (
           <OshiView
             prefs={prefs}
-            favoriteEvents={favoriteEvents}
+            upcomingFavorites={favoriteEvents}
+            pastFavorites={pastFavoriteSnapshots}
             syncCfg={syncCfg}
             syncing={autoSyncing}
             onChangePrefs={updatePrefs}
+            onUpdateSnapshot={handleUpdateSnapshot}
+            onRemovePastFavorite={handleRemovePastFavorite}
             onChangeSyncCfg={updateSyncCfg}
             onNotify={showToast}
             onJumpToEvent={(kw) => {

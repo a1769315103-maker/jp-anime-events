@@ -19,6 +19,7 @@ if str(SCRIPT_DIR) not in sys.path:
 from adapters import ALL_ADAPTERS
 from ics_generator import generate_ics_files
 from models import (
+    clean_event_title,
     infer_category,
     infer_prefecture_and_region,
     make_event_id,
@@ -40,7 +41,7 @@ def load_json_safe(path: Path, default: Any) -> Any:
 
 def normalize_event(raw: Dict[str, Any], updated_fallback: str) -> Dict[str, Any]:
     """确保每条活动记录字段完整且符合前端与推送契约。"""
-    title = normalize_text(raw.get("title", ""))
+    title = clean_event_title(raw.get("title", ""))
     event_date = raw.get("event_date") or now_jst().strftime("%Y-%m-%d")
     venue = normalize_text(raw.get("venue") or "会場未定")
     pref = raw.get("prefecture")
@@ -67,7 +68,7 @@ def normalize_event(raw: Dict[str, Any], updated_fallback: str) -> Dict[str, Any
                 "url": st.get("url") or raw.get("url", ""),
             }
         )
-    stages.sort(key=lambda s: s["start_at"] or "9999-12-31T23:59:59+09:00")
+    stages.sort(key=lambda s: s["start_at"] or s["end_at"] or "9999-12-31T23:59:59+09:00")
 
     tags = []
     for t in raw.get("tags") or []:
@@ -95,6 +96,7 @@ def normalize_event(raw: Dict[str, Any], updated_fallback: str) -> Dict[str, Any
         "cast": cast[:20],
         "url": raw.get("url", ""),
         "source": raw.get("source") or "不明",
+        "first_seen_at": raw.get("first_seen_at") or updated_fallback,
         "updated_at": raw.get("updated_at") or updated_fallback,
         "summary": normalize_text(raw.get("summary") or ""),
         "search_text": normalize_text(raw.get("search_text") or "")[:450],
@@ -103,8 +105,24 @@ def normalize_event(raw: Dict[str, Any], updated_fallback: str) -> Dict[str, Any
 
 
 def merge_events(existing: Dict[str, Any], incoming: Dict[str, Any]) -> Dict[str, Any]:
-    """合并同一活动的去重记录，保留更丰富的场馆、标签与多阶段票务时间线。"""
+    """合并同一活动的去重记录，优先保留更完整无截断的标题、最早的 first_seen_at 与多阶段票务。"""
     merged = dict(existing)
+
+    # 标题优先保留未截断（不以 ... / … 结尾）且更完整的版本
+    ex_t = merged.get("title", "")
+    in_t = incoming.get("title", "")
+    ex_trunc = ex_t.endswith("...") or ex_t.endswith("…")
+    in_trunc = in_t.endswith("...") or in_t.endswith("…")
+    if (ex_trunc and not in_trunc) or (ex_trunc == in_trunc and len(in_t) > len(ex_t) and len(in_t) <= 85):
+        merged["title"] = in_t
+
+    # first_seen_at 始终保留最早的首次发现时间
+    ex_fs = merged.get("first_seen_at") or ""
+    in_fs = incoming.get("first_seen_at") or ""
+    if ex_fs and in_fs:
+        merged["first_seen_at"] = min(ex_fs, in_fs)
+    else:
+        merged["first_seen_at"] = ex_fs or in_fs
 
     # 优先保留更完整的场馆与地区
     if merged.get("prefecture") in {"未定", ""} and incoming.get("prefecture") not in {"未定", ""}:
@@ -165,14 +183,21 @@ def run_collection(
 ) -> Dict[str, Any]:
     now = now_jst()
     now_iso = now.isoformat()
-    cutoff_date = (now - timedelta(days=7)).strftime("%Y-%m-%d")
+    # 举办日已过（次日）的普通活动自动清理，只保留今天及未来的活动
+    cutoff_date = now.strftime("%Y-%m-%d")
 
     output_dir.mkdir(parents=True, exist_ok=True)
     events_path = output_dir / "events.json"
 
-    # 读取上一次有效数据用于单源失败优雅降级
+    # 读取上一次有效数据：既用于单源失败降级，也用于保留历史 first_seen_at 与已补全的完整标题/详情
     prev_payload = load_json_safe(events_path, {})
     prev_events = prev_payload.get("events", []) if isinstance(prev_payload, dict) else []
+    prev_by_url: Dict[str, Dict[str, Any]] = {
+        e["url"]: e for e in prev_events if isinstance(e, dict) and e.get("url")
+    }
+    prev_by_id: Dict[str, Dict[str, Any]] = {
+        e["id"]: e for e in prev_events if isinstance(e, dict) and e.get("id")
+    }
 
     source_reports: List[Dict[str, Any]] = []
     collected: List[Dict[str, Any]] = []
@@ -222,7 +247,7 @@ def run_collection(
         collected.extend(build_fallback_events())
         print("[INFO] 組み込みサンプルデータ（多段階チケット例）を補完しました")
 
-    # 规范化、过滤过期太久的活动、合并去重
+    # 规范化、传承历史 first_seen_at 与已补全的完整标题/详情、过滤已过举办日活动、合并去重
     dedup_map: Dict[str, Dict[str, Any]] = {}
     for raw in collected:
         ev = normalize_event(raw, now_iso)
@@ -230,6 +255,19 @@ def run_collection(
             continue
         if (ev.get("event_end_date") or ev.get("event_date") or "") < cutoff_date:
             continue
+        # 若历史上见过同一 URL 或 ID，保留最初的 first_seen_at，并复用更完整的历史标题/详情
+        prev = prev_by_url.get(ev.get("url", "")) or prev_by_id.get(ev["id"])
+        if prev:
+            ev["first_seen_at"] = prev.get("first_seen_at") or prev.get("updated_at") or ev["first_seen_at"]
+            prev_t = clean_event_title(prev.get("title", ""))
+            if (ev["title"].endswith("...") or ev["title"].endswith("…")) and prev_t and not (prev_t.endswith("...") or prev_t.endswith("…")):
+                ev["title"] = prev_t
+            if not ev.get("ticket_stages") and prev.get("ticket_stages"):
+                ev["ticket_stages"] = prev["ticket_stages"]
+            if not ev.get("cast") and prev.get("cast"):
+                ev["cast"] = prev["cast"]
+            if len(prev.get("search_text", "")) > len(ev.get("search_text", "")):
+                ev["search_text"] = prev["search_text"]
         if ev["id"] in dedup_map:
             dedup_map[ev["id"]] = merge_events(dedup_map[ev["id"]], ev)
         else:

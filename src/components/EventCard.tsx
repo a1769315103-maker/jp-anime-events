@@ -32,10 +32,13 @@ interface EventCardProps {
   event: AnimeEvent;
   nowMs: number;
   isFavorite: boolean;
+  isNew?: boolean;
   oshiMatch: OshiMatchResult;
   ignoreReason?: IgnoreReason | null;
   onToggleFavorite: (eventId: string) => void;
   onTagClick: (tag: string) => void;
+  onMarkSeen?: (eventId: string) => void;
+  onRestoreNew?: (eventId: string) => void;
   onRequestIgnore?: (event: AnimeEvent) => void;
   onRestoreEvent?: (event: AnimeEvent, reason: IgnoreReason) => void;
   onNotify: (msg: string) => void;
@@ -45,16 +48,29 @@ export const EventCard: React.FC<EventCardProps> = ({
   event,
   nowMs,
   isFavorite,
+  isNew = false,
   oshiMatch,
   ignoreReason,
   onToggleFavorite,
   onTagClick,
+  onMarkSeen,
+  onRestoreNew,
   onRequestIgnore,
   onRestoreEvent,
   onNotify,
 }) => {
   // 默认折叠为极简 2 行横幅，点击任意位置展开完整详情与多阶段时间线
   const [expanded, setExpanded] = useState(false);
+
+  const toggleExpand = () => {
+    setExpanded((prev) => {
+      const next = !prev;
+      if (next && isNew && onMarkSeen) {
+        onMarkSeen(event.id);
+      }
+      return next;
+    });
+  };
   const primary = getPrimaryStageInfo(event, nowMs);
   const stages = event.ticket_stages || [];
   const cast = event.cast || [];
@@ -88,30 +104,34 @@ export const EventCard: React.FC<EventCardProps> = ({
         role="button"
         tabIndex={0}
         aria-expanded={expanded}
-        onClick={() => setExpanded((v) => !v)}
+        onClick={toggleExpand}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            setExpanded((v) => !v);
+            toggleExpand();
           }
         }}
       >
         <div className="banner-main">
-          {isOshi && (
-            <div className="banner-oshi-tag">
-              <Sparkles size={11} />
-              <span>
-                {oshiMatch.keywords.slice(0, 2).join(' / ')}
-                {oshiMatch.sources.length > 0 ? `（${oshiMatch.sources.join('・')}）` : ''}
-              </span>
-            </div>
-          )}
-
-          {ignoreReason && (
-            <div className="banner-ignore-tag">
-              {ignoreReason.type === 'keyword'
-                ? `非表示ワード一致：「${ignoreReason.value}」`
-                : '個別非表示'}
+          {(isNew || isOshi || ignoreReason) && (
+            <div className="banner-top-pills">
+              {isNew && <span className="new-pill">NEW</span>}
+              {isOshi && (
+                <div className="banner-oshi-tag">
+                  <Sparkles size={11} />
+                  <span>
+                    {oshiMatch.keywords.slice(0, 2).join(' / ')}
+                    {oshiMatch.sources.length > 0 ? `（${oshiMatch.sources.join('・')}）` : ''}
+                  </span>
+                </div>
+              )}
+              {ignoreReason && (
+                <div className="banner-ignore-tag">
+                  {ignoreReason.type === 'keyword'
+                    ? `非表示ワード一致：「${ignoreReason.value}」`
+                    : '個別非表示'}
+                </div>
+              )}
             </div>
           )}
 
@@ -167,7 +187,7 @@ export const EventCard: React.FC<EventCardProps> = ({
           <button
             type="button"
             className="banner-icon-btn"
-            onClick={() => setExpanded((v) => !v)}
+            onClick={toggleExpand}
             aria-label={expanded ? '閉じる' : '詳細を開く'}
           >
             {expanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
@@ -190,6 +210,16 @@ export const EventCard: React.FC<EventCardProps> = ({
             </div>
 
             <div className="detail-quick-btns">
+              {!ignoreReason && !isNew && onRestoreNew && (
+                <button
+                  type="button"
+                  className="btn-restore-new"
+                  onClick={() => onRestoreNew(event.id)}
+                  title="NEWマークを付け直す"
+                >
+                  NEWに戻す
+                </button>
+              )}
               <button
                 type="button"
                 className={`fav-btn ${isFavorite ? 'fav-btn--active' : ''}`}

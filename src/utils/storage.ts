@@ -1,4 +1,4 @@
-import type { UserPreferences } from '../types';
+import type { FavoriteSnapshot, UserPreferences } from '../types';
 
 const STORAGE_KEY = 'anievent_jp_prefs_v1';
 
@@ -11,6 +11,9 @@ export const DEFAULT_PREFS: UserPreferences = {
   ignoredEventIds: [],
   ignoredTitleKeys: [],
   ignoredKeywords: [],
+  seenEventIds: [],
+  forcedNewEventIds: [],
+  favoriteSnapshots: {},
 };
 
 export function loadPreferences(): UserPreferences {
@@ -30,6 +33,12 @@ export function loadPreferences(): UserPreferences {
       ignoredEventIds: Array.isArray(parsed.ignoredEventIds) ? parsed.ignoredEventIds : [],
       ignoredTitleKeys: Array.isArray(parsed.ignoredTitleKeys) ? parsed.ignoredTitleKeys : [],
       ignoredKeywords: Array.isArray(parsed.ignoredKeywords) ? parsed.ignoredKeywords : [],
+      seenEventIds: Array.isArray(parsed.seenEventIds) ? parsed.seenEventIds : [],
+      forcedNewEventIds: Array.isArray(parsed.forcedNewEventIds) ? parsed.forcedNewEventIds : [],
+      favoriteSnapshots:
+        parsed.favoriteSnapshots && typeof parsed.favoriteSnapshots === 'object'
+          ? (parsed.favoriteSnapshots as Record<string, FavoriteSnapshot>)
+          : {},
     };
   } catch {
     return { ...DEFAULT_PREFS };
@@ -38,23 +47,27 @@ export function loadPreferences(): UserPreferences {
 
 export function savePreferences(prefs: UserPreferences): void {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
+    // 防止 seenEventIds 无限增长，保留最近 800 条已读记录即可
+    const trimmed: UserPreferences = {
+      ...prefs,
+      seenEventIds: prefs.seenEventIds.slice(-800),
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(trimmed));
   } catch {
     // 忽略无痕模式或配额限制异常
   }
 }
 
-/** 编码为可跨设备/防清缓存恢复的备份码（含マイ推し、收藏与興味なし配置） */
+/** 编码为可跨设备/防清缓存恢复的备份码（含マイ推し、收藏与回顾快照、興味なし配置） */
 export function encodeBackupCode(prefs: UserPreferences): string {
   const json = JSON.stringify({
-    v: 2,
+    v: 3,
     k: prefs.keywords,
-    r: prefs.regions,
-    p: prefs.prefectures,
     f: prefs.favorites,
     ie: prefs.ignoredEventIds,
     it: prefs.ignoredTitleKeys,
     ik: prefs.ignoredKeywords,
+    fs: prefs.favoriteSnapshots,
   });
   const bytes = new TextEncoder().encode(json);
   let binary = '';
@@ -64,7 +77,7 @@ export function encodeBackupCode(prefs: UserPreferences): string {
   return 'ANIEVENT1:' + btoa(binary);
 }
 
-/** 解析备份码或 JSON 配置（向后兼容 v1 备份码） */
+/** 解析备份码或 JSON 配置（向后兼容 v1/v2 备份码） */
 export function decodeBackupCode(input: string): UserPreferences | null {
   const trimmed = input.trim();
   if (!trimmed) return null;
@@ -73,14 +86,16 @@ export function decodeBackupCode(input: string): UserPreferences | null {
     if (trimmed.startsWith('{')) {
       const obj = JSON.parse(trimmed) as Partial<UserPreferences>;
       return {
+        ...DEFAULT_PREFS,
         keywords: Array.isArray(obj.keywords) ? obj.keywords.map(String) : [],
-        regions: Array.isArray(obj.regions) ? obj.regions.map(String) : [],
-        prefectures: Array.isArray(obj.prefectures) ? obj.prefectures.map(String) : [],
         favorites: Array.isArray(obj.favorites) ? obj.favorites.map(String) : [],
-        remindBeforeHours: [24, 2],
         ignoredEventIds: Array.isArray(obj.ignoredEventIds) ? obj.ignoredEventIds.map(String) : [],
         ignoredTitleKeys: Array.isArray(obj.ignoredTitleKeys) ? obj.ignoredTitleKeys.map(String) : [],
         ignoredKeywords: Array.isArray(obj.ignoredKeywords) ? obj.ignoredKeywords.map(String) : [],
+        favoriteSnapshots:
+          obj.favoriteSnapshots && typeof obj.favoriteSnapshots === 'object'
+            ? (obj.favoriteSnapshots as Record<string, FavoriteSnapshot>)
+            : {},
       };
     }
 
@@ -90,22 +105,20 @@ export function decodeBackupCode(input: string): UserPreferences | null {
     const json = new TextDecoder().decode(bytes);
     const obj = JSON.parse(json) as {
       k?: string[];
-      r?: string[];
-      p?: string[];
       f?: string[];
       ie?: string[];
       it?: string[];
       ik?: string[];
+      fs?: Record<string, FavoriteSnapshot>;
     };
     return {
+      ...DEFAULT_PREFS,
       keywords: Array.isArray(obj.k) ? obj.k.map(String) : [],
-      regions: Array.isArray(obj.r) ? obj.r.map(String) : [],
-      prefectures: Array.isArray(obj.p) ? obj.p.map(String) : [],
       favorites: Array.isArray(obj.f) ? obj.f.map(String) : [],
-      remindBeforeHours: [24, 2],
       ignoredEventIds: Array.isArray(obj.ie) ? obj.ie.map(String) : [],
       ignoredTitleKeys: Array.isArray(obj.it) ? obj.it.map(String) : [],
       ignoredKeywords: Array.isArray(obj.ik) ? obj.ik.map(String) : [],
+      favoriteSnapshots: obj.fs && typeof obj.fs === 'object' ? obj.fs : {},
     };
   } catch {
     return null;

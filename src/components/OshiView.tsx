@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Check,
   Cloud,
@@ -6,15 +6,23 @@ import {
   CloudUpload,
   Copy,
   Download,
+  ExternalLink,
   Heart,
+  History,
   KeyRound,
   Plus,
   Share2,
   Sparkles,
+  Trash2,
   Upload,
   X,
 } from 'lucide-react';
-import type { AnimeEvent, UserPreferences } from '../types';
+import type {
+  AnimeEvent,
+  AttendanceStatus,
+  FavoriteSnapshot,
+  UserPreferences,
+} from '../types';
 import {
   buildWatchlistJson,
   decodeBackupCode,
@@ -28,10 +36,13 @@ import {
 
 interface OshiViewProps {
   prefs: UserPreferences;
-  favoriteEvents: AnimeEvent[];
+  upcomingFavorites: AnimeEvent[];
+  pastFavorites: FavoriteSnapshot[];
   syncCfg: GitHubSyncConfig;
   syncing: boolean;
   onChangePrefs: (next: UserPreferences) => void;
+  onUpdateSnapshot: (eventId: string, patch: Partial<FavoriteSnapshot>) => void;
+  onRemovePastFavorite: (eventId: string) => void;
   onChangeSyncCfg: (next: GitHubSyncConfig) => void;
   onNotify: (msg: string) => void;
   onJumpToEvent: (keyword: string) => void;
@@ -49,12 +60,21 @@ const PRESET_KEYWORDS = [
   'アニサマ',
 ];
 
+const ATTENDANCE_OPTIONS: { value: AttendanceStatus; label: string }[] = [
+  { value: 'attended', label: '参戦済み' },
+  { value: 'streamed', label: '配信視聴' },
+  { value: 'skipped', label: '見送り' },
+];
+
 export const OshiView: React.FC<OshiViewProps> = ({
   prefs,
-  favoriteEvents,
+  upcomingFavorites,
+  pastFavorites,
   syncCfg,
   syncing,
   onChangePrefs,
+  onUpdateSnapshot,
+  onRemovePastFavorite,
   onChangeSyncCfg,
   onNotify,
   onJumpToEvent,
@@ -63,6 +83,17 @@ export const OshiView: React.FC<OshiViewProps> = ({
   const [importText, setImportText] = useState('');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [favTab, setFavTab] = useState<'upcoming' | 'past'>('upcoming');
+
+  const stats = useMemo(() => {
+    let attended = 0;
+    let streamed = 0;
+    for (const s of pastFavorites) {
+      if (s.attendance === 'attended') attended++;
+      else if (s.attendance === 'streamed') streamed++;
+    }
+    return { attended, streamed };
+  }, [pastFavorites]);
 
   const addKeyword = (kw: string) => {
     const clean = kw.trim();
@@ -100,7 +131,13 @@ export const OshiView: React.FC<OshiViewProps> = ({
     setBusy(true);
     try {
       const restored = await pullWatchlistFromGitHub(syncCfg);
-      onChangePrefs(restored);
+      // 保留本地已有的回顾快照与已读状态
+      onChangePrefs({
+        ...restored,
+        seenEventIds: prefs.seenEventIds,
+        forcedNewEventIds: prefs.forcedNewEventIds,
+        favoriteSnapshots: { ...prefs.favoriteSnapshots, ...restored.favoriteSnapshots },
+      });
       onNotify('クラウドから最新の推し・お気に入り・興味なし設定を復元しました');
     } catch (err) {
       onNotify(err instanceof Error ? err.message : '復元に失敗しました');
@@ -128,7 +165,7 @@ export const OshiView: React.FC<OshiViewProps> = ({
     }
     onChangePrefs(parsed);
     setImportText('');
-    onNotify('設定を復元しました');
+    onNotify('設定と振り返り履歴を復元しました');
   };
 
   const hasToken = Boolean(syncCfg.token.trim());
@@ -208,48 +245,141 @@ export const OshiView: React.FC<OshiViewProps> = ({
         </div>
       </section>
 
-      {/* 2. 收藏的活动（同样参与推送与月历，且被「興味なし」自动排除） */}
+      {/* 2. お気に入り（開催予定 + 終了後の永久振り返りログ） */}
       <section className="panel-card">
         <div className="panel-title">
           <Heart size={18} />
-          <h2>お気に入りイベント（{favoriteEvents.length}件）</h2>
+          <h2>お気に入り＆参戦振り返り</h2>
         </div>
-        <p className="panel-desc">
-          お気に入り登録したイベントもカレンダー表示・QQ/Bark通知の対象になります（「興味なし」が最優先で除外されます）。
-        </p>
-        {favoriteEvents.length === 0 ? (
-          <div className="empty-hint">イベントを展開してハートアイコンから登録できます</div>
-        ) : (
-          <ul className="fav-list">
-            {favoriteEvents.map((ev) => (
-              <li key={ev.id} className="fav-list__item">
-                <div>
-                  <div className="fav-list__title">{ev.title}</div>
-                  <div className="fav-list__sub">
-                    {ev.event_date} ・ {ev.prefecture} {ev.venue}
+
+        <div className="subtab-row">
+          <button
+            type="button"
+            className={`subtab-btn ${favTab === 'upcoming' ? 'subtab-btn--active' : ''}`}
+            onClick={() => setFavTab('upcoming')}
+          >
+            開催予定（{upcomingFavorites.length}）
+          </button>
+          <button
+            type="button"
+            className={`subtab-btn ${favTab === 'past' ? 'subtab-btn--active' : ''}`}
+            onClick={() => setFavTab('past')}
+          >
+            <History size={13} />
+            <span>終了・振り返り（{pastFavorites.length}）</span>
+          </button>
+        </div>
+
+        {favTab === 'upcoming' ? (
+          upcomingFavorites.length === 0 ? (
+            <div className="empty-hint">
+              イベントを展開してハートアイコンを押すと、通知対象＆終了後の振り返り履歴に自動保存されます。
+            </div>
+          ) : (
+            <ul className="fav-list">
+              {upcomingFavorites.map((ev) => (
+                <li key={ev.id} className="fav-list__item">
+                  <div>
+                    <div className="fav-list__title">{ev.title}</div>
+                    <div className="fav-list__sub">
+                      {ev.event_date} ・ {ev.prefecture} {ev.venue}
+                    </div>
                   </div>
-                </div>
-                <button
-                  type="button"
-                  className="btn-mini"
-                  onClick={() => onJumpToEvent(ev.title.slice(0, 12))}
-                >
-                  表示
-                </button>
-              </li>
-            ))}
-          </ul>
+                  <button
+                    type="button"
+                    className="btn-mini"
+                    onClick={() => onJumpToEvent(ev.title.slice(0, 12))}
+                  >
+                    表示
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )
+        ) : (
+          <div className="review-section">
+            {pastFavorites.length > 0 && (
+              <div className="review-stats">
+                <span>参戦済み <strong>{stats.attended}</strong> 件</span>
+                <span>・</span>
+                <span>配信視聴 <strong>{stats.streamed}</strong> 件</span>
+                <span>・</span>
+                <span>記録合計 <strong>{pastFavorites.length}</strong> 件</span>
+              </div>
+            )}
+
+            {pastFavorites.length === 0 ? (
+              <div className="empty-hint">
+                お気に入り登録したイベントの開催日が過ぎると、自動的にここへ永久保存され、参戦記録や感想メモを残せます。
+              </div>
+            ) : (
+              <div className="review-list">
+                {pastFavorites.map((snap) => (
+                  <div key={snap.id} className="review-card">
+                    <div className="review-card__top">
+                      <div className="review-card__title">{snap.title}</div>
+                      <button
+                        type="button"
+                        className="banner-icon-btn"
+                        onClick={() => onRemovePastFavorite(snap.id)}
+                        aria-label="振り返りから削除"
+                        title="履歴から削除"
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </div>
+                    <div className="fav-list__sub">
+                      {snap.event_date} ・ {snap.prefecture} {snap.venue}
+                    </div>
+
+                    <div className="attendance-pills">
+                      {ATTENDANCE_OPTIONS.map((opt) => (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          className={`att-pill ${
+                            snap.attendance === opt.value ? `att-pill--${opt.value}` : ''
+                          }`}
+                          onClick={() => onUpdateSnapshot(snap.id, { attendance: opt.value })}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
+                      {snap.url && (
+                        <a
+                          href={snap.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="att-link"
+                        >
+                          公式 <ExternalLink size={11} />
+                        </a>
+                      )}
+                    </div>
+
+                    <textarea
+                      className="text-area review-memo"
+                      rows={2}
+                      placeholder="一言メモ（座席、神セトリ、推しのMCなど）..."
+                      value={snap.memo}
+                      onChange={(e) => onUpdateSnapshot(snap.id, { memo: e.target.value })}
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         )}
       </section>
 
-      {/* 3. 手机端一键直连云端同步（Token 仅存本机，多人共享链接互不干扰） */}
+      {/* 3. 手机端一键直连云端同步 */}
       <section className="panel-card">
         <div className="panel-title">
           <Cloud size={18} />
           <h2>通知設定ワンタップ同期（自分専用）</h2>
         </div>
         <p className="panel-desc">
-          この端末だけに GitHub トークンを保存すると、マイ推し・お気に入り・興味なしをワンタップ（または自動）で通知設定へ反映できます。友達とURLを共有してもトークンのない端末とは一切干渉しません。
+          この端末だけに GitHub トークンを保存すると、マイ推し・お気に入り・興味なしをワンタップ（または自動）で通知設定へ反映できます。友達とURLを共有しても一切干渉しません。
         </p>
 
         <div className="sync-field">
@@ -336,7 +466,7 @@ export const OshiView: React.FC<OshiViewProps> = ({
                   copyText(
                     encodeBackupCode(prefs),
                     'backup',
-                    'バックアップコードをコピーしました'
+                    'バックアップコードをコピーしました（振り返りメモ含む）'
                   )
                 }
               >

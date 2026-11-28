@@ -141,6 +141,34 @@ def normalize_text(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def clean_event_title(title: str) -> str:
+    """
+    统一清洗各来源活动标题，剔除非标题杂质：
+      - 前缀：ニュース / 【ニュース】 / イベント / NEW 等列表标签
+      - 后缀：期間 : 2026年... / 2026/11/03 コラボカフェ編集部... / 站名后缀
+    """
+    if not title:
+        return ""
+    t = normalize_text(title)
+    # 去掉前缀列表标签
+    t = re.sub(r"^(?:ニュース|【ニュース】|\[ニュース\]|NEW|イベント情報)\s+", "", t, flags=re.IGNORECASE)
+    # 截断 コラボカフェ 等卡片吸进去的期间、发布日期、编辑部署名
+    t = re.sub(r"\s*(?:期間|開催期間|会期)\s*[:：]\s*20\d{2}.*$", "", t)
+    t = re.sub(r"\s*20\d{2}/\d{1,2}/\d{1,2}\s+コラボカフェ編集部.*$", "", t)
+    t = re.sub(r"\s*コラボカフェ編集部.*$", "", t)
+    # 截断过长的媒体站名后缀
+    t = re.sub(r"\s*[｜|]\s*(?:チケットぴあ|SPICE|アニメハック|アニメ!アニメ!).*$", "", t)
+    t = t.strip(" -・|｜")
+    # 兜底防止极端脏数据过长（超过 90 字按句号/感叹号或安全长度截断）
+    if len(t) > 90:
+        cut = re.search(r"[!！。]", t[25:85])
+        if cut:
+            t = t[: 25 + cut.end()].strip()
+        else:
+            t = t[:88].rstrip() + "…"
+    return t
+
+
 def _match_location_in_single_text(norm: str) -> Tuple[str, str]:
     """在单段文本中按「最早出现位置」匹配都道府県或知名场馆，避免字典首项『北海道』截胡导航栏文本。"""
     if not norm:

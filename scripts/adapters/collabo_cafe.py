@@ -9,6 +9,7 @@ from typing import Any, Dict, List
 
 from adapters.base import BaseAdapter
 from models import (
+    clean_event_title,
     extract_cast_from_text,
     extract_search_snippet,
     infer_category,
@@ -45,8 +46,12 @@ class CollaboCafeAdapter(BaseAdapter):
             u = m.group("url")
             if u in seen:
                 continue
-            title = normalize_text(html.unescape(re.sub(r"<[^>]+>", " ", m.group("inner"))))
-            if len(title) < 8:
+            inner_html = m.group("inner")
+            # 优先从卡片内 <h2> / <h3> / title 属性提取纯标题，避免把期间/编辑部简介混入标题
+            heading_m = re.search(r"<h[1-4][^>]*>(.*?)</h[1-4]>", inner_html, re.IGNORECASE | re.DOTALL)
+            raw_t = heading_m.group(1) if heading_m else inner_html
+            title = clean_event_title(html.unescape(re.sub(r"<[^>]+>", " ", raw_t)))
+            if len(title) < 6:
                 continue
             seen.add(u)
             candidates.append((u, title))
@@ -75,6 +80,12 @@ class CollaboCafeAdapter(BaseAdapter):
             if enriched < self.DETAIL_ENRICH_LIMIT:
                 try:
                     art_html = self.fetch_text(u)
+                    # 优先用详情页 <h1> 替换列表标题，保证 100% 纯净完整
+                    h1_m = re.search(r"<h1[^>]*>(.*?)</h1>", art_html, re.IGNORECASE | re.DOTALL)
+                    if h1_m:
+                        clean_h1 = clean_event_title(html.unescape(re.sub(r"<[^>]+>", " ", h1_m.group(1))))
+                        if len(clean_h1) >= 4:
+                            title = clean_h1
                     cleaned = re.sub(
                         r"<(script|style|noscript)[^>]*>.*?</\1>",
                         " ",

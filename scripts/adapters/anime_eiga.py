@@ -94,11 +94,12 @@ class AnimeHackAdapter(BaseAdapter):
             raise RuntimeError("アニメハックのイベントカレンダー取得に失敗しました")
 
         events = list(event_map.values())
-        # 优先为未来 3 天以后的活动（特别是 live/seiyu）抓详情页，避开当天举办的免费展会分舞台占用配额
+        # 优先补抓：1) 未来 3 天以后的正式活动；2) 日历页被截断带 ... 的长标题；3) live/seiyu
         from datetime import timedelta
         future_threshold = (now + timedelta(days=3)).strftime("%Y-%m-%d")
         events.sort(
             key=lambda e: (
+                0 if (e["title"].endswith("...") or e["title"].endswith("…")) else 1,
                 0 if e["event_date"] >= future_threshold else 1,
                 0 if e["category"] in {"live", "seiyu"} else 1,
                 e["event_date"],

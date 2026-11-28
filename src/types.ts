@@ -33,6 +33,7 @@ export interface AnimeEvent {
   cast?: string[];
   url: string;
   source: string;
+  first_seen_at?: string;
   updated_at: string;
   summary: string;
   search_text?: string;
@@ -55,6 +56,22 @@ export interface EventsPayload {
   events: AnimeEvent[];
 }
 
+export type AttendanceStatus = 'planned' | 'attended' | 'streamed' | 'skipped';
+
+export interface FavoriteSnapshot {
+  id: string;
+  title: string;
+  category: EventCategory;
+  event_date: string;
+  event_end_date: string;
+  prefecture: string;
+  venue: string;
+  url: string;
+  cast?: string[];
+  attendance: AttendanceStatus;
+  memo: string;
+}
+
 export interface UserPreferences {
   keywords: string[];
   regions: string[];
@@ -64,6 +81,9 @@ export interface UserPreferences {
   ignoredEventIds: string[];
   ignoredTitleKeys: string[];
   ignoredKeywords: string[];
+  seenEventIds: string[];
+  forcedNewEventIds: string[];
+  favoriteSnapshots: Record<string, FavoriteSnapshot>;
 }
 
 export const CATEGORY_LABELS: Record<EventCategory, string> = {
