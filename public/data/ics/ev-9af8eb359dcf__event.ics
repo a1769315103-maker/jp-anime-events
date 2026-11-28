@@ -19,14 +19,14 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-9af8eb359dcf-eventday@anievent.jp
-DTSTAMP:20261128T195547Z
+DTSTAMP:20261128T203044Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:【開催】TVアニメ「SAKAMOTO DAYS(第2期)」先行上映会
-LOCATION:会場は詳細ページ参照 (東京都)
+LOCATION:会場は詳細ページ参照 (未定)
 DESCRIPTION:イベント: TVアニメ「SAKAMOTO DAYS(第2期)」先行
  上映会\n時間: 時間は公式情報参照\n会場: 会場は詳細
- ページ参照 (東京都)\nURL: https://anime.eiga.com/event/175013/
+ ページ参照 (未定)\nURL: https://anime.eiga.com/event/175013/
 URL:https://anime.eiga.com/event/175013/
 BEGIN:VALARM
 ACTION:DISPLAY

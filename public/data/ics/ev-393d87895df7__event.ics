@@ -19,14 +19,14 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-393d87895df7-eventday@anievent.jp
-DTSTAMP:20261128T195547Z
+DTSTAMP:20261128T203044Z
 DTSTART;VALUE=DATE:20270220
 DTEND;VALUE=DATE:20270221
 SUMMARY:【開催】リスアニ!TOKYO 2027【1日目】
-LOCATION:会場は詳細ページ参照 (東京都)
+LOCATION:会場は詳細ページ参照 (未定)
 DESCRIPTION:イベント: リスアニ!TOKYO 2027【1日目】\n時間: 
  時間は公式情報参照\n会場: 会場は詳細ページ参照 (
- 東京都)\nURL: https://anime.eiga.com/event/173843/
+ 未定)\nURL: https://anime.eiga.com/event/173843/
 URL:https://anime.eiga.com/event/173843/
 BEGIN:VALARM
 ACTION:DISPLAY

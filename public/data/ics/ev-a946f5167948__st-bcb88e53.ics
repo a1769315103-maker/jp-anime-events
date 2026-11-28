@@ -19,18 +19,18 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-a946f5167948-st-bcb88e53@anievent.jp
-DTSTAMP:20261128T195547Z
+DTSTAMP:20261128T203044Z
 DTSTART;TZID=Asia/Tokyo:20261122T120000
 DTEND;TZID=Asia/Tokyo:20261122T123000
 SUMMARY:【受付開始】TVアニメ『尚善』先行上映&トーク
  イベント（チケット受付）
-LOCATION:会場は詳細ページ参照 (東京都)
+LOCATION:会場は詳細ページ参照 (未定)
 DESCRIPTION:イベント: TVアニメ『尚善』先行上映&トーク
  イベント\n受付段階: チケット受付\n開催日: 2027-02-06 
  時間は公式情報参照\n会場: 会場は詳細ページ参照（
- 東京都）\n受付開始: 2026/11/22 12:00 JST\n受付締切: 2026/12
- /06 23:59 JST\n当落発表: 2026/12/09 13:00 JST\n公式・チケッ
- トURL: https://anime.eiga.com/event/175019/
+ 未定）\n受付開始: 2026/11/22 12:00 JST\n受付締切: 2026/12/06
+  23:59 JST\n当落発表: 2026/12/09 13:00 JST\n公式・チケットUR
+ L: https://anime.eiga.com/event/175019/
 URL:https://anime.eiga.com/event/175019/
 BEGIN:VALARM
 ACTION:DISPLAY

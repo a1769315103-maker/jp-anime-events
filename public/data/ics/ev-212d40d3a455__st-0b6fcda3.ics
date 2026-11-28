@@ -19,17 +19,17 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-212d40d3a455-st-0b6fcda3@anievent.jp
-DTSTAMP:20261128T195547Z
+DTSTAMP:20261128T203044Z
 DTSTART;TZID=Asia/Tokyo:20260929T180000
 DTEND;TZID=Asia/Tokyo:20260929T183000
 SUMMARY:【受付開始】ミュージカル『バッカーノ!』【1
  回目】（チケット受付）
-LOCATION:会場は詳細ページ参照 (東京都)
+LOCATION:会場は詳細ページ参照 (未定)
 DESCRIPTION:イベント: ミュージカル『バッカーノ!』【1
  回目】\n受付段階: チケット受付\n開催日: 2026-12-24 18:3
- 0〜\n会場: 会場は詳細ページ参照（東京都）\n受付開
- 始: 2026/09/29 18:00 JST\n受付締切: 2026/10/04 22:00 JST\n公式
- ・チケットURL: https://anime.eiga.com/event/174829/
+ 0〜\n会場: 会場は詳細ページ参照（未定）\n受付開始:
+  2026/09/29 18:00 JST\n受付締切: 2026/10/04 22:00 JST\n公式・チ
+ ケットURL: https://anime.eiga.com/event/174829/
 URL:https://anime.eiga.com/event/174829/
 BEGIN:VALARM
 ACTION:DISPLAY

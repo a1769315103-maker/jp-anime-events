@@ -19,17 +19,17 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-9860e20a1ed5-st-dbd1255f@anievent.jp
-DTSTAMP:20261128T195547Z
+DTSTAMP:20261128T203044Z
 DTSTART;TZID=Asia/Tokyo:20260909T120000
 DTEND;TZID=Asia/Tokyo:20260909T123000
 SUMMARY:【受付開始】ミュージカル『バッカーノ!』【6
  回目】（FC先行）
-LOCATION:会場は詳細ページ参照 (東京都)
+LOCATION:会場は詳細ページ参照 (未定)
 DESCRIPTION:イベント: ミュージカル『バッカーノ!』【6
  回目】\n受付段階: FC先行\n開催日: 2026-12-27 12:00〜\n会
- 場: 会場は詳細ページ参照（東京都）\n受付開始: 2026/
- 09/09 12:00 JST\n受付締切: 2026/09/23 23:59 JST\n公式・チケッ
- トURL: https://anime.eiga.com/event/175008/
+ 場: 会場は詳細ページ参照（未定）\n受付開始: 2026/09/
+ 09 12:00 JST\n受付締切: 2026/09/23 23:59 JST\n公式・チケット
+ URL: https://anime.eiga.com/event/175008/
 URL:https://anime.eiga.com/event/175008/
 BEGIN:VALARM
 ACTION:DISPLAY

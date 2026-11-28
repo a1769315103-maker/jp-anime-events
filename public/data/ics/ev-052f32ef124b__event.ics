@@ -4,7 +4,8 @@ PRODID:-//AniEvent JP//Ticket Tracker//JA
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:TVアニメ「うちの弟どもがすみません」KPF202
- 6ス...
+ 6スペシャルステージ アパマンショップ KPF2026 supported
+  by dアニメストア(北九州ポップカルチャーフェス…
 X-WR-TIMEZONE:Asia/Tokyo
 REFRESH-INTERVAL;VALUE=DURATION:PT2H
 X-PUBLISHED-TTL:PT2H
@@ -20,22 +21,28 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-052f32ef124b-eventday@anievent.jp
-DTSTAMP:20261128T195547Z
+DTSTAMP:20261128T203044Z
 DTSTART;VALUE=DATE:20261128
 DTEND;VALUE=DATE:20261129
 SUMMARY:【開催】TVアニメ「うちの弟どもがすみません
- 」KPF2026ス...
-LOCATION:会場は詳細ページ参照 (未定)
+ 」KPF2026スペシャルステージ アパマンショップ KPF2026 
+ supported by dアニメストア(北九州ポップカルチャーフ
+ ェス…
+LOCATION:会場は詳細ページ参照 (福岡県)
 DESCRIPTION:イベント: TVアニメ「うちの弟どもがすみま
- せん」KPF2026ス...\n時間: 時間は公式情報参照\n会場: 
- 会場は詳細ページ参照 (未定)\nURL: https://anime.eiga.com/ev
- ent/174876/
+ せん」KPF2026スペシャルステージ アパマンショップ KP
+ F2026 supported by dアニメストア(北九州ポップカルチャ
+ ーフェス…\n時間: 時間は公式情報参照\n会場: 会場は
+ 詳細ページ参照 (福岡県)\nURL: https://anime.eiga.com/event/17
+ 4876/
 URL:https://anime.eiga.com/event/174876/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D
 DESCRIPTION:明日開催: TVアニメ「うちの弟どもがすみま
- せん」KPF2026ス...
+ せん」KPF2026スペシャルステージ アパマンショップ KP
+ F2026 supported by dアニメストア(北九州ポップカルチャ
+ ーフェス…
 END:VALARM
 END:VEVENT
 END:VCALENDAR

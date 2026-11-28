@@ -4,7 +4,7 @@ PRODID:-//AniEvent JP//Ticket Tracker//JA
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:アニメ『カグラバチ』 ワールドツアーファ
- イナル ジャパ...
+ イナル ジャパンプレミア先行上映会
 X-WR-TIMEZONE:Asia/Tokyo
 REFRESH-INTERVAL;VALUE=DURATION:PT2H
 X-PUBLISHED-TTL:PT2H
@@ -20,22 +20,22 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-141219bc1a29-eventday@anievent.jp
-DTSTAMP:20261128T195547Z
+DTSTAMP:20261128T203044Z
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270326
 SUMMARY:【開催】アニメ『カグラバチ』 ワールドツアー
- ファイナル ジャパ...
-LOCATION:会場は詳細ページ参照 (未定)
+ ファイナル ジャパンプレミア先行上映会
+LOCATION:会場は詳細ページ参照 (東京都)
 DESCRIPTION:イベント: アニメ『カグラバチ』 ワールドツ
- アーファイナル ジャパ...\n時間: 時間は公式情報参照
- \n会場: 会場は詳細ページ参照 (未定)\nURL: https://anime.e
- iga.com/event/174963/
+ アーファイナル ジャパンプレミア先行上映会\n時間: 
+ 時間は公式情報参照\n会場: 会場は詳細ページ参照 (
+ 東京都)\nURL: https://anime.eiga.com/event/174963/
 URL:https://anime.eiga.com/event/174963/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D
 DESCRIPTION:明日開催: アニメ『カグラバチ』 ワールドツ
- アーファイナル ジャパ...
+ アーファイナル ジャパンプレミア先行上映会
 END:VALARM
 END:VEVENT
 END:VCALENDAR

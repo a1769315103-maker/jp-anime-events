@@ -20,18 +20,17 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-145e7d7a72ca-st-3d94ed81@anievent.jp
-DTSTAMP:20261128T195547Z
+DTSTAMP:20261128T203044Z
 DTSTART;TZID=Asia/Tokyo:20261118T180000
 DTEND;TZID=Asia/Tokyo:20261118T183000
 SUMMARY:【受付開始】TVアニメ『ラーメン赤猫 其の二』
  舞台挨拶付き先行上映会（抽選先行）
-LOCATION:会場は詳細ページ参照 (東京都)
+LOCATION:会場は詳細ページ参照 (未定)
 DESCRIPTION:イベント: TVアニメ『ラーメン赤猫 其の二』
  舞台挨拶付き先行上映会\n受付段階: 抽選先行\n開催
- 日: 2026-12-13 10:40〜\n会場: 会場は詳細ページ参照（東
- 京都）\n受付開始: 2026/11/18 18:00 JST\n受付締切: 2026/11/29
-  23:59 JST\n公式・チケットURL: https://anime.eiga.com/event/1750
- 33/
+ 日: 2026-12-13 10:40〜\n会場: 会場は詳細ページ参照（未
+ 定）\n受付開始: 2026/11/18 18:00 JST\n受付締切: 2026/11/29 23
+ :59 JST\n公式・チケットURL: https://anime.eiga.com/event/175033/
 URL:https://anime.eiga.com/event/175033/
 BEGIN:VALARM
 ACTION:DISPLAY

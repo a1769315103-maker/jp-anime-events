@@ -20,18 +20,18 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-115aaa5f85d0-st-fcd2439b@anievent.jp
-DTSTAMP:20261128T195547Z
+DTSTAMP:20261128T203044Z
 DTSTART;TZID=Asia/Tokyo:20261121T235900
 DTEND;TZID=Asia/Tokyo:20261122T002900
 SUMMARY:【受付開始】『青春ブタ野郎はディアフレンド
  の夢を見ない』スタッフ舞台挨拶（チケット受付）
-LOCATION:会場は詳細ページ参照 (東京都)
+LOCATION:会場は詳細ページ参照 (未定)
 DESCRIPTION:イベント: 『青春ブタ野郎はディアフレンド
  の夢を見ない』スタッフ舞台挨拶\n受付段階: チケッ
  ト受付\n開催日: 2026-12-07 19:00〜\n会場: 会場は詳細ペ
- ージ参照（東京都）\n受付開始: 2026/11/21 23:59 JST\n受付
- 締切: 2026/11/21 23:59 JST\n公式・チケットURL: https://anime.e
- iga.com/event/175020/
+ ージ参照（未定）\n受付開始: 2026/11/21 23:59 JST\n受付締
+ 切: 2026/11/21 23:59 JST\n公式・チケットURL: https://anime.eiga
+ .com/event/175020/
 URL:https://anime.eiga.com/event/175020/
 BEGIN:VALARM
 ACTION:DISPLAY

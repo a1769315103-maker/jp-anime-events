@@ -4,7 +4,7 @@ PRODID:-//AniEvent JP//Ticket Tracker//JA
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:青山吉能Official FanClub「よぴぴん家DX」3rd Meet
- ing 1部「喫茶青山'26」
+ ing 2部「スナックよしの'26」
 X-WR-TIMEZONE:Asia/Tokyo
 REFRESH-INTERVAL;VALUE=DURATION:PT2H
 X-PUBLISHED-TTL:PT2H
@@ -20,36 +20,37 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-5d1018646e18-st-a2984464@anievent.jp
-DTSTAMP:20261128T195547Z
+DTSTAMP:20261128T203044Z
 DTSTART;TZID=Asia/Tokyo:20260516T160000
 DTEND;TZID=Asia/Tokyo:20260516T163000
 SUMMARY:【受付開始】青山吉能Official FanClub「よぴぴん家
- DX」3rd Meeting 1部「喫茶青山'26」（最速先行）
+ DX」3rd Meeting 2部「スナックよしの'26」（最速先行）
 LOCATION:会場は詳細ページ参照 (東京都)
 DESCRIPTION:イベント: 青山吉能Official FanClub「よぴぴん家
- DX」3rd Meeting 1部「喫茶青山'26」\n受付段階: 最速先行\
- n開催日: 2026-12-12 15:30〜\n会場: 会場は詳細ページ参照
- （東京都）\n受付開始: 2026/05/16 16:00 JST\n受付締切: 2026
- /05/31 23:59 JST\n公式・チケットURL: https://anime.eiga.com/even
- t/175010/
+ DX」3rd Meeting 2部「スナックよしの'26」\n受付段階: 最
+ 速先行\n開催日: 2026-12-12 15:30〜\n会場: 会場は詳細ペ
+ ージ参照（東京都）\n受付開始: 2026/05/16 16:00 JST\n受付
+ 締切: 2026/05/31 23:59 JST\n公式・チケットURL: https://anime.e
+ iga.com/event/175010/
 URL:https://anime.eiga.com/event/175010/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D
 DESCRIPTION:明日受付開始: 青山吉能Official FanClub「よぴぴ
- ん家DX」3rd Meeting 1部「喫茶青山'26」
+ ん家DX」3rd Meeting 2部「スナックよしの'26」
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT1H
 DESCRIPTION:1時間後に受付開始: 青山吉能Official FanClub「
- よぴぴん家DX」3rd Meeting 1部「喫茶青山'26」
+ よぴぴん家DX」3rd Meeting 2部「スナックよしの'26」
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT15M
 DESCRIPTION:まもなく受付開始（15分前）: 青山吉能Official
-  FanClub「よぴぴん家DX」3rd Meeting 1部「喫茶青山'26」
+  FanClub「よぴぴん家DX」3rd Meeting 2部「スナックよしの
+ '26」
 END:VALARM
 END:VEVENT
 END:VCALENDAR

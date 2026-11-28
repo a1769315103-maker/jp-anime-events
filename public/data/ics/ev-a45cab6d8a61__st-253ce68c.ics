@@ -1,0 +1,59 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ドラえもん ひみつ道具モチーフの新作スマ
+ ホアクセサリー2月発売!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-a45cab6d8a61-st-253ce68c@anievent.jp
+DTSTAMP:20261128T203044Z
+DTSTART;TZID=Asia/Tokyo:20271128T100000
+DTEND;TZID=Asia/Tokyo:20271128T103000
+SUMMARY:【受付開始】ドラえもん ひみつ道具モチーフの
+ 新作スマホアクセサリー2月発売!（チケット受付）
+LOCATION:にて順次開催!12月2日に誕生日を迎えるドラミ
+ ちゃんがデザインされたパスケースやポー (東京都)
+DESCRIPTION:イベント: ドラえもん ひみつ道具モチーフの
+ 新作スマホアクセサリー2月発売!\n受付段階: チケッ
+ ト受付\n開催日: 2026-11-28 詳細は記事・公式参照\n会場
+ : にて順次開催!12月2日に誕生日を迎えるドラミちゃ
+ んがデザインされたパスケースやポー（東京都）\n受
+ 付開始: 2027/11/28 10:00 JST\n受付締切: 2027/12/01 23:59 JST\n
+ 公式・チケットURL: https://collabo-cafe.com/events/collabo/dorae
+ mon-phone-accessories-gourmandise-anime-store-goods2026/
+URL:https://collabo-cafe.com/events/collabo/doraemon-phone-accessories-g
+ ourmandise-anime-store-goods2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: ドラえもん ひみつ道具モチー
+ フの新作スマホアクセサリー2月発売!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: ドラえもん ひみつ道具
+ モチーフの新作スマホアクセサリー2月発売!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: ドラえもん ひ
+ みつ道具モチーフの新作スマホアクセサリー2月発売!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

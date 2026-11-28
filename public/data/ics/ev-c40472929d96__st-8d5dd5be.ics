@@ -3,7 +3,7 @@ VERSION:2.0
 PRODID:-//AniEvent JP//Ticket Tracker//JA
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:舞台「呪術廻戦」-渋谷事変前編-
+X-WR-CALNAME:舞台「呪術廻戦」-渋谷事変前編
 X-WR-TIMEZONE:Asia/Tokyo
 REFRESH-INTERVAL;VALUE=DURATION:PT2H
 X-PUBLISHED-TTL:PT2H
@@ -19,13 +19,13 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-c40472929d96-st-8d5dd5be@anievent.jp
-DTSTAMP:20261128T195547Z
+DTSTAMP:20261128T203044Z
 DTSTART;TZID=Asia/Tokyo:20261128T100000
 DTEND;TZID=Asia/Tokyo:20261128T103000
-SUMMARY:【受付開始】舞台「呪術廻戦」-渋谷事変前編-
- （一般発売）
+SUMMARY:【受付開始】舞台「呪術廻戦」-渋谷事変前編（
+ 一般発売）
 LOCATION:東京都 (東京都)
-DESCRIPTION:イベント: 舞台「呪術廻戦」-渋谷事変前編-\n
+DESCRIPTION:イベント: 舞台「呪術廻戦」-渋谷事変前編\n
  受付段階: 一般発売\n開催日: 2026-11-28 開演・受付詳細
  はぴあ参照\n会場: 東京都（東京都）\n受付開始: 2026/1
  1/28 10:00 JST\n受付締切: 2026/11/29 23:59 JST\n公式・チケッ
@@ -34,20 +34,19 @@ URL:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670827
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D
-DESCRIPTION:明日受付開始: 舞台「呪術廻戦」-渋谷事変前
- 編-
+DESCRIPTION:明日受付開始: 舞台「呪術廻戦」-渋谷事変前編
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT1H
 DESCRIPTION:1時間後に受付開始: 舞台「呪術廻戦」-渋谷
- 事変前編-
+ 事変前編
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT15M
 DESCRIPTION:まもなく受付開始（15分前）: 舞台「呪術廻
- 戦」-渋谷事変前編-
+ 戦」-渋谷事変前編
 END:VALARM
 END:VEVENT
 END:VCALENDAR
