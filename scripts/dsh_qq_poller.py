@@ -114,8 +114,16 @@ def format_xiaoyu_message(items: List[Dict[str, Any]]) -> str:
     - 一轮只发一条单行短消息，绝对不换行、不用 emoji/颜文字/Markdown
     - 若单轮命中多条，优先播报最紧迫的 1 条，并在句末轻带还有几条
     """
-    # 优先排开票倒计时提醒（before_*），其次新活动
-    sorted_items = sorted(items, key=lambda x: (0 if str(x.get("type", "")).startswith("before_") else 1))
+    # 优先排截止前/开票前临近提醒（喜欢活动），其次关键词新活动
+    def _prio(x: Dict[str, Any]) -> int:
+        t = str(x.get("type", ""))
+        if t.startswith("end_before_") or t == "before_2h":
+            return 0
+        if t.startswith("before_"):
+            return 1
+        return 2
+
+    sorted_items = sorted(items, key=_prio)
     top = sorted_items[0]
     extra_count = len(sorted_items) - 1
 
@@ -126,25 +134,32 @@ def format_xiaoyu_message(items: List[Dict[str, Any]]) -> str:
     body = top.get("body", "")
     item_type = str(top.get("type", "new_event"))
 
-    # 从 body 提取关键日期/受付时间片段
     stage_m = re.search(r"(?:直近受付|受付段階)\s*[:：]\s*([^\n]+)", body)
     start_m = re.search(r"開始日時\s*[:：]\s*([^\n]+)", body)
+    end_m = re.search(r"締切日時\s*[:：]\s*([^\n]+)", body)
     date_m = re.search(r"開催日\s*[:：]\s*([^\n/]+)", body)
 
     stage_hint = stage_m.group(1).strip() if stage_m else ""
     start_hint = start_m.group(1).strip() if start_m else ""
+    end_hint = end_m.group(1).strip() if end_m else ""
     date_hint = date_m.group(1).strip() if date_m else ""
 
-    if item_type == "before_2h":
+    if item_type.startswith("end_before_"):
         templates = [
-            f"喂喂快到点了，你蹲的{kw}那个「{short_title}」马上就要开抢了，{start_hint}开始受付，别摸鱼错过啦 {url}",
-            f"对了提醒你一下，{kw}的「{short_title}」还有不到两小时就开受付了（{start_hint}），赶紧准备下别忘啦 {url}",
+            f"喂喂别忘了交抽选啊，你收藏的「{short_title}」{end_hint}就截止受付了，还没申的话赶紧点进去弄一下 {url}",
+            f"提醒你一声，你点了爱心的「{short_title}」快到截止时间了（{end_hint}），别拖到过期了啊 {url}",
+        ]
+        msg = random.choice(templates)
+    elif item_type == "before_2h":
+        templates = [
+            f"喂喂快到点了，你收藏的「{short_title}」马上就要开抢了，{start_hint}开始受付，别摸鱼错过啦 {url}",
+            f"对了提醒你一下，你点了爱心的「{short_title}」还有不到两小时就开受付了（{start_hint}），赶紧准备下别忘啦 {url}",
         ]
         msg = random.choice(templates)
     elif item_type.startswith("before_"):
         templates = [
-            f"对了明天别忘了抢票啊，{kw}那个「{short_title}」{start_hint}开始受付，提前定个闹钟吧 {url}",
-            f"刚瞄到你关注的{kw}明天要开票了，「{short_title}」{start_hint}开始，记得准点蹲一下 {url}",
+            f"对了明天别忘了抢票啊，你收藏的「{short_title}」{start_hint}开始受付，提前定个闹钟吧 {url}",
+            f"刚瞄到你点了爱心的「{short_title}」明天要开票了（{start_hint}），记得准点蹲一下 {url}",
         ]
         msg = random.choice(templates)
     else:

@@ -79,20 +79,18 @@ def is_event_ignored(event: Dict[str, Any], watchlist: Dict[str, Any]) -> bool:
     return False
 
 
-def match_event(event: Dict[str, Any], watchlist: Dict[str, Any]) -> List[str]:
+def match_event_detail(event: Dict[str, Any], watchlist: Dict[str, Any]) -> Tuple[bool, List[str]]:
     """
-    判断活动是否需要推送：
-      1) 先校验「興味なし」最高优先级（命中则直接返回空）
+    区分返回 (is_favorite, matched_keywords)：
+      1) 先校验「興味なし」最高优先级（命中则直接返回 (False, [])）
       2) 检查是否属于「お気に入りイベント」（favorite_event_ids）
       3) 检查是否命中「マイ推し」关键词（标题、出演者、标签、场馆、摘要，含假名与别名）
     """
     if is_event_ignored(event, watchlist):
-        return []
+        return False, []
 
-    matched: List[str] = []
     fav_ids = set(watchlist.get("favorite_event_ids") or [])
-    if event.get("id") in fav_ids:
-        matched.append("お気に入り")
+    is_fav = event.get("id") in fav_ids
 
     keywords = [normalize_text(k) for k in (watchlist.get("keywords") or []) if normalize_text(k)]
     regions = set(watchlist.get("regions") or [])
@@ -100,17 +98,16 @@ def match_event(event: Dict[str, Any], watchlist: Dict[str, Any]) -> List[str]:
     categories = set(watchlist.get("categories") or [])
 
     if categories and event.get("category") not in categories:
-        return matched
+        return is_fav, []
     if regions and event.get("region") not in regions:
         if not (prefectures and event.get("prefecture") in prefectures):
-            return matched
+            return is_fav, []
     elif prefectures and event.get("prefecture") not in prefectures:
-        return matched
+        return is_fav, []
 
     if not keywords:
-        return matched
+        return is_fav, []
 
-    # 后台主动推送保持高精度：深度检索标题、出演者(cast)、标签、场馆与摘要（排除新闻尾部的无关推荐文本）
     searchable_raw = " ".join(
         [
             event.get("title", ""),
@@ -123,11 +120,21 @@ def match_event(event: Dict[str, Any], watchlist: Dict[str, Any]) -> List[str]:
     )
     searchable_norm = normalize_for_match(searchable_raw)
 
+    matched_kws: List[str] = []
     for kw in keywords:
         variants = expand_keyword_aliases(kw)
         if any(v and v in searchable_norm for v in variants):
-            matched.append(kw)
-    return matched
+            matched_kws.append(kw)
+    return is_fav, matched_kws
+
+
+def match_event(event: Dict[str, Any], watchlist: Dict[str, Any]) -> List[str]:
+    """向后兼容的匹配查询函数。"""
+    is_fav, kws = match_event_detail(event, watchlist)
+    out = list(kws)
+    if is_fav:
+        out.insert(0, "お気に入り")
+    return out
 
 
 def build_pending_notifications(
@@ -137,24 +144,24 @@ def build_pending_notifications(
     now: Optional[datetime] = None,
 ) -> List[Dict[str, Any]]:
     """
-    计算本次需要发送的全部提醒：
-      1. new_event: 首次发现匹配关注的活动
-      2. before_{h}h: 票务阶段受付開始前指定小时窗口（兼容 GitHub Actions 定时波动）
+    精准拆分的提醒触发规则：
+      1. マイ推し（关键词命中）：仅首次发现新活动时提醒（new_event），临近开票/截止不打扰
+      2. お気に入り（点爱心的喜欢活动）：仅在临近节点提醒（开票前 24h、开票前 2h、受付截止前 6h），不发新活动发现提醒
+      3. 興味なし：最高优先级，直接跳过
     """
     now = now or now_jst()
     remind_hours: List[int] = watchlist.get("remind_before_hours") or [24, 2]
+    end_remind_hours: List[int] = watchlist.get("remind_before_end_hours") or [6]
     pending: List[Dict[str, Any]] = []
 
     for ev in events:
-        matched_kws = match_event(ev, watchlist)
-        if not matched_kws:
+        is_fav, matched_kws = match_event_detail(ev, watchlist)
+        if not is_fav and not matched_kws:
             continue
 
         ev_id = ev["id"]
-        kw_label = " / ".join(matched_kws[:3])
         stages = ev.get("ticket_stages") or []
 
-        # 找最近一个尚未结束的票务阶段用于新活动文案展示
         upcoming_stage = None
         for st in stages:
             end_dt = parse_iso_jst(st.get("end_at"))
@@ -162,74 +169,107 @@ def build_pending_notifications(
                 upcoming_stage = st
                 break
 
-        # 1) 新活动发现提醒
-        new_key = f"{ev_id}|event|new_event"
-        if new_key not in notified_state:
-            stage_desc = "受付情報：公式ページをご確認ください"
-            target_url = ev.get("url", "")
-            if upcoming_stage:
-                sdt = parse_iso_jst(upcoming_stage.get("start_at"))
-                if sdt:
-                    stage_desc = f"直近受付：{upcoming_stage['name']}（{sdt.strftime('%m/%d %H:%M')} JST〜）"
-                target_url = upcoming_stage.get("url") or target_url
+        # 1) 关键词命中 -> 仅首次发现新活动提醒（new_event）
+        if matched_kws:
+            new_key = f"{ev_id}|event|new_event"
+            if new_key not in notified_state:
+                kw_label = " / ".join(matched_kws[:3])
+                stage_desc = "受付情報：公式ページをご確認ください"
+                target_url = ev.get("url", "")
+                if upcoming_stage:
+                    sdt = parse_iso_jst(upcoming_stage.get("start_at"))
+                    if sdt:
+                        stage_desc = f"直近受付：{upcoming_stage['name']}（{sdt.strftime('%m/%d %H:%M')} JST〜）"
+                    target_url = upcoming_stage.get("url") or target_url
 
-            pending.append(
-                {
-                    "dedup_key": new_key,
-                    "type": "new_event",
-                    "title": f"【新着イベント】{ev['title']}",
-                    "body": (
-                        f"推し一致: {kw_label}\n"
-                        f"開催日: {ev.get('event_date', '未定')} / {ev.get('prefecture', '未定')} {ev.get('venue', '')}\n"
-                        f"{stage_desc}"
-                    ),
-                    "url": target_url,
-                    "event_id": ev_id,
-                    "keywords": matched_kws,
-                }
-            )
+                pending.append(
+                    {
+                        "dedup_key": new_key,
+                        "type": "new_event",
+                        "title": f"【新着イベント】{ev['title']}",
+                        "body": (
+                            f"推し一致: {kw_label}\n"
+                            f"開催日: {ev.get('event_date', '未定')} / {ev.get('prefecture', '未定')} {ev.get('venue', '')}\n"
+                            f"{stage_desc}"
+                        ),
+                        "url": target_url,
+                        "event_id": ev_id,
+                        "keywords": matched_kws,
+                    }
+                )
 
-        # 2) 各票务阶段受付開始前提醒
-        for st in stages:
-            start_dt = parse_iso_jst(st.get("start_at"))
-            if not start_dt:
-                continue
-            delta_hours = (start_dt - now).total_seconds() / 3600.0
-            if delta_hours <= 0:
-                continue
+        # 2) お気に入り（喜欢活动）-> 仅临近提醒（开票前 24h / 2h + 受付截止前 6h）
+        if is_fav:
+            for st in stages:
+                # 2a) 开票/受付开始前提醒（24h / 2h）
+                start_dt = parse_iso_jst(st.get("start_at"))
+                if start_dt:
+                    delta_hours = (start_dt - now).total_seconds() / 3600.0
+                    if delta_hours > 0:
+                        for h in remind_hours:
+                            if h >= 12:
+                                low, high = h - 2.5, h + 2.5
+                            else:
+                                low, high = max(0.1, h - 1.8), h + 1.5
 
-            for h in remind_hours:
-                # 宽容窗口：24h -> [21.5, 26.5]；2h -> [0.15, 3.2]；其他 -> [h-1.5, h+1.5]
-                if h >= 12:
-                    low, high = h - 2.5, h + 2.5
-                else:
-                    low, high = max(0.1, h - 1.8), h + 1.5
+                            if low <= delta_hours <= high:
+                                st_key = f"{ev_id}|{st['id']}|before_{h}h"
+                                if st_key in notified_state:
+                                    continue
+                                remain_text = (
+                                    f"あと約{int(round(delta_hours))}時間"
+                                    if delta_hours >= 1
+                                    else f"あと約{max(1, int(round(delta_hours * 60)))}分"
+                                )
+                                pending.append(
+                                    {
+                                        "dedup_key": st_key,
+                                        "type": f"before_{h}h",
+                                        "title": f"【まもなく受付開始・{remain_text}】{ev['title']}",
+                                        "body": (
+                                            f"受付段階: {st['name']}\n"
+                                            f"開始日時: {start_dt.strftime('%Y/%m/%d %H:%M')} JST\n"
+                                            f"会場: {ev.get('venue', '未定')}（{ev.get('prefecture', '')}）\n"
+                                            f"対象: お気に入り"
+                                        ),
+                                        "url": st.get("url") or ev.get("url", ""),
+                                        "event_id": ev_id,
+                                        "keywords": ["お気に入り"],
+                                    }
+                                )
 
-                if low <= delta_hours <= high:
-                    st_key = f"{ev_id}|{st['id']}|before_{h}h"
-                    if st_key in notified_state:
-                        continue
-                    remain_text = (
-                        f"あと約{int(round(delta_hours))}時間"
-                        if delta_hours >= 1
-                        else f"あと約{max(1, int(round(delta_hours * 60)))}分"
-                    )
-                    pending.append(
-                        {
-                            "dedup_key": st_key,
-                            "type": f"before_{h}h",
-                            "title": f"【まもなく受付開始・{remain_text}】{ev['title']}",
-                            "body": (
-                                f"受付段階: {st['name']}\n"
-                                f"開始日時: {start_dt.strftime('%Y/%m/%d %H:%M')} JST\n"
-                                f"会場: {ev.get('venue', '未定')}（{ev.get('prefecture', '')}）\n"
-                                f"推し一致: {kw_label}"
-                            ),
-                            "url": st.get("url") or ev.get("url", ""),
-                            "event_id": ev_id,
-                            "keywords": matched_kws,
-                        }
-                    )
+                # 2b) 受付截止前提醒（默认 6h，防忘记提交抽选申请）
+                end_dt = parse_iso_jst(st.get("end_at"))
+                if end_dt:
+                    end_delta_hours = (end_dt - now).total_seconds() / 3600.0
+                    if end_delta_hours > 0:
+                        for eh in end_remind_hours:
+                            low, high = max(0.2, eh - 5.5), eh + 1.5
+                            if low <= end_delta_hours <= high:
+                                end_key = f"{ev_id}|{st['id']}|end_before_{eh}h"
+                                if end_key in notified_state:
+                                    continue
+                                remain_text = (
+                                    f"あと約{int(round(end_delta_hours))}時間"
+                                    if end_delta_hours >= 1
+                                    else f"あと約{max(1, int(round(end_delta_hours * 60)))}分"
+                                )
+                                pending.append(
+                                    {
+                                        "dedup_key": end_key,
+                                        "type": f"end_before_{eh}h",
+                                        "title": f"【まもなく受付締切・{remain_text}】{ev['title']}",
+                                        "body": (
+                                            f"受付段階: {st['name']}\n"
+                                            f"締切日時: {end_dt.strftime('%Y/%m/%d %H:%M')} JST\n"
+                                            f"会場: {ev.get('venue', '未定')}（{ev.get('prefecture', '')}）\n"
+                                            f"対象: お気に入り"
+                                        ),
+                                        "url": st.get("url") or ev.get("url", ""),
+                                        "event_id": ev_id,
+                                        "keywords": ["お気に入り"],
+                                    }
+                                )
 
     return pending
 
