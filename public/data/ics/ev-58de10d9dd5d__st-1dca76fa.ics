@@ -3,8 +3,7 @@ VERSION:2.0
 PRODID:-//AniEvent JP//Ticket Tracker//JA
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:結束バンド ASIA TOUR 2027 “To Asia.”【大阪・DA
- Y1】
+X-WR-CALNAME:結束バンド ASIA TOUR 2027 “To Asia.”【大阪】
 X-WR-TIMEZONE:Asia/Tokyo
 REFRESH-INTERVAL;VALUE=DURATION:PT2H
 X-PUBLISHED-TTL:PT2H
@@ -20,35 +19,35 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-58de10d9dd5d-st-1dca76fa@anievent.jp
-DTSTAMP:20261128T224952Z
+DTSTAMP:20261128T233329Z
 DTSTART;TZID=Asia/Tokyo:20261101T210000
 DTEND;TZID=Asia/Tokyo:20261101T213000
 SUMMARY:【受付開始】結束バンド ASIA TOUR 2027 “To Asia.”
- 【大阪・DAY1】（チケット受付）
+ 【大阪】（チケット受付）
 LOCATION:会場は詳細ページ参照 (大阪府)
 DESCRIPTION:イベント: 結束バンド ASIA TOUR 2027 “To Asia.”
- 【大阪・DAY1】\n受付段階: チケット受付\n開催日: 2027-
- 03-13 18:00〜\n会場: 会場は詳細ページ参照（大阪府）\n
- 受付開始: 2026/11/01 21:00 JST\n受付締切: 2026/11/15 23:59 JST\
- n公式・チケットURL: https://anime.eiga.com/event/174971/
+ 【大阪】\n受付段階: チケット受付\n開催日: 2027-03-13 1
+ 8:00〜\n会場: 会場は詳細ページ参照（大阪府）\n受付
+ 開始: 2026/11/01 21:00 JST\n受付締切: 2026/11/15 23:59 JST\n公
+ 式・チケットURL: https://anime.eiga.com/event/174971/
 URL:https://anime.eiga.com/event/174971/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D
 DESCRIPTION:明日受付開始: 結束バンド ASIA TOUR 2027 “To Asi
- a.”【大阪・DAY1】
+ a.”【大阪】
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT1H
 DESCRIPTION:1時間後に受付開始: 結束バンド ASIA TOUR 2027 
- “To Asia.”【大阪・DAY1】
+ “To Asia.”【大阪】
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT15M
 DESCRIPTION:まもなく受付開始（15分前）: 結束バンド ASIA
-  TOUR 2027 “To Asia.”【大阪・DAY1】
+  TOUR 2027 “To Asia.”【大阪】
 END:VALARM
 END:VEVENT
 END:VCALENDAR

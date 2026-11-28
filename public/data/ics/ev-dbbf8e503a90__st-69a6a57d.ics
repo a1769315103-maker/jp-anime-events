@@ -3,8 +3,7 @@ VERSION:2.0
 PRODID:-//AniEvent JP//Ticket Tracker//JA
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:舞台『ジョーカー・ゲームIV』【京都・1回
- 目】
+X-WR-CALNAME:舞台『ジョーカー・ゲームIV』【京都】
 X-WR-TIMEZONE:Asia/Tokyo
 REFRESH-INTERVAL;VALUE=DURATION:PT2H
 X-PUBLISHED-TTL:PT2H
@@ -20,35 +19,35 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-dbbf8e503a90-st-69a6a57d@anievent.jp
-DTSTAMP:20261128T224952Z
+DTSTAMP:20261128T233329Z
 DTSTART;TZID=Asia/Tokyo:20261022T120000
 DTEND;TZID=Asia/Tokyo:20261022T123000
 SUMMARY:【受付開始】舞台『ジョーカー・ゲームIV』【
- 京都・1回目】（公式X先行）
+ 京都】（公式X先行）
 LOCATION:会場は詳細ページ参照 (京都府)
 DESCRIPTION:イベント: 舞台『ジョーカー・ゲームIV』【
- 京都・1回目】\n受付段階: 公式X先行\n開催日: 2027-02-27
-  13:00〜\n会場: 会場は詳細ページ参照（京都府）\n受
- 付開始: 2026/10/22 12:00 JST\n受付締切: 2026/11/05 23:59 JST\n
- 公式・チケットURL: https://anime.eiga.com/event/174396/
+ 京都】\n受付段階: 公式X先行\n開催日: 2027-02-27 13:00〜\
+ n会場: 会場は詳細ページ参照（京都府）\n受付開始: 2
+ 026/10/22 12:00 JST\n受付締切: 2026/11/05 23:59 JST\n公式・チ
+ ケットURL: https://anime.eiga.com/event/174396/
 URL:https://anime.eiga.com/event/174396/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D
 DESCRIPTION:明日受付開始: 舞台『ジョーカー・ゲームIV
- 』【京都・1回目】
+ 』【京都】
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT1H
 DESCRIPTION:1時間後に受付開始: 舞台『ジョーカー・ゲー
- ムIV』【京都・1回目】
+ ムIV』【京都】
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT15M
 DESCRIPTION:まもなく受付開始（15分前）: 舞台『ジョー
- カー・ゲームIV』【京都・1回目】
+ カー・ゲームIV』【京都】
 END:VALARM
 END:VEVENT
 END:VCALENDAR

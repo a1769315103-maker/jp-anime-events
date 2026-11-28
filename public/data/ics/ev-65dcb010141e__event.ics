@@ -20,16 +20,16 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-65dcb010141e-eventday@anievent.jp
-DTSTAMP:20261128T224952Z
+DTSTAMP:20261128T233329Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:【開催】さよなら銀河鉄道999 -アンドロメダ終
  着駅- リバイバル上映
-LOCATION:全国の映画館(劇場公開) (全国・オンライン)
+LOCATION:全国の映画館(MOVIE WALKER掲載) (全国・オンライン)
 DESCRIPTION:イベント: さよなら銀河鉄道999 -アンドロメ
  ダ終着駅- リバイバル上映\n時間: 全国劇場公開\n会場
- : 全国の映画館(劇場公開) (全国・オンライン)\nURL: htt
- ps://www.animatetimes.com/tag/details.php?id=14108
+ : 全国の映画館(MOVIE WALKER掲載) (全国・オンライン)\nUR
+ L: https://www.animatetimes.com/tag/details.php?id=14108
 URL:https://www.animatetimes.com/tag/details.php?id=14108
 BEGIN:VALARM
 ACTION:DISPLAY

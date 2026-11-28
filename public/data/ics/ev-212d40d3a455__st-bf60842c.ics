@@ -3,7 +3,7 @@ VERSION:2.0
 PRODID:-//AniEvent JP//Ticket Tracker//JA
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:ミュージカル『バッカーノ!』【1回目】
+X-WR-CALNAME:ミュージカル『バッカーノ!』
 X-WR-TIMEZONE:Asia/Tokyo
 REFRESH-INTERVAL;VALUE=DURATION:PT2H
 X-PUBLISHED-TTL:PT2H
@@ -19,35 +19,34 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-212d40d3a455-st-bf60842c@anievent.jp
-DTSTAMP:20261128T224952Z
+DTSTAMP:20261128T233329Z
 DTSTART;TZID=Asia/Tokyo:20261010T100000
 DTEND;TZID=Asia/Tokyo:20261010T103000
-SUMMARY:【受付開始】ミュージカル『バッカーノ!』【1
- 回目】（一般販売）
+SUMMARY:【受付開始】ミュージカル『バッカーノ!』（一
+ 般販売）
 LOCATION:会場は詳細ページ参照 (未定)
-DESCRIPTION:イベント: ミュージカル『バッカーノ!』【1
- 回目】\n受付段階: 一般販売\n開催日: 2026-12-24 18:30〜\n
- 会場: 会場は詳細ページ参照（未定）\n受付開始: 2026/
- 10/10 10:00 JST\n受付締切: 2026/12/23 22:00 JST\n公式・チケッ
- トURL: https://anime.eiga.com/event/174829/
+DESCRIPTION:イベント: ミュージカル『バッカーノ!』\n受
+ 付段階: 一般販売\n開催日: 2026-12-24 18:30〜\n会場: 会場
+ は詳細ページ参照（未定）\n受付開始: 2026/10/10 10:00 JS
+ T\n受付締切: 2026/12/23 22:00 JST\n公式・チケットURL: https:
+ //anime.eiga.com/event/174829/
 URL:https://anime.eiga.com/event/174829/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D
 DESCRIPTION:明日受付開始: ミュージカル『バッカーノ!』
- 【1回目】
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT1H
 DESCRIPTION:1時間後に受付開始: ミュージカル『バッカー
- ノ!』【1回目】
+ ノ!』
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT15M
 DESCRIPTION:まもなく受付開始（15分前）: ミュージカル
- 『バッカーノ!』【1回目】
+ 『バッカーノ!』
 END:VALARM
 END:VEVENT
 END:VCALENDAR

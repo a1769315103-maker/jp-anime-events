@@ -3,7 +3,8 @@ VERSION:2.0
 PRODID:-//AniEvent JP//Ticket Tracker//JA
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:ノーマン・ザ・スノーマン
+X-WR-CALNAME:映画 ノーマン・ザ・スノーマン ~こどもた
+ ちのひとつ星~
 X-WR-TIMEZONE:Asia/Tokyo
 REFRESH-INTERVAL;VALUE=DURATION:PT2H
 X-PUBLISHED-TTL:PT2H
@@ -19,20 +20,22 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-72b710cfdada-eventday@anievent.jp
-DTSTAMP:20261128T224952Z
+DTSTAMP:20261128T233329Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
-SUMMARY:【開催】ノーマン・ザ・スノーマン
-LOCATION:全国の映画館(劇場公開) (全国・オンライン)
-DESCRIPTION:イベント: ノーマン・ザ・スノーマン\n時間: 
- 全国劇場公開\n会場: 全国の映画館(劇場公開) (全国・
- オンライン)\nURL: https://www.animatetimes.com/tag/details.php?id=
- 29239
+SUMMARY:【開催】映画 ノーマン・ザ・スノーマン ~こど
+ もたちのひとつ星~
+LOCATION:全国の映画館(MOVIE WALKER掲載) (全国・オンライン)
+DESCRIPTION:イベント: 映画 ノーマン・ザ・スノーマン ~
+ こどもたちのひとつ星~\n時間: 全国劇場公開\n会場: 
+ 全国の映画館(MOVIE WALKER掲載) (全国・オンライン)\nURL:
+  https://www.animatetimes.com/tag/details.php?id=29239
 URL:https://www.animatetimes.com/tag/details.php?id=29239
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D
-DESCRIPTION:明日開催: ノーマン・ザ・スノーマン
+DESCRIPTION:明日開催: 映画 ノーマン・ザ・スノーマン ~
+ こどもたちのひとつ星~
 END:VALARM
 END:VEVENT
 END:VCALENDAR

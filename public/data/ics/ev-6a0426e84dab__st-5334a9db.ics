@@ -4,7 +4,7 @@ PRODID:-//AniEvent JP//Ticket Tracker//JA
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:『最終楽章 響け!ユーフォニアム』後編 フ
- ィナーレ舞台挨拶【1回目】
+ ィナーレ舞台挨拶ライブビューイング
 X-WR-TIMEZONE:Asia/Tokyo
 REFRESH-INTERVAL;VALUE=DURATION:PT2H
 X-PUBLISHED-TTL:PT2H
@@ -20,37 +20,39 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-6a0426e84dab-st-5334a9db@anievent.jp
-DTSTAMP:20261128T224952Z
+DTSTAMP:20261128T233329Z
 DTSTART;TZID=Asia/Tokyo:20261024T110000
 DTEND;TZID=Asia/Tokyo:20261024T113000
 SUMMARY:【受付開始】『最終楽章 響け!ユーフォニアム
- 』後編 フィナーレ舞台挨拶【1回目】（一般販売）
+ 』後編 フィナーレ舞台挨拶ライブビューイング（一
+ 般販売）
 LOCATION:会場は詳細ページ参照 (未定)
 DESCRIPTION:イベント: 『最終楽章 響け!ユーフォニアム
- 』後編 フィナーレ舞台挨拶【1回目】\n受付段階: 一
- 般販売\n開催日: 2026-11-29 12:10〜\n会場: 会場は詳細ペ
- ージ参照（未定）\n受付開始: 2026/10/24 11:00 JST\n受付締
- 切: 2026/11/03 23:59 JST\n公式・チケットURL: https://anime.eiga
- .com/event/174955/
+ 』後編 フィナーレ舞台挨拶ライブビューイング\n受
+ 付段階: 一般販売\n開催日: 2026-11-29 12:10〜\n会場: 会場
+ は詳細ページ参照（未定）\n受付開始: 2026/10/24 11:00 JS
+ T\n受付締切: 2026/11/03 23:59 JST\n公式・チケットURL: https:
+ //anime.eiga.com/event/174955/
 URL:https://anime.eiga.com/event/174955/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D
 DESCRIPTION:明日受付開始: 『最終楽章 響け!ユーフォニ
- アム』後編 フィナーレ舞台挨拶【1回目】
+ アム』後編 フィナーレ舞台挨拶ライブビューイング
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT1H
 DESCRIPTION:1時間後に受付開始: 『最終楽章 響け!ユーフ
- ォニアム』後編 フィナーレ舞台挨拶【1回目】
+ ォニアム』後編 フィナーレ舞台挨拶ライブビューイ
+ ング
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT15M
 DESCRIPTION:まもなく受付開始（15分前）: 『最終楽章 響
- け!ユーフォニアム』後編 フィナーレ舞台挨拶【1回
- 目】
+ け!ユーフォニアム』後編 フィナーレ舞台挨拶ライブ
+ ビューイング
 END:VALARM
 END:VEVENT
 END:VCALENDAR

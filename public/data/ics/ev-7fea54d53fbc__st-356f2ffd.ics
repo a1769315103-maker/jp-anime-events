@@ -4,7 +4,7 @@ PRODID:-//AniEvent JP//Ticket Tracker//JA
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:刃牙 THE GRAPPLER STAGE外伝 烈海王は異世界転生
- しても 一向にかまわんッッ【1回目】
+ しても 一向にかまわんッッ
 X-WR-TIMEZONE:Asia/Tokyo
 REFRESH-INTERVAL;VALUE=DURATION:PT2H
 X-PUBLISHED-TTL:PT2H
@@ -20,39 +20,37 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-7fea54d53fbc-st-356f2ffd@anievent.jp
-DTSTAMP:20261128T224952Z
+DTSTAMP:20261128T233329Z
 DTSTART;TZID=Asia/Tokyo:20261109T120000
 DTEND;TZID=Asia/Tokyo:20261109T123000
 SUMMARY:【受付開始】刃牙 THE GRAPPLER STAGE外伝 烈海王は
- 異世界転生しても 一向にかまわんッッ【1回目】（FC
- 先行）
+ 異世界転生しても 一向にかまわんッッ（FC先行）
 LOCATION:会場は詳細ページ参照 (東京都)
 DESCRIPTION:イベント: 刃牙 THE GRAPPLER STAGE外伝 烈海王は
- 異世界転生しても 一向にかまわんッッ【1回目】\n受
- 付段階: FC先行\n開催日: 2027-03-19 19:00〜\n会場: 会場は
- 詳細ページ参照（東京都）\n受付開始: 2026/11/09 12:00 JS
- T\n受付締切: 2026/11/23 23:59 JST\n公式・チケットURL: https:
- //anime.eiga.com/event/174982/
+ 異世界転生しても 一向にかまわんッッ\n受付段階: FC
+ 先行\n開催日: 2027-03-19 19:00〜\n会場: 会場は詳細ペー
+ ジ参照（東京都）\n受付開始: 2026/11/09 12:00 JST\n受付締
+ 切: 2026/11/23 23:59 JST\n公式・チケットURL: https://anime.eiga
+ .com/event/174982/
 URL:https://anime.eiga.com/event/174982/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D
 DESCRIPTION:明日受付開始: 刃牙 THE GRAPPLER STAGE外伝 烈海
- 王は異世界転生しても 一向にかまわんッッ【1回目】
+ 王は異世界転生しても 一向にかまわんッッ
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT1H
 DESCRIPTION:1時間後に受付開始: 刃牙 THE GRAPPLER STAGE外伝 
- 烈海王は異世界転生しても 一向にかまわんッッ【1回
- 目】
+ 烈海王は異世界転生しても 一向にかまわんッッ
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT15M
 DESCRIPTION:まもなく受付開始（15分前）: 刃牙 THE GRAPPLER 
  STAGE外伝 烈海王は異世界転生しても 一向にかまわん
- ッッ【1回目】
+ ッッ
 END:VALARM
 END:VEVENT
 END:VCALENDAR
