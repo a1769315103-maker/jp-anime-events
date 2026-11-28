@@ -19,14 +19,14 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-9876df4e7e08-st-6e92dee1@anievent.jp
-DTSTAMP:20261129T033248Z
+DTSTAMP:20261129T053808Z
 DTSTART;TZID=Asia/Tokyo:20261205T100000
 DTEND;TZID=Asia/Tokyo:20261205T103000
 SUMMARY:【受付開始】THE WORLD OF BIOHAZARD 30周年展〈12/5(土)
  ~12/11(金)〉（チケット受付）
 LOCATION:北海道 (北海道)
 DESCRIPTION:イベント: THE WORLD OF BIOHAZARD 30周年展〈12/5(土)
- ~12/11(金)〉\n受付段階: チケット受付\n開催日: 2026-12-19
+ ~12/11(金)〉\n受付段階: チケット受付\n開催日: 2026-12-12
   開演・受付詳細はぴあ参照\n会場: 北海道（北海道）
  \n受付開始: 2026/12/05 10:00 JST\n受付締切: 2026/12/11 23:59 JS
  T\n公式・チケットURL: https://t.pia.jp/pia/event/event.do?eventB
