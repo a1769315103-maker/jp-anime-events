@@ -19,17 +19,15 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-8e3985d8b0df-st-284c12c3@anievent.jp
-DTSTAMP:20261128T194301Z
+DTSTAMP:20261128T195547Z
 DTSTART;TZID=Asia/Tokyo:20270116T100000
 DTEND;TZID=Asia/Tokyo:20270116T103000
 SUMMARY:【受付開始】芹澤優（一般発売）
-LOCATION:PLANT (北海道) 仙台Rensa (宮城県) Zepp DiverCity(TOKY (
- 北海道)
+LOCATION:宮城県 (宮城県)
 DESCRIPTION:イベント: 芹澤優\n受付段階: 一般発売\n開催
- 日: 2026-12-06 開演・受付詳細はぴあ参照\n会場: PLANT (
- 北海道) 仙台Rensa (宮城県) Zepp DiverCity(TOKY（北海道）\n
- 受付開始: 2027/01/16 10:00 JST\n公式・チケットURL: https://t
- .pia.jp/pia/event/event.do?eventBundleCd=b2668541
+ 日: 2026-12-06 開演・受付詳細はぴあ参照\n会場: 宮城県
+ （宮城県）\n受付開始: 2027/01/16 10:00 JST\n公式・チケッ
+ トURL: https://t.pia.jp/pia/event/event.do?eventBundleCd=b2668541
 URL:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2668541
 BEGIN:VALARM
 ACTION:DISPLAY

@@ -20,18 +20,16 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-6566c83c7d49-eventday@anievent.jp
-DTSTAMP:20261128T194301Z
+DTSTAMP:20261128T195547Z
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 SUMMARY:【開催】Osaka Shion Wind Orchestra ドラゴンクエスト
  コンサート in 浜松
-LOCATION:アクトシティ浜松 大ホール (静岡県) 出演者な
- ど [出演]Osaka Shion Win (北海道)
+LOCATION:北海道 (北海道)
 DESCRIPTION:イベント: Osaka Shion Wind Orchestra ドラゴンクエ
  ストコンサート in 浜松\n時間: 開演・受付詳細はぴあ
- 参照\n会場: アクトシティ浜松 大ホール (静岡県) 出
- 演者など [出演]Osaka Shion Win (北海道)\nURL: https://t.pia.jp
- /pia/event/event.do?eventCd=2637920
+ 参照\n会場: 北海道 (北海道)\nURL: https://t.pia.jp/pia/event/
+ event.do?eventCd=2637920
 URL:https://t.pia.jp/pia/event/event.do?eventCd=2637920
 BEGIN:VALARM
 ACTION:DISPLAY

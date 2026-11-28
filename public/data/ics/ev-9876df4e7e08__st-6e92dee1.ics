@@ -19,20 +19,18 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-9876df4e7e08-st-6e92dee1@anievent.jp
-DTSTAMP:20261128T194301Z
+DTSTAMP:20261128T195547Z
 DTSTART;TZID=Asia/Tokyo:20261205T100000
 DTEND;TZID=Asia/Tokyo:20261205T103000
 SUMMARY:【受付開始】THE WORLD OF BIOHAZARD 30周年展〈12/5(土)
  ~12/11(金)〉（チケット受付）
-LOCATION:BEAMギャラリー (東京都) 注意事項 ご入場は、記
- 載時間の1時間以内となります。ただし (北海道)
+LOCATION:北海道 (北海道)
 DESCRIPTION:イベント: THE WORLD OF BIOHAZARD 30周年展〈12/5(土)
  ~12/11(金)〉\n受付段階: チケット受付\n開催日: 2026-12-05
-  開演・受付詳細はぴあ参照\n会場: BEAMギャラリー (東
- 京都) 注意事項 ご入場は、記載時間の1時間以内とな
- ります。ただし（北海道）\n受付開始: 2026/12/05 10:00 JS
- T\n受付締切: 2026/12/11 23:59 JST\n公式・チケットURL: https:
- //t.pia.jp/pia/event/event.do?eventBundleCd=b2670043
+  開演・受付詳細はぴあ参照\n会場: 北海道（北海道）
+ \n受付開始: 2026/12/05 10:00 JST\n受付締切: 2026/12/11 23:59 JS
+ T\n公式・チケットURL: https://t.pia.jp/pia/event/event.do?eventB
+ undleCd=b2670043
 URL:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670043
 BEGIN:VALARM
 ACTION:DISPLAY

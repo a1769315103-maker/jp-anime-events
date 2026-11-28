@@ -19,17 +19,14 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-1c5c37ff2a20-eventday@anievent.jp
-DTSTAMP:20261128T194301Z
+DTSTAMP:20261128T195547Z
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
 SUMMARY:【開催】「ウィッチャー」IN コンサート
-LOCATION:NHKホール (東京都) 注意事項 未就学児入場不可
- 。開場・開演時間は予定のため変更の可能 (北海道)
+LOCATION:北海道 (北海道)
 DESCRIPTION:イベント: 「ウィッチャー」IN コンサート\n
- 時間: 開演・受付詳細はぴあ参照\n会場: NHKホール (東
- 京都) 注意事項 未就学児入場不可。開場・開演時間
- は予定のため変更の可能 (北海道)\nURL: https://t.pia.jp/pi
- a/event/event.do?eventBundleCd=b2671823
+ 時間: 開演・受付詳細はぴあ参照\n会場: 北海道 (北海
+ 道)\nURL: https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671823
 URL:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671823
 BEGIN:VALARM
 ACTION:DISPLAY

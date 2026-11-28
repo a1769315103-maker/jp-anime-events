@@ -19,18 +19,16 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-6ced65af0cb1-st-9ee11e23@anievent.jp
-DTSTAMP:20261128T194301Z
+DTSTAMP:20261128T195547Z
 DTSTART;TZID=Asia/Tokyo:20270206T100000
 DTEND;TZID=Asia/Tokyo:20270206T103000
 SUMMARY:【受付開始】MYTH & ROID（一般発売）
-LOCATION:KT Zepp Yokohama (神奈川県) 注意事項 未就学児入場
- 不可、7歳以上有料。 (北海道)
+LOCATION:神奈川県 (神奈川県)
 DESCRIPTION:イベント: MYTH & ROID\n受付段階: 一般発売\n開
- 催日: 2027-02-06 開演・受付詳細はぴあ参照\n会場: KT Zep
- p Yokohama (神奈川県) 注意事項 未就学児入場不可、7歳
- 以上有料。（北海道）\n受付開始: 2027/02/06 10:00 JST\n公
- 式・チケットURL: https://t.pia.jp/pia/event/event.do?eventBundleC
- d=b2672249
+ 催日: 2027-02-06 開演・受付詳細はぴあ参照\n会場: 神奈
+ 川県（神奈川県）\n受付開始: 2027/02/06 10:00 JST\n公式・
+ チケットURL: https://t.pia.jp/pia/event/event.do?eventBundleCd=b267
+ 2249
 URL:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672249
 BEGIN:VALARM
 ACTION:DISPLAY

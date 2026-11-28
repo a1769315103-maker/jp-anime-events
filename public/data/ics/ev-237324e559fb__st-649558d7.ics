@@ -19,20 +19,18 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-237324e559fb-st-649558d7@anievent.jp
-DTSTAMP:20261128T194301Z
+DTSTAMP:20261128T195547Z
 DTSTART;TZID=Asia/Tokyo:20270319T100000
 DTEND;TZID=Asia/Tokyo:20270319T103000
 SUMMARY:【受付開始】PERSONA SUPER LIVE 2027 -全ての人の魂の
  願い-（チケット受付）
-LOCATION:横浜BUNTAI (神奈川県) 注意事項 未就学児入場不
- 可。車椅子でご来場予定の方は本公演 (北海道)
+LOCATION:神奈川県 (神奈川県)
 DESCRIPTION:イベント: PERSONA SUPER LIVE 2027 -全ての人の魂の
  願い-\n受付段階: チケット受付\n開催日: 2027-03-19 開演
- ・受付詳細はぴあ参照\n会場: 横浜BUNTAI (神奈川県) 注
- 意事項 未就学児入場不可。車椅子でご来場予定の方
- は本公演（北海道）\n受付開始: 2027/03/19 10:00 JST\n受付
- 締切: 2027/03/21 23:59 JST\n公式・チケットURL: https://t.pia.j
- p/pia/event/event.do?eventBundleCd=b2672118
+ ・受付詳細はぴあ参照\n会場: 神奈川県（神奈川県）\
+ n受付開始: 2027/03/19 10:00 JST\n受付締切: 2027/03/21 23:59 JST
+ \n公式・チケットURL: https://t.pia.jp/pia/event/event.do?eventBu
+ ndleCd=b2672118
 URL:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672118
 BEGIN:VALARM
 ACTION:DISPLAY

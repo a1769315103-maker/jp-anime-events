@@ -19,20 +19,17 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-edc5ce24bb0a-st-9ee504f8@anievent.jp
-DTSTAMP:20261128T194301Z
+DTSTAMP:20261128T195547Z
 DTSTART;TZID=Asia/Tokyo:20270109T100000
 DTEND;TZID=Asia/Tokyo:20270109T103000
 SUMMARY:【受付開始】「ロックマン」オーケストラコン
  サート（最速先行）
-LOCATION:川口リリア・フカガワみらいホール (埼玉県) 
- 出演者など [指揮]吉田行地 [演奏]Hea (北海道)
+LOCATION:北海道 (北海道)
 DESCRIPTION:イベント: 「ロックマン」オーケストラコン
  サート\n受付段階: 最速先行\n開催日: 2027-01-09 開演・
- 受付詳細はぴあ参照\n会場: 川口リリア・フカガワみ
- らいホール (埼玉県) 出演者など [指揮]吉田行地 [演
- 奏]Hea（北海道）\n受付開始: 2027/01/09 10:00 JST\n公式・
- チケットURL: https://t.pia.jp/pia/event/event.do?eventBundleCd=b267
- 0984
+ 受付詳細はぴあ参照\n会場: 北海道（北海道）\n受付
+ 開始: 2027/01/09 10:00 JST\n公式・チケットURL: https://t.pia.j
+ p/pia/event/event.do?eventBundleCd=b2670984
 URL:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670984
 BEGIN:VALARM
 ACTION:DISPLAY

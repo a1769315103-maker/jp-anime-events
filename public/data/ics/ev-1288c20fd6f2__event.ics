@@ -20,19 +20,16 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-1288c20fd6f2-eventday@anievent.jp
-DTSTAMP:20261128T194301Z
+DTSTAMP:20261128T195547Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:【開催】オーケストラで聴くアニメ音楽の世界~
  ディズニー・ジブリ・日本アニメの傑作選~
-LOCATION:けんしん郡山文化センター 大ホール (福島県) 
- 出演者など [指揮]竹本泰蔵 [演奏]山形 (北海道)
+LOCATION:北海道 (北海道)
 DESCRIPTION:イベント: オーケストラで聴くアニメ音楽の
  世界~ディズニー・ジブリ・日本アニメの傑作選~\n時
- 間: 開演・受付詳細はぴあ参照\n会場: けんしん郡山
- 文化センター 大ホール (福島県) 出演者など [指揮]竹
- 本泰蔵 [演奏]山形 (北海道)\nURL: https://t.pia.jp/pia/event/e
- vent.do?eventCd=2625094
+ 間: 開演・受付詳細はぴあ参照\n会場: 北海道 (北海道
+ )\nURL: https://t.pia.jp/pia/event/event.do?eventCd=2625094
 URL:https://t.pia.jp/pia/event/event.do?eventCd=2625094
 BEGIN:VALARM
 ACTION:DISPLAY

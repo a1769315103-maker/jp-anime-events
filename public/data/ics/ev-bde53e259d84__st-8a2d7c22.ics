@@ -18,17 +18,17 @@ DTSTART:19700101T000000
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:ev-bde53e259d84-st-e4a2d7aa@anievent.jp
-DTSTAMP:20261128T194301Z
-DTSTART;TZID=Asia/Tokyo:20271212T150000
-DTEND;TZID=Asia/Tokyo:20271212T153000
+UID:ev-bde53e259d84-st-8a2d7c22@anievent.jp
+DTSTAMP:20261128T195547Z
+DTSTART;TZID=Asia/Tokyo:20261212T150000
+DTEND;TZID=Asia/Tokyo:20261212T153000
 SUMMARY:【受付開始】Inori Minase LIVE TOUR 2027 snow globe factory
  【福岡】（チケット受付）
 LOCATION:会場は詳細ページ参照 (福岡県)
 DESCRIPTION:イベント: Inori Minase LIVE TOUR 2027 snow globe factory
  【福岡】\n受付段階: チケット受付\n開催日: 2027-03-06 
  時間は公式情報参照\n会場: 会場は詳細ページ参照（
- 福岡県）\n受付開始: 2027/12/12 15:00 JST\n受付締切: 2027/12
+ 福岡県）\n受付開始: 2026/12/12 15:00 JST\n受付締切: 2026/12
  /17 23:59 JST\n公式・チケットURL: https://anime.eiga.com/event/1
  75037/
 URL:https://anime.eiga.com/event/175037/

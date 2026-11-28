@@ -20,20 +20,18 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-b2a6a4ccaaec-st-421c4439@anievent.jp
-DTSTAMP:20261128T194301Z
+DTSTAMP:20261128T195547Z
 DTSTART;TZID=Asia/Tokyo:20261127T100000
 DTEND;TZID=Asia/Tokyo:20261127T103000
 SUMMARY:【受付開始】ミュージカル『青春-AOHARU-鉄道』7~
  イーストサイドストーリー~（一般発売）
-LOCATION:多賀城市民会館 大ホール (宮城県) 品川プリン
- スホテル ステラボール (東京都) Aii (北海道)
+LOCATION:北海道 (北海道)
 DESCRIPTION:イベント: ミュージカル『青春-AOHARU-鉄道』7~
  イーストサイドストーリー~\n受付段階: 一般発売\n開
- 催日: 2026-11-27 開演・受付詳細はぴあ参照\n会場: 多賀
- 城市民会館 大ホール (宮城県) 品川プリンスホテル 
- ステラボール (東京都) Aii（北海道）\n受付開始: 2026/1
- 1/27 10:00 JST\n受付締切: 2026/11/29 23:59 JST\n公式・チケッ
- トURL: https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671177
+ 催日: 2026-11-27 開演・受付詳細はぴあ参照\n会場: 北海
+ 道（北海道）\n受付開始: 2026/11/27 10:00 JST\n受付締切: 2
+ 026/11/29 23:59 JST\n公式・チケットURL: https://t.pia.jp/pia/eve
+ nt/event.do?eventBundleCd=b2671177
 URL:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671177
 BEGIN:VALARM
 ACTION:DISPLAY

@@ -19,18 +19,14 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-0704f08b70bb-eventday@anievent.jp
-DTSTAMP:20261128T194301Z
+DTSTAMP:20261128T195547Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:【開催】岡咲美保
-LOCATION:ダイアモンドホール (愛知県) 注意事項 3歳以上
- 有料。営利目的の転売禁止。転売チケット入 (北海道
- )
+LOCATION:北海道 (北海道)
 DESCRIPTION:イベント: 岡咲美保\n時間: 開演・受付詳細は
- ぴあ参照\n会場: ダイアモンドホール (愛知県) 注意事
- 項 3歳以上有料。営利目的の転売禁止。転売チケット
- 入 (北海道)\nURL: https://t.pia.jp/pia/event/event.do?eventCd=26440
- 81
+ ぴあ参照\n会場: 北海道 (北海道)\nURL: https://t.pia.jp/pia/
+ event/event.do?eventCd=2644081
 URL:https://t.pia.jp/pia/event/event.do?eventCd=2644081
 BEGIN:VALARM
 ACTION:DISPLAY

@@ -20,18 +20,16 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-0c0703450912-eventday@anievent.jp
-DTSTAMP:20261128T194301Z
+DTSTAMP:20261128T195547Z
 DTSTART;VALUE=DATE:20270403
 DTEND;VALUE=DATE:20270404
 SUMMARY:【開催】「ドラゴンクエスト」ウインドオーケ
  ストラコンサート
-LOCATION:東京芸術劇場 コンサートホール (東京都) 出演
- 者など [指揮]大井剛史 [演奏]東京佼成 (北海道)
+LOCATION:北海道 (北海道)
 DESCRIPTION:イベント: 「ドラゴンクエスト」ウインドオ
  ーケストラコンサート\n時間: 開演・受付詳細はぴあ
- 参照\n会場: 東京芸術劇場 コンサートホール (東京都)
-  出演者など [指揮]大井剛史 [演奏]東京佼成 (北海道)\
- nURL: https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672479
+ 参照\n会場: 北海道 (北海道)\nURL: https://t.pia.jp/pia/event/
+ event.do?eventBundleCd=b2672479
 URL:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672479
 BEGIN:VALARM
 ACTION:DISPLAY

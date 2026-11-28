@@ -20,22 +20,19 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-24877d9a6609-st-77b0c940@anievent.jp
-DTSTAMP:20261128T194301Z
+DTSTAMP:20261128T195547Z
 DTSTART;TZID=Asia/Tokyo:20260909T100000
 DTEND;TZID=Asia/Tokyo:20260909T103000
 SUMMARY:【受付開始】ミュージカル『SPY×FAMILY 2 爆弾犬
  篇&豪華客船篇』（オフィシャルファンクラブ会員先
  行）
-LOCATION:やまぎん県民ホール (山形県) ウェスタ川越 ヤ
- オコー大ホール (埼玉県) 東京建物ブリリ (北海道)
+LOCATION:北海道 (北海道)
 DESCRIPTION:イベント: ミュージカル『SPY×FAMILY 2 爆弾犬
  篇&豪華客船篇』\n受付段階: オフィシャルファンクラ
  ブ会員先行\n開催日: 2026-12-03 開演・受付詳細はぴあ
- 参照\n会場: やまぎん県民ホール (山形県) ウェスタ川
- 越 ヤオコー大ホール (埼玉県) 東京建物ブリリ（北海
- 道）\n受付開始: 2026/09/09 10:00 JST\n受付締切: 2026/10/29 23
- :59 JST\n公式・チケットURL: https://t.pia.jp/pia/event/event.do?
- eventBundleCd=b2667826
+ 参照\n会場: 北海道（北海道）\n受付開始: 2026/09/09 10:0
+ 0 JST\n受付締切: 2026/10/29 23:59 JST\n公式・チケットURL: ht
+ tps://t.pia.jp/pia/event/event.do?eventBundleCd=b2667826
 URL:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2667826
 BEGIN:VALARM
 ACTION:DISPLAY

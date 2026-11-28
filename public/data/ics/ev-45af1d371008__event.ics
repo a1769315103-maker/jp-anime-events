@@ -21,21 +21,19 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-45af1d371008-eventday@anievent.jp
-DTSTAMP:20261128T194301Z
+DTSTAMP:20261128T195547Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:【開催】東京シティ・フィルPresents ジルベスタ
  ーコンサート すぎやまこういち 交響組曲「ドラゴン
  クエストVII」エデンの戦士たち | チケッ
-LOCATION:東京オペラシティ コンサートホール:タケミツ
- メモリアル (東京都) 出演者など [指揮]井 (北海道)
+LOCATION:東京オペラシティ コンサートホール (東京都)
 DESCRIPTION:イベント: 東京シティ・フィルPresents ジルベ
  スターコンサート すぎやまこういち 交響組曲「ドラ
  ゴンクエストVII」エデンの戦士たち | チケッ\n時間: 
  開演・受付詳細はぴあ参照\n会場: 東京オペラシティ 
- コンサートホール:タケミツメモリアル (東京都) 出演
- 者など [指揮]井 (北海道)\nURL: https://t.pia.jp/pia/event/even
- t.do?eventBundleCd=b2670863
+ コンサートホール (東京都)\nURL: https://t.pia.jp/pia/event/e
+ vent.do?eventBundleCd=b2670863
 URL:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670863
 BEGIN:VALARM
 ACTION:DISPLAY

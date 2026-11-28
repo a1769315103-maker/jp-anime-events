@@ -19,20 +19,17 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-962dd9c2b279-st-51d6f7dc@anievent.jp
-DTSTAMP:20261128T194301Z
+DTSTAMP:20261128T195547Z
 DTSTART;TZID=Asia/Tokyo:20270316T100000
 DTEND;TZID=Asia/Tokyo:20270316T103000
 SUMMARY:【受付開始】Afour Live~昭和歌謡曲・GSも!?~（チケ
  ット受付）
-LOCATION:南青山MANDALA (東京都) 出演者など [出演]三ツ矢
- 雄二 / 田中真弓 / 冨永み (北海道)
+LOCATION:北海道 (北海道)
 DESCRIPTION:イベント: Afour Live~昭和歌謡曲・GSも!?~\n受付
  段階: チケット受付\n開催日: 2027-03-16 開演・受付詳細
- はぴあ参照\n会場: 南青山MANDALA (東京都) 出演者など [
- 出演]三ツ矢雄二 / 田中真弓 / 冨永み（北海道）\n受
- 付開始: 2027/03/16 10:00 JST\n受付締切: 2027/03/17 23:59 JST\n
- 公式・チケットURL: https://t.pia.jp/pia/event/event.do?eventBund
- leCd=b2672205
+ はぴあ参照\n会場: 北海道（北海道）\n受付開始: 2027/0
+ 3/16 10:00 JST\n受付締切: 2027/03/17 23:59 JST\n公式・チケッ
+ トURL: https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672205
 URL:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672205
 BEGIN:VALARM
 ACTION:DISPLAY

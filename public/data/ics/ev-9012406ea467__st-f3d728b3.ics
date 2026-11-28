@@ -19,21 +19,18 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-9012406ea467-st-f3d728b3@anievent.jp
-DTSTAMP:20261128T194301Z
+DTSTAMP:20261128T195547Z
 DTSTART;TZID=Asia/Tokyo:20270212T100000
 DTEND;TZID=Asia/Tokyo:20270212T103000
 SUMMARY:【受付開始】CHRONO TRIGGER Orchestra Concert 時を超え
  る旋律（一般発売）
-LOCATION:でご体感ください。 指揮:ニコラス・バック オ
- ーケストラ:大阪交響楽団 ※出演者は予告なく (北海
- 道)
+LOCATION:北海道 (北海道)
 DESCRIPTION:イベント: CHRONO TRIGGER Orchestra Concert 時を超え
  る旋律\n受付段階: 一般発売\n開催日: 2027-02-12 開演・
- 受付詳細はぴあ参照\n会場: でご体感ください。 指揮
- :ニコラス・バック オーケストラ:大阪交響楽団 ※出
- 演者は予告なく（北海道）\n受付開始: 2027/02/12 10:00 JS
- T\n受付締切: 2027/02/13 23:59 JST\n公式・チケットURL: https:
- //t.pia.jp/pia/event/event.do?eventBundleCd=b2671463
+ 受付詳細はぴあ参照\n会場: 北海道（北海道）\n受付
+ 開始: 2027/02/12 10:00 JST\n受付締切: 2027/02/13 23:59 JST\n公
+ 式・チケットURL: https://t.pia.jp/pia/event/event.do?eventBundleC
+ d=b2671463
 URL:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671463
 BEGIN:VALARM
 ACTION:DISPLAY

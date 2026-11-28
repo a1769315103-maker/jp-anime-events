@@ -19,21 +19,18 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-89f69b0d10a3-st-f396f090@anievent.jp
-DTSTAMP:20261128T194301Z
+DTSTAMP:20261128T195547Z
 DTSTART;TZID=Asia/Tokyo:20261211T100000
 DTEND;TZID=Asia/Tokyo:20261211T103000
 SUMMARY:【受付開始】ミュージカル『約束のネバーラン
  ド』（一般発売）
-LOCATION:シアターH (東京都) 注意事項 未就学児入場不可
- 。お席によっては、演出・出演者・舞台が一 (北海道
- )
+LOCATION:北海道 (北海道)
 DESCRIPTION:イベント: ミュージカル『約束のネバーラン
  ド』\n受付段階: 一般発売\n開催日: 2026-12-11 開演・受
- 付詳細はぴあ参照\n会場: シアターH (東京都) 注意事
- 項 未就学児入場不可。お席によっては、演出・出演
- 者・舞台が一（北海道）\n受付開始: 2026/12/11 10:00 JST\n
- 受付締切: 2026/12/13 23:59 JST\n公式・チケットURL: https://t
- .pia.jp/pia/event/event.do?eventBundleCd=b2671606
+ 付詳細はぴあ参照\n会場: 北海道（北海道）\n受付開
+ 始: 2026/12/11 10:00 JST\n受付締切: 2026/12/13 23:59 JST\n公式
+ ・チケットURL: https://t.pia.jp/pia/event/event.do?eventBundleCd=b
+ 2671606
 URL:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671606
 BEGIN:VALARM
 ACTION:DISPLAY

@@ -19,17 +19,16 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-9169c776321b-st-d86abda4@anievent.jp
-DTSTAMP:20261128T194301Z
+DTSTAMP:20261128T195547Z
 DTSTART;TZID=Asia/Tokyo:20261224T100000
 DTEND;TZID=Asia/Tokyo:20261224T103000
 SUMMARY:【受付開始】藍井エイル（一般発売）
-LOCATION:ペニーレーン24 (北海道) Zepp DiverCity(TOKYO) (東京
- 都) BI (北海道)
+LOCATION:東京都 (東京都)
 DESCRIPTION:イベント: 藍井エイル\n受付段階: 一般発売\n
- 開催日: 2026-12-24 開演・受付詳細はぴあ参照\n会場: ペ
- ニーレーン24 (北海道) Zepp DiverCity(TOKYO) (東京都) BI（
- 北海道）\n受付開始: 2026/12/24 10:00 JST\n公式・チケット
- URL: https://t.pia.jp/pia/event/event.do?eventBundleCd=b2669627
+ 開催日: 2026-12-24 開演・受付詳細はぴあ参照\n会場: 東
+ 京都（東京都）\n受付開始: 2026/12/24 10:00 JST\n公式・チ
+ ケットURL: https://t.pia.jp/pia/event/event.do?eventBundleCd=b266962
+ 7
 URL:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2669627
 BEGIN:VALARM
 ACTION:DISPLAY

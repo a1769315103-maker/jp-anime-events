@@ -19,18 +19,16 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-c40472929d96-st-8d5dd5be@anievent.jp
-DTSTAMP:20261128T194301Z
+DTSTAMP:20261128T195547Z
 DTSTART;TZID=Asia/Tokyo:20261128T100000
 DTEND;TZID=Asia/Tokyo:20261128T103000
 SUMMARY:【受付開始】舞台「呪術廻戦」-渋谷事変前編-
  （一般発売）
-LOCATION:Shibuya LOVEZ (東京都) SkyシアターMBS (大阪府) 公演
- などに関する (北海道)
+LOCATION:東京都 (東京都)
 DESCRIPTION:イベント: 舞台「呪術廻戦」-渋谷事変前編-\n
  受付段階: 一般発売\n開催日: 2026-11-28 開演・受付詳細
- はぴあ参照\n会場: Shibuya LOVEZ (東京都) SkyシアターMBS (
- 大阪府) 公演などに関する（北海道）\n受付開始: 2026/
- 11/28 10:00 JST\n受付締切: 2026/11/29 23:59 JST\n公式・チケッ
+ はぴあ参照\n会場: 東京都（東京都）\n受付開始: 2026/1
+ 1/28 10:00 JST\n受付締切: 2026/11/29 23:59 JST\n公式・チケッ
  トURL: https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670827
 URL:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670827
 BEGIN:VALARM

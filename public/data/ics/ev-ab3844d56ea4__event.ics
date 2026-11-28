@@ -20,18 +20,16 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-ab3844d56ea4-eventday@anievent.jp
-DTSTAMP:20261128T194301Z
+DTSTAMP:20261128T195547Z
 DTSTART;VALUE=DATE:20270424
 DTEND;VALUE=DATE:20270425
 SUMMARY:【開催】「ドラゴンクエスト」ウインドオーケ
  ストラコンサート
-LOCATION:水戸市民会館 グロービスホール (茨城県) 出演
- 者など [指揮]大井剛史 [演奏]東京佼成 (北海道)
+LOCATION:北海道 (北海道)
 DESCRIPTION:イベント: 「ドラゴンクエスト」ウインドオ
  ーケストラコンサート\n時間: 開演・受付詳細はぴあ
- 参照\n会場: 水戸市民会館 グロービスホール (茨城県)
-  出演者など [指揮]大井剛史 [演奏]東京佼成 (北海道)\
- nURL: https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671312
+ 参照\n会場: 北海道 (北海道)\nURL: https://t.pia.jp/pia/event/
+ event.do?eventBundleCd=b2671312
 URL:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671312
 BEGIN:VALARM
 ACTION:DISPLAY

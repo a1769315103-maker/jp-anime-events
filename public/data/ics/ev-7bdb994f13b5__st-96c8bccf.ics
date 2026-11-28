@@ -20,21 +20,18 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-7bdb994f13b5-st-96c8bccf@anievent.jp
-DTSTAMP:20261128T194301Z
+DTSTAMP:20261128T195547Z
 DTSTART;TZID=Asia/Tokyo:20261205T100000
 DTEND;TZID=Asia/Tokyo:20261205T103000
 SUMMARY:【受付開始】プリティーシリーズ Crossing Live 2026
   ~みんなのおねがいかなえちゃお!~（チケット受付）
-LOCATION:パシフィコ横浜 国立大ホール (神奈川県) SPWN 
- アイコン説明 ぴあカードで確率UP (北海道)
+LOCATION:神奈川県 (神奈川県)
 DESCRIPTION:イベント: プリティーシリーズ Crossing Live 2026
   ~みんなのおねがいかなえちゃお!~\n受付段階: チケッ
  ト受付\n開催日: 2026-12-05 開演・受付詳細はぴあ参照\n
- 会場: パシフィコ横浜 国立大ホール (神奈川県) SPWN 
- アイコン説明 ぴあカードで確率UP（北海道）\n受付開
- 始: 2026/12/05 10:00 JST\n受付締切: 2026/12/20 23:59 JST\n公式
- ・チケットURL: https://t.pia.jp/pia/event/event.do?eventBundleCd=b
- 2670774
+ 会場: 神奈川県（神奈川県）\n受付開始: 2026/12/05 10:00 
+ JST\n受付締切: 2026/12/20 23:59 JST\n公式・チケットURL: http
+ s://t.pia.jp/pia/event/event.do?eventBundleCd=b2670774
 URL:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2670774
 BEGIN:VALARM
 ACTION:DISPLAY

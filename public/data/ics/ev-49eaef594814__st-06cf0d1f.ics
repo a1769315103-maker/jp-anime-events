@@ -19,20 +19,17 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-49eaef594814-st-06cf0d1f@anievent.jp
-DTSTAMP:20261128T194301Z
+DTSTAMP:20261128T195547Z
 DTSTART;TZID=Asia/Tokyo:20270228T100000
 DTEND;TZID=Asia/Tokyo:20270228T103000
 SUMMARY:【受付開始】LicoBiTs presents「泡沫のユークロニ
  ア Golden Hour」（先行抽選）
-LOCATION:ニッショーホール (東京都) 出演者など [出演]
- 小林千晃 / 岡本信彦 / 斉藤壮馬 / (北海道)
+LOCATION:北海道 (北海道)
 DESCRIPTION:イベント: LicoBiTs presents「泡沫のユークロニ
  ア Golden Hour」\n受付段階: 先行抽選\n開催日: 2027-02-28 
- 開演・受付詳細はぴあ参照\n会場: ニッショーホール 
- (東京都) 出演者など [出演]小林千晃 / 岡本信彦 / 斉
- 藤壮馬 /（北海道）\n受付開始: 2027/02/28 10:00 JST\n公式
- ・チケットURL: https://t.pia.jp/pia/event/event.do?eventBundleCd=b
- 2671904
+ 開演・受付詳細はぴあ参照\n会場: 北海道（北海道）\
+ n受付開始: 2027/02/28 10:00 JST\n公式・チケットURL: https://
+ t.pia.jp/pia/event/event.do?eventBundleCd=b2671904
 URL:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671904
 BEGIN:VALARM
 ACTION:DISPLAY

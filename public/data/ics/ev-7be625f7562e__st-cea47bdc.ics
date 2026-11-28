@@ -19,20 +19,18 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-7be625f7562e-st-cea47bdc@anievent.jp
-DTSTAMP:20261128T194301Z
+DTSTAMP:20261128T195547Z
 DTSTART;TZID=Asia/Tokyo:20261228T100000
 DTEND;TZID=Asia/Tokyo:20261228T103000
 SUMMARY:【受付開始】DIGIMON CONCERT ~2026 Anniversary & BEATBREAK~
  （プレイガイド先行(抽選）
-LOCATION:東京国際フォーラム ホールC チケット詳細 ■
- 料金(税込) ・パンフレット付き全席指定:1 (北海道)
+LOCATION:東京都 (東京都)
 DESCRIPTION:イベント: DIGIMON CONCERT ~2026 Anniversary & BEATBREAK~
  \n受付段階: プレイガイド先行(抽選\n開催日: 2026-12-28 
- 開演・受付詳細はぴあ参照\n会場: 東京国際フォーラ
- ム ホールC チケット詳細 ■料金(税込) ・パンフレッ
- ト付き全席指定:1（北海道）\n受付開始: 2026/12/28 10:00 
- JST\n受付締切: 2026/12/29 23:59 JST\n公式・チケットURL: http
- s://t.pia.jp/pia/event/event.do?eventBundleCd=b2671622
+ 開演・受付詳細はぴあ参照\n会場: 東京都（東京都）\
+ n受付開始: 2026/12/28 10:00 JST\n受付締切: 2026/12/29 23:59 JST
+ \n公式・チケットURL: https://t.pia.jp/pia/event/event.do?eventBu
+ ndleCd=b2671622
 URL:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671622
 BEGIN:VALARM
 ACTION:DISPLAY

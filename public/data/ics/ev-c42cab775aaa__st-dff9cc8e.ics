@@ -20,20 +20,20 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-c42cab775aaa-st-dff9cc8e@anievent.jp
-DTSTAMP:20261128T194301Z
+DTSTAMP:20261128T195547Z
 DTSTART;TZID=Asia/Tokyo:20261127T100000
 DTEND;TZID=Asia/Tokyo:20261127T103000
 SUMMARY:【受付開始】アイアンマン ムービーアイテムコ
  レクション ガチャ 12月より発売 2026.11.28（チケット
  受付）
 LOCATION:にて開催決定!2026年のテーマ「スター」にちな
- んだ限定商品や会場限定の広島グッズな (東京都)
+ んだ限定商品や会場限定の広島グッズな (広島県)
 DESCRIPTION:イベント: アイアンマン ムービーアイテムコ
  レクション ガチャ 12月より発売 2026.11.28\n受付段階: 
  チケット受付\n開催日: 2026-11-28 詳細は記事・公式参
  照\n会場: にて開催決定!2026年のテーマ「スター」に
- ちなんだ限定商品や会場限定の広島グッズな（東京
- 都）\n受付開始: 2026/11/27 10:00 JST\n受付締切: 2026/11/30 23
+ ちなんだ限定商品や会場限定の広島グッズな（広島
+ 県）\n受付開始: 2026/11/27 10:00 JST\n受付締切: 2026/11/30 23
  :59 JST\n公式・チケットURL: https://collabo-cafe.com/events/coll
  abo/iron-man-movie-item-collection-deluxe-capsule-toy-2026/
 URL:https://collabo-cafe.com/events/collabo/iron-man-movie-item-collecti

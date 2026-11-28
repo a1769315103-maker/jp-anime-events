@@ -19,18 +19,15 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-ad67b0646e8a-eventday@anievent.jp
-DTSTAMP:20261128T194301Z
+DTSTAMP:20261128T195547Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 SUMMARY:【開催】FINAL FANTASY X 25th Anniversary Piano Solo Concert
-LOCATION:でご体感ください。 ■ピアノ演奏:ベンヤミン
- ・ヌス ■演奏予定曲 ザナルカンドにて ビサイ (北海
- 道)
+LOCATION:北海道 (北海道)
 DESCRIPTION:イベント: FINAL FANTASY X 25th Anniversary Piano Solo Co
- ncert\n時間: 開演・受付詳細はぴあ参照\n会場: でご体
- 感ください。 ■ピアノ演奏:ベンヤミン・ヌス ■演
- 奏予定曲 ザナルカンドにて ビサイ (北海道)\nURL: https
- ://t.pia.jp/pia/event/event.do?eventBundleCd=b2671984
+ ncert\n時間: 開演・受付詳細はぴあ参照\n会場: 北海道 
+ (北海道)\nURL: https://t.pia.jp/pia/event/event.do?eventBundleCd=b26
+ 71984
 URL:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671984
 BEGIN:VALARM
 ACTION:DISPLAY

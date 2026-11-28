@@ -19,20 +19,18 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-e45bcae3e38d-st-d243dcc8@anievent.jp
-DTSTAMP:20261128T194301Z
+DTSTAMP:20261128T195547Z
 DTSTART;TZID=Asia/Tokyo:20261122T100000
 DTEND;TZID=Asia/Tokyo:20261122T103000
 SUMMARY:【受付開始】OTOMATE LOGBOOK PAGE02.「9 R.I.P. sequel」
  （チケット受付）
-LOCATION:ベルサール高田馬場 (東京都) PIA LIVE STREAM アイ
- コン説明 ぴあカードで (北海道)
+LOCATION:北海道 (北海道)
 DESCRIPTION:イベント: OTOMATE LOGBOOK PAGE02.「9 R.I.P. sequel」\n
  受付段階: チケット受付\n開催日: 2026-11-22 開演・受付
- 詳細はぴあ参照\n会場: ベルサール高田馬場 (東京都) 
- PIA LIVE STREAM アイコン説明 ぴあカードで（北海道）\n
- 受付開始: 2026/11/22 10:00 JST\n受付締切: 2026/12/06 23:59 JST\
- n公式・チケットURL: https://t.pia.jp/pia/event/event.do?eventBun
- dleCd=b2671575
+ 詳細はぴあ参照\n会場: 北海道（北海道）\n受付開始: 
+ 2026/11/22 10:00 JST\n受付締切: 2026/12/06 23:59 JST\n公式・チ
+ ケットURL: https://t.pia.jp/pia/event/event.do?eventBundleCd=b267157
+ 5
 URL:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671575
 BEGIN:VALARM
 ACTION:DISPLAY
