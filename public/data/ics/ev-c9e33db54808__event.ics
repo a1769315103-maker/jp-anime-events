@@ -21,18 +21,18 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-c9e33db54808-eventday@anievent.jp
-DTSTAMP:20261128T214410Z
+DTSTAMP:20261128T215510Z
 DTSTART;VALUE=DATE:20261128
 DTEND;VALUE=DATE:20261129
 SUMMARY:【開催】『すだちの魔王城』スペシャルステー
  ジ アパマンショップ KPF2026 supported by dアニメストア(
  北九州ポップカルチャーフェスティバル)
-LOCATION:会場は詳細ページ参照 (福岡県)
+LOCATION:会場は詳細ページ参照 (未定)
 DESCRIPTION:イベント: 『すだちの魔王城』スペシャルス
  テージ アパマンショップ KPF2026 supported by dアニメス
  トア(北九州ポップカルチャーフェスティバル)\n時間:
   時間は公式情報参照\n会場: 会場は詳細ページ参照 (
- 福岡県)\nURL: https://anime.eiga.com/event/174900/
+ 未定)\nURL: https://anime.eiga.com/event/174900/
 URL:https://anime.eiga.com/event/174900/
 BEGIN:VALARM
 ACTION:DISPLAY

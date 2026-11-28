@@ -4,7 +4,8 @@ PRODID:-//AniEvent JP//Ticket Tracker//JA
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:【ヴイアライヴ】灯里愛夏 スペシャルトー
- ク&ライブ ア...
+ ク&ライブ アパマンショップ KPF2026 supported by dアニメ
+ ストア(北九州ポップカルチャーフェスティバル)
 X-WR-TIMEZONE:Asia/Tokyo
 REFRESH-INTERVAL;VALUE=DURATION:PT2H
 X-PUBLISHED-TTL:PT2H
@@ -20,22 +21,26 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-2c588b72574c-eventday@anievent.jp
-DTSTAMP:20261128T214410Z
+DTSTAMP:20261128T215510Z
 DTSTART;VALUE=DATE:20261129
 DTEND;VALUE=DATE:20261130
 SUMMARY:【開催】【ヴイアライヴ】灯里愛夏 スペシャル
- トーク&ライブ ア...
-LOCATION:会場は詳細ページ参照 (未定)
+ トーク&ライブ アパマンショップ KPF2026 supported by dア
+ ニメストア(北九州ポップカルチャーフェスティバル)
+LOCATION:会場は詳細ページ参照 (福岡県)
 DESCRIPTION:イベント: 【ヴイアライヴ】灯里愛夏 スペシ
- ャルトーク&ライブ ア...\n時間: 時間は公式情報参照\n
- 会場: 会場は詳細ページ参照 (未定)\nURL: https://anime.eig
- a.com/event/174895/
+ ャルトーク&ライブ アパマンショップ KPF2026 supported by
+  dアニメストア(北九州ポップカルチャーフェスティ
+ バル)\n時間: 時間は公式情報参照\n会場: 会場は詳細
+ ページ参照 (福岡県)\nURL: https://anime.eiga.com/event/174895/
 URL:https://anime.eiga.com/event/174895/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D
 DESCRIPTION:明日開催: 【ヴイアライヴ】灯里愛夏 スペシ
- ャルトーク&ライブ ア...
+ ャルトーク&ライブ アパマンショップ KPF2026 supported by
+  dアニメストア(北九州ポップカルチャーフェスティ
+ バル)
 END:VALARM
 END:VEVENT
 END:VCALENDAR

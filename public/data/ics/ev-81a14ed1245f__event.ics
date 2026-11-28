@@ -4,9 +4,7 @@ PRODID:-//AniEvent JP//Ticket Tracker//JA
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:すしの都 北九州市プレゼンツ さくちゃん寿
- 司with廻転寿司平四郎~巨大マグロ解体ショー編 アパ
- マンショップ KPF2026 supported by dアニメストア(北九州
- ポ…
+ 司with廻...
 X-WR-TIMEZONE:Asia/Tokyo
 REFRESH-INTERVAL;VALUE=DURATION:PT2H
 X-PUBLISHED-TTL:PT2H
@@ -22,28 +20,22 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-81a14ed1245f-eventday@anievent.jp
-DTSTAMP:20261128T214410Z
+DTSTAMP:20261128T215510Z
 DTSTART;VALUE=DATE:20261128
 DTEND;VALUE=DATE:20261129
 SUMMARY:【開催】すしの都 北九州市プレゼンツ さくち
- ゃん寿司with廻転寿司平四郎~巨大マグロ解体ショー編
-  アパマンショップ KPF2026 supported by dアニメストア(北
- 九州ポ…
+ ゃん寿司with廻...
 LOCATION:会場は詳細ページ参照 (未定)
 DESCRIPTION:イベント: すしの都 北九州市プレゼンツ さ
- くちゃん寿司with廻転寿司平四郎~巨大マグロ解体ショ
- ー編 アパマンショップ KPF2026 supported by dアニメスト
- ア(北九州ポ…\n時間: 時間は公式情報参照\n会場: 会
- 場は詳細ページ参照 (未定)\nURL: https://anime.eiga.com/event
- /174890/
+ くちゃん寿司with廻...\n時間: 時間は公式情報参照\n会
+ 場: 会場は詳細ページ参照 (未定)\nURL: https://anime.eiga.c
+ om/event/174890/
 URL:https://anime.eiga.com/event/174890/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D
 DESCRIPTION:明日開催: すしの都 北九州市プレゼンツ さ
- くちゃん寿司with廻転寿司平四郎~巨大マグロ解体ショ
- ー編 アパマンショップ KPF2026 supported by dアニメスト
- ア(北九州ポ…
+ くちゃん寿司with廻...
 END:VALARM
 END:VEVENT
 END:VCALENDAR

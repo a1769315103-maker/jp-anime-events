@@ -21,18 +21,18 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-3f95d0cb19ee-eventday@anievent.jp
-DTSTAMP:20261128T214410Z
+DTSTAMP:20261128T215510Z
 DTSTART;VALUE=DATE:20261128
 DTEND;VALUE=DATE:20261129
 SUMMARY:【開催】絵森 彩がKAETTEKURU アパマンショップ KPF
  2026 supported by dアニメストア(北九州ポップカルチャー
  フェスティバル)
-LOCATION:会場は詳細ページ参照 (福岡県)
+LOCATION:会場は詳細ページ参照 (未定)
 DESCRIPTION:イベント: 絵森 彩がKAETTEKURU アパマンショッ
  プ KPF2026 supported by dアニメストア(北九州ポップカル
  チャーフェスティバル)\n時間: 時間は公式情報参照\n
- 会場: 会場は詳細ページ参照 (福岡県)\nURL: https://anime.
- eiga.com/event/174893/
+ 会場: 会場は詳細ページ参照 (未定)\nURL: https://anime.eig
+ a.com/event/174893/
 URL:https://anime.eiga.com/event/174893/
 BEGIN:VALARM
 ACTION:DISPLAY
