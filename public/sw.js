@@ -1,7 +1,5 @@
-const CACHE_NAME = 'anievent-jp-v1';
+const CACHE_NAME = 'anievent-jp-v2';
 const CORE_ASSETS = [
-  './',
-  './index.html',
   './manifest.json',
   './icons/icon.svg',
   './icons/apple-touch-icon.png',
@@ -9,7 +7,10 @@ const CORE_ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
+    caches
+      .open(CACHE_NAME)
+      .then((cache) => cache.addAll(CORE_ASSETS))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -29,11 +30,18 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
 
-  // 对 events.json 采用网络优先（Network-First），断网或弱网时自动回退到上次缓存
-  if (url.pathname.endsWith('/data/events.json') || url.pathname.endsWith('events.json')) {
+  const isHtmlNav =
+    request.mode === 'navigate' ||
+    url.pathname.endsWith('/') ||
+    url.pathname.endsWith('/index.html');
+  const isDataJson = url.pathname.endsWith('/data/events.json') || url.pathname.endsWith('events.json');
+
+  // 首页 HTML 与 events.json 一律采用「网络优先」，确保 iPhone 桌面 PWA 每次打开秒变最新版，断网时自动回退缓存
+  if (isHtmlNav || isDataJson) {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: 'no-cache' })
         .then((resp) => {
           if (resp.ok) {
             const clone = resp.clone();
@@ -46,21 +54,17 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 对其他静态资源采用缓存优先（Cache-First）并后台更新
-  if (url.origin === self.location.origin) {
-    event.respondWith(
-      caches.match(request).then((cached) => {
-        const networkFetch = fetch(request)
-          .then((resp) => {
-            if (resp.ok) {
-              const clone = resp.clone();
-              caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
-            }
-            return resp;
-          })
-          .catch(() => cached);
-        return cached || networkFetch;
-      })
-    );
-  }
+  // 带内容哈希的 JS/CSS 及图标等静态资源采用缓存优先（加载极快且发版自动换新文件名）
+  event.respondWith(
+    caches.match(request).then((cached) => {
+      if (cached) return cached;
+      return fetch(request).then((resp) => {
+        if (resp.ok) {
+          const clone = resp.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+        }
+        return resp;
+      });
+    })
+  );
 });
