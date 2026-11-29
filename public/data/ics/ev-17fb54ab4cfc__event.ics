@@ -19,14 +19,14 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-17fb54ab4cfc-eventday@anievent.jp
-DTSTAMP:20261129T233721Z
+DTSTAMP:20261130T013606Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
 SUMMARY:【開催】「真・侍伝 YAIBA」第2期プレミアム上映会
-LOCATION:会場は詳細ページ参照 (未定)
+LOCATION:会場は詳細ページ参照 (東京都)
 DESCRIPTION:イベント: 「真・侍伝 YAIBA」第2期プレミアム
- 上映会\n時間: 9:50〜\n会場: 会場は詳細ページ参照 (未
- 定)\nURL: https://anime.eiga.com/event/175014/
+ 上映会\n時間: 9:50〜\n会場: 会場は詳細ページ参照 (東
+ 京都)\nURL: https://anime.eiga.com/event/175014/
 URL:https://anime.eiga.com/event/175014/
 BEGIN:VALARM
 ACTION:DISPLAY
