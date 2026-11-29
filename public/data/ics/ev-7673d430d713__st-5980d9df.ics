@@ -1,0 +1,59 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:テニプリ クリスマス テニプリスト in 新宿 1
+ 2月12日より開催!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-7673d430d713-st-5980d9df@anievent.jp
+DTSTAMP:20261129T154906Z
+DTSTART;TZID=Asia/Tokyo:20261128T100000
+DTEND;TZID=Asia/Tokyo:20261128T103000
+SUMMARY:【受付開始】テニプリ クリスマス テニプリス
+ ト in 新宿 12月12日より開催!（チケット受付）
+LOCATION:は新宿マルイ アネックス1階で、営業時間は平
+ 日11:00~19:00、土・日・祝日1 (東京都)
+DESCRIPTION:イベント: テニプリ クリスマス テニプリス
+ ト in 新宿 12月12日より開催!\n受付段階: チケット受付
+ \n開催日: 2026-12-12 詳細は記事・公式参照\n会場: は新
+ 宿マルイ アネックス1階で、営業時間は平日11:00~19:00
+ 、土・日・祝日1（東京都）\n受付開始: 2026/11/28 10:00 J
+ ST\n受付締切: 2026/12/14 23:59 JST\n公式・チケットURL: https
+ ://collabo-cafe.com/events/collabo/tenipuri-christmas-tenipuristo-shinj
+ uku-marui-2026-2027/
+URL:https://collabo-cafe.com/events/collabo/tenipuri-christmas-tenipuris
+ to-shinjuku-marui-2026-2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: テニプリ クリスマス テニプ
+ リスト in 新宿 12月12日より開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: テニプリ クリスマス テ
+ ニプリスト in 新宿 12月12日より開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: テニプリ クリ
+ スマス テニプリスト in 新宿 12月12日より開催!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「ゴジラ-0.0」登場で胸熱!! キングギドラが
+ 大襲来...!! POP UP STORE開催&ラインナップお披露目【12
+ 月17日~】
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-8bcd141b64ee-eventday@anievent.jp
+DTSTAMP:20261129T154906Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:【開催】「ゴジラ-0.0」登場で胸熱!! キングギド
+ ラが大襲来...!! POP UP STORE開催&ラインナップお披露目
+ 【12月17日~】
+LOCATION:で撮影した写真や動画に指定ハッシュタグのい
+ ずれかを付けてX(旧Twitter)やIn (東京都)
+DESCRIPTION:イベント: 「ゴジラ-0.0」登場で胸熱!! キング
+ ギドラが大襲来...!! POP UP STORE開催&ラインナップお披
+ 露目【12月17日~】\n時間: 詳細は公式記事参照\n会場: 
+ で撮影した写真や動画に指定ハッシュタグのいずれ
+ かを付けてX(旧Twitter)やIn (東京都)\nURL: https://animeanime.
+ jp/article/2026/11/29/105190.html
+URL:https://animeanime.jp/article/2026/11/29/105190.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 「ゴジラ-0.0」登場で胸熱!! キング
+ ギドラが大襲来...!! POP UP STORE開催&ラインナップお披
+ 露目【12月17日~】
+END:VALARM
+END:VEVENT
+END:VCALENDAR
