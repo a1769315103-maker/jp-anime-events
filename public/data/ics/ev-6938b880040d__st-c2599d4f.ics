@@ -1,0 +1,63 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「ゴールデンカムイ」杉元や尾形、鯉登少
+ 尉が和装でおにぎりを握る♪「ジャンプフェスタ」
+ 描き下ろしグッズ登場
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-6938b880040d-st-c2599d4f@anievent.jp
+DTSTAMP:20261129T194642Z
+DTSTART;TZID=Asia/Tokyo:20261216T120000
+DTEND;TZID=Asia/Tokyo:20261216T123000
+SUMMARY:【受付開始】「ゴールデンカムイ」杉元や尾形
+ 、鯉登少尉が和装でおにぎりを握る♪「ジャンプフ
+ ェスタ」描き下ろしグッズ登場（チケット受付）
+LOCATION:幕張メッセ 国際展示場 展示ホール1~10 ・出展
+ メーカー名 中外鉱業株式会社(展示 (千葉県)
+DESCRIPTION:イベント: 「ゴールデンカムイ」杉元や尾形
+ 、鯉登少尉が和装でおにぎりを握る♪「ジャンプフ
+ ェスタ」描き下ろしグッズ登場\n受付段階: チケット
+ 受付\n開催日: 2026-12-19 詳細は公式記事参照\n会場: 幕
+ 張メッセ 国際展示場 展示ホール1~10 ・出展メーカー
+ 名 中外鉱業株式会社(展示（千葉県）\n受付開始: 2026/
+ 12/16 12:00 JST\n受付締切: 2026/12/20 17:00 JST\n公式・チケッ
+ トURL: https://animeanime.jp/article/2026/11/29/105199.html
+URL:https://animeanime.jp/article/2026/11/29/105199.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 「ゴールデンカムイ」杉元や
+ 尾形、鯉登少尉が和装でおにぎりを握る♪「ジャン
+ プフェスタ」描き下ろしグッズ登場
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 「ゴールデンカムイ」杉
+ 元や尾形、鯉登少尉が和装でおにぎりを握る♪「ジ
+ ャンプフェスタ」描き下ろしグッズ登場
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 「ゴールデン
+ カムイ」杉元や尾形、鯉登少尉が和装でおにぎりを
+ 握る♪「ジャンプフェスタ」描き下ろしグッズ登場
+END:VALARM
+END:VEVENT
+END:VCALENDAR
