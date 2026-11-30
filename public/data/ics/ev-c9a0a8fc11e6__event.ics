@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:プラネタリウムコンサート2026「星あかりの
+ ゆうべ~2つの音色に包まれて~」
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-c9a0a8fc11e6-eventday@anievent.jp
+DTSTAMP:20261130T094206Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:【開催】プラネタリウムコンサート2026「星あか
+ りのゆうべ~2つの音色に包まれて~」
+LOCATION:かわさき宙と緑の科学館 プラネタリウム (未定)
+DESCRIPTION:イベント: プラネタリウムコンサート2026「星
+ あかりのゆうべ~2つの音色に包まれて~」\n時間: 18:30
+ 〜\n会場: かわさき宙と緑の科学館 プラネタリウム (
+ 未定)\nURL: https://piro-to.com/e/9570d4dd-fcb1-4adf-bfe2-52f1a25e1f4
+ 0
+URL:https://piro-to.com/e/9570d4dd-fcb1-4adf-bfe2-52f1a25e1f40
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: プラネタリウムコンサート2026「星
+ あかりのゆうべ~2つの音色に包まれて~」
+END:VALARM
+END:VEVENT
+END:VCALENDAR
