@@ -4,7 +4,7 @@ PRODID:-//AniEvent JP//Ticket Tracker//JA
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Osaka Shion Wind Orchestra ドラゴンクエストコン
- サート in 浜松
+ サート in NAGOYA
 X-WR-TIMEZONE:Asia/Tokyo
 REFRESH-INTERVAL;VALUE=DURATION:PT2H
 X-PUBLISHED-TTL:PT2H
@@ -20,14 +20,14 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-6566c83c7d49-eventday@anievent.jp
-DTSTAMP:20261130T200309Z
+DTSTAMP:20261130T215459Z
 DTSTART;VALUE=DATE:20270228
-DTEND;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270307
 SUMMARY:【開催】Osaka Shion Wind Orchestra ドラゴンクエスト
- コンサート in 浜松
+ コンサート in NAGOYA
 LOCATION:北海道 (北海道)
 DESCRIPTION:イベント: Osaka Shion Wind Orchestra ドラゴンクエ
- ストコンサート in 浜松\n時間: 開演・受付詳細はぴあ
+ ストコンサート in NAGOYA\n時間: 開演・受付詳細はぴあ
  参照\n会場: 北海道 (北海道)\nURL: https://t.pia.jp/pia/event/
  event.do?eventCd=2637920
 URL:https://t.pia.jp/pia/event/event.do?eventCd=2637920
@@ -35,7 +35,7 @@ BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D
 DESCRIPTION:明日開催: Osaka Shion Wind Orchestra ドラゴンクエ
- ストコンサート in 浜松
+ ストコンサート in NAGOYA
 END:VALARM
 END:VEVENT
 END:VCALENDAR
