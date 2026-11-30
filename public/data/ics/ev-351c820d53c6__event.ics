@@ -1,0 +1,45 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:フライングディスク(アルティメット)(ワー
+ ルドマスターズゲームズ2027関西 オープン競技)
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-351c820d53c6-eventday@anievent.jp
+DTSTAMP:20261201T053758Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:【開催】フライングディスク(アルティメット)(
+ ワールドマスターズゲームズ2027関西 オープン競技)
+LOCATION:サカイキャニングスポーツパーク(橋本市運動
+ 公園)多目的グラウンド (未定)
+DESCRIPTION:イベント: フライングディスク(アルティメッ
+ ト)(ワールドマスターズゲームズ2027関西 オープン競
+ 技)\n時間: 時間は公式情報参照\n会場: サカイキャニ
+ ングスポーツパーク(橋本市運動公園)多目的グラウン
+ ド (未定)\nURL: https://piro-to.com/e/32c05403-d744-4088-99ec-002253
+ 7de58b
+URL:https://piro-to.com/e/32c05403-d744-4088-99ec-0022537de58b
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: フライングディスク(アルティメッ
+ ト)(ワールドマスターズゲームズ2027関西 オープン競
+ 技)
+END:VALARM
+END:VEVENT
+END:VCALENDAR
