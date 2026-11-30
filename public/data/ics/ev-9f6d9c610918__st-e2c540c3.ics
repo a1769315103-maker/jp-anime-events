@@ -1,0 +1,58 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:NIKKE × and GALLERY 12月9日よりクリスマスカフ
+ ェ開催!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-9f6d9c610918-st-e2c540c3@anievent.jp
+DTSTAMP:20261130T200309Z
+DTSTART;TZID=Asia/Tokyo:20261209T100000
+DTEND;TZID=Asia/Tokyo:20261209T103000
+SUMMARY:【受付開始】NIKKE × and GALLERY 12月9日よりクリス
+ マスカフェ開催!（チケット受付）
+LOCATION:11月27日より順次開催! ドベとノラ POP UP STORE in 
+ 全国5都市 (東京都)
+DESCRIPTION:イベント: NIKKE × and GALLERY 12月9日よりクリス
+ マスカフェ開催!\n受付段階: チケット受付\n開催日: 20
+ 26-12-09 詳細は記事・公式参照\n会場: 11月27日より順次
+ 開催! ドベとノラ POP UP STORE in 全国5都市（東京都）\n
+ 受付開始: 2026/12/09 10:00 JST\n受付締切: 2026/12/30 23:59 JST\
+ n公式・チケットURL: https://collabo-cafe.com/events/collabo/nikk
+ e-cafe-and-gallery-starlight-christmas-2026-2027/
+URL:https://collabo-cafe.com/events/collabo/nikke-cafe-and-gallery-starl
+ ight-christmas-2026-2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: NIKKE × and GALLERY 12月9日よりク
+ リスマスカフェ開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: NIKKE × and GALLERY 12月9日よ
+ りクリスマスカフェ開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: NIKKE × and GALLERY
+  12月9日よりクリスマスカフェ開催!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
