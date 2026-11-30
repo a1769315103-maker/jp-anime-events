@@ -1,0 +1,43 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:“そらは金色”とすばらしき仲間たち!Special
+ ジャズコンサート
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-f50346d43374-eventday@anievent.jp
+DTSTAMP:20261130T235558Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:【開催】“そらは金色”とすばらしき仲間たち!
+ Specialジャズコンサート
+LOCATION:日田市民文化会館「パトリア日田」小ホール(
+ せせらぎ) (未定)
+DESCRIPTION:イベント: “そらは金色”とすばらしき仲間
+ たち!Specialジャズコンサート\n時間: 14:00〜\n会場: 日
+ 田市民文化会館「パトリア日田」小ホール(せせらぎ)
+  (未定)\nURL: https://piro-to.com/e/e153efc3-eed4-4518-8abf-9c6f82855
+ 8f3
+URL:https://piro-to.com/e/e153efc3-eed4-4518-8abf-9c6f828558f3
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: “そらは金色”とすばらしき仲間
+ たち!Specialジャズコンサート
+END:VALARM
+END:VEVENT
+END:VCALENDAR
