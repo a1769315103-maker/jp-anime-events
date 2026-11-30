@@ -20,20 +20,20 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-b551f576abeb-st-d2e990da@anievent.jp
-DTSTAMP:20261130T115401Z
+DTSTAMP:20261130T140211Z
 DTSTART;TZID=Asia/Tokyo:20261126T100000
 DTEND;TZID=Asia/Tokyo:20261126T103000
 SUMMARY:【受付開始】葬送のフリーレンカフェ in 東京 / 
  大阪 12月17日より開催!（先行販売）
-LOCATION:BOX cafe&space ルミネエスト新宿1号店 東京都新宿
- 区新宿3-38-1 (東京都)
+LOCATION:11月27日より順次開催! 2026.11.30 ドベとノラ POP UP
+  STOR (東京都)
 DESCRIPTION:イベント: 葬送のフリーレンカフェ in 東京 / 
  大阪 12月17日より開催!\n受付段階: 先行販売\n開催日: 
- 2026-12-17 詳細は記事・公式参照\n会場: BOX cafe&space ル
- ミネエスト新宿1号店 東京都新宿区新宿3-38-1（東京都
- ）\n受付開始: 2026/11/26 10:00 JST\n受付締切: 2026/12/13 23:59
-  JST\n公式・チケットURL: https://collabo-cafe.com/events/collabo
- /frieren-winter-journey-cafe-boxcafe-2026-2027/
+ 2026-12-17 詳細は記事・公式参照\n会場: 11月27日より順
+ 次開催! 2026.11.30 ドベとノラ POP UP STOR（東京都）\n受
+ 付開始: 2026/11/26 10:00 JST\n受付締切: 2026/12/13 23:59 JST\n
+ 公式・チケットURL: https://collabo-cafe.com/events/collabo/frier
+ en-winter-journey-cafe-boxcafe-2026-2027/
 URL:https://collabo-cafe.com/events/collabo/frieren-winter-journey-cafe-
  boxcafe-2026-2027/
 BEGIN:VALARM

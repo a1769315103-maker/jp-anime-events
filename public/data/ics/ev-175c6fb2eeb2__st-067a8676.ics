@@ -1,0 +1,58 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ウマ娘 ステイゴールド 私服フィギュア プ
+ ライズ 27年6月より登場!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-175c6fb2eeb2-st-067a8676@anievent.jp
+DTSTAMP:20261130T140211Z
+DTSTART;TZID=Asia/Tokyo:20261219T100000
+DTEND;TZID=Asia/Tokyo:20261219T103000
+SUMMARY:【受付開始】ウマ娘 ステイゴールド 私服フィ
+ ギュア プライズ 27年6月より登場!（チケット受付）
+LOCATION:11月27日より順次開催! 2026.11.30 ドベとノラ POP UP
+  STOR (東京都)
+DESCRIPTION:イベント: ウマ娘 ステイゴールド 私服フィ
+ ギュア プライズ 27年6月より登場!\n受付段階: チケッ
+ ト受付\n開催日: 2026-11-30 詳細は記事・公式参照\n会場
+ : 11月27日より順次開催! 2026.11.30 ドベとノラ POP UP STOR
+ （東京都）\n受付開始: 2026/12/19 10:00 JST\n受付締切: 2027
+ /02/28 23:59 JST\n公式・チケットURL: https://collabo-cafe.com/ev
+ ents/collabo/umamusume-stay-gold-trio-try-it-figure-prize-2027/
+URL:https://collabo-cafe.com/events/collabo/umamusume-stay-gold-trio-try
+ -it-figure-prize-2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: ウマ娘 ステイゴールド 私服
+ フィギュア プライズ 27年6月より登場!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: ウマ娘 ステイゴールド 
+ 私服フィギュア プライズ 27年6月より登場!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: ウマ娘 ステイ
+ ゴールド 私服フィギュア プライズ 27年6月より登場!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

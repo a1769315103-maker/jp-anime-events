@@ -1,0 +1,58 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:鬼滅の刃 × 丸亀製麺 コラボキャンペーン 12
+ 月8日より開催!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-d5f3c2d64f97-st-42b052d5@anievent.jp
+DTSTAMP:20261130T140211Z
+DTSTART;TZID=Asia/Tokyo:20261129T100000
+DTEND;TZID=Asia/Tokyo:20261129T103000
+SUMMARY:【受付開始】鬼滅の刃 × 丸亀製麺 コラボキャ
+ ンペーン 12月8日より開催!（一般販売）
+LOCATION:11月27日より順次開催! 2026.11.30 ドベとノラ POP UP
+  STOR (東京都)
+DESCRIPTION:イベント: 鬼滅の刃 × 丸亀製麺 コラボキャ
+ ンペーン 12月8日より開催!\n受付段階: 一般販売\n開催
+ 日: 2026-12-08 詳細は記事・公式参照\n会場: 11月27日よ
+ り順次開催! 2026.11.30 ドベとノラ POP UP STOR（東京都）\
+ n受付開始: 2026/11/29 10:00 JST\n受付締切: 2026/12/09 23:59 JST
+ \n公式・チケットURL: https://collabo-cafe.com/events/collabo/kim
+ etsu-marugame-campaign-2026-2027/
+URL:https://collabo-cafe.com/events/collabo/kimetsu-marugame-campaign-20
+ 26-2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 鬼滅の刃 × 丸亀製麺 コラボ
+ キャンペーン 12月8日より開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 鬼滅の刃 × 丸亀製麺 コ
+ ラボキャンペーン 12月8日より開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 鬼滅の刃 × 丸
+ 亀製麺 コラボキャンペーン 12月8日より開催!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
