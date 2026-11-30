@@ -20,16 +20,16 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-7cd300a7cb6f-eventday@anievent.jp
-DTSTAMP:20261130T235558Z
+DTSTAMP:20261201T015211Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:【開催】夢限大みゅーたいぷ LIVE TOUR 2027「YMMTric
   COUNTER POINT」【福岡公演】
-LOCATION:会場は詳細ページ参照 (福岡県)
+LOCATION:Zepp Fukuoka (福岡県)
 DESCRIPTION:イベント: 夢限大みゅーたいぷ LIVE TOUR 2027「Y
  MMTric COUNTER POINT」【福岡公演】\n時間: 時間は公式情
- 報参照\n会場: 会場は詳細ページ参照 (福岡県)\nURL: htt
- ps://anime.eiga.com/event/175023/
+ 報参照\n会場: Zepp Fukuoka (福岡県)\nURL: https://anime.eiga.co
+ m/event/175023/
 URL:https://anime.eiga.com/event/175023/
 BEGIN:VALARM
 ACTION:DISPLAY

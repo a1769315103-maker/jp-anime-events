@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:香港で3冠、世界各国でチャート1位獲得の高
+ 瀬統也、ビルボードライブ横浜に初登場決定
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-580505d8e819-eventday@anievent.jp
+DTSTAMP:20261201T015211Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:【開催】香港で3冠、世界各国でチャート1位獲
+ 得の高瀬統也、ビルボードライブ横浜に初登場決定
+LOCATION:で販売決定 最新記事 最新記事をもっと見る 最
+ 新記事をもっと見る POWER PUSH G (神奈川県)
+DESCRIPTION:イベント: 香港で3冠、世界各国でチャート1
+ 位獲得の高瀬統也、ビルボードライブ横浜に初登場
+ 決定\n時間: 詳細はSPICE・イープラス参照\n会場: で販
+ 売決定 最新記事 最新記事をもっと見る 最新記事を
+ もっと見る POWER PUSH G (神奈川県)\nURL: https://eplus.jp/sf/w
+ ord/0000088640?utm_source=spice.eplus.jp&utm_medium=referral&utm_campai
+ gn=350784
+URL:https://eplus.jp/sf/word/0000088640?utm_source=spice.eplus.jp&utm_me
+ dium=referral&utm_campaign=350784
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 香港で3冠、世界各国でチャート1
+ 位獲得の高瀬統也、ビルボードライブ横浜に初登場
+ 決定
+END:VALARM
+END:VEVENT
+END:VCALENDAR

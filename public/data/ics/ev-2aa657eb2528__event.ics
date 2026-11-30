@@ -20,17 +20,19 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-2aa657eb2528-eventday@anievent.jp
-DTSTAMP:20261130T235558Z
+DTSTAMP:20261201T015211Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:【開催】TVアニメ『風を継ぐもの』メインPV解禁
  !OPテーマ「風を継ぐもの」楽曲も初公開
-LOCATION:神奈川県 (神奈川県)
+LOCATION:で販売決定 最新記事 最新記事をもっと見る 最
+ 新記事をもっと見る POWER PUSH G (神奈川県)
 DESCRIPTION:イベント: TVアニメ『風を継ぐもの』メインPV
  解禁!OPテーマ「風を継ぐもの」楽曲も初公開\n時間: 
- 詳細はSPICE・イープラス参照\n会場: 神奈川県 (神奈川
- 県)\nURL: https://eplus.jp/sf/word/0000000902?utm_source=spice.eplus.j
- p&utm_medium=referral&utm_campaign=350732
+ 詳細はSPICE・イープラス参照\n会場: で販売決定 最新
+ 記事 最新記事をもっと見る 最新記事をもっと見る PO
+ WER PUSH G (神奈川県)\nURL: https://eplus.jp/sf/word/0000000902?utm
+ _source=spice.eplus.jp&utm_medium=referral&utm_campaign=350732
 URL:https://eplus.jp/sf/word/0000000902?utm_source=spice.eplus.jp&utm_me
  dium=referral&utm_campaign=350732
 BEGIN:VALARM

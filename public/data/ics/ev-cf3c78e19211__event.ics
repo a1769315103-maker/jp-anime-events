@@ -1,0 +1,49 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:メイプル超合金・安藤なつによる真冬の“
+ なつ”フェス初開催、さかしたひかる(ドミコ)、トム
+ ・ブラウン、虹の⻩昏、TOMMY(BOY)ら出演
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-cf3c78e19211-eventday@anievent.jp
+DTSTAMP:20261201T015211Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:【開催】メイプル超合金・安藤なつによる真冬
+ の“なつ”フェス初開催、さかしたひかる(ドミコ)、
+ トム・ブラウン、虹の⻩昏、TOMMY(BOY)ら出演
+LOCATION:下北沢BASEMENTBAR / THREE (東京都世田谷区代沢5-18-1
+  カラバッシ (東京都)
+DESCRIPTION:イベント: メイプル超合金・安藤なつによる
+ 真冬の“なつ”フェス初開催、さかしたひかる(ドミ
+ コ)、トム・ブラウン、虹の⻩昏、TOMMY(BOY)ら出演\n時
+ 間: 詳細はSPICE・イープラス参照\n会場: 下北沢BASEMENTB
+ AR / THREE (東京都世田谷区代沢5-18-1 カラバッシ (東京
+ 都)\nURL: https://eplus.jp/natsufes2027?utm_source=spice.eplus.jp&utm_
+ medium=referral&utm_campaign=350806
+URL:https://eplus.jp/natsufes2027?utm_source=spice.eplus.jp&utm_medium=r
+ eferral&utm_campaign=350806
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: メイプル超合金・安藤なつによる
+ 真冬の“なつ”フェス初開催、さかしたひかる(ドミ
+ コ)、トム・ブラウン、虹の⻩昏、TOMMY(BOY)ら出演
+END:VALARM
+END:VEVENT
+END:VCALENDAR

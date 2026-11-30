@@ -1,0 +1,62 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「鬼滅の刃」より「フィギュアーツZERO [START
+ une] 竈門炭治郎-透き通る世界への覚醒-」本日予約開
+ 始!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-f4616bc2f0cd-st-56e86a40@anievent.jp
+DTSTAMP:20261201T015211Z
+DTSTART;TZID=Asia/Tokyo:20261201T120000
+DTEND;TZID=Asia/Tokyo:20261201T123000
+SUMMARY:【受付開始】「鬼滅の刃」より「フィギュアー
+ ツZERO [STARTune] 竈門炭治郎-透き通る世界への覚醒-」
+ 本日予約開始!（予約受付）
+LOCATION:各メーカー公式通販・ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: 「鬼滅の刃」より「フィギュアー
+ ツZERO [STARTune] 竈門炭治郎-透き通る世界への覚醒-」
+ 本日予約開始!\n受付段階: 予約受付\n開催日: 2027-05-01 
+ 2027年5月発送予定\n会場: 各メーカー公式通販・ホビ
+ ーショップ（全国・オンライン）\n受付開始: 2026/12/01
+  12:00 JST\n公式・チケットURL: https://hobby.watch.impress.co.jp
+ /docs/news/2160271.html
+URL:https://hobby.watch.impress.co.jp/docs/news/2160271.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 「鬼滅の刃」より「フィギュ
+ アーツZERO [STARTune] 竈門炭治郎-透き通る世界への覚醒
+ -」本日予約開始!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 「鬼滅の刃」より「フィ
+ ギュアーツZERO [STARTune] 竈門炭治郎-透き通る世界への
+ 覚醒-」本日予約開始!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 「鬼滅の刃」
+ より「フィギュアーツZERO [STARTune] 竈門炭治郎-透き通
+ る世界への覚醒-」本日予約開始!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
