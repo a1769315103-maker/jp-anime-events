@@ -1,0 +1,60 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ドベとノラ POP UP STORE in 全国5都市 12月2日よ
+ り順次開催!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-7da426795f34-st-7ade6ac5@anievent.jp
+DTSTAMP:20261130T115401Z
+DTSTART;TZID=Asia/Tokyo:20270301T100000
+DTEND;TZID=Asia/Tokyo:20270301T103000
+SUMMARY:【受付開始】ドベとノラ POP UP STORE in 全国5都市 
+ 12月2日より順次開催!（チケット受付）
+LOCATION:ごとに会期が異なります ・各都市限定のご当
+ 地アクリルキーホルダーや直筆サイン入り複製 (東京
+ 都)
+DESCRIPTION:イベント: ドベとノラ POP UP STORE in 全国5都市 
+ 12月2日より順次開催!\n受付段階: チケット受付\n開催
+ 日: 2027-01-13 詳細は記事・公式参照\n会場: ごとに会期
+ が異なります ・各都市限定のご当地アクリルキーホ
+ ルダーや直筆サイン入り複製（東京都）\n受付開始: 2
+ 027/03/01 10:00 JST\n受付締切: 2027/03/31 23:59 JST\n公式・チ
+ ケットURL: https://collabo-cafe.com/events/collabo/dobe-to-nora-yasa
+ shii-sekai-popup-store-5venues-2026/
+URL:https://collabo-cafe.com/events/collabo/dobe-to-nora-yasashii-sekai-
+ popup-store-5venues-2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: ドベとノラ POP UP STORE in 全国5
+ 都市 12月2日より順次開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: ドベとノラ POP UP STORE in 
+ 全国5都市 12月2日より順次開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: ドベとノラ POP 
+ UP STORE in 全国5都市 12月2日より順次開催!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
