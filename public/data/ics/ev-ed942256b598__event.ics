@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:《よこしん》Presents クリスマスコンサート i
+ n 横浜美術館(第2回)
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-ed942256b598-eventday@anievent.jp
+DTSTAMP:20261130T182144Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:【開催】《よこしん》Presents クリスマスコンサ
+ ート in 横浜美術館(第2回)
+LOCATION:横浜美術館 グランドギャラリー (神奈川県)
+DESCRIPTION:イベント: 《よこしん》Presents クリスマスコ
+ ンサート in 横浜美術館(第2回)\n時間: 15:00〜\n会場: 横
+ 浜美術館 グランドギャラリー (神奈川県)\nURL: https://p
+ iro-to.com/e/b8b9e70a-7140-49ae-9fef-83b9f879f38c
+URL:https://piro-to.com/e/b8b9e70a-7140-49ae-9fef-83b9f879f38c
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 《よこしん》Presents クリスマスコ
+ ンサート in 横浜美術館(第2回)
+END:VALARM
+END:VEVENT
+END:VCALENDAR

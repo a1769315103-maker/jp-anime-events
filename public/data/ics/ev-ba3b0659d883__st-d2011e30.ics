@@ -1,0 +1,63 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「機動警察パトレイバー」より「ROBOT魂 <SIDE
+  LABOR> イングラム2号機(98式特型指揮車付)」が2027年5
+ 月発売!12月1日から予約開始
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-ba3b0659d883-st-d2011e30@anievent.jp
+DTSTAMP:20261130T182144Z
+DTSTART;TZID=Asia/Tokyo:20261201T120000
+DTEND;TZID=Asia/Tokyo:20261201T123000
+SUMMARY:【受付開始】「機動警察パトレイバー」より「R
+ OBOT魂 <SIDE LABOR> イングラム2号機(98式特型指揮車付)」
+ が2027年5月発売!12月1日から予約開始（予約受付）
+LOCATION:各メーカー公式通販・ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: 「機動警察パトレイバー」より「R
+ OBOT魂 <SIDE LABOR> イングラム2号機(98式特型指揮車付)」
+ が2027年5月発売!12月1日から予約開始\n受付段階: 予約
+ 受付\n開催日: 2027-05-01 2027年5月発売\n会場: 各メーカ
+ ー公式通販・ホビーショップ（全国・オンライン）\n
+ 受付開始: 2026/12/01 12:00 JST\n公式・チケットURL: https://h
+ obby.watch.impress.co.jp/docs/news/2160538.html
+URL:https://hobby.watch.impress.co.jp/docs/news/2160538.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 「機動警察パトレイバー」よ
+ り「ROBOT魂 <SIDE LABOR> イングラム2号機(98式特型指揮車
+ 付)」が2027年5月発売!12月1日から予約開始
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 「機動警察パトレイバー
+ 」より「ROBOT魂 <SIDE LABOR> イングラム2号機(98式特型指
+ 揮車付)」が2027年5月発売!12月1日から予約開始
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 「機動警察パ
+ トレイバー」より「ROBOT魂 <SIDE LABOR> イングラム2号機
+ (98式特型指揮車付)」が2027年5月発売!12月1日から予約
+ 開始
+END:VALARM
+END:VEVENT
+END:VCALENDAR

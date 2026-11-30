@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:【学園アイドルマスター】スピリテイル「
+ 篠澤 広~光景ver.~」限定フィギュア【出荷日更新・12
+ 月28日出荷】
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-b9cc146e4c82-eventday@anievent.jp
+DTSTAMP:20261130T182144Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:【開催】【学園アイドルマスター】スピリテイ
+ ル「篠澤 広~光景ver.~」限定フィギュア【出荷日更新
+ ・12月28日出荷】
+LOCATION:全国ホビーショップ・オンライン通販 (全国・
+ オンライン)
+DESCRIPTION:イベント: 【学園アイドルマスター】スピリ
+ テイル「篠澤 広~光景ver.~」限定フィギュア【出荷日
+ 更新・12月28日出荷】\n時間: 新作・予約情報\n会場: 
+ 全国ホビーショップ・オンライン通販 (全国・オンラ
+ イン)\nURL: https://figsoku.net/blog-entry-486765.html
+URL:https://figsoku.net/blog-entry-486765.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 【学園アイドルマスター】スピリ
+ テイル「篠澤 広~光景ver.~」限定フィギュア【出荷日
+ 更新・12月28日出荷】
+END:VALARM
+END:VEVENT
+END:VCALENDAR

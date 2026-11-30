@@ -1,0 +1,57 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ルパン三世 × アベイル 12月5日よりTシャツ
+ や雑貨など発売!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-26dbf571fb9c-st-92a9c1f3@anievent.jp
+DTSTAMP:20261130T182144Z
+DTSTART;TZID=Asia/Tokyo:20261130T100000
+DTEND;TZID=Asia/Tokyo:20261130T103000
+SUMMARY:【受付開始】ルパン三世 × アベイル 12月5日よ
+ りTシャツや雑貨など発売!（一般発売）
+LOCATION:11月27日より順次開催! ドベとノラ POP UP STORE in 
+ 全国5都市 (東京都)
+DESCRIPTION:イベント: ルパン三世 × アベイル 12月5日よ
+ りTシャツや雑貨など発売!\n受付段階: 一般発売\n開催
+ 日: 2026-12-05 詳細は記事・公式参照\n会場: 11月27日よ
+ り順次開催! ドベとノラ POP UP STORE in 全国5都市（東京
+ 都）\n受付開始: 2026/11/30 10:00 JST\n受付締切: 2026/12/13 23
+ :59 JST\n公式・チケットURL: https://collabo-cafe.com/events/coll
+ abo/lupin-the-3rd-avail-2026/
+URL:https://collabo-cafe.com/events/collabo/lupin-the-3rd-avail-2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: ルパン三世 × アベイル 12月5
+ 日よりTシャツや雑貨など発売!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: ルパン三世 × アベイル 1
+ 2月5日よりTシャツや雑貨など発売!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: ルパン三世 × 
+ アベイル 12月5日よりTシャツや雑貨など発売!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
