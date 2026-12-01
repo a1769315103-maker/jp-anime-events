@@ -1,0 +1,44 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:第2010回トヨタコミュニティコンサート 四国
+ フィルハーモニー管弦楽団創立40周年記念演奏会
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-d871090e53d1-eventday@anievent.jp
+DTSTAMP:20261201T171922Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:【開催】第2010回トヨタコミュニティコンサート
+  四国フィルハーモニー管弦楽団創立40周年記念演奏
+ 会
+LOCATION:新来島高知重工ホール オレンジホール (高知県)
+DESCRIPTION:イベント: 第2010回トヨタコミュニティコンサ
+ ート 四国フィルハーモニー管弦楽団創立40周年記念
+ 演奏会\n時間: 14:00〜\n会場: 新来島高知重工ホール オ
+ レンジホール (高知県)\nURL: https://piro-to.com/e/80006c1f-f35
+ 3-48e8-baee-ea0754abc846
+URL:https://piro-to.com/e/80006c1f-f353-48e8-baee-ea0754abc846
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 第2010回トヨタコミュニティコンサ
+ ート 四国フィルハーモニー管弦楽団創立40周年記念
+ 演奏会
+END:VALARM
+END:VEVENT
+END:VCALENDAR

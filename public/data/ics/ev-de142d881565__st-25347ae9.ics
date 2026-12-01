@@ -1,0 +1,57 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:海弓シュリ POP UP in MEDICOS SHOP渋谷 1月6日より
+ 開催!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-de142d881565-st-25347ae9@anievent.jp
+DTSTAMP:20261201T171922Z
+DTSTART;TZID=Asia/Tokyo:20261207T100000
+DTEND;TZID=Asia/Tokyo:20261207T103000
+SUMMARY:【受付開始】海弓シュリ POP UP in MEDICOS SHOP渋谷 1
+ 月6日より開催!（チケット受付）
+LOCATION:には等身大パネルも展示されます (東京都)
+DESCRIPTION:イベント: 海弓シュリ POP UP in MEDICOS SHOP渋谷 1
+ 月6日より開催!\n受付段階: チケット受付\n開催日: 2027
+ -01-06 詳細は記事・公式参照\n会場: には等身大パネル
+ も展示されます（東京都）\n受付開始: 2026/12/07 10:00 JS
+ T\n受付締切: 2027/02/04 23:59 JST\n公式・チケットURL: https:
+ //collabo-cafe.com/events/collabo/miyumi-shuri-birthday-popup-medicos-s
+ hop-shibuya-2027/
+URL:https://collabo-cafe.com/events/collabo/miyumi-shuri-birthday-popup-
+ medicos-shop-shibuya-2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 海弓シュリ POP UP in MEDICOS SHOP
+ 渋谷 1月6日より開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 海弓シュリ POP UP in MEDICOS
+  SHOP渋谷 1月6日より開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 海弓シュリ POP 
+ UP in MEDICOS SHOP渋谷 1月6日より開催!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
