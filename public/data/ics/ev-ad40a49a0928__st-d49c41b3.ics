@@ -1,0 +1,61 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「氷の城壁 ファンブック」1月4日発売! “そ
+ の後”のエピソード収録!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-ad40a49a0928-st-d49c41b3@anievent.jp
+DTSTAMP:20261201T124657Z
+DTSTART;TZID=Asia/Tokyo:20270116T100000
+DTEND;TZID=Asia/Tokyo:20270116T103000
+SUMMARY:【受付開始】「氷の城壁 ファンブック」1月4日
+ 発売! “その後”のエピソード収録!（チケット受付
+ ）
+LOCATION:が本日からスタート! 会場内には、阿賀沢紅茶
+ 先生の直筆落書きも...!?️ ぜひ探し (東京都)
+DESCRIPTION:イベント: 「氷の城壁 ファンブック」1月4日
+ 発売! “その後”のエピソード収録!\n受付段階: チケ
+ ット受付\n開催日: 2027-01-04 詳細は記事・公式参照\n会
+ 場: が本日からスタート! 会場内には、阿賀沢紅茶先
+ 生の直筆落書きも...!?️ ぜひ探し（東京都）\n受付開
+ 始: 2027/01/16 10:00 JST\n受付締切: 2027/03/10 23:59 JST\n公式
+ ・チケットURL: https://collabo-cafe.com/events/collabo/ramparts-of
+ -ice-fan-book-release/
+URL:https://collabo-cafe.com/events/collabo/ramparts-of-ice-fan-book-rel
+ ease/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 「氷の城壁 ファンブック」1
+ 月4日発売! “その後”のエピソード収録!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 「氷の城壁 ファンブッ
+ ク」1月4日発売! “その後”のエピソード収録!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 「氷の城壁 フ
+ ァンブック」1月4日発売! “その後”のエピソード収
+ 録!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

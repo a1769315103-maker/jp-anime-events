@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:【戦姫絶唱シンフォギア】システムサービ
+ ス「One-Seventh Carat」シリーズでプライズフィギュア化
+ 決定【2027年5月登場決定】
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-faa8422316c9-eventday@anievent.jp
+DTSTAMP:20261201T124657Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:【開催】【戦姫絶唱シンフォギア】システムサ
+ ービス「One-Seventh Carat」シリーズでプライズフィギュ
+ ア化決定【2027年5月登場決定】
+LOCATION:全国ホビーショップ・オンライン通販 (全国・
+ オンライン)
+DESCRIPTION:イベント: 【戦姫絶唱シンフォギア】システ
+ ムサービス「One-Seventh Carat」シリーズでプライズフィ
+ ギュア化決定【2027年5月登場決定】\n時間: 2027年5月登
+ 場\n会場: 全国ホビーショップ・オンライン通販 (全
+ 国・オンライン)\nURL: https://figsoku.net/blog-entry-539985.html
+URL:https://figsoku.net/blog-entry-539985.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 【戦姫絶唱シンフォギア】システ
+ ムサービス「One-Seventh Carat」シリーズでプライズフィ
+ ギュア化決定【2027年5月登場決定】
+END:VALARM
+END:VEVENT
+END:VCALENDAR

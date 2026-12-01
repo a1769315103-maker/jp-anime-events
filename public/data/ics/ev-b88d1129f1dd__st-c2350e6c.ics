@@ -20,7 +20,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-b88d1129f1dd-st-c2350e6c@anievent.jp
-DTSTAMP:20261201T100200Z
+DTSTAMP:20261201T124657Z
 DTSTART;TZID=Asia/Tokyo:20270116T100000
 DTEND;TZID=Asia/Tokyo:20270116T103000
 SUMMARY:【受付開始】『僕のヒーローアカデミア』TVア
@@ -29,7 +29,7 @@ SUMMARY:【受付開始】『僕のヒーローアカデミア』TVア
 LOCATION:北海道 (北海道)
 DESCRIPTION:イベント: 『僕のヒーローアカデミア』TVア
  ニメ10周年記念展 OUR HERO 入場日時指定券【後期】\n受
- 付段階: チケット受付\n開催日: 2027-01-16 開演・受付詳
+ 付段階: チケット受付\n開催日: 2027-01-08 開演・受付詳
  細はぴあ参照\n会場: 北海道（北海道）\n受付開始: 202
  7/01/16 10:00 JST\n受付締切: 2027/02/07 23:59 JST\n公式・チケ
  ットURL: https://t.pia.jp/pia/event/event.do?eventBundleCd=b2669547
