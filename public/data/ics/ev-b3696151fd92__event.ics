@@ -1,0 +1,43 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:元タカラジェンヌ ファンタスティックコン
+ サート~クリスマス スペシャルライブ~(15時公演)
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-b3696151fd92-eventday@anievent.jp
+DTSTAMP:20261202T064828Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:【開催】元タカラジェンヌ ファンタスティック
+ コンサート~クリスマス スペシャルライブ~(15時公演)
+LOCATION:イオンモール徳島 1F UZUコート (徳島県)
+DESCRIPTION:イベント: 元タカラジェンヌ ファンタスティ
+ ックコンサート~クリスマス スペシャルライブ~(15時
+ 公演)\n時間: 15:00〜\n会場: イオンモール徳島 1F UZUコ
+ ート (徳島県)\nURL: https://piro-to.com/e/cfe1cdd7-c17c-41c7-995e-
+ 04ad1c7dbbf5
+URL:https://piro-to.com/e/cfe1cdd7-c17c-41c7-995e-04ad1c7dbbf5
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 元タカラジェンヌ ファンタスティ
+ ックコンサート~クリスマス スペシャルライブ~(15時
+ 公演)
+END:VALARM
+END:VEVENT
+END:VCALENDAR
