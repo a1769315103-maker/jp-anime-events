@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:とよた・音楽の大河コンサート/珠玉のピア
+ ノトリオコンサート ~魂が交錯する午後~
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-54bf6e532eef-eventday@anievent.jp
+DTSTAMP:20261201T150152Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:【開催】とよた・音楽の大河コンサート/珠玉の
+ ピアノトリオコンサート ~魂が交錯する午後~
+LOCATION:豊田参合館10階 豊田市コンサートホール (未定)
+DESCRIPTION:イベント: とよた・音楽の大河コンサート/珠
+ 玉のピアノトリオコンサート ~魂が交錯する午後~\n時
+ 間: 14:00〜\n会場: 豊田参合館10階 豊田市コンサートホ
+ ール (未定)\nURL: https://piro-to.com/e/1b58984b-8440-4298-9e86-95c
+ e872ff778
+URL:https://piro-to.com/e/1b58984b-8440-4298-9e86-95ce872ff778
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: とよた・音楽の大河コンサート/珠
+ 玉のピアノトリオコンサート ~魂が交錯する午後~
+END:VALARM
+END:VEVENT
+END:VCALENDAR
