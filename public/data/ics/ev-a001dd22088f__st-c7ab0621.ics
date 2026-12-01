@@ -1,0 +1,58 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:【オリジナル美少女可動フィギュア】KEEPGOIN
+ G Studio「孫悟空」【予約開始】
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-a001dd22088f-st-c7ab0621@anievent.jp
+DTSTAMP:20261202T010009Z
+DTSTART;TZID=Asia/Tokyo:20261202T000311
+DTEND;TZID=Asia/Tokyo:20261202T003311
+SUMMARY:【受付開始】【オリジナル美少女可動フィギュ
+ ア】KEEPGOING Studio「孫悟空」【予約開始】（予約受付
+ ）
+LOCATION:全国ホビーショップ・オンライン通販 (全国・
+ オンライン)
+DESCRIPTION:イベント: 【オリジナル美少女可動フィギュ
+ ア】KEEPGOING Studio「孫悟空」【予約開始】\n受付段階: 
+ 予約受付\n開催日: 2027-03-01 2027年3月発売予定\n会場: 
+ 全国ホビーショップ・オンライン通販（全国・オン
+ ライン）\n受付開始: 2026/12/02 00:03 JST\n公式・チケット
+ URL: https://figsoku.net/blog-entry-540142.html
+URL:https://figsoku.net/blog-entry-540142.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 【オリジナル美少女可動フィ
+ ギュア】KEEPGOING Studio「孫悟空」【予約開始】
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 【オリジナル美少女可動
+ フィギュア】KEEPGOING Studio「孫悟空」【予約開始】
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 【オリジナル
+ 美少女可動フィギュア】KEEPGOING Studio「孫悟空」【予
+ 約開始】
+END:VALARM
+END:VEVENT
+END:VCALENDAR
