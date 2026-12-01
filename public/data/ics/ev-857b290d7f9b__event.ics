@@ -21,18 +21,18 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-857b290d7f9b-eventday@anievent.jp
-DTSTAMP:20261202T064828Z
+DTSTAMP:20261202T083305Z
 DTSTART;VALUE=DATE:20261130
 DTEND;VALUE=DATE:20261201
 SUMMARY:【開催】【今夜19時~】「超巡!超条先輩」OPテー
  マのM!LKやEBiDAN、ILLIT、HANAら出演! TBS「CDTVライブ!ライ
  ブ!」2時間生放送
-LOCATION:公式記事参照 (未定)
+LOCATION:全国・オンライン (未定)
 DESCRIPTION:イベント: 【今夜19時~】「超巡!超条先輩」OP
  テーマのM!LKやEBiDAN、ILLIT、HANAら出演! TBS「CDTVライブ!
  ライブ!」2時間生放送\n時間: 詳細は公式記事参照\n会
- 場: 公式記事参照 (未定)\nURL: https://animeanime.jp/article/20
- 26/11/30/105221.html
+ 場: 全国・オンライン (未定)\nURL: https://animeanime.jp/arti
+ cle/2026/11/30/105221.html
 URL:https://animeanime.jp/article/2026/11/30/105221.html
 BEGIN:VALARM
 ACTION:DISPLAY
