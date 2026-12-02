@@ -1,0 +1,62 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:中山秀征のクリスマスディナーショー、夜
+ 公演完売につき昼公演も追加開催決定
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-1fb26578f34c-st-c7cdebba@anievent.jp
+DTSTAMP:20261202T130457Z
+DTSTART;TZID=Asia/Tokyo:20261204T100000
+DTEND;TZID=Asia/Tokyo:20261204T103000
+SUMMARY:【受付開始】中山秀征のクリスマスディナーシ
+ ョー、夜公演完売につき昼公演も追加開催決定（一
+ 般発売）
+LOCATION:ザ・リッツ・カールトン東京 〒107-6245 東京都
+ 港区赤坂9-7-1 ◆追加公演スケジ (東京都)
+DESCRIPTION:イベント: 中山秀征のクリスマスディナーシ
+ ョー、夜公演完売につき昼公演も追加開催決定\n受付
+ 段階: 一般発売\n開催日: 2026-12-26 詳細はSPICE・イープ
+ ラス参照\n会場: ザ・リッツ・カールトン東京 〒107-62
+ 45 東京都港区赤坂9-7-1 ◆追加公演スケジ（東京都）\n
+ 受付開始: 2026/12/04 10:00 JST\n公式・チケットURL: https://e
+ plus.jp/nakayamahideyuki/?utm_source=spice.eplus.jp&utm_medium=referral
+ &utm_campaign=350873
+URL:https://eplus.jp/nakayamahideyuki/?utm_source=spice.eplus.jp&utm_med
+ ium=referral&utm_campaign=350873
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 中山秀征のクリスマスディナ
+ ーショー、夜公演完売につき昼公演も追加開催決定
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 中山秀征のクリスマスデ
+ ィナーショー、夜公演完売につき昼公演も追加開催
+ 決定
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 中山秀征のク
+ リスマスディナーショー、夜公演完売につき昼公演
+ も追加開催決定
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:三浦宏規×上白石萌音 インタビュー ユーモ
+ アと愛に満ちた名作に挑む〜17年ぶりの東宝版ミュー
+ ジカル『ミー&マイガール』
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-bacf04070795-eventday@anievent.jp
+DTSTAMP:20261202T130457Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:【開催】三浦宏規×上白石萌音 インタビュー ユ
+ ーモアと愛に満ちた名作に挑む〜17年ぶりの東宝版ミ
+ ュージカル『ミー&マイガール』
+LOCATION:梅田芸術劇場メインホール(大阪府) ◎プラみち
+ ゃんアクスタを抽選で10名様にプレゼント! (大阪府)
+DESCRIPTION:イベント: 三浦宏規×上白石萌音 インタビュ
+ ー ユーモアと愛に満ちた名作に挑む〜17年ぶりの東
+ 宝版ミュージカル『ミー&マイガール』\n時間: 詳細は
+ SPICE・イープラス参照\n会場: 梅田芸術劇場メインホ
+ ール(大阪府) ◎プラみちゃんアクスタを抽選で10名様
+ にプレゼント! (大阪府)\nURL: https://eplus.jp/meandmygirl_epk/
+URL:https://eplus.jp/meandmygirl_epk/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 三浦宏規×上白石萌音 インタビュ
+ ー ユーモアと愛に満ちた名作に挑む〜17年ぶりの東
+ 宝版ミュージカル『ミー&マイガール』
+END:VALARM
+END:VEVENT
+END:VCALENDAR

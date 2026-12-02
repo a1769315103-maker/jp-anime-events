@@ -1,0 +1,65 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:沖縄・瀬⻑島『Orion Island Waves 2027』第1弾発
+ 表でPUFFY、スチャダラパー出演決定、音楽とビールを
+ 軸につながるフェス
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-5fa474a88459-st-bf45eb5d@anievent.jp
+DTSTAMP:20261202T130457Z
+DTSTART;TZID=Asia/Tokyo:20261112T120000
+DTEND;TZID=Asia/Tokyo:20261112T123000
+SUMMARY:【受付開始】沖縄・瀬⻑島『Orion Island Waves 2027
+ 』第1弾発表でPUFFY、スチャダラパー出演決定、音楽
+ とビールを軸につながるフェス（チケット受付）
+LOCATION:】 沖縄 瀬⻑島 ウミカジテラス(沖縄県豊見城
+ 市) 【主催】Orion Island Wa (沖縄県)
+DESCRIPTION:イベント: 沖縄・瀬⻑島『Orion Island Waves 2027
+ 』第1弾発表でPUFFY、スチャダラパー出演決定、音楽
+ とビールを軸につながるフェス\n受付段階: チケット
+ 受付\n開催日: 2027-04-17 詳細はSPICE・イープラス参照\n
+ 会場: 】 沖縄 瀬⻑島 ウミカジテラス(沖縄県豊見城
+ 市) 【主催】Orion Island Wa（沖縄県）\n受付開始: 2026/11/
+ 12 12:00 JST\n受付締切: 2027/01/24 23:59 JST\n公式・チケット
+ URL: https://eplus.jp/sf/word/0000173795?utm_source=spice.eplus.jp&utm_
+ medium=referral&utm_campaign=350878
+URL:https://eplus.jp/sf/word/0000173795?utm_source=spice.eplus.jp&utm_me
+ dium=referral&utm_campaign=350878
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 沖縄・瀬⻑島『Orion Island Waves 
+ 2027』第1弾発表でPUFFY、スチャダラパー出演決定、音
+ 楽とビールを軸につながるフェス
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 沖縄・瀬⻑島『Orion Island
+  Waves 2027』第1弾発表でPUFFY、スチャダラパー出演決定
+ 、音楽とビールを軸につながるフェス
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 沖縄・瀬⻑島
+ 『Orion Island Waves 2027』第1弾発表でPUFFY、スチャダラパ
+ ー出演決定、音楽とビールを軸につながるフェス
+END:VALARM
+END:VEVENT
+END:VCALENDAR

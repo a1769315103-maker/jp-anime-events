@@ -1,0 +1,62 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ピアニスト ラン・ラン、2年ぶり来日公演決
+ 定 サントリーホールにて2公演を開催
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-4d89329005cf-st-14deea93@anievent.jp
+DTSTAMP:20261202T130457Z
+DTSTART;TZID=Asia/Tokyo:20261212T100000
+DTEND;TZID=Asia/Tokyo:20261212T103000
+SUMMARY:【受付開始】ピアニスト ラン・ラン、2年ぶり
+ 来日公演決定 サントリーホールにて2公演を開催（一
+ 般発売）
+LOCATION:サントリーホール 主催:KAJIMOTO 問合せ:カジモト
+ ・イープラス 050-3185- (神奈川県)
+DESCRIPTION:イベント: ピアニスト ラン・ラン、2年ぶり
+ 来日公演決定 サントリーホールにて2公演を開催\n受
+ 付段階: 一般発売\n開催日: 2027-02-15 詳細はSPICE・イー
+ プラス参照\n会場: サントリーホール 主催:KAJIMOTO 問
+ 合せ:カジモト・イープラス 050-3185-（神奈川県）\n受
+ 付開始: 2026/12/12 10:00 JST\n公式・チケットURL: https://eplu
+ s.jp/sf/word/0000001882?utm_source=spice.eplus.jp&utm_medium=referral&u
+ tm_campaign=350836
+URL:https://eplus.jp/sf/word/0000001882?utm_source=spice.eplus.jp&utm_me
+ dium=referral&utm_campaign=350836
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: ピアニスト ラン・ラン、2年
+ ぶり来日公演決定 サントリーホールにて2公演を開催
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: ピアニスト ラン・ラン
+ 、2年ぶり来日公演決定 サントリーホールにて2公演
+ を開催
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: ピアニスト ラ
+ ン・ラン、2年ぶり来日公演決定 サントリーホールに
+ て2公演を開催
+END:VALARM
+END:VEVENT
+END:VCALENDAR

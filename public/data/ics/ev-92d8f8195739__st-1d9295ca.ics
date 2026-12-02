@@ -1,0 +1,68 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:muque、Eveを迎えたコラボ楽曲「ラブプロモー
+ ション(feat. Eve)」がTVアニメ『マリッジトキシン』第2
+ 期OP主題歌に決定!メインPVにて曲の一部が公開
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-92d8f8195739-st-1d9295ca@anievent.jp
+DTSTAMP:20261202T130457Z
+DTSTART;TZID=Asia/Tokyo:20261111T180000
+DTEND;TZID=Asia/Tokyo:20261111T183000
+SUMMARY:【受付開始】muque、Eveを迎えたコラボ楽曲「ラ
+ ブプロモーション(feat. Eve)」がTVアニメ『マリッジト
+ キシン』第2期OP主題歌に決定!メインPVにて曲の一部
+ が公開（チケット受付）
+LOCATION:で販売決定 最新記事 最新記事をもっと見る 最
+ 新記事をもっと見る POWER PUSH 芸 (神奈川県)
+DESCRIPTION:イベント: muque、Eveを迎えたコラボ楽曲「ラ
+ ブプロモーション(feat. Eve)」がTVアニメ『マリッジト
+ キシン』第2期OP主題歌に決定!メインPVにて曲の一部
+ が公開\n受付段階: チケット受付\n開催日: 2027-01-05 詳
+ 細はSPICE・イープラス参照\n会場: で販売決定 最新記
+ 事 最新記事をもっと見る 最新記事をもっと見る POWER
+  PUSH 芸（神奈川県）\n受付開始: 2026/11/11 18:00 JST\n受付
+ 締切: 2026/12/02 23:59 JST\n公式・チケットURL: https://eplus.j
+ p/sf/detail/3987700001?P6=001&amp\;P1=0402&amp\;P59=1
+URL:https://eplus.jp/sf/detail/3987700001?P6=001&amp;P1=0402&amp;P59=1
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: muque、Eveを迎えたコラボ楽曲
+ 「ラブプロモーション(feat. Eve)」がTVアニメ『マリッ
+ ジトキシン』第2期OP主題歌に決定!メインPVにて曲の
+ 一部が公開
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: muque、Eveを迎えたコラボ
+ 楽曲「ラブプロモーション(feat. Eve)」がTVアニメ『マ
+ リッジトキシン』第2期OP主題歌に決定!メインPVにて
+ 曲の一部が公開
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: muque、Eveを迎え
+ たコラボ楽曲「ラブプロモーション(feat. Eve)」がTVア
+ ニメ『マリッジトキシン』第2期OP主題歌に決定!メイ
+ ンPVにて曲の一部が公開
+END:VALARM
+END:VEVENT
+END:VCALENDAR
