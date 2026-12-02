@@ -24,8 +24,12 @@
     "ev-8e5a48f7869d",
     "ev-f0f1402d087d"
   ],
-  "ignored_event_ids": [],
-  "ignored_title_keys": [],
+  "ignored_event_ids": [
+    "ev-ffd050f57a59"
+  ],
+  "ignored_title_keys": [
+    "入場特典りすと11月最新版たこぴの原罪魔法使いの夜ぼとむずに豪華特典映画"
+  ],
   "ignored_keywords": [
     "僕のヒーローアカデミア",
     "刀剣乱舞"
