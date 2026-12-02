@@ -23,41 +23,60 @@ from models import (
 
 
 class CollaboCafeAdapter(BaseAdapter):
-    """抓取 コラボカフェ 活动/原画展/展示会二级分类页（专门覆盖动漫展、原画展、舞台挨拶、POP UP）。"""
+    """抓取 コラボカフェ 活动/原画展/联动咖啡厅多页（专门覆盖动漫/游戏联动、POP UP、原画展）。"""
 
     name = "コラボカフェ"
-    CATEGORY_URL = "https://collabo-cafe.com/events/category/event/"
-    MAX_LIST = 35
-    DETAIL_ENRICH_LIMIT = 25
-    request_interval = 0.7
+    CATEGORY_URLS = [
+        "https://collabo-cafe.com/events/category/event/",
+        "https://collabo-cafe.com/events/category/event/page/2/",
+        "https://collabo-cafe.com/events/category/event/page/3/",
+        "https://collabo-cafe.com/events/category/cafe/",
+        "https://collabo-cafe.com/events/category/cafe/page/2/",
+    ]
+    MAX_LIST = 80
+    DETAIL_ENRICH_LIMIT = 50
+    request_interval = 0.6
 
     def collect(self) -> List[Dict[str, Any]]:
-        page_html = self.fetch_text(self.CATEGORY_URL)
         updated = now_jst().isoformat()
         current_year = now_jst().year
 
-        # 提取文章卡片链接与标题
+        # 聚合多分类及分页的文章卡片链接与标题
         candidates: List[tuple[str, str]] = []
         seen = set()
-        for m in re.finditer(
-            r'<a[^>]+href="(?P<url>https://collabo-cafe\.com/events/collabo/[^"]+)"[^>]*>(?P<inner>.*?)</a>',
-            page_html,
-            re.IGNORECASE | re.DOTALL,
-        ):
-            u = m.group("url")
-            if u in seen:
+        success_pages = 0
+
+        for cat_url in self.CATEGORY_URLS:
+            try:
+                page_html = self.fetch_text(cat_url)
+                success_pages += 1
+            except Exception:
                 continue
-            inner_html = m.group("inner")
-            # 优先从卡片内 <h2> / <h3> / title 属性提取纯标题，避免把期间/编辑部简介混入标题
-            heading_m = re.search(r"<h[1-4][^>]*>(.*?)</h[1-4]>", inner_html, re.IGNORECASE | re.DOTALL)
-            raw_t = heading_m.group(1) if heading_m else inner_html
-            title = clean_event_title(html.unescape(re.sub(r"<[^>]+>", " ", raw_t)))
-            if len(title) < 6:
-                continue
-            seen.add(u)
-            candidates.append((u, title))
+
+            for m in re.finditer(
+                r'<a[^>]+href="(?P<url>https://collabo-cafe\.com/events/collabo/[^"]+)"[^>]*>(?P<inner>.*?)</a>',
+                page_html,
+                re.IGNORECASE | re.DOTALL,
+            ):
+                u = m.group("url")
+                if u in seen or "#" in u:
+                    continue
+                inner_html = m.group("inner")
+                # 优先从卡片内 <h2> / <h3> / title 属性提取纯标题，避免把期间/编辑部简介混入标题
+                heading_m = re.search(r"<h[1-4][^>]*>(.*?)</h[1-4]>", inner_html, re.IGNORECASE | re.DOTALL)
+                raw_t = heading_m.group(1) if heading_m else inner_html
+                title = clean_event_title(html.unescape(re.sub(r"<[^>]+>", " ", raw_t)))
+                if len(title) < 6:
+                    continue
+                seen.add(u)
+                candidates.append((u, title))
+                if len(candidates) >= self.MAX_LIST:
+                    break
             if len(candidates) >= self.MAX_LIST:
                 break
+
+        if success_pages == 0:
+            raise RuntimeError("コラボカフェの記事一覧取得に失敗しました")
 
         events: List[Dict[str, Any]] = []
         enriched = 0
