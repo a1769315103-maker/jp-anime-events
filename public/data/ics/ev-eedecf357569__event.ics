@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「初音ミク×シナモロール」Luminastaフィギュ
+ アが12月4日より順次再登場!おそろいのみみむすびヘ
+ アに注目
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-eedecf357569-eventday@anievent.jp
+DTSTAMP:20261202T170232Z
+DTSTART;VALUE=DATE:20261202
+DTEND;VALUE=DATE:20261203
+SUMMARY:【開催】「初音ミク×シナモロール」Luminastaフ
+ ィギュアが12月4日より順次再登場!おそろいのみみむ
+ すびヘアに注目
+LOCATION:アニメイト・各メーカー公式通販 (全国・オン
+ ライン)
+DESCRIPTION:イベント: 「初音ミク×シナモロール」Luminast
+ aフィギュアが12月4日より順次再登場!おそろいのみみ
+ むすびヘアに注目\n時間: 新作・予約情報\n会場: アニ
+ メイト・各メーカー公式通販 (全国・オンライン)\nURL
+ : https://nijimen.kusuguru.co.jp/topics/674207
+URL:https://nijimen.kusuguru.co.jp/topics/674207
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 「初音ミク×シナモロール」Luminast
+ aフィギュアが12月4日より順次再登場!おそろいのみみ
+ むすびヘアに注目
+END:VALARM
+END:VEVENT
+END:VCALENDAR
