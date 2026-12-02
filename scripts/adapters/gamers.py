@@ -12,6 +12,7 @@ from adapters.base import BaseAdapter
 from models import (
     clean_event_title,
     extract_cast_from_text,
+    extract_hd_image_from_html,
     extract_search_snippet,
     infer_category,
     infer_prefecture_and_region,
@@ -128,6 +129,7 @@ class GamersAdapter(BaseAdapter):
             "tags": tags[:8],
             "cast": cast,
             "url": url,
+            "image_url": extract_hd_image_from_html(page_html, url),
             "source": self.name,
             "updated_at": updated,
             "summary": "",

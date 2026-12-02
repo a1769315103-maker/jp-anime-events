@@ -25,6 +25,7 @@ from models import (
     VALID_CATEGORIES,
     clean_event_title,
     extract_canonical_parts,
+    extract_hd_image_from_html,
     infer_category,
     infer_prefecture_and_region,
     is_anime_related_event,
@@ -34,6 +35,7 @@ from models import (
     make_stage_id,
     normalize_text,
     now_jst,
+    upgrade_hd_image_url,
 )
 from sample_data import build_fallback_events
 
@@ -117,7 +119,7 @@ def normalize_event(raw: Dict[str, Any], updated_fallback: str) -> Dict[str, Any
         "tags": tags,
         "cast": cast[:20],
         "url": raw.get("url", ""),
-        "image_url": raw.get("image_url", ""),
+        "image_url": upgrade_hd_image_url(str(raw.get("image_url") or "")),
         "source": raw.get("source") or "不明",
         "first_seen_at": raw.get("first_seen_at") or updated_fallback,
         "updated_at": raw.get("updated_at") or updated_fallback,
@@ -301,6 +303,52 @@ def merge_events(
     return merged
 
 
+def _enrich_missing_images(events: List[Dict[str, Any]], max_fetch: int = 55) -> None:
+    """对仍缺少图片的近期重点活动，轻量抓取一次详情页 og:image / 主图（过滤默认 Logo 并升级高清 URL）。"""
+    import time
+    import urllib.request
+
+    ua = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
+        )
+    }
+    # 优先补抓有票务阶段、近期举办或电影/手办/展演条目
+    candidates = [
+        ev for ev in events
+        if not ev.get("image_url") and str(ev.get("url", "")).startswith("http")
+    ]
+    candidates.sort(
+        key=lambda e: (
+            0 if e.get("ticket_stages") else 1,
+            0 if e.get("category") in {"movie", "figure", "exhibition"} else 1,
+            e.get("event_date", "9999-12-31"),
+        )
+    )
+    fetched = 0
+    enriched = 0
+    for ev in candidates[:max_fetch]:
+        u = ev["url"]
+        try:
+            req = urllib.request.Request(u, headers=ua)
+            with urllib.request.urlopen(req, timeout=8) as resp:
+                if "text/html" not in (resp.headers.get("Content-Type") or "").lower():
+                    continue
+                body = resp.read(160000).decode("utf-8", "ignore")
+            img_url = extract_hd_image_from_html(body, u)
+            if img_url:
+                ev["image_url"] = img_url
+                enriched += 1
+        except Exception:
+            pass
+        fetched += 1
+        if fetched < max_fetch:
+            time.sleep(0.25)
+    if enriched:
+        print(f"[INFO] 2次画像補完: {fetched} 件を確認し {enriched} 件にクリア画像を追加")
+
+
 def run_collection(
     output_dir: Path,
     manual_file: Path,
@@ -477,6 +525,9 @@ def run_collection(
         )
     except Exception:
         pass
+
+    # 二次补图：对本轮去重后仍缺少 image_url 的活动，礼貌补抓详情页 og:image / 主视觉图（每次最多 55 条，历史已抓到的自动继承不重抓）
+    _enrich_missing_images(dedup_list, max_fetch=55)
 
     final_events = sorted(
         dedup_list,

@@ -1,11 +1,10 @@
 # -*- coding: utf-8 -*-
 """
-日本人物类手办精品多源采集适配器（严格遵循 robots.txt 合规要求，已移除電撃ホビー）：
-  1) fig速 RSS（最快开订/今日发售提醒，标题自带【予約開始】【本日発売】）
-  2) HOBBY Watch RDF（Impress官方，正文提取「受注期間：開始～締切」生成予約受付倒计时）
-  3) にじめん RSS（补齐女性向角色手办与精确开订时刻）
-  4) メガホビ MegaHouse 発売カレンダー（G.E.M. / るかっぷ Lookup / P.O.P 按月发售日程）
-  5) ALTER アルター 公式サイト（高精度收藏级比例手办新作与开订情報）
+日本人物类手办精品多源采集适配器（严格遵循 robots.txt 合规要求，已移除電撃ホビー与にじめん）：
+  1) fig速 RSS（最快开订/今日发售提醒，自动升级去除 -200x150 后缀拿高清原图）
+  2) HOBBY Watch RDF（Impress官方，提取正文「受注期間：開始～締切」与高清产品大图）
+  3) メガホビ MegaHouse 発売カレンダー（G.E.M. / るかっぷ Lookup / P.O.P 按月发售日程）
+  4) ALTER アルター 公式サイト（高精度收藏级比例手办新作与开订情報）
 """
 
 from __future__ import annotations
@@ -26,6 +25,7 @@ from models import (
     make_stage_id,
     normalize_text,
     now_jst,
+    upgrade_hd_image_url,
 )
 
 # 人物类手办（比例手办、可动手办、粘土人、Lookup、大热景品/一番赏手办）白名单
@@ -51,12 +51,11 @@ FIGURE_EXCLUDE_KEYWORDS = [
 
 
 class FigureAdapter(BaseAdapter):
-    """聚合 5 个合规手办媒体与大厂官网，自动提取「予約受付（開始～締切）」多阶段时间线。"""
+    """聚合 4 个合规手办媒体与大厂官网，自动提取「予約受付（開始～締切）」多阶段时间线与高清产品图。"""
 
-    name = "フィギュア統合（fig速・HOBBY Watch・にじめん・メガホビ・ALTER）"
+    name = "フィギュア統合（fig速・HOBBY Watch・メガホビ・ALTER）"
     FIGSOKU_FEED = "https://figsoku.net/feed"
     HOBBY_WATCH_RDF = "https://hobby.watch.impress.co.jp/data/rss/1.0/hbw/feed.rdf"
-    NIJIMEN_FEED = "https://nijimen.kusuguru.co.jp/feed"
     MEGAHOBBY_URL = "https://www.megahobby.jp/products/sale_calender/"
     ALTER_ORIGIN = "https://alter-web.jp"
     request_interval = 0.55
@@ -72,7 +71,6 @@ class FigureAdapter(BaseAdapter):
         for fn in (
             self._collect_figsoku,
             self._collect_hobby_watch,
-            self._collect_nijimen,
             self._collect_megahobby,
             self._collect_alter,
         ):
@@ -126,7 +124,16 @@ class FigureAdapter(BaseAdapter):
                 html.unescape(f"{desc_raw} {content_raw}"),
                 re.I,
             )
-            img_url = img_m.group(1) if img_m else ""
+            img_url = upgrade_hd_image_url(img_m.group(1)) if img_m else ""
+            # 若 RSS 未包含图片，轻量抓取 fig速 详情页首张清晰产品图
+            if not img_url:
+                try:
+                    art_html = self.fetch_text(link)
+                    og_m = re.search(r'property="og:image"\s+content="([^"]+)"', art_html, re.I)
+                    if og_m:
+                        img_url = upgrade_hd_image_url(html.unescape(og_m.group(1)))
+                except Exception:
+                    pass
 
             pub_dt = self._parse_rfc822_dt(pub_raw) or now
             pub_ymd = pub_dt.strftime("%Y-%m-%d")
@@ -200,18 +207,23 @@ class FigureAdapter(BaseAdapter):
             pub_dt = self._parse_iso_dt(dc_date) or now
             pub_ymd = pub_dt.strftime("%Y-%m-%d")
 
-            # 抓取详情页 <article> 正文（最多10篇，耗时<5秒），避开页眉导航栏干扰，精准提取「受注期間 / 予約受付期間 / 発売予定」与 og:image
+            # 抓取详情页 <article> 正文（最多10篇，耗时<5秒），避开页眉导航栏干扰，精准提取「受注期間 / 予約受付期間 / 発売予定」与高清产品图
             article_plain = desc_clean
             img_url = ""
             if detail_fetched < 10:
                 try:
                     art_html = self.fetch_text(link)
                     detail_fetched += 1
-                    og_m = re.search(r'property="og:image"\s+content="([^"]+)"', art_html, re.I)
-                    if og_m:
-                        img_url = html.unescape(og_m.group(1))
                     art_m = re.search(r"<article\b[^>]*>(.*?)</article>", art_html, re.I | re.S)
                     core_html = art_m.group(1) if art_m else art_html
+                    # 优先取正文内的清晰产品大图（/img/hbw/docs/...），避免 og:image 可能是列表缩略图
+                    doc_img_m = re.search(r'(?:src|href)="(https?://hobby\.watch\.impress\.co\.jp/img/hbw/docs/[^"]+\.(?:jpg|jpeg|png|webp))"', core_html, re.I)
+                    if doc_img_m:
+                        img_url = upgrade_hd_image_url(html.unescape(doc_img_m.group(1)))
+                    if not img_url:
+                        og_m = re.search(r'property="og:image"\s+content="([^"]+)"', art_html, re.I)
+                        if og_m:
+                            img_url = upgrade_hd_image_url(html.unescape(og_m.group(1)))
                     cleaned = re.sub(
                         r"<(script|style|noscript)[^>]*>.*?</\1>", " ", core_html, flags=re.I | re.S
                     )
@@ -257,74 +269,7 @@ class FigureAdapter(BaseAdapter):
             )
         return items
 
-    # 3. にじめん RSS（内含完整 content:encoded，零额外请求即可提取女性向手办精确开订时刻）
-    def _collect_nijimen(
-        self, now: datetime, updated: str, today_str: str
-    ) -> List[Dict[str, Any]]:
-        items: List[Dict[str, Any]] = []
-        xml_text = self.fetch_text(self.NIJIMEN_FEED)
-        root = ET.fromstring(xml_text)
-        content_tag = "{http://purl.org/rss/1.0/modules/content/}encoded"
-
-        # にじめん包含大量普通周边新闻，故手办词必须在标题或分类中明确命中
-        strict_fig_words = ["フィギュア", "ねんどろいど", "るかっぷ", "スケール", "POP UP PARADE", "てのひら", "S.H.Figuarts"]
-
-        for item in root.findall(".//item")[:30]:
-            raw_title = (item.findtext("title") or "").strip()
-            link = (item.findtext("link") or "").strip()
-            pub_raw = (item.findtext("pubDate") or "").strip()
-            cats = [normalize_text(c.text or "") for c in item.findall("category") if c.text]
-            body_raw = (item.findtext(content_tag) or item.findtext("description") or "").strip()
-            if not raw_title or not link:
-                continue
-
-            title = clean_event_title(html.unescape(raw_title))
-            head_check = f"{title} {' '.join(cats)}"
-            if not any(w.upper() in head_check.upper() for w in strict_fig_words):
-                continue
-            if not self._is_valid_character_figure(head_check, require_include=False):
-                continue
-
-            body_clean = normalize_text(html.unescape(re.sub(r"<[^>]+>", " ", body_raw)))
-            pub_dt = self._parse_rfc822_dt(pub_raw) or now
-            pub_ymd = pub_dt.strftime("%Y-%m-%d")
-
-            combined = f"{title} {body_clean[:1500]}"
-            event_date, time_label = self._extract_release_date(combined, pub_ymd, now)
-            if event_date < today_str:
-                event_date = today_str
-
-            event_id = make_event_id(title, event_date, "にじめん")
-            stages = self._extract_preorder_stages(combined, link, event_id, pub_dt, now)
-
-            tags = ["フィギュア"] + [c for c in cats if c and c not in {"ニュース", "グッズ"}][:5]
-            img_m = re.search(r'<img[^>]+src="(https?://[^"]+\.(?:jpg|jpeg|png|webp)[^"]*)"', html.unescape(body_raw), re.I)
-            img_url = img_m.group(1) if img_m else ""
-            items.append(
-                {
-                    "id": event_id,
-                    "title": title,
-                    "category": "figure",
-                    "event_date": event_date,
-                    "event_end_date": event_date,
-                    "event_time": time_label,
-                    "region": "全国・その他",
-                    "prefecture": "全国・オンライン",
-                    "venue": "アニメイト・各メーカー公式通販",
-                    "tags": tags[:6],
-                    "cast": [],
-                    "url": link,
-                    "image_url": img_url,
-                    "source": "にじめん",
-                    "updated_at": updated,
-                    "summary": body_clean[:180],
-                    "search_text": f"{title} {' '.join(cats)} {body_clean[:200]}"[:420],
-                    "ticket_stages": stages,
-                }
-            )
-        return items
-
-    # 4. メガホビ MegaHouse 発売カレンダー（G.E.M. / るかっぷ / P.O.P）
+    # 3. メガホビ MegaHouse 発売カレンダー（G.E.M. / るかっぷ / P.O.P）
     def _collect_megahobby(
         self, now: datetime, updated: str, today_str: str
     ) -> List[Dict[str, Any]]:

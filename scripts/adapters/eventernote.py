@@ -15,6 +15,7 @@ from models import (
     make_event_id,
     normalize_text,
     now_jst,
+    upgrade_hd_image_url,
 )
 
 
@@ -91,6 +92,8 @@ class EventernoteAdapter(BaseAdapter):
             event_time = normalize_text(html.unescape(time_m.group(1))) if time_m else "時間は公式情報参照"
 
             pref, region = infer_prefecture_and_region(f"{venue} {title}")
+            img_m = re.search(r'<img[^>]+src="(https?://[^"]+\.(?:jpg|jpeg|png|webp)[^"]*)"', block, re.I)
+            img_url = upgrade_hd_image_url(html.unescape(img_m.group(1))) if img_m else ""
             category = infer_category(
                 title,
                 extra_text=" ".join(actors),
@@ -114,6 +117,7 @@ class EventernoteAdapter(BaseAdapter):
                     "tags": actors[:8] or ["声優イベント"],
                     "cast": actors,
                     "url": ev_url,
+                    "image_url": img_url,
                     "source": self.name,
                     "updated_at": updated,
                     "summary": "",

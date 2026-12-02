@@ -713,6 +713,89 @@ def is_anime_related_event(
     return False, "no_anime_signal"
 
 
+_BAD_IMAGE_PATTERNS = (
+    "noimage",
+    "no_image",
+    "no-image",
+    "temporaryimage",
+    "rectlogo_anime.png",
+    "common/logo",
+    "site_logo",
+    "default_ogp",
+    "favicon",
+    "mvtk-adv",
+    "banner_dummy",
+    "spacer.gif",
+    "1x1.",
+)
+
+
+def upgrade_hd_image_url(url: str) -> str:
+    """将常见站点的缩略图 URL 自动升级为高清原图，同时过滤默认 Logo 与占位图。"""
+    if not url:
+        return ""
+    u = url.strip()
+    if u.startswith("//"):
+        u = "https:" + u
+    if not u.startswith("http"):
+        return ""
+    lower = u.lower()
+    if any(bad in lower for bad in _BAD_IMAGE_PATTERNS):
+        return ""
+
+    # 1. WordPress 系（fig速 / コラボカフェ / 原画展.info 等）去掉 -200x150 / -486x290 裁切后缀拿高清原图
+    if any(host in lower for host in ("figsoku.net", "collabo-cafe.com", "gengaten.info")):
+        u = re.sub(r"-\d{2,4}x\d{2,4}(?=\.(?:jpg|jpeg|png|webp)(?:[?#].*)?$)", "", u, flags=re.I)
+
+    # 2. MOVIE WALKER 海报图高度从 h=244 升级到 h=720
+    if "press.moviewalker.jp/api/resizeimage/" in lower:
+        if re.search(r"[?&]h=\d+", u):
+            u = re.sub(r"([?&]h=)\d+", r"\g<1>720", u)
+        else:
+            u += ("&" if "?" in u else "?") + "h=720"
+
+    # 3. media.eiga.com 剧照/海报尺寸从 160.jpg / 200.jpg 升级为 640.jpg
+    if "media.eiga.com/images/" in lower:
+        u = re.sub(r"/(?:120|150|160|200|320)\.(jpg|jpeg|png|webp)$", r"/640.\1", u, flags=re.I)
+
+    # 4. Eventernote S3 缩略图（_s.jpg -> 去掉 _s 尝试标准大图，若失败前端 onError 自动回退分类图标）
+    if "eventernote.s3.amazonaws.com/images/events/" in lower:
+        u = re.sub(r"_s\.(jpg|jpeg|png)$", r".\1", u, flags=re.I)
+
+    return u
+
+
+def extract_hd_image_from_html(page_html: str, base_url: str = "") -> str:
+    """从活动详情页 HTML 中提取最清晰的主视觉图 / og:image（自动排除网站默认 Logo）。"""
+    from urllib.parse import urljoin
+    import html as html_lib
+
+    candidates: List[str] = []
+    # 1) 优先 og:image / twitter:image
+    for pat in (
+        r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
+        r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
+        r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)["\']',
+    ):
+        for m in re.finditer(pat, page_html, re.I):
+            candidates.append(html_lib.unescape(m.group(1)))
+
+    # 2) 回退正文较大配图
+    for m in re.finditer(
+        r'<img[^>]+(?:data-src|src)=["\']([^"\']+\.(?:jpg|jpeg|png|webp)[^"\']*)["\']',
+        page_html[:60000],
+        re.I,
+    ):
+        candidates.append(html_lib.unescape(m.group(1)))
+
+    for raw in candidates:
+        full = urljoin(base_url, raw) if base_url else raw
+        hd = upgrade_hd_image_url(full)
+        if hd:
+            return hd
+    return ""
+
+
 def make_stage_id(event_id: str, stage_name: str, start_at: Optional[str]) -> str:
     raw = f"{event_id}|{normalize_text(stage_name)}|{start_at or ''}"
     digest = hashlib.sha1(raw.encode("utf-8")).hexdigest()[:8]

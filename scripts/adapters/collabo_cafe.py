@@ -11,6 +11,7 @@ from adapters.base import BaseAdapter
 from models import (
     clean_event_title,
     extract_cast_from_text,
+    extract_hd_image_from_html,
     extract_search_snippet,
     infer_category,
     infer_prefecture_and_region,
@@ -76,10 +77,12 @@ class CollaboCafeAdapter(BaseAdapter):
             stages: List[Dict[str, Any]] = []
             cast: List[str] = []
             search_text = ""
+            image_url = ""
 
             if enriched < self.DETAIL_ENRICH_LIMIT:
                 try:
                     art_html = self.fetch_text(u)
+                    image_url = extract_hd_image_from_html(art_html, u)
                     # 优先用详情页 <h1> 替换列表标题，保证 100% 纯净完整
                     h1_m = re.search(r"<h1[^>]*>(.*?)</h1>", art_html, re.IGNORECASE | re.DOTALL)
                     if h1_m:
@@ -144,6 +147,7 @@ class CollaboCafeAdapter(BaseAdapter):
                     "tags": tags[:8],
                     "cast": cast,
                     "url": u,
+                    "image_url": image_url,
                     "source": self.name,
                     "updated_at": updated,
                     "summary": "",

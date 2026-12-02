@@ -1,13 +1,21 @@
 import React, { useState } from 'react';
 import {
+  CalendarDays,
   CalendarPlus,
   ChevronDown,
   ChevronUp,
+  Clapperboard,
   Clock,
   ExternalLink,
   EyeOff,
+  Film,
+  Frame,
+  Gift,
   Heart,
   MapPin,
+  Mic,
+  Music,
+  Package,
   RotateCcw,
   Sparkles,
   Users,
@@ -16,6 +24,7 @@ import {
   CATEGORY_LABELS,
   STATUS_LABELS,
   type AnimeEvent,
+  type EventCategory,
   type TicketStage,
 } from '../types';
 import {
@@ -65,10 +74,28 @@ export const EventCard: React.FC<EventCardProps> = ({
   const [expanded, setExpanded] = useState(false);
   const [imgBroken, setImgBroken] = useState(false);
 
-  const showMedia =
-    Boolean(event.image_url) &&
-    !imgBroken &&
-    (event.category === 'movie' || event.category === 'figure');
+  const showMedia = Boolean(event.image_url) && !imgBroken;
+
+  const renderCategoryPlaceholder = (cat: EventCategory) => {
+    switch (cat) {
+      case 'live':
+        return <Music size={18} />;
+      case 'seiyu':
+        return <Mic size={18} />;
+      case 'stage':
+        return <Clapperboard size={18} />;
+      case 'movie':
+        return <Film size={18} />;
+      case 'exhibition':
+        return <Frame size={18} />;
+      case 'collabo':
+        return <Gift size={18} />;
+      case 'figure':
+        return <Package size={18} />;
+      default:
+        return <CalendarDays size={18} />;
+    }
+  };
 
   const toggleExpand = () => {
     setExpanded((prev) => {
@@ -127,16 +154,25 @@ export const EventCard: React.FC<EventCardProps> = ({
         }}
       >
         <div className="banner-head-left">
-          {showMedia && !expanded && (
-            <div className="banner-thumb-wrap">
-              <img
-                src={event.image_url}
-                alt={event.title}
-                className="banner-thumb"
-                loading="lazy"
-                onError={() => setImgBroken(true)}
-              />
-            </div>
+          {!expanded && (
+            showMedia ? (
+              <div className="banner-thumb-wrap">
+                <img
+                  src={event.image_url}
+                  alt={event.title}
+                  className="banner-thumb"
+                  loading="lazy"
+                  onError={() => setImgBroken(true)}
+                />
+              </div>
+            ) : (
+              <div
+                className={`banner-cat-icon banner-cat-icon--${event.category}`}
+                aria-hidden="true"
+              >
+                {renderCategoryPlaceholder(event.category)}
+              </div>
+            )
           )}
           <div className="banner-main">
           {(isNew || isUpdated || isFavorite || isOshi || ignoreReason) && (

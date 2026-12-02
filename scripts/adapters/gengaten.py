@@ -15,6 +15,7 @@ from models import (
     make_event_id,
     normalize_text,
     now_jst,
+    upgrade_hd_image_url,
 )
 
 
@@ -79,6 +80,8 @@ class GengatenAdapter(BaseAdapter):
                 continue
 
             seen_urls.add(ev_url)
+            img_m = re.search(r'<img[^>]+(?:data-src|src)="([^"]+)"', block, re.I)
+            img_url = upgrade_hd_image_url(urljoin(self.BASE_URL, html.unescape(img_m.group(1)))) if img_m else ""
             pref, region = infer_prefecture_and_region(title, plain[:300])
             venue = pref if pref != "未定" else "会場は詳細ページ参照"
             event_id = make_event_id(title, event_date)
@@ -103,6 +106,7 @@ class GengatenAdapter(BaseAdapter):
                     "tags": tags[:8],
                     "cast": [],
                     "url": ev_url,
+                    "image_url": img_url,
                     "source": self.name,
                     "updated_at": updated,
                     "summary": plain[:140],

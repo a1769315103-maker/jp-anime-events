@@ -11,6 +11,7 @@ from typing import Any, Dict, List, Tuple
 from adapters.base import BaseAdapter
 from models import (
     extract_cast_from_text,
+    extract_hd_image_from_html,
     extract_search_snippet,
     infer_category,
     infer_prefecture_and_region,
@@ -121,9 +122,11 @@ class AnimeNewsRssAdapter(BaseAdapter):
 
             # 抓取文章正文，提取精确举办日期、场馆和多阶段票务时间线
             article_text = combined
+            image_url = ""
             if fetched_articles < self.MAX_ARTICLE_FETCH_PER_FEED:
                 try:
                     art_html = self.fetch_text(link)
+                    image_url = extract_hd_image_from_html(art_html, link)
                     # 去除 script/style 后提取纯文本
                     cleaned_html = re.sub(
                         r"<(script|style|noscript)[^>]*>.*?</\1>", " ", art_html, flags=re.IGNORECASE | re.DOTALL
@@ -185,6 +188,7 @@ class AnimeNewsRssAdapter(BaseAdapter):
                     "tags": tags[:8],
                     "cast": cast,
                     "url": link,
+                    "image_url": image_url,
                     "source": source_label,
                     "updated_at": updated,
                     "summary": desc[:140],

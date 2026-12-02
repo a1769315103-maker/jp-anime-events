@@ -2271,20 +2271,44 @@ textarea {
 }
 
 .detail-cover-wrap {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
-  max-height: 280px;
+  max-height: 300px;
   border-radius: 10px;
   overflow: hidden;
   background: var(--surface-muted);
   border: 1px solid var(--border);
-  text-align: center;
+  padding: 4px;
 }
 
 .detail-cover-img {
-  width: 100%;
-  max-height: 280px;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  max-height: 292px;
   object-fit: contain;
   display: block;
-  margin: 0 auto;
+  border-radius: 6px;
 }
+
+.banner-cat-icon {
+  flex-shrink: 0;
+  width: 42px;
+  height: 56px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+}
+
+.banner-cat-icon--live { background: var(--accent-soft); color: var(--accent); }
+.banner-cat-icon--seiyu { background: var(--pink-soft); color: var(--pink); }
+.banner-cat-icon--stage { background: rgba(147, 51, 234, 0.13); color: #9333ea; }
+.banner-cat-icon--movie { background: rgba(14, 165, 233, 0.14); color: #0284c7; }
+.banner-cat-icon--exhibition { background: var(--green-soft); color: var(--green); }
+.banner-cat-icon--collabo { background: var(--amber-soft); color: var(--amber); }
+.banner-cat-icon--figure { background: rgba(217, 70, 239, 0.14); color: #c026d3; }
+.banner-cat-icon--other { background: var(--surface-muted); color: var(--text-sub); }

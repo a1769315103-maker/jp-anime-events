@@ -11,6 +11,7 @@ from urllib.parse import urljoin
 from adapters.base import BaseAdapter
 from models import (
     extract_cast_from_text,
+    extract_hd_image_from_html,
     extract_search_snippet,
     infer_category,
     infer_prefecture_and_region,
@@ -235,6 +236,9 @@ class AnimeHackAdapter(BaseAdapter):
             ev["tags"] = tags[:10]
 
         ev["search_text"] = extract_search_snippet(plain, max_len=450)
+        img_url = extract_hd_image_from_html(page_html, ev.get("url", ""))
+        if img_url:
+            ev["image_url"] = img_url
 
         # 拿到完整 h1 标题、场馆与出演者后，若当前为 other 则重新按多信号精准分类
         if ev.get("category") in {"", "other"}:
