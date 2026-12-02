@@ -19,14 +19,15 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-debd72c99987-eventday@anievent.jp
-DTSTAMP:20261202T200133Z
+DTSTAMP:20261202T224632Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:【開催】ぼたちゅーぶオフ会 #3 夜の部
-LOCATION:!_東京都内某所 (東京都)
+LOCATION:The Garden Room(恵比寿ザ・ガーデンルーム) (東京都)
 DESCRIPTION:イベント: ぼたちゅーぶオフ会 #3 夜の部\n時
- 間: 時間は公式情報参照\n会場: !_東京都内某所 (東京
- 都)\nURL: https://www.eventernote.com/events/500114
+ 間: 時間は公式情報参照\n会場: The Garden Room(恵比寿ザ
+ ・ガーデンルーム) (東京都)\nURL: https://www.eventernote.com
+ /events/500114
 URL:https://www.eventernote.com/events/500114
 BEGIN:VALARM
 ACTION:DISPLAY
