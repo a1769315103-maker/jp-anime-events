@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:2026年 秋アニメ一覧 | 続編 / 主題歌 / いつか
+ ら? / をまとめて紹介!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-497c8990f246-eventday@anievent.jp
+DTSTAMP:20261202T200133Z
+DTSTART;VALUE=DATE:20261202
+DTEND;VALUE=DATE:20261203
+SUMMARY:【開催】2026年 秋アニメ一覧 | 続編 / 主題歌 / 
+ いつから? / をまとめて紹介!
+LOCATION:会場は詳細ページ参照 (未定)
+DESCRIPTION:イベント: 2026年 秋アニメ一覧 | 続編 / 主題
+ 歌 / いつから? / をまとめて紹介!\n時間: 詳細は記事
+ ・公式参照\n会場: 会場は詳細ページ参照 (未定)\nURL: 
+ https://collabo-cafe.com/events/collabo/anime2026-autumn-matome/
+URL:https://collabo-cafe.com/events/collabo/anime2026-autumn-matome/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 2026年 秋アニメ一覧 | 続編 / 主題
+ 歌 / いつから? / をまとめて紹介!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

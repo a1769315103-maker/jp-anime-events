@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:原作イラスト版 ”ブルーロック エゴイスト
+ シールブック” 1月発売!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-590e972608ec-eventday@anievent.jp
+DTSTAMP:20261202T200133Z
+DTSTART;VALUE=DATE:20261202
+DTEND;VALUE=DATE:20261203
+SUMMARY:【開催】原作イラスト版 ”ブルーロック エゴ
+ イストシールブック” 1月発売!
+LOCATION:会場は詳細ページ参照 (未定)
+DESCRIPTION:イベント: 原作イラスト版 ”ブルーロック 
+ エゴイストシールブック” 1月発売!\n時間: 詳細は記
+ 事・公式参照\n会場: 会場は詳細ページ参照 (未定)\nUR
+ L: https://collabo-cafe.com/events/collabo/bluelock-sticker-book-resale
+ /
+URL:https://collabo-cafe.com/events/collabo/bluelock-sticker-book-resale/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 原作イラスト版 ”ブルーロック 
+ エゴイストシールブック” 1月発売!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

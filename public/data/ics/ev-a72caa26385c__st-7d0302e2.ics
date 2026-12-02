@@ -1,0 +1,61 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:TOKYO MER~走る緊急救命室~ ポップアップスト
+ ア in 北海道 12月25日より開催!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-a72caa26385c-st-7d0302e2@anievent.jp
+DTSTAMP:20261202T200133Z
+DTSTART;TZID=Asia/Tokyo:20261201T100000
+DTEND;TZID=Asia/Tokyo:20261201T103000
+SUMMARY:【受付開始】TOKYO MER~走る緊急救命室~ ポップア
+ ップストア in 北海道 12月25日より開催!（チケット受
+ 付）
+LOCATION:サッポロファクトリー2条館 1F イベントスペー
+ ス by0101 開催期間 2026 (北海道)
+DESCRIPTION:イベント: TOKYO MER~走る緊急救命室~ ポップア
+ ップストア in 北海道 12月25日より開催!\n受付段階: チ
+ ケット受付\n開催日: 2026-12-25 詳細は記事・公式参照\n
+ 会場: サッポロファクトリー2条館 1F イベントスペー
+ ス by0101 開催期間 2026（北海道）\n受付開始: 2026/12/01 1
+ 0:00 JST\n受付締切: 2027/01/10 23:59 JST\n公式・チケットURL:
+  https://collabo-cafe.com/events/collabo/tokyo-mer-pop-up-store-hokkaid
+ o-2026/
+URL:https://collabo-cafe.com/events/collabo/tokyo-mer-pop-up-store-hokka
+ ido-2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: TOKYO MER~走る緊急救命室~ ポッ
+ プアップストア in 北海道 12月25日より開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: TOKYO MER~走る緊急救命室~ 
+ ポップアップストア in 北海道 12月25日より開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: TOKYO MER~走る緊
+ 急救命室~ ポップアップストア in 北海道 12月25日より
+ 開催!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

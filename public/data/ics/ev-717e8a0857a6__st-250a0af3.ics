@@ -1,0 +1,59 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:LaLa原画展 in 名古屋 松坂屋 1月16日より開催
+ 決定!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-717e8a0857a6-st-250a0af3@anievent.jp
+DTSTAMP:20261202T200133Z
+DTSTART;TZID=Asia/Tokyo:20261123T100000
+DTEND;TZID=Asia/Tokyo:20261123T103000
+SUMMARY:【受付開始】LaLa原画展 in 名古屋 松坂屋 1月16日
+ より開催決定!（チケット受付）
+LOCATION:に続き、2027年1月16日から2月14日まで、松坂屋
+ 名古屋店 南館8階 マツザカヤ (愛知県)
+DESCRIPTION:イベント: LaLa原画展 in 名古屋 松坂屋 1月16日
+ より開催決定!\n受付段階: チケット受付\n開催日: 2027-
+ 01-16 詳細は記事・公式参照\n会場: に続き、2027年1月16
+ 日から2月14日まで、松坂屋名古屋店 南館8階 マツザ
+ カヤ（愛知県）\n受付開始: 2026/11/23 10:00 JST\n受付締切
+ : 2026/12/21 23:59 JST\n公式・チケットURL: https://collabo-cafe.
+ com/events/collabo/lala-50th-anniversary-exhibition-matsuzakaya-nagoya-
+ 2027/
+URL:https://collabo-cafe.com/events/collabo/lala-50th-anniversary-exhibi
+ tion-matsuzakaya-nagoya-2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: LaLa原画展 in 名古屋 松坂屋 1
+ 月16日より開催決定!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: LaLa原画展 in 名古屋 松坂
+ 屋 1月16日より開催決定!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: LaLa原画展 in 名
+ 古屋 松坂屋 1月16日より開催決定!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

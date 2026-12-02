@@ -1,0 +1,59 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ホロライブ 9周年展示会 大阪巡回 1月8日よ
+ りなんばで開催!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-d7e35c272f8b-st-3a4c0de3@anievent.jp
+DTSTAMP:20261202T200133Z
+DTSTART;TZID=Asia/Tokyo:20261124T100000
+DTEND;TZID=Asia/Tokyo:20261124T103000
+SUMMARY:【受付開始】ホロライブ 9周年展示会 大阪巡回 
+ 1月8日よりなんばで開催!（先行販売）
+LOCATION:が、2027年1月8日からなんばパークスミュージア
+ ムで開催されます (大阪府)
+DESCRIPTION:イベント: ホロライブ 9周年展示会 大阪巡回 
+ 1月8日よりなんばで開催!\n受付段階: 先行販売\n開催
+ 日: 2027-01-08 詳細は記事・公式参照\n会場: が、2027年1
+ 月8日からなんばパークスミュージアムで開催されま
+ す（大阪府）\n受付開始: 2026/11/24 10:00 JST\n受付締切: 2
+ 026/12/08 23:59 JST\n公式・チケットURL: https://collabo-cafe.com
+ /events/collabo/hololive-gengaten-tenjikai-osaka-namba-grand-reception-
+ 2027/
+URL:https://collabo-cafe.com/events/collabo/hololive-gengaten-tenjikai-o
+ saka-namba-grand-reception-2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: ホロライブ 9周年展示会 大阪
+ 巡回 1月8日よりなんばで開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: ホロライブ 9周年展示会 
+ 大阪巡回 1月8日よりなんばで開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: ホロライブ 9周
+ 年展示会 大阪巡回 1月8日よりなんばで開催!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

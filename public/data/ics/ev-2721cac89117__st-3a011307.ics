@@ -1,0 +1,59 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:静馬レイ ポップアップストア in 未来屋書店
+  12月10日より開催!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-2721cac89117-st-3a011307@anievent.jp
+DTSTAMP:20261202T200133Z
+DTSTART;TZID=Asia/Tokyo:20261201T100000
+DTEND;TZID=Asia/Tokyo:20261201T103000
+SUMMARY:【受付開始】静馬レイ ポップアップストア in 
+ 未来屋書店 12月10日より開催!（一般発売）
+LOCATION:は、茨城・千葉・山梨・三重・和歌山にあるイ
+ オンモール内の未来屋書店5店舗です (茨城県)
+DESCRIPTION:イベント: 静馬レイ ポップアップストア in 
+ 未来屋書店 12月10日より開催!\n受付段階: 一般発売\n
+ 開催日: 2026-12-10 詳細は記事・公式参照\n会場: は、茨
+ 城・千葉・山梨・三重・和歌山にあるイオンモール
+ 内の未来屋書店5店舗です（茨城県）\n受付開始: 2026/1
+ 2/01 10:00 JST\n受付締切: 2026/12/13 23:59 JST\n公式・チケッ
+ トURL: https://collabo-cafe.com/events/collabo/sizma-rei-additional-po
+ pup-miraiya-shoten-2026-2027/
+URL:https://collabo-cafe.com/events/collabo/sizma-rei-additional-popup-m
+ iraiya-shoten-2026-2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 静馬レイ ポップアップストア
+  in 未来屋書店 12月10日より開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 静馬レイ ポップアップ
+ ストア in 未来屋書店 12月10日より開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 静馬レイ ポッ
+ プアップストア in 未来屋書店 12月10日より開催!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

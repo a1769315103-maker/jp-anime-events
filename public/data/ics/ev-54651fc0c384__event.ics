@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:SPY×FAMILY 仮面舞踏会 POP UP in 5都市 12月10日よ
+ り巡回開催!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-54651fc0c384-eventday@anievent.jp
+DTSTAMP:20261202T200133Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:【開催】SPY×FAMILY 仮面舞踏会 POP UP in 5都市 12月1
+ 0日より巡回開催!
+LOCATION:会場は詳細ページ参照 (未定)
+DESCRIPTION:イベント: SPY×FAMILY 仮面舞踏会 POP UP in 5都市 
+ 12月10日より巡回開催!\n時間: 詳細は記事・公式参照\n
+ 会場: 会場は詳細ページ参照 (未定)\nURL: https://collabo-c
+ afe.com/events/collabo/spyfamily-masquerade-popup-ip-shoten-2026/
+URL:https://collabo-cafe.com/events/collabo/spyfamily-masquerade-popup-i
+ p-shoten-2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: SPY×FAMILY 仮面舞踏会 POP UP in 5都市 
+ 12月10日より巡回開催!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,58 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:千本桜展 15周年記念 12月19日より有楽町マル
+ イで開催!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-00d0b65e43df-st-e13668e6@anievent.jp
+DTSTAMP:20261202T200133Z
+DTSTART;TZID=Asia/Tokyo:20261124T100000
+DTEND;TZID=Asia/Tokyo:20261124T103000
+SUMMARY:【受付開始】千本桜展 15周年記念 12月19日より
+ 有楽町マルイで開催!（先行販売）
+LOCATION:有楽町マルイ 7F SUKI PLACE 東京都千代田区有楽町
+ 2丁目7-1 アクセス (東京都)
+DESCRIPTION:イベント: 千本桜展 15周年記念 12月19日より
+ 有楽町マルイで開催!\n受付段階: 先行販売\n開催日: 20
+ 26-12-19 詳細は記事・公式参照\n会場: 有楽町マルイ 7F 
+ SUKI PLACE 東京都千代田区有楽町2丁目7-1 アクセス（東
+ 京都）\n受付開始: 2026/11/24 10:00 JST\n受付締切: 2026/12/08
+  23:59 JST\n公式・チケットURL: https://collabo-cafe.com/events/c
+ ollabo/hatsune-miku-gengaten-tenjikai-senbonzakura-15th-2026-2027/
+URL:https://collabo-cafe.com/events/collabo/hatsune-miku-gengaten-tenjik
+ ai-senbonzakura-15th-2026-2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 千本桜展 15周年記念 12月19日
+ より有楽町マルイで開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 千本桜展 15周年記念 12月
+ 19日より有楽町マルイで開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 千本桜展 15周
+ 年記念 12月19日より有楽町マルイで開催!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

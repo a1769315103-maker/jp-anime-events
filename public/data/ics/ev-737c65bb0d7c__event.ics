@@ -1,0 +1,43 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:劇場版コナン第30弾 ふたりの名探偵 2027年4
+ 月16日公開決定!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-737c65bb0d7c-eventday@anievent.jp
+DTSTAMP:20261202T200133Z
+DTSTART;VALUE=DATE:20270416
+DTEND;VALUE=DATE:20270417
+SUMMARY:【開催】劇場版コナン第30弾 ふたりの名探偵 202
+ 7年4月16日公開決定!
+LOCATION:会場は詳細ページ参照 (未定)
+DESCRIPTION:イベント: 劇場版コナン第30弾 ふたりの名探
+ 偵 2027年4月16日公開決定!\n時間: 詳細は記事・公式参
+ 照\n会場: 会場は詳細ページ参照 (未定)\nURL: https://coll
+ abo-cafe.com/events/collabo/conan-news-movie30-futari-no-meitantei-2027
+ /
+URL:https://collabo-cafe.com/events/collabo/conan-news-movie30-futari-no
+ -meitantei-2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 劇場版コナン第30弾 ふたりの名探
+ 偵 2027年4月16日公開決定!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
