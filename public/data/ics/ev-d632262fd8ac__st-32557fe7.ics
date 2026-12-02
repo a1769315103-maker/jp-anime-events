@@ -19,7 +19,11 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-d632262fd8ac-st-32557fe7@anievent.jp
+<<<<<<< Updated upstream
 DTSTAMP:20261202T192808Z
+=======
+DTSTAMP:20261202T193108Z
+>>>>>>> Stashed changes
 DTSTART;TZID=Asia/Tokyo:20261212T150000
 DTEND;TZID=Asia/Tokyo:20261212T153000
 SUMMARY:【受付開始】Inori Minase LIVE TOUR 2027 snow globe factory

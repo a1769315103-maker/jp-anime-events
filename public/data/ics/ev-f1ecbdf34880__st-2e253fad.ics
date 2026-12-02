@@ -21,7 +21,11 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-f1ecbdf34880-st-2e253fad@anievent.jp
+<<<<<<< Updated upstream
 DTSTAMP:20261202T192808Z
+=======
+DTSTAMP:20261202T193108Z
+>>>>>>> Stashed changes
 DTSTART;TZID=Asia/Tokyo:20261204T120000
 DTEND;TZID=Asia/Tokyo:20261204T123000
 SUMMARY:【受付開始】アクションフィギュア「リボルテ

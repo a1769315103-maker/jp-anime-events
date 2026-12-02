@@ -20,7 +20,11 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-acd6f24c0c5b-st-1fba4a1a@anievent.jp
+<<<<<<< Updated upstream
 DTSTAMP:20261202T192808Z
+=======
+DTSTAMP:20261202T193108Z
+>>>>>>> Stashed changes
 DTSTART;TZID=Asia/Tokyo:20270123T100000
 DTEND;TZID=Asia/Tokyo:20270123T103000
 SUMMARY:【受付開始】となりの席のヤツがそういう目で
