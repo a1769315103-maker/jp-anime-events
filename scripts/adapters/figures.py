@@ -105,11 +105,13 @@ class FigureAdapter(BaseAdapter):
         xml_text = self.fetch_text(self.FIGSOKU_FEED)
         root = ET.fromstring(xml_text)
 
+        content_tag = "{http://purl.org/rss/1.0/modules/content/}encoded"
         for item in root.findall(".//item")[:25]:
             raw_title = (item.findtext("title") or "").strip()
             link = (item.findtext("link") or "").strip()
             pub_raw = (item.findtext("pubDate") or "").strip()
             desc_raw = (item.findtext("description") or "").strip()
+            content_raw = (item.findtext(content_tag) or "").strip()
             cats = [normalize_text(c.text or "") for c in item.findall("category") if c.text]
             if not raw_title or not link:
                 continue
@@ -118,6 +120,13 @@ class FigureAdapter(BaseAdapter):
             desc_clean = normalize_text(html.unescape(re.sub(r"<[^>]+>", " ", desc_raw)))
             if not self._is_valid_character_figure(f"{title} {' '.join(cats)} {desc_clean[:120]}"):
                 continue
+
+            img_m = re.search(
+                r'<img[^>]+src="(https?://[^"]+\.(?:jpg|jpeg|png|webp)[^"]*)"',
+                html.unescape(f"{desc_raw} {content_raw}"),
+                re.I,
+            )
+            img_url = img_m.group(1) if img_m else ""
 
             pub_dt = self._parse_rfc822_dt(pub_raw) or now
             pub_ymd = pub_dt.strftime("%Y-%m-%d")
@@ -152,6 +161,7 @@ class FigureAdapter(BaseAdapter):
                     "tags": tags[:6],
                     "cast": [],
                     "url": link,
+                    "image_url": img_url,
                     "source": "fig速",
                     "updated_at": updated,
                     "summary": desc_clean[:180],
@@ -190,12 +200,16 @@ class FigureAdapter(BaseAdapter):
             pub_dt = self._parse_iso_dt(dc_date) or now
             pub_ymd = pub_dt.strftime("%Y-%m-%d")
 
-            # 抓取详情页 <article> 正文（最多10篇，耗时<5秒），避开页眉导航栏干扰，精准提取「受注期間 / 予約受付期間 / 発売予定」
+            # 抓取详情页 <article> 正文（最多10篇，耗时<5秒），避开页眉导航栏干扰，精准提取「受注期間 / 予約受付期間 / 発売予定」与 og:image
             article_plain = desc_clean
+            img_url = ""
             if detail_fetched < 10:
                 try:
                     art_html = self.fetch_text(link)
                     detail_fetched += 1
+                    og_m = re.search(r'property="og:image"\s+content="([^"]+)"', art_html, re.I)
+                    if og_m:
+                        img_url = html.unescape(og_m.group(1))
                     art_m = re.search(r"<article\b[^>]*>(.*?)</article>", art_html, re.I | re.S)
                     core_html = art_m.group(1) if art_m else art_html
                     cleaned = re.sub(
@@ -233,6 +247,7 @@ class FigureAdapter(BaseAdapter):
                     "tags": tags[:6],
                     "cast": [],
                     "url": link,
+                    "image_url": img_url,
                     "source": "HOBBY Watch",
                     "updated_at": updated,
                     "summary": desc_clean[:180],
@@ -283,6 +298,8 @@ class FigureAdapter(BaseAdapter):
             stages = self._extract_preorder_stages(combined, link, event_id, pub_dt, now)
 
             tags = ["フィギュア"] + [c for c in cats if c and c not in {"ニュース", "グッズ"}][:5]
+            img_m = re.search(r'<img[^>]+src="(https?://[^"]+\.(?:jpg|jpeg|png|webp)[^"]*)"', html.unescape(body_raw), re.I)
+            img_url = img_m.group(1) if img_m else ""
             items.append(
                 {
                     "id": event_id,
@@ -297,6 +314,7 @@ class FigureAdapter(BaseAdapter):
                     "tags": tags[:6],
                     "cast": [],
                     "url": link,
+                    "image_url": img_url,
                     "source": "にじめん",
                     "updated_at": updated,
                     "summary": body_clean[:180],
@@ -358,6 +376,8 @@ class FigureAdapter(BaseAdapter):
                     continue
 
                 seen_urls.add(ev_url)
+                img_m = re.search(r'<img[^>]+src="([^"]+)"', li, re.I)
+                img_url = urljoin("https://www.megahobby.jp", img_m.group(1)) if img_m and "noimage" not in img_m.group(1).lower() else ""
                 title = clean_event_title(f"【メガハウス】{raw_name}")
                 time_label = f"{yr}年{mo}月{jun}発売予定"
 
@@ -375,6 +395,7 @@ class FigureAdapter(BaseAdapter):
                         "tags": ["フィギュア", "メガハウス"],
                         "cast": [],
                         "url": ev_url,
+                        "image_url": img_url,
                         "source": "メガホビ",
                         "updated_at": updated,
                         "summary": f"{raw_name}（{time_label}）",
@@ -483,6 +504,7 @@ class FigureAdapter(BaseAdapter):
                     "tags": tags[:6],
                     "cast": [],
                     "url": ev_url,
+                    "image_url": urljoin(self.ALTER_ORIGIN, src) if src else "",
                     "source": "ALTER",
                     "updated_at": updated,
                     "summary": f"{display_name}（{rel_text or time_label}）",

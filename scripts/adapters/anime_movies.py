@@ -93,12 +93,25 @@ class AnimeMovieAdapter(BaseAdapter):
                 if re.search(rf"{now.year + 1}年.*映画", anchor_txt) and href not in visited_pages:
                     pages_to_fetch.append(href)
 
-            # 建立アンカー #ID -> 作品详情链接 映射
+            # 建立アンカー #ID -> 作品详情链接 及 章节配图 映射
             id_to_url: Dict[str, str] = {}
-            for hm in re.finditer(
-                r'<h2[^>]+id="(\d+)"[^>]*>.*?href="([^"]+)"', page_html, re.I | re.S
-            ):
-                id_to_url[hm.group(1)] = hm.group(2)
+            id_to_img: Dict[str, str] = {}
+            sec_splits = re.split(r'(<h2[^>]+id="\d+"[^>]*>.*?</h2>)', page_html, flags=re.I | re.S)
+            for idx_s in range(1, len(sec_splits) - 1, 2):
+                hdr = sec_splits[idx_s]
+                body_s = sec_splits[idx_s + 1]
+                hm = re.search(r'<h2[^>]+id="(\d+)"[^>]*>.*?href="([^"]+)"', hdr, re.I | re.S)
+                if not hm:
+                    continue
+                sid, surl = hm.group(1), hm.group(2)
+                id_to_url[sid] = surl
+                img_m = re.search(
+                    r'<img[^>]+src="(https?://[^"]+\.(?:jpg|jpeg|png|webp)[^"]*)"',
+                    body_s[:2500],
+                    re.I,
+                )
+                if img_m and "noimage" not in img_m.group(1).lower():
+                    id_to_img[sid] = html.unescape(img_m.group(1))
 
             toc_m = re.search(r'<ul[^>]+class="[^"]*toc[^"]*"[^>]*>(.*?)</ul>', page_html, re.I | re.S)
             if not toc_m:
@@ -145,6 +158,7 @@ class AnimeMovieAdapter(BaseAdapter):
                         continue
 
                     ev_url = id_to_url.get(sec_id) or f"{page_url}#{sec_id}"
+                    img_url = id_to_img.get(sec_id, "")
                     tags = ["アニメ映画", "劇場公開"]
                     if "リバイバル" in title or "再上映" in title:
                         tags.append("リバイバル上映")
@@ -163,6 +177,7 @@ class AnimeMovieAdapter(BaseAdapter):
                             "tags": tags,
                             "cast": [],
                             "url": ev_url,
+                            "image_url": img_url,
                             "source": "アニメイトタイムズ",
                             "updated_at": updated,
                             "summary": f"{event_date} 公開予定のアニメ映画",
@@ -184,10 +199,10 @@ class AnimeMovieAdapter(BaseAdapter):
             except Exception:
                 continue
 
-            # 每个作品块含 href="/mvXXXXX/">タイトル</a> 与 <time datetime="YYYY-MM-DD...">
-            blocks = re.split(r'<li[^>]+class="[^"]*bl_movieListItem\b[^"]*"[^>]*>', page_html, flags=re.I)
+            # 每个电影条目在 <div class="bl_movieList"> 中，按 <li> 边界切分保留海报图与分类信息
+            blocks = re.split(r"<li>\s*<div[^>]+class=\"[^\"]*bl_movieList\b", page_html, flags=re.I)
             if len(blocks) <= 1:
-                blocks = re.split(r'<h2[^>]*>', page_html, flags=re.I)
+                blocks = re.split(r'<li[^>]+class="[^"]*bl_movieListItem\b[^"]*"[^>]*>', page_html, flags=re.I)
 
             for blk in blocks[1:]:
                 link_m = re.search(r'<a[^>]+href="(/mv\d+/)"[^>]*>(.*?)</a>', blk, re.I | re.S)
@@ -196,6 +211,11 @@ class AnimeMovieAdapter(BaseAdapter):
                 ev_url = urljoin("https://press.moviewalker.jp", link_m.group(1))
                 if ev_url in seen:
                     continue
+                # 仅保留含「アニメ」类型标注的电影，剔除误入的真人影视剧（如 VIVANT / 実写原題作品）
+                plain_blk = normalize_text(html.unescape(re.sub(r"<[^>]+>", " ", blk)))
+                if "アニメ" not in plain_blk and not any(w in plain_blk for w in ["劇場版", "リバイバル", "再上映", "ドラえもん", "名探偵", "ガンダム", "ラブライブ"]):
+                    continue
+
                 raw_title = normalize_text(html.unescape(re.sub(r"<[^>]+>", " ", link_m.group(2))))
                 title = clean_event_title(raw_title)
                 if len(title) < 2:
@@ -213,8 +233,13 @@ class AnimeMovieAdapter(BaseAdapter):
                 if event_date < today_str:
                     continue
 
+                # 提取电影海报缩略图（data-srcset / data-src，跳过占位图与ムビチケ图标）
+                img_url = ""
+                for im in re.finditer(r'(?:data-src|data-srcset|src)="(https?://press\.moviewalker\.jp/api/resizeimage/[^" ]+)"', blk, re.I):
+                    img_url = html.unescape(im.group(1))
+                    break
+
                 seen.add(ev_url)
-                plain_blk = normalize_text(html.unescape(re.sub(r"<[^>]+>", " ", blk)))
                 tags = ["アニメ映画", "劇場公開"]
                 if "ムビチケ" in plain_blk:
                     tags.append("ムビチケ対応")
@@ -233,6 +258,7 @@ class AnimeMovieAdapter(BaseAdapter):
                         "tags": tags,
                         "cast": [],
                         "url": ev_url,
+                        "image_url": img_url,
                         "source": "MOVIE WALKER",
                         "updated_at": updated,
                         "summary": plain_blk[:180],
@@ -291,6 +317,8 @@ class AnimeMovieAdapter(BaseAdapter):
                     if len(title) < 2:
                         continue
                     seen_urls.add(ev_url)
+                    img_m = re.search(r'<img[^>]+src="(https?://[^"]+\.(?:jpg|jpeg|png|webp)[^"]*)"', li, re.I)
+                    img_url = html.unescape(img_m.group(1)) if img_m else ""
                     plain_li = normalize_text(html.unescape(re.sub(r"<[^>]+>", " ", li)))
                     items.append(
                         {
@@ -306,6 +334,7 @@ class AnimeMovieAdapter(BaseAdapter):
                             "tags": ["アニメ映画", "劇場公開"],
                             "cast": [],
                             "url": ev_url,
+                            "image_url": img_url,
                             "source": "アニメハック映画",
                             "updated_at": updated,
                             "summary": plain_li.replace(title, "").strip()[:180],

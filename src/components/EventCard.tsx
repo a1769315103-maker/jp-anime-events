@@ -63,6 +63,12 @@ export const EventCard: React.FC<EventCardProps> = ({
 }) => {
   // 默认折叠为极简 2 行横幅，点击任意位置展开完整详情与多阶段时间线
   const [expanded, setExpanded] = useState(false);
+  const [imgBroken, setImgBroken] = useState(false);
+
+  const showMedia =
+    Boolean(event.image_url) &&
+    !imgBroken &&
+    (event.category === 'movie' || event.category === 'figure');
 
   const toggleExpand = () => {
     setExpanded((prev) => {
@@ -120,7 +126,19 @@ export const EventCard: React.FC<EventCardProps> = ({
           }
         }}
       >
-        <div className="banner-main">
+        <div className="banner-head-left">
+          {showMedia && !expanded && (
+            <div className="banner-thumb-wrap">
+              <img
+                src={event.image_url}
+                alt={event.title}
+                className="banner-thumb"
+                loading="lazy"
+                onError={() => setImgBroken(true)}
+              />
+            </div>
+          )}
+          <div className="banner-main">
           {(isNew || isUpdated || isFavorite || isOshi || ignoreReason) && (
             <div className="banner-top-pills">
               {isNew && <span className="new-pill">NEW</span>}
@@ -172,6 +190,7 @@ export const EventCard: React.FC<EventCardProps> = ({
               {event.prefecture}
             </span>
           </div>
+          </div>
         </div>
 
         {/* 右侧快捷操作：興味なし / 戻す + 展开箭头 */}
@@ -213,6 +232,23 @@ export const EventCard: React.FC<EventCardProps> = ({
       {/* 展开后的完整活动详情与多阶段票务时间线 */}
       {expanded && (
         <div className="banner-detail">
+          {showMedia && (
+            <a
+              href={event.image_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="detail-cover-wrap"
+              title="画像を拡大表示"
+            >
+              <img
+                src={event.image_url}
+                alt={event.title}
+                className="detail-cover-img"
+                loading="lazy"
+                onError={() => setImgBroken(true)}
+              />
+            </a>
+          )}
           <div className="event-card__header">
             <div className="event-card__badges">
               <span className={`cat-badge cat-badge--${event.category}`}>

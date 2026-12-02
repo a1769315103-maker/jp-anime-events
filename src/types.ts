@@ -46,6 +46,7 @@ export interface AnimeEvent {
   tags: string[];
   cast?: string[];
   url: string;
+  image_url?: string;
   source: string;
   first_seen_at?: string;
   updated_at: string;

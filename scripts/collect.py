@@ -19,13 +19,17 @@ if str(SCRIPT_DIR) not in sys.path:
 from adapters import ALL_ADAPTERS
 from ics_generator import generate_ics_files
 from models import (
+    KNOWN_ANIME_PEOPLE_SEED,
     LEGACY_CATEGORY_MAP,
+    MIXED_SOURCES_NEED_FILTER,
     VALID_CATEGORIES,
     clean_event_title,
     extract_canonical_parts,
     infer_category,
     infer_prefecture_and_region,
+    is_anime_related_event,
     is_same_event,
+    is_valid_person_name,
     make_event_id,
     make_stage_id,
     normalize_text,
@@ -113,6 +117,7 @@ def normalize_event(raw: Dict[str, Any], updated_fallback: str) -> Dict[str, Any
         "tags": tags,
         "cast": cast[:20],
         "url": raw.get("url", ""),
+        "image_url": raw.get("image_url", ""),
         "source": raw.get("source") or "不明",
         "first_seen_at": raw.get("first_seen_at") or updated_fallback,
         "updated_at": raw.get("updated_at") or updated_fallback,
@@ -231,6 +236,8 @@ def merge_events(
         merged["venue"] = incoming["venue"]
     if not merged.get("summary") and incoming.get("summary"):
         merged["summary"] = incoming["summary"]
+    if not merged.get("image_url") and incoming.get("image_url"):
+        merged["image_url"] = incoming["image_url"]
 
     # 5. 标签与出演者合并（历史活动新增出演者记入更新履歴）
     tags = list(merged.get("tags") or [])
@@ -366,7 +373,33 @@ def run_collection(
         collected.extend(build_fallback_events())
         print("[INFO] 組み込みサンプルデータ（多段階チケット例）を補完しました")
 
-    # 规范化、与历史记录智能语义比对（合并新情报并保留原 ID）、过滤已过举办日活动、本轮智能去重合并
+    # 加载并自动扩充已知声优 / 动画歌手名单（种子 + state/known_seiyu.json + 强动画源本轮 cast + 用户 watchlist 关键词）
+    seiyu_state_path = PROJECT_ROOT / "state" / "known_seiyu.json"
+    saved_seiyu = load_json_safe(seiyu_state_path, [])
+    known_people: set[str] = set(KNOWN_ANIME_PEOPLE_SEED)
+    if isinstance(saved_seiyu, list):
+        for x in saved_seiyu:
+            xn = normalize_text(str(x))
+            if is_valid_person_name(xn):
+                known_people.add(xn)
+
+    watchlist_data = load_json_safe(PROJECT_ROOT / "config" / "watchlist.json", {})
+    if isinstance(watchlist_data, dict):
+        for kw in watchlist_data.get("keywords") or []:
+            kw_clean = normalize_text(str(kw))
+            if is_valid_person_name(kw_clean):
+                known_people.add(kw_clean)
+
+    # 从强动画源本轮抓到的 cast 自动学习新声优/动画歌手
+    for raw in collected:
+        src = str(raw.get("source") or "")
+        if any(ts in src for ts in ["アニメハック", "アニメ・展示会ニュース", "チケットぴあ"]):
+            for actor in raw.get("cast") or []:
+                a_clean = normalize_text(str(actor))
+                if is_valid_person_name(a_clean):
+                    known_people.add(a_clean)
+
+    # 规范化、过滤非动画内容、与历史记录智能语义比对（合并新情报并保留原 ID）、过滤已过举办日活动、本轮智能去重合并
     active_prev_events: List[Dict[str, Any]] = [
         e for e in prev_events
         if isinstance(e, dict) and (e.get("event_end_date") or e.get("event_date") or "") >= cutoff_date
@@ -375,12 +408,17 @@ def run_collection(
     dedup_list: List[Dict[str, Any]] = []
     merged_hist_count = 0
     merged_dup_count = 0
+    filtered_non_anime = 0
 
     for raw in collected:
         ev = normalize_event(raw, now_iso)
         if not ev["title"]:
             continue
         if (ev.get("event_end_date") or ev.get("event_date") or "") < cutoff_date:
+            continue
+        is_anime_ok, anime_reason = is_anime_related_event(ev, known_people)
+        if not is_anime_ok:
+            filtered_non_anime += 1
             continue
 
         # 阶段 A：优先在本轮已收录列表中查找重复/同城多场次，直接合一
@@ -427,8 +465,18 @@ def run_collection(
             dedup_list.append(ev)
 
     print(
-        f"[INFO] スマート重複排除完了: 本回重複統合 {merged_dup_count} 件 / 履歴突き合わせ継続 {merged_hist_count} 件"
+        f"[INFO] アニメ関連フィルタ除外 {filtered_non_anime} 件（学習済み声優・アーティスト {len(known_people)} 名） / "
+        f"スマート重複排除: 本回重複統合 {merged_dup_count} 件 / 履歴突き合わせ継続 {merged_hist_count} 件"
     )
+
+    try:
+        seiyu_state_path.parent.mkdir(parents=True, exist_ok=True)
+        seiyu_state_path.write_text(
+            json.dumps(sorted(known_people)[:600], ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+    except Exception:
+        pass
 
     final_events = sorted(
         dedup_list,

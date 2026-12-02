@@ -565,6 +565,154 @@ def is_same_event(a: Dict[str, Any], b: Dict[str, Any]) -> Tuple[bool, str]:
     return False, ""
 
 
+# 内置核心声优 / アニソン歌手种子名单（收集器还会从アニメハック・ぴあ自动学习扩充到 state/known_seiyu.json）
+KNOWN_ANIME_PEOPLE_SEED = {
+    "水瀬いのり", "花澤香菜", "早見沙織", "佐倉綾音", "内田真礼", "悠木碧", "高橋李依",
+    "雨宮天", "麻倉もも", "夏川椎菜", "TrySail", "小倉唯", "上坂すみれ", "鬼頭明里",
+    "水樹奈々", "田村ゆかり", "堀江由衣", "坂本真綾", "林原めぐみ", "釘宮理恵", "沢城みゆき",
+    "種田梨沙", "茅野愛衣", "日高里菜", "石原夏織", "大西亜玖璃", "前田佳織里", "鬼頭明里",
+    "楠木ともり", "相良茉優", "久保田未夢", "芹澤優", "伊藤美来", "豊田萌絵", "小澤亜李",
+    "佐藤日向", "牧野由依", "富田美憂", "東山奈央", "竹達彩奈", "沼倉愛美", "洲崎綾",
+    "花江夏樹", "松岡禎丞", "梶裕貴", "宮野真守", "神谷浩史", "小野大輔", "杉田智和",
+    "中村悠一", "櫻井孝宏", "福山潤", "下野紘", "岡本信彦", "内山昂輝", "石川界人",
+    "斉藤壮馬", "梅原裕一郎", "島崎信長", "江口拓也", "西山宏太朗", "蒼井翔太", "戸谷菊之介",
+    "天﨑滉平", "小野賢章", "逢坂良太", "増田俊樹", "伊東健人", "木村良平", "代永翼",
+    "LiSA", "藍井エイル", "Aimer", "ClariS", "fhána", "ZAQ", "TRUE", "May'n", "May’n",
+    "MYTH & ROID", "OxT", "オーイシマサヨシ", "鈴木このみ", "ReoNa", "ASCA", "halca",
+    "Ado", "YOASOBI", "結束バンド", "DIALOGUE+", "スフィア", "i☆Ris", "Aqours", "μ's",
+    "虹ヶ咲", "Liella!", "Roselia", "Poppin'Party", "Morfonica", "Ave Mujica", "MyGO",
+    "Trignal", "Kiramune", "GRANRODEO", "OLDCODEX", "JAM Project", "ANGELA", "angela",
+    "FLOW", "fripside", "fripSide", "水木一郎", "ささきいさお", "堀江美都子", "影山ヒロノブ",
+    "遠藤正明", "林鼓子", "進藤あまね", "羊宮妃那", "長谷川育美", "青山吉能", "鈴代紗弓",
+    "杉山里穂", "楠田亜衣奈", "飯田里穂", "Pile", "新田恵海", "内田彩", "三森すずこ",
+    "徳井青空", "久保ユリカ", "南條愛乃",
+}
+
+_GARBAGE_PERSON_RE = re.compile(
+    r"^(?:[A-Za-z0-9_.\-]{1,4}|LIVE|EVENT|NEWS|INFO|STAGE|HALL|TOUR)$"
+    r"|情報をGET|詳細|公式|チケット|発売|ログイン|メニュー|検索|一覧",
+    re.IGNORECASE,
+)
+
+
+def is_valid_person_name(name: str) -> bool:
+    n = normalize_text(name)
+    if len(n) < 2 or len(n) > 20:
+        return False
+    if _GARBAGE_PERSON_RE.search(n):
+        return False
+    return True
+
+# 明确非活动新闻（如主题曲发表、PV解禁、开播通知，无线下活动/购票）
+_NON_EVENT_NEWS_RE = re.compile(
+    r"(?:OP|ED|主題歌|オープニング|エンディング)テーマ(?:に決定|を担当|解禁)"
+    r"|メインPV|ティザーPV|PV(?:第\d+弾)?(?:が|を)?(?:公開|解禁)"
+    r"|新エピソードが配信|キャストに[^。]{1,20}決定|アニメ枠.{1,20}命名",
+    re.IGNORECASE,
+)
+_REAL_EVENT_HINTS = (
+    "ライブ", "コンサート", "ツアー", "公演", "開催", "上映", "舞台",
+    "チケット", "先行", "一般発売", "展示", "展覧会", "原画展", "フェス", "フェスティバル",
+    "朗読", "トーク", "サイン会", "お渡し会", "発売記念", "ファンミ", "ポップアップ",
+)
+
+# 非动画硬黑名单（特摄、纯古典、体育、落语芸人、亲子公益、纯真人音乐剧/一般流行大牌）
+_NON_ANIME_HARD_EXCLUDE_RE = re.compile(
+    r"仮面ライダー|スーパー戦隊|ウルトラマン|超英雄祭|ゴジラ"
+    r"|ハンドベル|弦楽四重奏|ピアニスト|ラン・ラン|リサイタル"
+    r"|ドラゴンクエスト|FINAL FANTASY|ファイナルファンタジー|ウィッチャー"
+    r"|サッカー|天皇杯|プロレス|バスケットボール|野球"
+    r"|笑点|落語|独演会|漫才|お笑い|芸人|ディナーショー"
+    r"|おはなし会|あかちゃん|幼児|乳幼児|子育て|読み聞かせ|図書館|愛の光キッズ"
+    r"|チャリティーコンサート|歳末たすけあい|自然を生かした|親子のための"
+    r"|ミー&マイガール|HADESTOWN|紅白歌合戦|ももいろ歌合戦|COUNTDOWN JAPAN"
+    r"|桑田佳祐|HOTEI|UVERworld|PUFFY|スチャダラパー",
+    re.IGNORECASE,
+)
+
+# 强动画/二次元/声优/VTuber/2.5次元/同人正向特征
+_STRONG_ANIME_POSITIVE_RE = re.compile(
+    r"アニメ|アニソン|声優|2\.5次元|VTuber|ヴイアライヴ|ホロライブ|にじさんじ|ぶいすぽ"
+    r"|ボカロ|ボーカロイド|初音ミク|プロセカ|ラブライブ|アイマス|アイドルマスター|IM@S"
+    r"|バンドリ|夢限大みゅーたいぷ|プリキュア|プリティーシリーズ|うた[の☆]プリンス|ST☆RISH"
+    r"|ウマ娘|アイカツ|ガンダム|エヴァ|鬼滅|呪術|SPY×FAMILY|ハイキュー|ヒロアカ"
+    r"|僕のヒーローアカデミア|進撃の巨人|コナン|ワンピース|ドラゴンボール|ポケモン|ちいかわ"
+    r"|ブルーアーカイブ|ブルアカ|原神|崩壊|ヘブンバーンズ|ヘブバン|ペルソナ|PERSONA"
+    r"|デジモン|DIGIMON|ボーボボ|約束のネバーランド|文豪とアルケミスト|けものフレンズ"
+    r"|ガールズバンドクライ|KING OF PRISM|キングオブプリズム|泡沫のユークロニア|永久少年"
+    r"|朗読劇|舞台挨拶|先行上映|応援上映|ライブビューイング|原画展|アニメ展|漫画展"
+    r"|コミックマーケット|コミケ|コミティア|COMITIA|同人|即売会|痛車|コスプレ"
+    r"|アニサマ|リスアニ|キラフェス|Kiramune|おれパラ|ブシロード|オトメイト|ゲーマーズ|アニメイト",
+    re.IGNORECASE,
+)
+
+# 混合源列表：必须通过 is_anime_related 严格甄别
+MIXED_SOURCES_NEED_FILTER = {
+    "ピロト",
+    "SPICE (e+)",
+    "Eventernote",
+    "チケットぴあ",
+    "アニメ！アニメ！",
+    "アニメ・展示会ニュース",
+}
+
+
+def is_anime_related_event(
+    ev: Dict[str, Any], known_people: Optional[set] = None
+) -> Tuple[bool, str]:
+    """
+    判断活动是否真正属于「动画/声优/动画歌手/VTuber/2.5次元/同人/动画电影」范围。
+    - 对纯动画/电影/手办源直接放行（仅剔除明显非活动新闻）。
+    - 对混合源（ピロト、SPICE、Eventernote、ぴあ等），要求未命中非动画黑名单，
+      且必须命中强动画信号或已知声优/动画歌手名单。
+    """
+    title = ev.get("title") or ""
+    source = ev.get("source") or ""
+    tags_str = " ".join(str(t) for t in (ev.get("tags") or []))
+    cast_list = [str(c) for c in (ev.get("cast") or [])]
+    summary = ev.get("summary") or ""
+    search_text = ev.get("search_text") or ""
+
+    # 1. 剔除纯「主题曲决定 / PV解禁 / 开播」等无实际活动的资讯新闻
+    if _NON_EVENT_NEWS_RE.search(title) and not any(h in title for h in _REAL_EVENT_HINTS):
+        return False, "non_event_news"
+
+    # 是否来自混合源
+    src_parts = [s.strip() for s in source.split("/") if s.strip()]
+    is_mixed = any(s in MIXED_SOURCES_NEED_FILTER for s in src_parts)
+    if not is_mixed:
+        return True, "trusted_source"
+
+    # 2. 混合源：检查非动画硬黑名单（如古典、特摄、体育、落语、一般大牌J-POP）
+    #    注意：若是含「アニメ」且明确举办动画音乐会（如「オーケストラで聴くアニメ音楽」），不算纯古典
+    head_text = f"{title} {tags_str}"
+    if _NON_ANIME_HARD_EXCLUDE_RE.search(head_text):
+        return False, "hard_exclude"
+
+    # 3. 强动画正向信号（检查标题、标签、摘要，避免仅在无关边栏里出现）
+    check_text = f"{title} {tags_str} {summary[:160]}"
+    if _STRONG_ANIME_POSITIVE_RE.search(check_text):
+        return True, "anime_positive"
+
+    # 4. 命中自动学习积累的声优 / 动画歌手 / 用户マイ推し名单
+    raw_pool = known_people if known_people is not None else KNOWN_ANIME_PEOPLE_SEED
+    people_pool = {p for p in raw_pool if is_valid_person_name(p)}
+    for actor in cast_list:
+        if actor in people_pool:
+            return True, f"known_person:{actor}"
+    title_norm = normalize_text(title)
+    for person in people_pool:
+        # 纯英文人名要求完整单词边界，避免 "rc" 误中 "ArcJewel"
+        if re.fullmatch(r"[A-Za-z0-9_.\-\s]+", person):
+            if re.search(rf"(?<![A-Za-z0-9]){re.escape(person)}(?![A-Za-z0-9])", title_norm):
+                return True, f"title_person:{person}"
+        elif person in title_norm:
+            return True, f"title_person:{person}"
+
+    # 5. 对 Eventernote/ぴあ 等，若既无动画信号又不在声优名单内（多为普通乐队/地下偶像），剔除
+    return False, "no_anime_signal"
+
+
 def make_stage_id(event_id: str, stage_name: str, start_at: Optional[str]) -> str:
     raw = f"{event_id}|{normalize_text(stage_name)}|{start_at or ''}"
     digest = hashlib.sha1(raw.encode("utf-8")).hexdigest()[:8]
