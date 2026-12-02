@@ -1,0 +1,49 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:鉄ミュ最新公演は、西武と東武を軸に描く
+ スピンオフ ミュージカル『青春-AOHARU-鉄道』~二社物
+ 語~が2027年12月に東京で上演へ
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-1b1ac410ddd3-eventday@anievent.jp
+DTSTAMP:20261203T064926Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:【開催】鉄ミュ最新公演は、西武と東武を軸に
+ 描くスピンオフ ミュージカル『青春-AOHARU-鉄道』~二
+ 社物語~が2027年12月に東京で上演へ
+LOCATION:予約特典 1.Blu-ray /DVD発売記念イベント参加抽選
+ シリアル1枚 ※アニメイト早 (東京都)
+DESCRIPTION:イベント: 鉄ミュ最新公演は、西武と東武を
+ 軸に描くスピンオフ ミュージカル『青春-AOHARU-鉄道
+ 』~二社物語~が2027年12月に東京で上演へ\n時間: 詳細
+ はSPICE・イープラス参照\n会場: 予約特典 1.Blu-ray /DVD
+ 発売記念イベント参加抽選シリアル1枚 ※アニメイト
+ 早 (東京都)\nURL: https://eplus.jp/sf/word/0000096776?utm_source=sp
+ ice.eplus.jp&utm_medium=referral&utm_campaign=350796
+URL:https://eplus.jp/sf/word/0000096776?utm_source=spice.eplus.jp&utm_me
+ dium=referral&utm_campaign=350796
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 鉄ミュ最新公演は、西武と東武を
+ 軸に描くスピンオフ ミュージカル『青春-AOHARU-鉄道
+ 』~二社物語~が2027年12月に東京で上演へ
+END:VALARM
+END:VEVENT
+END:VCALENDAR
