@@ -1,0 +1,58 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ひな菊の人生 2027年公開! 湯浅政明監督で本
+ 編カット解禁
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-7b2e2ed80653-st-27272a76@anievent.jp
+DTSTAMP:20261202T102930Z
+DTSTART;TZID=Asia/Tokyo:20261201T100000
+DTEND;TZID=Asia/Tokyo:20261201T103000
+SUMMARY:【受付開始】ひな菊の人生 2027年公開! 湯浅政明
+ 監督で本編カット解禁（一般発売）
+LOCATION:12月11日より開催! TOKYO MER~走る緊急救命室~ ポッ
+ プアップストア i (東京都)
+DESCRIPTION:イベント: ひな菊の人生 2027年公開! 湯浅政明
+ 監督で本編カット解禁\n受付段階: 一般発売\n開催日: 
+ 2026-12-02 詳細は記事・公式参照\n会場: 12月11日より開
+ 催! TOKYO MER~走る緊急救命室~ ポップアップストア i（
+ 東京都）\n受付開始: 2026/12/01 10:00 JST\n受付締切: 2026/12
+ /13 23:59 JST\n公式・チケットURL: https://collabo-cafe.com/event
+ s/collabo/hinagiku-movie-2027-koukai-kettei/
+URL:https://collabo-cafe.com/events/collabo/hinagiku-movie-2027-koukai-k
+ ettei/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: ひな菊の人生 2027年公開! 湯浅
+ 政明監督で本編カット解禁
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: ひな菊の人生 2027年公開!
+  湯浅政明監督で本編カット解禁
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: ひな菊の人生 2
+ 027年公開! 湯浅政明監督で本編カット解禁
+END:VALARM
+END:VEVENT
+END:VCALENDAR
