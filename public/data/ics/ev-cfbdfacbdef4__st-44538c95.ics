@@ -20,11 +20,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-cfbdfacbdef4-st-44538c95@anievent.jp
-<<<<<<< Updated upstream
-DTSTAMP:20261202T192808Z
-=======
-DTSTAMP:20261202T193108Z
->>>>>>> Stashed changes
+DTSTAMP:20261202T195111Z
 DTSTART;TZID=Asia/Tokyo:20261203T100000
 DTEND;TZID=Asia/Tokyo:20261203T103000
 SUMMARY:【受付開始】ヒロアカウルトラエキスポ in 幕張
@@ -36,7 +32,7 @@ DESCRIPTION:イベント: ヒロアカウルトラエキスポ in 幕張
  受付\n開催日: 2027-04-17 詳細は記事・公式参照\n会場: 
  は幕張メッセ 展示ホール2-3(展示エリア)とイベント
  ホール(ステージエリア) ・イ（千葉県）\n受付開始: 2
- 026/12/03 10:00 JST\n受付締切: 2027/01/31 23:59 JST\n公式・チ
+ 026/12/03 10:00 JST\n受付締切: 2027/01/13 23:59 JST\n公式・チ
  ケットURL: https://collabo-cafe.com/events/collabo/heroaca-ultra-exp
  o-makuhari-messe-2027/
 URL:https://collabo-cafe.com/events/collabo/heroaca-ultra-expo-makuhari-

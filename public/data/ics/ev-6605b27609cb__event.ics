@@ -19,19 +19,15 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-6605b27609cb-eventday@anievent.jp
-<<<<<<< Updated upstream
-DTSTAMP:20261202T192808Z
-=======
-DTSTAMP:20261202T193108Z
->>>>>>> Stashed changes
+DTSTAMP:20261202T195111Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:【開催】キャット・イン・ザ・ハット
-LOCATION:全国の映画館(MOVIE WALKER掲載) (全国・オンライン)
+LOCATION:全国の映画館(劇場公開) (全国・オンライン)
 DESCRIPTION:イベント: キャット・イン・ザ・ハット\n時
- 間: 全国劇場公開\n会場: 全国の映画館(MOVIE WALKER掲載)
-  (全国・オンライン)\nURL: https://www.animatetimes.com/tag/deta
- ils.php?id=29040
+ 間: 全国劇場公開\n会場: 全国の映画館(劇場公開) (全
+ 国・オンライン)\nURL: https://www.animatetimes.com/tag/details.p
+ hp?id=29040
 URL:https://www.animatetimes.com/tag/details.php?id=29040
 BEGIN:VALARM
 ACTION:DISPLAY

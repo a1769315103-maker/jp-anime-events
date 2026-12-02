@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:吸血鬼すぐ死ぬ2 × THEキャラCAFE 12月11日より
+ 開催!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-80a742855a80-eventday@anievent.jp
+DTSTAMP:20261202T195111Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:【開催】吸血鬼すぐ死ぬ2 × THEキャラCAFE 12月11
+ 日より開催!
+LOCATION:会場は詳細ページ参照 (未定)
+DESCRIPTION:イベント: 吸血鬼すぐ死ぬ2 × THEキャラCAFE 12
+ 月11日より開催!\n時間: 詳細は記事・公式参照\n会場: 
+ 会場は詳細ページ参照 (未定)\nURL: https://collabo-cafe.com/
+ events/collabo/kyuketsuki-sugu-shinu-cafe-thechara-party-2026/
+URL:https://collabo-cafe.com/events/collabo/kyuketsuki-sugu-shinu-cafe-t
+ hechara-party-2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 吸血鬼すぐ死ぬ2 × THEキャラCAFE 12
+ 月11日より開催!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -19,20 +19,16 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-123a547a5ecc-eventday@anievent.jp
-<<<<<<< Updated upstream
-DTSTAMP:20261202T192808Z
-=======
-DTSTAMP:20261202T193108Z
->>>>>>> Stashed changes
+DTSTAMP:20261202T195111Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:【開催】「わーすたカウントダウンライブ2026-20
  27(仮)」
-LOCATION:SUPERNOVA KAWASAKI HALL (東京都)
+LOCATION:SUPERNOVA KAWASAKI HALL (未定)
 DESCRIPTION:イベント: 「わーすたカウントダウンライブ2
  026-2027(仮)」\n時間: 開場 22:15 開演 22:45 終演 00:30\n会
- 場: SUPERNOVA KAWASAKI HALL (東京都)\nURL: https://www.eventernote.
- com/events/496997
+ 場: SUPERNOVA KAWASAKI HALL (未定)\nURL: https://www.eventernote.com
+ /events/496997
 URL:https://www.eventernote.com/events/496997
 BEGIN:VALARM
 ACTION:DISPLAY

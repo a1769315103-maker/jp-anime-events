@@ -20,22 +20,18 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-580505d8e819-eventday@anievent.jp
-<<<<<<< Updated upstream
-DTSTAMP:20261202T192808Z
-=======
-DTSTAMP:20261202T193108Z
->>>>>>> Stashed changes
+DTSTAMP:20261202T195111Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270327
 SUMMARY:【開催】香港で3冠、世界各国でチャート1位獲
  得の高瀬統也、ビルボードライブ横浜に初登場決定
 LOCATION:で販売決定 最新記事 最新記事をもっと見る 最
- 新記事をもっと見る POWER PUSH G (神奈川県)
+ 新記事をもっと見る POWER PUSH N (神奈川県)
 DESCRIPTION:イベント: 香港で3冠、世界各国でチャート1
  位獲得の高瀬統也、ビルボードライブ横浜に初登場
  決定\n時間: 詳細はSPICE・イープラス参照\n会場: で販
  売決定 最新記事 最新記事をもっと見る 最新記事を
- もっと見る POWER PUSH G (神奈川県)\nURL: https://eplus.jp/sf/w
+ もっと見る POWER PUSH N (神奈川県)\nURL: https://eplus.jp/sf/w
  ord/0000088640?utm_source=spice.eplus.jp&utm_medium=referral&utm_campai
  gn=350784
 URL:https://eplus.jp/sf/word/0000088640?utm_source=spice.eplus.jp&utm_me

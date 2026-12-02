@@ -20,20 +20,16 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-9b6bf898c38c-eventday@anievent.jp
-<<<<<<< Updated upstream
-DTSTAMP:20261202T192808Z
-=======
-DTSTAMP:20261202T193108Z
->>>>>>> Stashed changes
+DTSTAMP:20261202T195111Z
 DTSTART;VALUE=DATE:20270211
 DTEND;VALUE=DATE:20270212
 SUMMARY:【開催】劇場版ラブールけいぶ 大ピンチ!ねら
  われたマンゴーフェスティバル
-LOCATION:全国の映画館(MOVIE WALKER掲載) (全国・オンライン)
+LOCATION:全国の映画館(劇場公開) (全国・オンライン)
 DESCRIPTION:イベント: 劇場版ラブールけいぶ 大ピンチ!
  ねらわれたマンゴーフェスティバル\n時間: 全国劇場
- 公開\n会場: 全国の映画館(MOVIE WALKER掲載) (全国・オン
- ライン)\nURL: https://www.animatetimes.com/tag/details.php?id=29299
+ 公開\n会場: 全国の映画館(劇場公開) (全国・オンライ
+ ン)\nURL: https://www.animatetimes.com/tag/details.php?id=29299
 URL:https://www.animatetimes.com/tag/details.php?id=29299
 BEGIN:VALARM
 ACTION:DISPLAY

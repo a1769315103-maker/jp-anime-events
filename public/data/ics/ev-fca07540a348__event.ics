@@ -20,20 +20,16 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-fca07540a348-eventday@anievent.jp
-<<<<<<< Updated upstream
-DTSTAMP:20261202T192808Z
-=======
-DTSTAMP:20261202T193108Z
->>>>>>> Stashed changes
+DTSTAMP:20261202T195111Z
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:【開催】新世紀GPXサイバーフォーミュラ EARLYDAYS
   RENEWAL MOVIE EDITION
-LOCATION:全国の映画館(MOVIE WALKER掲載) (全国・オンライン)
+LOCATION:全国の映画館(劇場公開) (全国・オンライン)
 DESCRIPTION:イベント: 新世紀GPXサイバーフォーミュラ EAR
  LYDAYS RENEWAL MOVIE EDITION\n時間: 全国劇場公開\n会場: 全
- 国の映画館(MOVIE WALKER掲載) (全国・オンライン)\nURL: ht
- tps://www.animatetimes.com/tag/details.php?id=29121
+ 国の映画館(劇場公開) (全国・オンライン)\nURL: https://
+ www.animatetimes.com/tag/details.php?id=29121
 URL:https://www.animatetimes.com/tag/details.php?id=29121
 BEGIN:VALARM
 ACTION:DISPLAY

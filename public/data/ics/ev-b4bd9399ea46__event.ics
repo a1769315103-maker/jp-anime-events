@@ -19,19 +19,15 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-b4bd9399ea46-eventday@anievent.jp
-<<<<<<< Updated upstream
-DTSTAMP:20261202T192808Z
-=======
-DTSTAMP:20261202T193108Z
->>>>>>> Stashed changes
+DTSTAMP:20261202T195111Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:【開催】機動警察パトレイバー EZY File 3
-LOCATION:全国の映画館(MOVIE WALKER掲載) (全国・オンライン)
+LOCATION:全国の映画館(劇場公開) (全国・オンライン)
 DESCRIPTION:イベント: 機動警察パトレイバー EZY File 3\n時
- 間: 全国劇場公開\n会場: 全国の映画館(MOVIE WALKER掲載)
-  (全国・オンライン)\nURL: https://www.animatetimes.com/tag/deta
- ils.php?id=24917
+ 間: 全国劇場公開\n会場: 全国の映画館(劇場公開) (全
+ 国・オンライン)\nURL: https://www.animatetimes.com/tag/details.p
+ hp?id=24917
 URL:https://www.animatetimes.com/tag/details.php?id=24917
 BEGIN:VALARM
 ACTION:DISPLAY

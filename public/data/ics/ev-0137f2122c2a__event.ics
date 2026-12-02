@@ -19,19 +19,15 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-0137f2122c2a-eventday@anievent.jp
-<<<<<<< Updated upstream
-DTSTAMP:20261202T192808Z
-=======
-DTSTAMP:20261202T193108Z
->>>>>>> Stashed changes
+DTSTAMP:20261202T195111Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270327
 SUMMARY:【開催】デート・ア・ライブF Last Date
-LOCATION:全国の映画館(MOVIE WALKER掲載) (全国・オンライン)
+LOCATION:全国の映画館(劇場公開) (全国・オンライン)
 DESCRIPTION:イベント: デート・ア・ライブF Last Date\n時間
- : 全国劇場公開\n会場: 全国の映画館(MOVIE WALKER掲載) (
- 全国・オンライン)\nURL: https://www.animatetimes.com/tag/detail
- s.php?id=28212
+ : 全国劇場公開\n会場: 全国の映画館(劇場公開) (全国
+ ・オンライン)\nURL: https://www.animatetimes.com/tag/details.php?
+ id=28212
 URL:https://www.animatetimes.com/tag/details.php?id=28212
 BEGIN:VALARM
 ACTION:DISPLAY

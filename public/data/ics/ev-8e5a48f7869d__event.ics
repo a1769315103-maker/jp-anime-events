@@ -19,19 +19,15 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-8e5a48f7869d-eventday@anievent.jp
-<<<<<<< Updated upstream
-DTSTAMP:20261202T192808Z
-=======
-DTSTAMP:20261202T193108Z
->>>>>>> Stashed changes
+DTSTAMP:20261202T195111Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:【開催】映画ドラえもん のび太の蒸気時間車
-LOCATION:全国の映画館(MOVIE WALKER掲載) (全国・オンライン)
+LOCATION:全国の映画館(劇場公開) (全国・オンライン)
 DESCRIPTION:イベント: 映画ドラえもん のび太の蒸気時間
- 車\n時間: 全国劇場公開\n会場: 全国の映画館(MOVIE WALKE
- R掲載) (全国・オンライン)\nURL: https://www.animatetimes.com/
- tag/details.php?id=28843
+ 車\n時間: 全国劇場公開\n会場: 全国の映画館(劇場公
+ 開) (全国・オンライン)\nURL: https://www.animatetimes.com/tag/
+ details.php?id=28843
 URL:https://www.animatetimes.com/tag/details.php?id=28843
 BEGIN:VALARM
 ACTION:DISPLAY
