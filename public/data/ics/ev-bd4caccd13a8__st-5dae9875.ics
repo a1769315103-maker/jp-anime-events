@@ -1,0 +1,59 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ギヴン展 POPUP in アニメイト札幌・広島・福
+ 岡 12月26日開催!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-bd4caccd13a8-st-5dae9875@anievent.jp
+DTSTAMP:20261203T132629Z
+DTSTART;TZID=Asia/Tokyo:20261202T100000
+DTEND;TZID=Asia/Tokyo:20261202T103000
+SUMMARY:【受付開始】ギヴン展 POPUP in アニメイト札幌・
+ 広島・福岡 12月26日開催!（チケット受付）
+LOCATION:はアニメイト札幌・アニメイト広島・アニメイ
+ トラシック福岡天神 ・初日の12月26日は (北海道)
+DESCRIPTION:イベント: ギヴン展 POPUP in アニメイト札幌・
+ 広島・福岡 12月26日開催!\n受付段階: チケット受付\n
+ 開催日: 2026-12-26 詳細は記事・公式参照\n会場: はアニ
+ メイト札幌・アニメイト広島・アニメイトラシック
+ 福岡天神 ・初日の12月26日は（北海道）\n受付開始: 20
+ 26/12/02 10:00 JST\n受付締切: 2026/12/19 23:59 JST\n公式・チケ
+ ットURL: https://collabo-cafe.com/events/collabo/given-exhibition-enc
+ ore-popup-sapporo-hiroshima-fukuoka-2026/
+URL:https://collabo-cafe.com/events/collabo/given-exhibition-encore-popu
+ p-sapporo-hiroshima-fukuoka-2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: ギヴン展 POPUP in アニメイト札
+ 幌・広島・福岡 12月26日開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: ギヴン展 POPUP in アニメ
+ イト札幌・広島・福岡 12月26日開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: ギヴン展 POPUP i
+ n アニメイト札幌・広島・福岡 12月26日開催!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

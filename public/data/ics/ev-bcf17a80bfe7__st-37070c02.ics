@@ -1,0 +1,59 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:物語シリーズ ポップアップストア in 名古屋
+  12月11日より開催!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-bcf17a80bfe7-st-37070c02@anievent.jp
+DTSTAMP:20261203T132629Z
+DTSTART;TZID=Asia/Tokyo:20261202T100000
+DTEND;TZID=Asia/Tokyo:20261202T103000
+SUMMARY:【受付開始】物語シリーズ ポップアップストア
+  in 名古屋 12月11日より開催!（一般発売）
+LOCATION:は三省堂書店 名古屋本店、営業時間は10:00~21:00
+  ・「不思議の国のアリス (愛知県)
+DESCRIPTION:イベント: 物語シリーズ ポップアップストア
+  in 名古屋 12月11日より開催!\n受付段階: 一般発売\n開
+ 催日: 2026-12-11 詳細は記事・公式参照\n会場: は三省堂
+ 書店 名古屋本店、営業時間は10:00~21:00 ・「不思議の
+ 国のアリス（愛知県）\n受付開始: 2026/12/02 10:00 JST\n受
+ 付締切: 2026/12/15 23:59 JST\n公式・チケットURL: https://coll
+ abo-cafe.com/events/collabo/monogatari-alice-popup-store-sanseido-nagoy
+ a-2026/
+URL:https://collabo-cafe.com/events/collabo/monogatari-alice-popup-store
+ -sanseido-nagoya-2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 物語シリーズ ポップアップス
+ トア in 名古屋 12月11日より開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 物語シリーズ ポップア
+ ップストア in 名古屋 12月11日より開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 物語シリーズ 
+ ポップアップストア in 名古屋 12月11日より開催!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
