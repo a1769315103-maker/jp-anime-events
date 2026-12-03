@@ -1,0 +1,58 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:吉河美希「カッコウの許嫁」最新刊 第35巻 1
+ 2月16日発売!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-90f23691bdd7-st-8c68a9a3@anievent.jp
+DTSTAMP:20261204T011958Z
+DTSTART;TZID=Asia/Tokyo:20261205T100000
+DTEND;TZID=Asia/Tokyo:20261205T103000
+SUMMARY:【受付開始】吉河美希「カッコウの許嫁」最新
+ 刊 第35巻 12月16日発売!（チケット受付）
+LOCATION:12月4日より開催! 2026年12月4日〜12月17日 ONE / 村
+ 田雄介「ワン (東京都)
+DESCRIPTION:イベント: 吉河美希「カッコウの許嫁」最新
+ 刊 第35巻 12月16日発売!\n受付段階: チケット受付\n開
+ 催日: 2026-12-16 詳細は記事・公式参照\n会場: 12月4日よ
+ り開催! 2026年12月4日〜12月17日 ONE / 村田雄介「ワン（
+ 東京都）\n受付開始: 2026/12/05 10:00 JST\n受付締切: 2026/12
+ /20 23:59 JST\n公式・チケットURL: https://collabo-cafe.com/event
+ s/collabo/kakkou-no-iinazuke-comics35-release/
+URL:https://collabo-cafe.com/events/collabo/kakkou-no-iinazuke-comics35-
+ release/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 吉河美希「カッコウの許嫁」
+ 最新刊 第35巻 12月16日発売!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 吉河美希「カッコウの許
+ 嫁」最新刊 第35巻 12月16日発売!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 吉河美希「カ
+ ッコウの許嫁」最新刊 第35巻 12月16日発売!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
