@@ -1,0 +1,58 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ちいかわ POP UP STORE in イオンモール木更津 12
+ 月16日開催!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-14580d7f7964-st-f0a992f1@anievent.jp
+DTSTAMP:20261203T170348Z
+DTSTART;TZID=Asia/Tokyo:20210930T100000
+DTEND;TZID=Asia/Tokyo:20210930T103000
+SUMMARY:【受付開始】ちいかわ POP UP STORE in イオンモー
+ ル木更津 12月16日開催!（チケット受付）
+LOCATION:は1F サウスアトリウムで、期間は2026年12月16日
+ から12月27日までです (東京都)
+DESCRIPTION:イベント: ちいかわ POP UP STORE in イオンモー
+ ル木更津 12月16日開催!\n受付段階: チケット受付\n開
+ 催日: 2026-12-16 詳細は記事・公式参照\n会場: は1F サウ
+ スアトリウムで、期間は2026年12月16日から12月27日ま
+ でです（東京都）\n受付開始: 2021/09/30 10:00 JST\n受付締
+ 切: 2021/12/31 23:59 JST\n公式・チケットURL: https://collabo-ca
+ fe.com/events/collabo/chiikawa-dec-popup-store-aeonmall-kisarazu-2026/
+URL:https://collabo-cafe.com/events/collabo/chiikawa-dec-popup-store-aeo
+ nmall-kisarazu-2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: ちいかわ POP UP STORE in イオン
+ モール木更津 12月16日開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: ちいかわ POP UP STORE in イ
+ オンモール木更津 12月16日開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: ちいかわ POP UP 
+ STORE in イオンモール木更津 12月16日開催!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

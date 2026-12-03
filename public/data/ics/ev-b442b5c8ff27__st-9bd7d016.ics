@@ -1,0 +1,56 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:【SILENT HILL f】Gecco「深水雛子」スタチュー
+ フィギュア【予約開始】
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-b442b5c8ff27-st-9bd7d016@anievent.jp
+DTSTAMP:20261203T170348Z
+DTSTART;TZID=Asia/Tokyo:20261203T150500
+DTEND;TZID=Asia/Tokyo:20261203T153500
+SUMMARY:【受付開始】【SILENT HILL f】Gecco「深水雛子」ス
+ タチューフィギュア【予約開始】（予約受付）
+LOCATION:全国ホビーショップ・オンライン通販 (全国・
+ オンライン)
+DESCRIPTION:イベント: 【SILENT HILL f】Gecco「深水雛子」ス
+ タチューフィギュア【予約開始】\n受付段階: 予約受
+ 付\n開催日: 2027-06-01 2027年6月発売予定\n会場: 全国ホ
+ ビーショップ・オンライン通販（全国・オンライン
+ ）\n受付開始: 2026/12/03 15:05 JST\n公式・チケットURL: http
+ s://figsoku.net/blog-entry-540578.html
+URL:https://figsoku.net/blog-entry-540578.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 【SILENT HILL f】Gecco「深水雛子
+ 」スタチューフィギュア【予約開始】
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 【SILENT HILL f】Gecco「深水
+ 雛子」スタチューフィギュア【予約開始】
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 【SILENT HILL f】G
+ ecco「深水雛子」スタチューフィギュア【予約開始】
+END:VALARM
+END:VEVENT
+END:VCALENDAR
