@@ -1,0 +1,61 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「一番くじ To LOVEる-とらぶる-ダークネス」
+ が12月8日11時より一番くじONLINEにて受注再販売決定!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-334df400f8c3-st-98603ae0@anievent.jp
+DTSTAMP:20261203T210834Z
+DTSTART;TZID=Asia/Tokyo:20261208T110000
+DTEND;TZID=Asia/Tokyo:20261208T113000
+SUMMARY:【受付開始】「一番くじ To LOVEる-とらぶる-ダー
+ クネス」が12月8日11時より一番くじONLINEにて受注再販
+ 売決定!（予約受付）
+LOCATION:各メーカー公式通販・ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: 「一番くじ To LOVEる-とらぶる-ダー
+ クネス」が12月8日11時より一番くじONLINEにて受注再販
+ 売決定!\n受付段階: 予約受付\n開催日: 2026-12-03 予約受
+ 付中\n会場: 各メーカー公式通販・ホビーショップ（
+ 全国・オンライン）\n受付開始: 2026/12/08 11:00 JST\n受付
+ 締切: 2026/12/22 23:59 JST\n公式・チケットURL: https://hobby.w
+ atch.impress.co.jp/docs/news/2161788.html
+URL:https://hobby.watch.impress.co.jp/docs/news/2161788.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 「一番くじ To LOVEる-とらぶる-
+ ダークネス」が12月8日11時より一番くじONLINEにて受注
+ 再販売決定!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 「一番くじ To LOVEる-とら
+ ぶる-ダークネス」が12月8日11時より一番くじONLINEに
+ て受注再販売決定!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 「一番くじ To L
+ OVEる-とらぶる-ダークネス」が12月8日11時より一番く
+ じONLINEにて受注再販売決定!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

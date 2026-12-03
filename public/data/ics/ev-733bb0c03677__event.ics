@@ -1,0 +1,43 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:スパイファミリー × 武蔵野市 2月11日よりコ
+ ラボイベントを開催!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-733bb0c03677-eventday@anievent.jp
+DTSTAMP:20261203T210834Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270212
+SUMMARY:【開催】スパイファミリー × 武蔵野市 2月11日
+ よりコラボイベントを開催!
+LOCATION:会場は詳細ページ参照 (未定)
+DESCRIPTION:イベント: スパイファミリー × 武蔵野市 2月1
+ 1日よりコラボイベントを開催!\n時間: 詳細は記事・
+ 公式参照\n会場: 会場は詳細ページ参照 (未定)\nURL: htt
+ ps://collabo-cafe.com/events/collabo/spyfamily-event-anime-no-musashino
+ -animusa-2026/
+URL:https://collabo-cafe.com/events/collabo/spyfamily-event-anime-no-mus
+ ashino-animusa-2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: スパイファミリー × 武蔵野市 2月1
+ 1日よりコラボイベントを開催!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

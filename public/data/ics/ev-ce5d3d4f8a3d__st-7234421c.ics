@@ -1,0 +1,61 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:イナイレ ストリートファッションVer. スト
+ ア in 東京 12月25日より開催!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-ce5d3d4f8a3d-st-7234421c@anievent.jp
+DTSTAMP:20261203T210834Z
+DTSTART;TZID=Asia/Tokyo:20261113T100000
+DTEND;TZID=Asia/Tokyo:20261113T103000
+SUMMARY:【受付開始】イナイレ ストリートファッション
+ Ver. ストア in 東京 12月25日より開催!（チケット受付
+ ）
+LOCATION:限定の「特典イラストカード全2種」をランダ
+ ムで1枚プレゼント! さらに、税込5\,00 (東京都)
+DESCRIPTION:イベント: イナイレ ストリートファッション
+ Ver. ストア in 東京 12月25日より開催!\n受付段階: チケ
+ ット受付\n開催日: 2026-12-25 詳細は記事・公式参照\n会
+ 場: 限定の「特典イラストカード全2種」をランダム
+ で1枚プレゼント! さらに、税込5\,00（東京都）\n受付
+ 開始: 2026/11/13 10:00 JST\n受付締切: 2026/12/06 23:59 JST\n公
+ 式・チケットURL: https://collabo-cafe.com/events/collabo/inazuma-
+ eleven-pop-up-store-shinjuku-2026/
+URL:https://collabo-cafe.com/events/collabo/inazuma-eleven-pop-up-store-
+ shinjuku-2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: イナイレ ストリートファッシ
+ ョンVer. ストア in 東京 12月25日より開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: イナイレ ストリートフ
+ ァッションVer. ストア in 東京 12月25日より開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: イナイレ スト
+ リートファッションVer. ストア in 東京 12月25日より開
+ 催!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
