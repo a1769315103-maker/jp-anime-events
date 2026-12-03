@@ -1,0 +1,60 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:【学園アイドルマスター】デザインココ「
+ 花海佑芽 Begrazia Ver.」フィギュア【予約開始】
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-f01747f3d384-st-61b4f62e@anievent.jp
+DTSTAMP:20261203T105041Z
+DTSTART;TZID=Asia/Tokyo:20261203T101448
+DTEND;TZID=Asia/Tokyo:20261203T104448
+SUMMARY:【受付開始】【学園アイドルマスター】デザイ
+ ンココ「花海佑芽 Begrazia Ver.」フィギュア【予約開始
+ 】（予約受付）
+LOCATION:全国ホビーショップ・オンライン通販 (全国・
+ オンライン)
+DESCRIPTION:イベント: 【学園アイドルマスター】デザイ
+ ンココ「花海佑芽 Begrazia Ver.」フィギュア【予約開始
+ 】\n受付段階: 予約受付\n開催日: 2028-01-01 2028年1月発
+ 売予定\n会場: 全国ホビーショップ・オンライン通販
+ （全国・オンライン）\n受付開始: 2026/12/03 10:14 JST\n公
+ 式・チケットURL: https://figsoku.net/blog-entry-540407.html
+URL:https://figsoku.net/blog-entry-540407.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 【学園アイドルマスター】デ
+ ザインココ「花海佑芽 Begrazia Ver.」フィギュア【予約
+ 開始】
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 【学園アイドルマスター
+ 】デザインココ「花海佑芽 Begrazia Ver.」フィギュア【
+ 予約開始】
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 【学園アイド
+ ルマスター】デザインココ「花海佑芽 Begrazia Ver.」フ
+ ィギュア【予約開始】
+END:VALARM
+END:VEVENT
+END:VCALENDAR

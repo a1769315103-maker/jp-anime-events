@@ -1,0 +1,59 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ルルットリリィ POP UP STORE in ロフト 12月25日
+ より順次開催!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-f67e8322b9f8-st-7102407d@anievent.jp
+DTSTAMP:20261203T105041Z
+DTSTART;TZID=Asia/Tokyo:20261204T100000
+DTEND;TZID=Asia/Tokyo:20261204T103000
+SUMMARY:【受付開始】ルルットリリィ POP UP STORE in ロフ
+ ト 12月25日より順次開催!（チケット受付）
+LOCATION:とも最終日は17時閉場です 以下広告のあとに記
+ 事が続きます 魔法の姉妹ルルットリリィ (東京都)
+DESCRIPTION:イベント: ルルットリリィ POP UP STORE in ロフ
+ ト 12月25日より順次開催!\n受付段階: チケット受付\n
+ 開催日: 2026-12-25 詳細は記事・公式参照\n会場: とも最
+ 終日は17時閉場です 以下広告のあとに記事が続きま
+ す 魔法の姉妹ルルットリリィ（東京都）\n受付開始: 
+ 2026/12/04 10:00 JST\n受付締切: 2027/04/11 23:59 JST\n公式・チ
+ ケットURL: https://collabo-cafe.com/events/collabo/luluttolilly-moa-
+ wansumoa-popup-loft-2026/
+URL:https://collabo-cafe.com/events/collabo/luluttolilly-moa-wansumoa-po
+ pup-loft-2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: ルルットリリィ POP UP STORE in 
+ ロフト 12月25日より順次開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: ルルットリリィ POP UP STOR
+ E in ロフト 12月25日より順次開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: ルルットリリ
+ ィ POP UP STORE in ロフト 12月25日より順次開催!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
