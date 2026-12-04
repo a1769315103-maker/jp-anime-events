@@ -1,0 +1,43 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:【明るく優しいエリート男性】 理解がある 
+ or アニメ・マンガ・ゲームが好きな方
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-fd7a3875b3f2-eventday@anievent.jp
+DTSTAMP:20261205T054217Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:【開催】【明るく優しいエリート男性】 理解が
+ ある or アニメ・マンガ・ゲームが好きな方
+LOCATION:IBJ Matching 正しい晩ごはん 白-はく-池袋店 (東京
+ 都)
+DESCRIPTION:イベント: 【明るく優しいエリート男性】 理
+ 解がある or アニメ・マンガ・ゲームが好きな方\n時
+ 間: 14:00〜\n会場: IBJ Matching 正しい晩ごはん 白-はく-
+ 池袋店 (東京都)\nURL: https://piro-to.com/e/0f6e5091-c6ca-4392-92
+ ba-f5b2b0427fc3
+URL:https://piro-to.com/e/0f6e5091-c6ca-4392-92ba-f5b2b0427fc3
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 【明るく優しいエリート男性】 理
+ 解がある or アニメ・マンガ・ゲームが好きな方
+END:VALARM
+END:VEVENT
+END:VCALENDAR
