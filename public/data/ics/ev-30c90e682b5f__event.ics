@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:【すーぱーそに子】ムチュートフィギュア
+ 「すーぱーそに子 20周年記念スパンコールドレスver.
+ 」プライズフィギュア【原型公開】
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-30c90e682b5f-eventday@anievent.jp
+DTSTAMP:20261204T220114Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:【開催】【すーぱーそに子】ムチュートフィギ
+ ュア「すーぱーそに子 20周年記念スパンコールドレ
+ スver.」プライズフィギュア【原型公開】
+LOCATION:全国ホビーショップ・オンライン通販 (全国・
+ オンライン)
+DESCRIPTION:イベント: 【すーぱーそに子】ムチュートフ
+ ィギュア「すーぱーそに子 20周年記念スパンコール
+ ドレスver.」プライズフィギュア【原型公開】\n時間: 
+ 新作発表・原型公開\n会場: 全国ホビーショップ・オ
+ ンライン通販 (全国・オンライン)\nURL: https://figsoku.net
+ /blog-entry-541260.html
+URL:https://figsoku.net/blog-entry-541260.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 【すーぱーそに子】ムチュートフ
+ ィギュア「すーぱーそに子 20周年記念スパンコール
+ ドレスver.」プライズフィギュア【原型公開】
+END:VALARM
+END:VEVENT
+END:VCALENDAR
