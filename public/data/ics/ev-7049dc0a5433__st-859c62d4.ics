@@ -1,0 +1,60 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:墓場昇天録カイジ POP UP in 墓場の画廊 中野
+ 店 1月21日より開催!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-7049dc0a5433-st-859c62d4@anievent.jp
+DTSTAMP:20261204T175937Z
+DTSTART;TZID=Asia/Tokyo:20261204T100000
+DTEND;TZID=Asia/Tokyo:20261204T103000
+SUMMARY:【受付開始】墓場昇天録カイジ POP UP in 墓場の
+ 画廊 中野店 1月21日より開催!（チケット受付）
+LOCATION:では、原作イラストを使用した、墓場の画廊な
+ らではのアパレルやグッズが多数販売されます (東京
+ 都)
+DESCRIPTION:イベント: 墓場昇天録カイジ POP UP in 墓場の
+ 画廊 中野店 1月21日より開催!\n受付段階: チケット受
+ 付\n開催日: 2027-01-21 詳細は記事・公式参照\n会場: で
+ は、原作イラストを使用した、墓場の画廊ならでは
+ のアパレルやグッズが多数販売されます（東京都）\n
+ 受付開始: 2026/12/04 10:00 JST\n受付締切: 2027/01/10 23:59 JST\
+ n公式・チケットURL: https://collabo-cafe.com/events/collabo/kaij
+ i-revenge-game-movie-popup-hakabanogarou-nakano-2027/
+URL:https://collabo-cafe.com/events/collabo/kaiji-revenge-game-movie-pop
+ up-hakabanogarou-nakano-2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 墓場昇天録カイジ POP UP in 墓
+ 場の画廊 中野店 1月21日より開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 墓場昇天録カイジ POP UP i
+ n 墓場の画廊 中野店 1月21日より開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 墓場昇天録カ
+ イジ POP UP in 墓場の画廊 中野店 1月21日より開催!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
