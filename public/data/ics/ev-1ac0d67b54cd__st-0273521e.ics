@@ -1,0 +1,61 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:【ドールズフロントライン】KAWA DESIGN「SOPPO 
+ 10周年アニバ一サリ一.ver」フィギュア【11日予約開始
+ 】
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-1ac0d67b54cd-st-0273521e@anievent.jp
+DTSTAMP:20261204T140112Z
+DTSTART;TZID=Asia/Tokyo:20261211T120000
+DTEND;TZID=Asia/Tokyo:20261211T123000
+SUMMARY:【受付開始】【ドールズフロントライン】KAWA DE
+ SIGN「SOPPO 10周年アニバ一サリ一.ver」フィギュア【11
+ 日予約開始】（予約受付）
+LOCATION:全国ホビーショップ・オンライン通販 (全国・
+ オンライン)
+DESCRIPTION:イベント: 【ドールズフロントライン】KAWA DE
+ SIGN「SOPPO 10周年アニバ一サリ一.ver」フィギュア【11
+ 日予約開始】\n受付段階: 予約受付\n開催日: 2026-12-04 
+ 予約受付中\n会場: 全国ホビーショップ・オンライン
+ 通販（全国・オンライン）\n受付開始: 2026/12/11 12:00 JS
+ T\n公式・チケットURL: https://figsoku.net/blog-entry-541052.html
+URL:https://figsoku.net/blog-entry-541052.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 【ドールズフロントライン】K
+ AWA DESIGN「SOPPO 10周年アニバ一サリ一.ver」フィギュア
+ 【11日予約開始】
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 【ドールズフロントライ
+ ン】KAWA DESIGN「SOPPO 10周年アニバ一サリ一.ver」フィギ
+ ュア【11日予約開始】
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 【ドールズフ
+ ロントライン】KAWA DESIGN「SOPPO 10周年アニバ一サリ一.
+ ver」フィギュア【11日予約開始】
+END:VALARM
+END:VEVENT
+END:VCALENDAR
