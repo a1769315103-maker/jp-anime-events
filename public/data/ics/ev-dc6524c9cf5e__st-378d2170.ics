@@ -20,19 +20,20 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-dc6524c9cf5e-st-378d2170@anievent.jp
-DTSTAMP:20261204T105327Z
+DTSTAMP:20261204T123451Z
 DTSTART;TZID=Asia/Tokyo:20261201T100000
 DTEND;TZID=Asia/Tokyo:20261201T103000
 SUMMARY:【受付開始】劇場版 薬屋のひとりごと カフェ 1
  2月11日より4店舗で順次開催!（チケット受付）
-LOCATION:会場は詳細ページ参照 (東京都)
+LOCATION:2027年1月より開催! GERA 思い出し笑い POP UP in 渋
+ 谷ヒカリエ (東京都)
 DESCRIPTION:イベント: 劇場版 薬屋のひとりごと カフェ 1
  2月11日より4店舗で順次開催!\n受付段階: チケット受
- 付\n開催日: 2026-12-11 詳細は記事・公式参照\n会場: 会
- 場は詳細ページ参照（東京都）\n受付開始: 2026/12/01 10
- :00 JST\n受付締切: 2026/12/19 23:59 JST\n公式・チケットURL: 
- https://collabo-cafe.com/events/collabo/kusuriya-movie-hiho-cafe-boxcaf
- e-2026-2027/
+ 付\n開催日: 2026-12-11 詳細は記事・公式参照\n会場: 2027
+ 年1月より開催! GERA 思い出し笑い POP UP in 渋谷ヒカリ
+ エ（東京都）\n受付開始: 2026/12/01 10:00 JST\n受付締切: 2
+ 026/12/19 23:59 JST\n公式・チケットURL: https://collabo-cafe.com
+ /events/collabo/kusuriya-movie-hiho-cafe-boxcafe-2026-2027/
 URL:https://collabo-cafe.com/events/collabo/kusuriya-movie-hiho-cafe-box
  cafe-2026-2027/
 BEGIN:VALARM
