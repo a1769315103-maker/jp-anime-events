@@ -1,0 +1,45 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「ツイステ エピソード オブ サバナクロー
+ 」寮対抗イベントを前に、レオナが不穏な表情を...
+ 第1話先行カット
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-07d01f589b21-eventday@anievent.jp
+DTSTAMP:20261204T194956Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:【開催】「ツイステ エピソード オブ サバナク
+ ロー」寮対抗イベントを前に、レオナが不穏な表情
+ を...第1話先行カット
+LOCATION:全国・オンライン (全国・オンライン)
+DESCRIPTION:イベント: 「ツイステ エピソード オブ サバ
+ ナクロー」寮対抗イベントを前に、レオナが不穏な
+ 表情を...第1話先行カット\n時間: 詳細は公式記事参照
+ \n会場: 全国・オンライン (全国・オンライン)\nURL: htt
+ ps://animeanime.jp/article/2026/12/04/105350.html
+URL:https://animeanime.jp/article/2026/12/04/105350.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 「ツイステ エピソード オブ サバ
+ ナクロー」寮対抗イベントを前に、レオナが不穏な
+ 表情を...第1話先行カット
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,54 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Paradox Live on Stage -Road to Legend-“FATE”
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-dbdb1e7161ce-st-9e0ca299@anievent.jp
+DTSTAMP:20261204T194956Z
+DTSTART;TZID=Asia/Tokyo:20270221T100000
+DTEND;TZID=Asia/Tokyo:20270221T103000
+SUMMARY:【受付開始】Paradox Live on Stage -Road to Legend-“FATE
+ ”（公式最終先行）
+LOCATION:北海道 (北海道)
+DESCRIPTION:イベント: Paradox Live on Stage -Road to Legend-“FATE
+ ”\n受付段階: 公式最終先行\n開催日: 2027-02-21 開演・
+ 受付詳細はぴあ参照\n会場: 北海道（北海道）\n受付
+ 開始: 2027/02/21 10:00 JST\n受付締切: 2027/02/26 23:59 JST\n公
+ 式・チケットURL: https://t.pia.jp/pia/event/event.do?eventCd=2638
+ 929
+URL:https://t.pia.jp/pia/event/event.do?eventCd=2638929
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: Paradox Live on Stage -Road to Legend-
+ “FATE”
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: Paradox Live on Stage -Road to Le
+ gend-“FATE”
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: Paradox Live on Stag
+ e -Road to Legend-“FATE”
+END:VALARM
+END:VEVENT
+END:VCALENDAR

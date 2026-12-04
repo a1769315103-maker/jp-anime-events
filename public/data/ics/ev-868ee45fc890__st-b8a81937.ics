@@ -1,0 +1,60 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ちいかわ むちゃフォトパーティ!! in 京都 12
+ 月12日に開催!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-868ee45fc890-st-b8a81937@anievent.jp
+DTSTAMP:20261204T194956Z
+DTSTART;TZID=Asia/Tokyo:20261215T100000
+DTEND;TZID=Asia/Tokyo:20261215T103000
+SUMMARY:【受付開始】ちいかわ むちゃフォトパーティ!! 
+ in 京都 12月12日に開催!（チケット受付）
+LOCATION:は1階憩いの広場で、ちいかわ・ハチワレ・う
+ さぎの写真撮影会と、スマートフォンを手に館 (京都
+ 府)
+DESCRIPTION:イベント: ちいかわ むちゃフォトパーティ!! 
+ in 京都 12月12日に開催!\n受付段階: チケット受付\n開
+ 催日: 2026-12-12 詳細は記事・公式参照\n会場: は1階憩
+ いの広場で、ちいかわ・ハチワレ・うさぎの写真撮
+ 影会と、スマートフォンを手に館（京都府）\n受付開
+ 始: 2026/12/15 10:00 JST\n受付締切: 2026/12/31 23:59 JST\n公式
+ ・チケットURL: https://collabo-cafe.com/events/collabo/chiikawa-mu
+ cha-photo-party-aeonmall-kumiyama-2026/
+URL:https://collabo-cafe.com/events/collabo/chiikawa-mucha-photo-party-a
+ eonmall-kumiyama-2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: ちいかわ むちゃフォトパーテ
+ ィ!! in 京都 12月12日に開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: ちいかわ むちゃフォト
+ パーティ!! in 京都 12月12日に開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: ちいかわ むち
+ ゃフォトパーティ!! in 京都 12月12日に開催!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
