@@ -1,0 +1,51 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:TVアニメ『ふつつかな悪女ではございますが
+  ~雛宮蝶鼠とりかえ伝~』第2クール、入れ替わり後の
+ 玲琳・慧月のキャラクタービジュアル公開
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-ed161109e1bc-eventday@anievent.jp
+DTSTAMP:20261205T074635Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:【開催】TVアニメ『ふつつかな悪女ではござい
+ ますが ~雛宮蝶鼠とりかえ伝~』第2クール、入れ替わ
+ り後の玲琳・慧月のキャラクタービジュアル公開
+LOCATION:で販売決定 最新記事 最新記事をもっと見る 最
+ 新記事をもっと見る POWER PUSH 橋 (神奈川県)
+DESCRIPTION:イベント: TVアニメ『ふつつかな悪女ではご
+ ざいますが ~雛宮蝶鼠とりかえ伝~』第2クール、入れ
+ 替わり後の玲琳・慧月のキャラクタービジュアル公
+ 開\n時間: 詳細はSPICE・イープラス参照\n会場: で販売
+ 決定 最新記事 最新記事をもっと見る 最新記事をも
+ っと見る POWER PUSH 橋 (神奈川県)\nURL: https://eplus.jp/sf/wo
+ rd/0000109479?utm_source=spice.eplus.jp&utm_medium=referral&utm_campaig
+ n=350935
+URL:https://eplus.jp/sf/word/0000109479?utm_source=spice.eplus.jp&utm_me
+ dium=referral&utm_campaign=350935
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: TVアニメ『ふつつかな悪女ではご
+ ざいますが ~雛宮蝶鼠とりかえ伝~』第2クール、入れ
+ 替わり後の玲琳・慧月のキャラクタービジュアル公
+ 開
+END:VALARM
+END:VEVENT
+END:VCALENDAR
