@@ -1,0 +1,59 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ドズル社 冬市 POP UP in HMV 12月16日より順次開
+ 催!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-8a5c0c8167a8-st-24d7b7e9@anievent.jp
+DTSTAMP:20261205T194640Z
+DTSTART;TZID=Asia/Tokyo:20261213T100000
+DTEND;TZID=Asia/Tokyo:20261213T103000
+SUMMARY:【受付開始】ドズル社 冬市 POP UP in HMV 12月16日
+ より順次開催!（先行抽選）
+LOCATION:のチラシからオンラインくじ『ドズル社おうち
+ でホリデーくじ』に参加可能 以下広告のあと (東京
+ 都)
+DESCRIPTION:イベント: ドズル社 冬市 POP UP in HMV 12月16日
+ より順次開催!\n受付段階: 先行抽選\n開催日: 2026-12-16 
+ 詳細は記事・公式参照\n会場: のチラシからオンライ
+ ンくじ『ドズル社おうちでホリデーくじ』に参加可
+ 能 以下広告のあと（東京都）\n受付開始: 2026/12/13 10:0
+ 0 JST\n公式・チケットURL: https://collabo-cafe.com/events/collab
+ o/dozle-holiday-market-popup-shop-hmv-2026-2027/
+URL:https://collabo-cafe.com/events/collabo/dozle-holiday-market-popup-s
+ hop-hmv-2026-2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: ドズル社 冬市 POP UP in HMV 12月1
+ 6日より順次開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: ドズル社 冬市 POP UP in HMV
+  12月16日より順次開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: ドズル社 冬市 
+ POP UP in HMV 12月16日より順次開催!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

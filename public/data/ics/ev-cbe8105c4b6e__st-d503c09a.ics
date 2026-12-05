@@ -1,0 +1,56 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:入間くん ポップアップストア in マルイ 12月
+ 25日より順次開催!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-cbe8105c4b6e-st-d503c09a@anievent.jp
+DTSTAMP:20261205T194640Z
+DTSTART;TZID=Asia/Tokyo:20261209T100000
+DTEND;TZID=Asia/Tokyo:20261209T103000
+SUMMARY:【受付開始】入間くん ポップアップストア in 
+ マルイ 12月25日より順次開催!（チケット受付）
+LOCATION:を巡回します (東京都)
+DESCRIPTION:イベント: 入間くん ポップアップストア in 
+ マルイ 12月25日より順次開催!\n受付段階: チケット受
+ 付\n開催日: 2026-12-25 詳細は記事・公式参照\n会場: を
+ 巡回します（東京都）\n受付開始: 2026/12/09 10:00 JST\n受
+ 付締切: 2026/12/23 23:59 JST\n公式・チケットURL: https://coll
+ abo-cafe.com/events/collabo/irumakun-mafia-popup-shop-marui-2026-2027/
+URL:https://collabo-cafe.com/events/collabo/irumakun-mafia-popup-shop-ma
+ rui-2026-2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 入間くん ポップアップストア
+  in マルイ 12月25日より順次開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 入間くん ポップアップ
+ ストア in マルイ 12月25日より順次開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 入間くん ポッ
+ プアップストア in マルイ 12月25日より順次開催!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
