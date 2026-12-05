@@ -1,0 +1,59 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ツイステ エピソード オブ サバナクロー 12
+ 月23日配信開始! キャスト・主題歌
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-95ac5cc2573c-st-b59eee98@anievent.jp
+DTSTAMP:20261205T174501Z
+DTSTART;TZID=Asia/Tokyo:20261210T100000
+DTEND;TZID=Asia/Tokyo:20261210T103000
+SUMMARY:【受付開始】ツイステ エピソード オブ サバナ
+ クロー 12月23日配信開始! キャスト・主題歌（チケッ
+ ト受付）
+LOCATION:全国・オンライン (東京都)
+DESCRIPTION:イベント: ツイステ エピソード オブ サバナ
+ クロー 12月23日配信開始! キャスト・主題歌\n受付段
+ 階: チケット受付\n開催日: 2026-12-23 詳細は記事・公式
+ 参照\n会場: 全国・オンライン（東京都）\n受付開始: 
+ 2026/12/10 10:00 JST\n受付締切: 2027/01/05 23:59 JST\n公式・チ
+ ケットURL: https://collabo-cafe.com/events/collabo/twisted-wonderlan
+ d-anime-savanaclaw-2026/
+URL:https://collabo-cafe.com/events/collabo/twisted-wonderland-anime-sav
+ anaclaw-2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: ツイステ エピソード オブ サ
+ バナクロー 12月23日配信開始! キャスト・主題歌
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: ツイステ エピソード オ
+ ブ サバナクロー 12月23日配信開始! キャスト・主題歌
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: ツイステ エピ
+ ソード オブ サバナクロー 12月23日配信開始! キャス
+ ト・主題歌
+END:VALARM
+END:VEVENT
+END:VCALENDAR
