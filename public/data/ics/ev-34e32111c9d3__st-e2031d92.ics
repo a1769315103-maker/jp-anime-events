@@ -1,0 +1,57 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:狼と香辛料 秋の花畑に佇むドレス姿のホロ 
+ 描き下ろしグッズ再販!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-34e32111c9d3-st-e2031d92@anievent.jp
+DTSTAMP:20261206T174255Z
+DTSTART;TZID=Asia/Tokyo:20271128T100000
+DTEND;TZID=Asia/Tokyo:20271128T103000
+SUMMARY:【受付開始】狼と香辛料 秋の花畑に佇むドレス
+ 姿のホロ 描き下ろしグッズ再販!（チケット受付）
+LOCATION:会場は詳細ページ参照 (東京都)
+DESCRIPTION:イベント: 狼と香辛料 秋の花畑に佇むドレス
+ 姿のホロ 描き下ろしグッズ再販!\n受付段階: チケッ
+ ト受付\n開催日: 2026-12-06 詳細は記事・公式参照\n会場
+ : 会場は詳細ページ参照（東京都）\n受付開始: 2027/11/
+ 28 10:00 JST\n受付締切: 2027/12/01 23:59 JST\n公式・チケット
+ URL: https://collabo-cafe.com/events/collabo/spice-and-wolf-dress-resal
+ e-azumaker-anime-store-goods2026/
+URL:https://collabo-cafe.com/events/collabo/spice-and-wolf-dress-resale-
+ azumaker-anime-store-goods2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 狼と香辛料 秋の花畑に佇むド
+ レス姿のホロ 描き下ろしグッズ再販!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 狼と香辛料 秋の花畑に
+ 佇むドレス姿のホロ 描き下ろしグッズ再販!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 狼と香辛料 秋
+ の花畑に佇むドレス姿のホロ 描き下ろしグッズ再販!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
