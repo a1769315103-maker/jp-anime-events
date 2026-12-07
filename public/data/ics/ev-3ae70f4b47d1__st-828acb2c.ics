@@ -1,0 +1,57 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ガンダムSEED FREEDOM ぬいとおやすみ 描き下ろ
+ しグッズ発売!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-3ae70f4b47d1-st-828acb2c@anievent.jp
+DTSTAMP:20261207T161048Z
+DTSTART;TZID=Asia/Tokyo:20261209T100000
+DTEND;TZID=Asia/Tokyo:20261209T103000
+SUMMARY:【受付開始】ガンダムSEED FREEDOM ぬいとおやすみ
+  描き下ろしグッズ発売!（チケット受付）
+LOCATION:会場は詳細ページ参照 (東京都)
+DESCRIPTION:イベント: ガンダムSEED FREEDOM ぬいとおやすみ
+  描き下ろしグッズ発売!\n受付段階: チケット受付\n開
+ 催日: 2026-12-07 詳細は記事・公式参照\n会場: 会場は詳
+ 細ページ参照（東京都）\n受付開始: 2026/12/09 10:00 JST\n
+ 受付締切: 2027/02/28 23:59 JST\n公式・チケットURL: https://c
+ ollabo-cafe.com/events/collabo/gundam-seed-freedom-zero-nui-oyasumi-sun
+ star-anime-store-goods2026/
+URL:https://collabo-cafe.com/events/collabo/gundam-seed-freedom-zero-nui
+ -oyasumi-sunstar-anime-store-goods2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: ガンダムSEED FREEDOM ぬいとおや
+ すみ 描き下ろしグッズ発売!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: ガンダムSEED FREEDOM ぬい
+ とおやすみ 描き下ろしグッズ発売!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: ガンダムSEED FRE
+ EDOM ぬいとおやすみ 描き下ろしグッズ発売!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

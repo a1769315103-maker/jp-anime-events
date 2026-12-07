@@ -1,0 +1,58 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ファインダーシリーズ × 洒落CAFE 有楽町 1月
+ 5日より開催!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-bbeedcef07b2-st-113d6edf@anievent.jp
+DTSTAMP:20261207T161048Z
+DTSTART;TZID=Asia/Tokyo:20261207T100000
+DTEND;TZID=Asia/Tokyo:20261207T103000
+SUMMARY:【受付開始】ファインダーシリーズ × 洒落CAFE 
+ 有楽町 1月5日より開催!（チケット受付）
+LOCATION:の洒落CAFE théâtre 有楽町マルイ店では、11月に 
+ MAOのコラボカフェ (東京都)
+DESCRIPTION:イベント: ファインダーシリーズ × 洒落CAFE 
+ 有楽町 1月5日より開催!\n受付段階: チケット受付\n開
+ 催日: 2027-01-05 詳細は記事・公式参照\n会場: の洒落CAF
+ E théâtre 有楽町マルイ店では、11月に MAOのコラボカ
+ フェ（東京都）\n受付開始: 2026/12/07 10:00 JST\n受付締切
+ : 2026/12/19 23:59 JST\n公式・チケットURL: https://collabo-cafe.
+ com/events/collabo/finder-series-cafe-share-cafe-yurakucho-2027/
+URL:https://collabo-cafe.com/events/collabo/finder-series-cafe-share-caf
+ e-yurakucho-2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: ファインダーシリーズ × 洒落
+ CAFE 有楽町 1月5日より開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: ファインダーシリーズ ×
+  洒落CAFE 有楽町 1月5日より開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: ファインダー
+ シリーズ × 洒落CAFE 有楽町 1月5日より開催!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
