@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:オーケストラで聴くアニメ音楽の世界~ディ
+ ズニー・ジブリ・日本アニメの傑作選~
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-1288c20fd6f2-eventday@anievent.jp
+DTSTAMP:20261208T015350Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:【開催】オーケストラで聴くアニメ音楽の世界~
+ ディズニー・ジブリ・日本アニメの傑作選~
+LOCATION:北海道 (北海道)
+DESCRIPTION:イベント: オーケストラで聴くアニメ音楽の
+ 世界~ディズニー・ジブリ・日本アニメの傑作選~\n時
+ 間: 開演・受付詳細はぴあ参照\n会場: 北海道 (北海道
+ )\nURL: https://t.pia.jp/pia/event/event.do?eventCd=2625094
+URL:https://t.pia.jp/pia/event/event.do?eventCd=2625094
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: オーケストラで聴くアニメ音楽の
+ 世界~ディズニー・ジブリ・日本アニメの傑作選~
+END:VALARM
+END:VEVENT
+END:VCALENDAR
