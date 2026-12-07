@@ -1,0 +1,63 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:【ハイスクールD×D】ゴールデンヘッド「姫
+ 島朱乃 レースクイーンver.」1/3.5フィギュア【予約開
+ 始・あみあみ限定版あり】
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-19e82d961b35-st-f9f38bfd@anievent.jp
+DTSTAMP:20261207T115234Z
+DTSTART;TZID=Asia/Tokyo:20261207T110520
+DTEND;TZID=Asia/Tokyo:20261207T113520
+SUMMARY:【受付開始】【ハイスクールD×D】ゴールデンヘ
+ ッド「姫島朱乃 レースクイーンver.」1/3.5フィギュア
+ 【予約開始・あみあみ限定版あり】（予約受付）
+LOCATION:全国ホビーショップ・オンライン通販 (全国・
+ オンライン)
+DESCRIPTION:イベント: 【ハイスクールD×D】ゴールデンヘ
+ ッド「姫島朱乃 レースクイーンver.」1/3.5フィギュア
+ 【予約開始・あみあみ限定版あり】\n受付段階: 予約
+ 受付\n開催日: 2026-12-07 予約受付中\n会場: 全国ホビー
+ ショップ・オンライン通販（全国・オンライン）\n受
+ 付開始: 2026/12/07 11:05 JST\n公式・チケットURL: https://figs
+ oku.net/blog-entry-541435.html
+URL:https://figsoku.net/blog-entry-541435.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 【ハイスクールD×D】ゴールデ
+ ンヘッド「姫島朱乃 レースクイーンver.」1/3.5フィギ
+ ュア【予約開始・あみあみ限定版あり】
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 【ハイスクールD×D】ゴ
+ ールデンヘッド「姫島朱乃 レースクイーンver.」1/3.5
+ フィギュア【予約開始・あみあみ限定版あり】
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 【ハイスクー
+ ルD×D】ゴールデンヘッド「姫島朱乃 レースクイーン
+ ver.」1/3.5フィギュア【予約開始・あみあみ限定版あ
+ り】
+END:VALARM
+END:VEVENT
+END:VCALENDAR

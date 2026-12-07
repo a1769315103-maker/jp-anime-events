@@ -1,0 +1,50 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:『ウマ娘 プリティーダービー』より「オル
+ フェーヴル」が1/7スケールフィギュアで登場!2028年1
+ 月発売予定パーツの差し替えで2種類の表情が再現可
+ 能
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-1f058582626f-eventday@anievent.jp
+DTSTAMP:20261207T115234Z
+DTSTART;VALUE=DATE:20280101
+DTEND;VALUE=DATE:20280102
+SUMMARY:【開催】『ウマ娘 プリティーダービー』より「
+ オルフェーヴル」が1/7スケールフィギュアで登場!2028
+ 年1月発売予定パーツの差し替えで2種類の表情が再現
+ 可能
+LOCATION:各メーカー公式通販・ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: 『ウマ娘 プリティーダービー』よ
+ り「オルフェーヴル」が1/7スケールフィギュアで登
+ 場!2028年1月発売予定パーツの差し替えで2種類の表情
+ が再現可能\n時間: 2028年1月発売予定\n会場: 各メーカ
+ ー公式通販・ホビーショップ (全国・オンライン)\nURL
+ : https://hobby.watch.impress.co.jp/docs/news/2159948.html
+URL:https://hobby.watch.impress.co.jp/docs/news/2159948.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 『ウマ娘 プリティーダービー』よ
+ り「オルフェーヴル」が1/7スケールフィギュアで登
+ 場!2028年1月発売予定パーツの差し替えで2種類の表情
+ が再現可能
+END:VALARM
+END:VEVENT
+END:VCALENDAR

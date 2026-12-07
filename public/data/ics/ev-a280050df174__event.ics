@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:豆腐屋、喫茶店、昭和の街角がここに! メガ
+ ハウス、ミニチュア「みにあつめ 街角アルバム」2027
+ 年1月下旬発売
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-a280050df174-eventday@anievent.jp
+DTSTAMP:20261207T115234Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:【開催】豆腐屋、喫茶店、昭和の街角がここに!
+  メガハウス、ミニチュア「みにあつめ 街角アルバム
+ 」2027年1月下旬発売
+LOCATION:各メーカー公式通販・ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: 豆腐屋、喫茶店、昭和の街角がこ
+ こに! メガハウス、ミニチュア「みにあつめ 街角ア
+ ルバム」2027年1月下旬発売\n時間: 新作・予約情報\n会
+ 場: 各メーカー公式通販・ホビーショップ (全国・オ
+ ンライン)\nURL: https://hobby.watch.impress.co.jp/docs/news/2162396
+ .html
+URL:https://hobby.watch.impress.co.jp/docs/news/2162396.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 豆腐屋、喫茶店、昭和の街角がこ
+ こに! メガハウス、ミニチュア「みにあつめ 街角ア
+ ルバム」2027年1月下旬発売
+END:VALARM
+END:VEVENT
+END:VCALENDAR
