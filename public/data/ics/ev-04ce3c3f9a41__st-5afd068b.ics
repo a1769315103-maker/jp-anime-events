@@ -1,0 +1,56 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:コリラックマ バッグ・ウェアなど 12月8日よ
+ りしまむらに登場!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-04ce3c3f9a41-st-5afd068b@anievent.jp
+DTSTAMP:20261207T140458Z
+DTSTART;TZID=Asia/Tokyo:20261208T100000
+DTEND;TZID=Asia/Tokyo:20261208T103000
+SUMMARY:【受付開始】コリラックマ バッグ・ウェアなど
+  12月8日よりしまむらに登場!（一般発売）
+LOCATION:会場は詳細ページ参照 (東京都)
+DESCRIPTION:イベント: コリラックマ バッグ・ウェアなど
+  12月8日よりしまむらに登場!\n受付段階: 一般発売\n開
+ 催日: 2026-12-08 詳細は記事・公式参照\n会場: 会場は詳
+ 細ページ参照（東京都）\n受付開始: 2026/12/08 10:00 JST\n
+ 公式・チケットURL: https://collabo-cafe.com/events/collabo/koril
+ akkuma-strawberry-shimamura-2026/
+URL:https://collabo-cafe.com/events/collabo/korilakkuma-strawberry-shima
+ mura-2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: コリラックマ バッグ・ウェア
+ など 12月8日よりしまむらに登場!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: コリラックマ バッグ・
+ ウェアなど 12月8日よりしまむらに登場!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: コリラックマ 
+ バッグ・ウェアなど 12月8日よりしまむらに登場!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
