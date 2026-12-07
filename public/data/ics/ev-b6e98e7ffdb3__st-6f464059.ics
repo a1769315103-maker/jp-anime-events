@@ -1,0 +1,58 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:松江名俊「史上最強の弟子ケンイチ」愛蔵
+ 版 第6巻 12月17日発売!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-b6e98e7ffdb3-st-6f464059@anievent.jp
+DTSTAMP:20261207T215432Z
+DTSTART;TZID=Asia/Tokyo:20261208T100000
+DTEND;TZID=Asia/Tokyo:20261208T103000
+SUMMARY:【受付開始】松江名俊「史上最強の弟子ケンイ
+ チ」愛蔵版 第6巻 12月17日発売!（チケット受付）
+LOCATION:12月19日より開催! SONIC & FRIENDS × カナヘイ ポッ
+ プアップス (東京都)
+DESCRIPTION:イベント: 松江名俊「史上最強の弟子ケンイ
+ チ」愛蔵版 第6巻 12月17日発売!\n受付段階: チケット
+ 受付\n開催日: 2026-12-17 詳細は記事・公式参照\n会場: 1
+ 2月19日より開催! SONIC & FRIENDS × カナヘイ ポップアッ
+ プス（東京都）\n受付開始: 2026/12/08 10:00 JST\n受付締切
+ : 2027/01/08 23:59 JST\n公式・チケットURL: https://collabo-cafe.
+ com/events/collabo/kenichi-aizoban-comics6-release/
+URL:https://collabo-cafe.com/events/collabo/kenichi-aizoban-comics6-rele
+ ase/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 松江名俊「史上最強の弟子ケ
+ ンイチ」愛蔵版 第6巻 12月17日発売!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 松江名俊「史上最強の弟
+ 子ケンイチ」愛蔵版 第6巻 12月17日発売!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 松江名俊「史
+ 上最強の弟子ケンイチ」愛蔵版 第6巻 12月17日発売!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

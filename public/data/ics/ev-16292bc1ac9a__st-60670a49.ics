@@ -1,0 +1,57 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:風を継ぐもの 2027年1月10日放送開始! あらす
+ じ・スタッフ・キャスト
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-16292bc1ac9a-st-60670a49@anievent.jp
+DTSTAMP:20261207T215432Z
+DTSTART;TZID=Asia/Tokyo:20261207T100000
+DTEND;TZID=Asia/Tokyo:20261207T103000
+SUMMARY:【受付開始】風を継ぐもの 2027年1月10日放送開
+ 始! あらすじ・スタッフ・キャスト（チケット受付）
+LOCATION:12月19日より開催! SONIC & FRIENDS × カナヘイ ポッ
+ プアップス (東京都)
+DESCRIPTION:イベント: 風を継ぐもの 2027年1月10日放送開
+ 始! あらすじ・スタッフ・キャスト\n受付段階: チケ
+ ット受付\n開催日: 2027-01-10 詳細は記事・公式参照\n会
+ 場: 12月19日より開催! SONIC & FRIENDS × カナヘイ ポップ
+ アップス（東京都）\n受付開始: 2026/12/07 10:00 JST\n受付
+ 締切: 2026/12/19 23:59 JST\n公式・チケットURL: https://collabo
+ -cafe.com/events/collabo/kaze-tsugu-anime-2027/
+URL:https://collabo-cafe.com/events/collabo/kaze-tsugu-anime-2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 風を継ぐもの 2027年1月10日放
+ 送開始! あらすじ・スタッフ・キャスト
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 風を継ぐもの 2027年1月10
+ 日放送開始! あらすじ・スタッフ・キャスト
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 風を継ぐもの 2
+ 027年1月10日放送開始! あらすじ・スタッフ・キャスト
+END:VALARM
+END:VEVENT
+END:VCALENDAR
