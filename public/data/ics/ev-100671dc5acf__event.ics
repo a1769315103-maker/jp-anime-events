@@ -1,0 +1,51 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「コードギアス 反逆のルルーシュ」より「C
+ .C.」と「カレン」が可憐な天使をモチーフにしたプ
+ ライズ「BiCute Pureフィギュア」に登場決定!2027年4月と
+ 5月ごろに展開予定
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-100671dc5acf-eventday@anievent.jp
+DTSTAMP:20261208T215912Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:【開催】「コードギアス 反逆のルルーシュ」よ
+ り「C.C.」と「カレン」が可憐な天使をモチーフにし
+ たプライズ「BiCute Pureフィギュア」に登場決定!2027年4
+ 月と5月ごろに展開予定
+LOCATION:各メーカー公式通販・ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: 「コードギアス 反逆のルルーシュ
+ 」より「C.C.」と「カレン」が可憐な天使をモチーフ
+ にしたプライズ「BiCute Pureフィギュア」に登場決定!20
+ 27年4月と5月ごろに展開予定\n時間: 新作・予約情報\n
+ 会場: 各メーカー公式通販・ホビーショップ (全国・
+ オンライン)\nURL: https://hobby.watch.impress.co.jp/docs/news/2163
+ 014.html
+URL:https://hobby.watch.impress.co.jp/docs/news/2163014.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 「コードギアス 反逆のルルーシュ
+ 」より「C.C.」と「カレン」が可憐な天使をモチーフ
+ にしたプライズ「BiCute Pureフィギュア」に登場決定!20
+ 27年4月と5月ごろに展開予定
+END:VALARM
+END:VEVENT
+END:VCALENDAR

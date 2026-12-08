@@ -1,0 +1,58 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:映画 海が走るエンドロール 2027年公開! 京都
+ アニメーション制作
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-7a00f4ce1cde-st-212b2281@anievent.jp
+DTSTAMP:20261208T215912Z
+DTSTART;TZID=Asia/Tokyo:20261226T100000
+DTEND;TZID=Asia/Tokyo:20261226T103000
+SUMMARY:【受付開始】映画 海が走るエンドロール 2027年
+ 公開! 京都アニメーション制作（チケット受付）
+LOCATION:12月19日より開催! SONIC & FRIENDS × カナヘイ ポッ
+ プアップス (京都府)
+DESCRIPTION:イベント: 映画 海が走るエンドロール 2027年
+ 公開! 京都アニメーション制作\n受付段階: チケット
+ 受付\n開催日: 2026-12-08 詳細は記事・公式参照\n会場: 1
+ 2月19日より開催! SONIC & FRIENDS × カナヘイ ポップアッ
+ プス（京都府）\n受付開始: 2026/12/26 10:00 JST\n受付締切
+ : 2027/01/11 23:59 JST\n公式・チケットURL: https://collabo-cafe.
+ com/events/collabo/umi-ga-hashiru-endroll-movie-2027/
+URL:https://collabo-cafe.com/events/collabo/umi-ga-hashiru-endroll-movie
+ -2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 映画 海が走るエンドロール 20
+ 27年公開! 京都アニメーション制作
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 映画 海が走るエンドロ
+ ール 2027年公開! 京都アニメーション制作
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 映画 海が走る
+ エンドロール 2027年公開! 京都アニメーション制作
+END:VALARM
+END:VEVENT
+END:VCALENDAR
