@@ -3,8 +3,8 @@ VERSION:2.0
 PRODID:-//AniEvent JP//Ticket Tracker//JA
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:デート・ア・ライブF Last Date 3.26公開! あら
- すじ・キャスト
+X-WR-CALNAME:Maiden Blood 2027年4月放送開始! PV第1弾・追加キ
+ ャスト解禁
 X-WR-TIMEZONE:Asia/Tokyo
 REFRESH-INTERVAL;VALUE=DURATION:PT2H
 X-PUBLISHED-TTL:PT2H
@@ -19,40 +19,39 @@ DTSTART:19700101T000000
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:ev-2266e84620a1-st-b49f3031@anievent.jp
-DTSTAMP:20261208T215912Z
+UID:ev-8ec4a836c58d-st-885489e1@anievent.jp
+DTSTAMP:20261208T235455Z
 DTSTART;TZID=Asia/Tokyo:20261208T100000
 DTEND;TZID=Asia/Tokyo:20261208T103000
-SUMMARY:【受付開始】デート・ア・ライブF Last Date 3.26公
- 開! あらすじ・キャスト（チケット受付）
+SUMMARY:【受付開始】Maiden Blood 2027年4月放送開始! PV第1
+ 弾・追加キャスト解禁（チケット受付）
 LOCATION:12月19日より開催! SONIC & FRIENDS × カナヘイ ポッ
  プアップス (東京都)
-DESCRIPTION:イベント: デート・ア・ライブF Last Date 3.26公
- 開! あらすじ・キャスト\n受付段階: チケット受付\n開
+DESCRIPTION:イベント: Maiden Blood 2027年4月放送開始! PV第1
+ 弾・追加キャスト解禁\n受付段階: チケット受付\n開
  催日: 2026-12-08 詳細は記事・公式参照\n会場: 12月19日
  より開催! SONIC & FRIENDS × カナヘイ ポップアップス（
  東京都）\n受付開始: 2026/12/08 10:00 JST\n受付締切: 2026/12
  /23 23:59 JST\n公式・チケットURL: https://collabo-cafe.com/event
- s/collabo/date-a-live-f-last-date-movie-2027/
-URL:https://collabo-cafe.com/events/collabo/date-a-live-f-last-date-movi
- e-2027/
+ s/collabo/maiden-blood-anime-2027/
+URL:https://collabo-cafe.com/events/collabo/maiden-blood-anime-2027/
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D
-DESCRIPTION:明日受付開始: デート・ア・ライブF Last Date 3
- .26公開! あらすじ・キャスト
+DESCRIPTION:明日受付開始: Maiden Blood 2027年4月放送開始! PV
+ 第1弾・追加キャスト解禁
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT1H
-DESCRIPTION:1時間後に受付開始: デート・ア・ライブF Last
-  Date 3.26公開! あらすじ・キャスト
+DESCRIPTION:1時間後に受付開始: Maiden Blood 2027年4月放送開
+ 始! PV第1弾・追加キャスト解禁
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT15M
-DESCRIPTION:まもなく受付開始（15分前）: デート・ア・
- ライブF Last Date 3.26公開! あらすじ・キャスト
+DESCRIPTION:まもなく受付開始（15分前）: Maiden Blood 2027年
+ 4月放送開始! PV第1弾・追加キャスト解禁
 END:VALARM
 END:VEVENT
 END:VCALENDAR

@@ -1,0 +1,57 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:水の都のネロ 2027年3月19日公開! 日本版予告 
+ 解禁 !
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-a3713fe10b9d-st-d60bf61e@anievent.jp
+DTSTAMP:20261208T235455Z
+DTSTART;TZID=Asia/Tokyo:20261208T100000
+DTEND;TZID=Asia/Tokyo:20261208T103000
+SUMMARY:【受付開始】水の都のネロ 2027年3月19日公開! 日
+ 本版予告 解禁 !（先行販売）
+LOCATION:12月19日より開催! SONIC & FRIENDS × カナヘイ ポッ
+ プアップス (東京都)
+DESCRIPTION:イベント: 水の都のネロ 2027年3月19日公開! 日
+ 本版予告 解禁 !\n受付段階: 先行販売\n開催日: 2027-03-1
+ 9 詳細は記事・公式参照\n会場: 12月19日より開催! SONIC
+  & FRIENDS × カナヘイ ポップアップス（東京都）\n受付
+ 開始: 2026/12/08 10:00 JST\n受付締切: 2026/12/22 23:59 JST\n公
+ 式・チケットURL: https://collabo-cafe.com/events/collabo/nero-gat
+ to-movie-2027/
+URL:https://collabo-cafe.com/events/collabo/nero-gatto-movie-2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 水の都のネロ 2027年3月19日公
+ 開! 日本版予告 解禁 !
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 水の都のネロ 2027年3月19
+ 日公開! 日本版予告 解禁 !
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 水の都のネロ 2
+ 027年3月19日公開! 日本版予告 解禁 !
+END:VALARM
+END:VEVENT
+END:VCALENDAR
