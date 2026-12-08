@@ -1,0 +1,43 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:リラックマ × 鬼滅の刃 ポップアップストア
+  1月9日より順次開催!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-db93ec6ab023-eventday@anievent.jp
+DTSTAMP:20261208T195017Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:【開催】リラックマ × 鬼滅の刃 ポップアップ
+ ストア 1月9日より順次開催!
+LOCATION:会場は詳細ページ参照 (未定)
+DESCRIPTION:イベント: リラックマ × 鬼滅の刃 ポップア
+ ップストア 1月9日より順次開催!\n時間: 詳細は記事・
+ 公式参照\n会場: 会場は詳細ページ参照 (未定)\nURL: htt
+ ps://collabo-cafe.com/events/collabo/rilakkuma-kimetsu-popup-store-2027
+ /
+URL:https://collabo-cafe.com/events/collabo/rilakkuma-kimetsu-popup-stor
+ e-2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: リラックマ × 鬼滅の刃 ポップア
+ ップストア 1月9日より順次開催!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
