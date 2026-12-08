@@ -1,0 +1,58 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:おでかけ子ザメ キャラ福くじ ぴザメ屋さん
+  12月12日より順次発売!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-96e36cdabd04-st-f2bd51ea@anievent.jp
+DTSTAMP:20261208T175532Z
+DTSTART;TZID=Asia/Tokyo:20261212T100000
+DTEND;TZID=Asia/Tokyo:20261212T103000
+SUMMARY:【受付開始】おでかけ子ザメ キャラ福くじ ぴ
+ ザメ屋さん 12月12日より順次発売!（チケット受付）
+LOCATION:12月19日より開催! SONIC & FRIENDS × カナヘイ ポッ
+ プアップス (東京都)
+DESCRIPTION:イベント: おでかけ子ザメ キャラ福くじ ぴ
+ ザメ屋さん 12月12日より順次発売!\n受付段階: チケッ
+ ト受付\n開催日: 2026-12-12 詳細は記事・公式参照\n会場
+ : 12月19日より開催! SONIC & FRIENDS × カナヘイ ポップア
+ ップス（東京都）\n受付開始: 2026/12/12 10:00 JST\n受付締
+ 切: 2027/01/12 23:59 JST\n公式・チケットURL: https://collabo-ca
+ fe.com/events/collabo/odekake-kozame-chara-fuku-kuji-2026/
+URL:https://collabo-cafe.com/events/collabo/odekake-kozame-chara-fuku-ku
+ ji-2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: おでかけ子ザメ キャラ福くじ
+  ぴザメ屋さん 12月12日より順次発売!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: おでかけ子ザメ キャラ
+ 福くじ ぴザメ屋さん 12月12日より順次発売!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: おでかけ子ザ
+ メ キャラ福くじ ぴザメ屋さん 12月12日より順次発売!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

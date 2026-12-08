@@ -21,18 +21,19 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-b45c78476ce8-eventday@anievent.jp
-DTSTAMP:20261208T155828Z
+DTSTAMP:20261208T175532Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:【開催】[Otona Project 第七十四弾]演劇ユニット【
  爆走おとな小学生】第二十九回全校集会 "朗読×ACT"the
  ater『アイディール・セミナー/Prologue sess…
-LOCATION:シアター1010 (未定)
+LOCATION:シアター1010(足立区文化芸術劇場) (未定)
 DESCRIPTION:イベント: [Otona Project 第七十四弾]演劇ユニッ
  ト【爆走おとな小学生】第二十九回全校集会 "朗読×A
  CT"theater『アイディール・セミナー/Prologue sess…\n時間
- : 開場 - 開演 16:30 終演 18:30\n会場: シアター1010 (未定)
- \nURL: https://www.eventernote.com/events/502450
+ : 開場 - 開演 16:30 終演 18:30\n会場: シアター1010(足立
+ 区文化芸術劇場) (未定)\nURL: https://www.eventernote.com/event
+ s/502450
 URL:https://www.eventernote.com/events/502450
 BEGIN:VALARM
 ACTION:DISPLAY
