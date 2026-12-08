@@ -1,0 +1,55 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ドラゴンボール × ASOKO全国8店舗 12.15よりDB
+ コラボグッズ発売!!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-b2a2ff94ca51-st-8ef98a76@anievent.jp
+DTSTAMP:20261208T115130Z
+DTSTART;TZID=Asia/Tokyo:20260107T100000
+DTEND;TZID=Asia/Tokyo:20260107T103000
+SUMMARY:【受付開始】ドラゴンボール × ASOKO全国8店舗 12
+ .15よりDBコラボグッズ発売!!（一般発売）
+LOCATION:全国・オンライン (東京都)
+DESCRIPTION:イベント: ドラゴンボール × ASOKO全国8店舗 12
+ .15よりDBコラボグッズ発売!!\n受付段階: 一般発売\n開
+ 催日: 2026-12-08 詳細は記事・公式参照\n会場: 全国・オ
+ ンライン（東京都）\n受付開始: 2026/01/07 10:00 JST\n公式
+ ・チケットURL: https://collabo-cafe.com/events/collabo/dragonball-
+ asoko-collabo-goods/
+URL:https://collabo-cafe.com/events/collabo/dragonball-asoko-collabo-goods/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: ドラゴンボール × ASOKO全国8店
+ 舗 12.15よりDBコラボグッズ発売!!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: ドラゴンボール × ASOKO全
+ 国8店舗 12.15よりDBコラボグッズ発売!!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: ドラゴンボー
+ ル × ASOKO全国8店舗 12.15よりDBコラボグッズ発売!!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
