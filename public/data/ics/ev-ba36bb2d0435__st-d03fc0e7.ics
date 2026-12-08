@@ -1,0 +1,59 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ブルアカふぇす2027 幕張メッセで1月23日・24
+ 日開催決定!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-ba36bb2d0435-st-d03fc0e7@anievent.jp
+DTSTAMP:20261208T135701Z
+DTSTART;TZID=Asia/Tokyo:20261127T100000
+DTEND;TZID=Asia/Tokyo:20261127T103000
+SUMMARY:【受付開始】ブルアカふぇす2027 幕張メッセで1
+ 月23日・24日開催決定!（チケット受付）
+LOCATION:幕張メッセ 国際展示場 展示ホール4〜6 千葉県
+ 千葉市美浜区中瀬2-1 公式サイト (千葉県)
+DESCRIPTION:イベント: ブルアカふぇす2027 幕張メッセで1
+ 月23日・24日開催決定!\n受付段階: チケット受付\n開催
+ 日: 2027-01-23 詳細は記事・公式参照\n会場: 幕張メッセ
+  国際展示場 展示ホール4〜6 千葉県千葉市美浜区中瀬
+ 2-1 公式サイト（千葉県）\n受付開始: 2026/11/27 10:00 JST\
+ n受付締切: 2026/11/30 23:59 JST\n公式・チケットURL: https://
+ collabo-cafe.com/events/collabo/bluearchive-event-blue-archive-fes-2027
+ /
+URL:https://collabo-cafe.com/events/collabo/bluearchive-event-blue-archi
+ ve-fes-2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: ブルアカふぇす2027 幕張メッ
+ セで1月23日・24日開催決定!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: ブルアカふぇす2027 幕張
+ メッセで1月23日・24日開催決定!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: ブルアカふぇ
+ す2027 幕張メッセで1月23日・24日開催決定!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
