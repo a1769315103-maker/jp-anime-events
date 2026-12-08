@@ -1,0 +1,45 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「雪ミク」×「AMP+」大型企画第6弾「SNOW MIKU 
+ ALL STARS フィギュア~2017ver.~」が12月下旬より順次展開!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-67f059d28e28-eventday@anievent.jp
+DTSTAMP:20261208T155828Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:【開催】「雪ミク」×「AMP+」大型企画第6弾「SNO
+ W MIKU ALL STARS フィギュア~2017ver.~」が12月下旬より順次
+ 展開!
+LOCATION:各メーカー公式通販・ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: 「雪ミク」×「AMP+」大型企画第6弾
+ 「SNOW MIKU ALL STARS フィギュア~2017ver.~」が12月下旬より
+ 順次展開!\n時間: 新作・予約情報\n会場: 各メーカー
+ 公式通販・ホビーショップ (全国・オンライン)\nURL: h
+ ttps://hobby.watch.impress.co.jp/docs/news/2162833.html
+URL:https://hobby.watch.impress.co.jp/docs/news/2162833.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 「雪ミク」×「AMP+」大型企画第6弾
+ 「SNOW MIKU ALL STARS フィギュア~2017ver.~」が12月下旬より
+ 順次展開!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
