@@ -1,0 +1,59 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ちいかわ POP UP STORE in 近鉄百貨店奈良店 12月
+ 18日より開催!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-fa174bf1f694-st-382f9aca@anievent.jp
+DTSTAMP:20261209T203437Z
+DTSTART;TZID=Asia/Tokyo:20261209T100000
+DTEND;TZID=Asia/Tokyo:20261209T103000
+SUMMARY:【受付開始】ちいかわ POP UP STORE in 近鉄百貨店
+ 奈良店 12月18日より開催!（チケット受付）
+LOCATION:では新商品をはじめとするグッズが販売され、
+ 購入金額に応じた特典も用意されます (奈良県)
+DESCRIPTION:イベント: ちいかわ POP UP STORE in 近鉄百貨店
+ 奈良店 12月18日より開催!\n受付段階: チケット受付\n
+ 開催日: 2026-12-18 詳細は記事・公式参照\n会場: では新
+ 商品をはじめとするグッズが販売され、購入金額に
+ 応じた特典も用意されます（奈良県）\n受付開始: 2026
+ /12/09 10:00 JST\n受付締切: 2027/01/16 23:59 JST\n公式・チケ
+ ットURL: https://collabo-cafe.com/events/collabo/chiikawa-dec-popup-k
+ intetsu-nara-2026/
+URL:https://collabo-cafe.com/events/collabo/chiikawa-dec-popup-kintetsu-
+ nara-2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: ちいかわ POP UP STORE in 近鉄百
+ 貨店奈良店 12月18日より開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: ちいかわ POP UP STORE in 近
+ 鉄百貨店奈良店 12月18日より開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: ちいかわ POP UP 
+ STORE in 近鉄百貨店奈良店 12月18日より開催!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
