@@ -1,0 +1,59 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:【勝利の女神:NIKKE】スピリテイル「ソーダ
+ 」限定フィギュア【11日11時予約開始】
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-0e5486d0eea5-st-44788bcd@anievent.jp
+DTSTAMP:20261209T141831Z
+DTSTART;TZID=Asia/Tokyo:20261211T110000
+DTEND;TZID=Asia/Tokyo:20261211T113000
+SUMMARY:【受付開始】【勝利の女神:NIKKE】スピリテイル
+ 「ソーダ」限定フィギュア【11日11時予約開始】（予
+ 約受付）
+LOCATION:全国ホビーショップ・オンライン通販 (全国・
+ オンライン)
+DESCRIPTION:イベント: 【勝利の女神:NIKKE】スピリテイル
+ 「ソーダ」限定フィギュア【11日11時予約開始】\n受
+ 付段階: 予約受付\n開催日: 2026-12-09 予約受付中\n会場:
+  全国ホビーショップ・オンライン通販（全国・オン
+ ライン）\n受付開始: 2026/12/11 11:00 JST\n公式・チケット
+ URL: https://figsoku.net/blog-entry-541826.html
+URL:https://figsoku.net/blog-entry-541826.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 【勝利の女神:NIKKE】スピリテ
+ イル「ソーダ」限定フィギュア【11日11時予約開始】
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 【勝利の女神:NIKKE】スピ
+ リテイル「ソーダ」限定フィギュア【11日11時予約開
+ 始】
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 【勝利の女神:N
+ IKKE】スピリテイル「ソーダ」限定フィギュア【11日11
+ 時予約開始】
+END:VALARM
+END:VEVENT
+END:VCALENDAR

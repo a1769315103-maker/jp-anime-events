@@ -1,0 +1,58 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ナルミヤキャラクターズ POP UP SHOP in 広島 12
+ 月18日開催!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-f6872bd78d71-st-1bd83bed@anievent.jp
+DTSTAMP:20261209T141831Z
+DTSTART;TZID=Asia/Tokyo:20261218T100000
+DTEND;TZID=Asia/Tokyo:20261218T103000
+SUMMARY:【受付開始】ナルミヤキャラクターズ POP UP SHOP 
+ in 広島 12月18日開催!（チケット受付）
+LOCATION:1月8日より開催! 2026.12.9 日本三國 カフェ in 洒
+ 落CAFE有楽町 (広島県)
+DESCRIPTION:イベント: ナルミヤキャラクターズ POP UP SHOP 
+ in 広島 12月18日開催!\n受付段階: チケット受付\n開催
+ 日: 2026-12-18 詳細は記事・公式参照\n会場: 1月8日より
+ 開催! 2026.12.9 日本三國 カフェ in 洒落CAFE有楽町（広
+ 島県）\n受付開始: 2026/12/18 10:00 JST\n受付締切: 2026/12/27
+  23:59 JST\n公式・チケットURL: https://collabo-cafe.com/events/c
+ ollabo/narumiya-characters-okonomiyaki-popup-hiroshima-parco-2026/
+URL:https://collabo-cafe.com/events/collabo/narumiya-characters-okonomiy
+ aki-popup-hiroshima-parco-2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: ナルミヤキャラクターズ POP UP
+  SHOP in 広島 12月18日開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: ナルミヤキャラクターズ
+  POP UP SHOP in 広島 12月18日開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: ナルミヤキャ
+ ラクターズ POP UP SHOP in 広島 12月18日開催!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

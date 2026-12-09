@@ -1,0 +1,58 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:マインクラフト ぬいぐるみBOX 12月19日より
+ フリューくじで発売!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-f2050f2d9b81-st-c28e0c88@anievent.jp
+DTSTAMP:20261209T141831Z
+DTSTART;TZID=Asia/Tokyo:20260318T100000
+DTEND;TZID=Asia/Tokyo:20260318T103000
+SUMMARY:【受付開始】マインクラフト ぬいぐるみBOX 12月
+ 19日よりフリューくじで発売!（チケット受付）
+LOCATION:1月8日より開催! 2026.12.9 HELLO KITTY’S SWEETS M (東
+ 京都)
+DESCRIPTION:イベント: マインクラフト ぬいぐるみBOX 12月
+ 19日よりフリューくじで発売!\n受付段階: チケット受
+ 付\n開催日: 2026-12-19 詳細は記事・公式参照\n会場: 1月
+ 8日より開催! 2026.12.9 HELLO KITTY’S SWEETS M（東京都）\n
+ 受付開始: 2026/03/18 10:00 JST\n受付締切: 2026/03/18 23:59 JST\
+ n公式・チケットURL: https://collabo-cafe.com/events/collabo/mine
+ craft-kuji-furyu-nuigurumi-box-2026/
+URL:https://collabo-cafe.com/events/collabo/minecraft-kuji-furyu-nuiguru
+ mi-box-2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: マインクラフト ぬいぐるみBOX
+  12月19日よりフリューくじで発売!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: マインクラフト ぬいぐ
+ るみBOX 12月19日よりフリューくじで発売!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: マインクラフ
+ ト ぬいぐるみBOX 12月19日よりフリューくじで発売!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
