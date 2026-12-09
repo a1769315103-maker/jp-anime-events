@@ -1,0 +1,58 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:スピリットサークル 12月27日に1-7話一挙放送
+ ! 第2弾PV・OP解禁
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-31ccc7e14ccb-st-633519e0@anievent.jp
+DTSTAMP:20261209T221431Z
+DTSTART;TZID=Asia/Tokyo:20261209T100000
+DTEND;TZID=Asia/Tokyo:20261209T103000
+SUMMARY:【受付開始】スピリットサークル 12月27日に1-7
+ 話一挙放送! 第2弾PV・OP解禁（チケット受付）
+LOCATION:1月8日より開催! ポップアップストアをもっと
+ 見る 原画展・展示会の一覧 うさまる展 (東京都)
+DESCRIPTION:イベント: スピリットサークル 12月27日に1-7
+ 話一挙放送! 第2弾PV・OP解禁\n受付段階: チケット受付
+ \n開催日: 2026-12-27 詳細は記事・公式参照\n会場: 1月8
+ 日より開催! ポップアップストアをもっと見る 原画
+ 展・展示会の一覧 うさまる展（東京都）\n受付開始: 
+ 2026/12/09 10:00 JST\n受付締切: 2027/01/11 23:59 JST\n公式・チ
+ ケットURL: https://collabo-cafe.com/events/collabo/spiritcircle-anim
+ e-pv2-op-2026/
+URL:https://collabo-cafe.com/events/collabo/spiritcircle-anime-pv2-op-2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: スピリットサークル 12月27日
+ に1-7話一挙放送! 第2弾PV・OP解禁
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: スピリットサークル 12月
+ 27日に1-7話一挙放送! 第2弾PV・OP解禁
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: スピリットサ
+ ークル 12月27日に1-7話一挙放送! 第2弾PV・OP解禁
+END:VALARM
+END:VEVENT
+END:VCALENDAR
