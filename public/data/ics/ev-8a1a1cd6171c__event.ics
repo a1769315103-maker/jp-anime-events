@@ -1,0 +1,43 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:鬼滅の刃 一番くじ 兄妹の鬼 12月21日発売! 
+ 全ラインナップ解禁!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-8a1a1cd6171c-eventday@anievent.jp
+DTSTAMP:20261209T115842Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:【開催】鬼滅の刃 一番くじ 兄妹の鬼 12月21日発
+ 売! 全ラインナップ解禁!
+LOCATION:会場は詳細ページ参照 (未定)
+DESCRIPTION:イベント: 鬼滅の刃 一番くじ 兄妹の鬼 12月21
+ 日発売! 全ラインナップ解禁!\n時間: 詳細は記事・公
+ 式参照\n会場: 会場は詳細ページ参照 (未定)\nURL: https:
+ //collabo-cafe.com/events/collabo/kimetsu-ichiban-kuji-kyoudai-no-oni-2
+ 026-add-info/
+URL:https://collabo-cafe.com/events/collabo/kimetsu-ichiban-kuji-kyoudai
+ -no-oni-2026-add-info/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 鬼滅の刃 一番くじ 兄妹の鬼 12月21
+ 日発売! 全ラインナップ解禁!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

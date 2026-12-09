@@ -1,0 +1,60 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「ハイキュー」まるで絵画...美しいハイキ
+ ュー男子たちを拝める新作グッズ! ジャンフェス2027
+ では先行販売も
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-dc7951d33876-st-120453e1@anievent.jp
+DTSTAMP:20261209T115842Z
+DTSTART;TZID=Asia/Tokyo:20261209T100000
+DTEND;TZID=Asia/Tokyo:20261209T103000
+SUMMARY:【受付開始】「ハイキュー」まるで絵画...美し
+ いハイキュー男子たちを拝める新作グッズ! ジャンフ
+ ェス2027では先行販売も（先行発売）
+LOCATION:公式記事参照 (未定)
+DESCRIPTION:イベント: 「ハイキュー」まるで絵画...美し
+ いハイキュー男子たちを拝める新作グッズ! ジャンフ
+ ェス2027では先行販売も\n受付段階: 先行発売\n開催日:
+  2026-12-09 詳細は公式記事参照\n会場: 公式記事参照（
+ 未定）\n受付開始: 2026/12/09 10:00 JST\n公式・チケットURL
+ : https://animeanime.jp/article/2026/12/09/105464.html
+URL:https://animeanime.jp/article/2026/12/09/105464.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 「ハイキュー」まるで絵画...
+ 美しいハイキュー男子たちを拝める新作グッズ! ジャ
+ ンフェス2027では先行販売も
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 「ハイキュー」まるで絵
+ 画...美しいハイキュー男子たちを拝める新作グッズ! 
+ ジャンフェス2027では先行販売も
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 「ハイキュー
+ 」まるで絵画...美しいハイキュー男子たちを拝める
+ 新作グッズ! ジャンフェス2027では先行販売も
+END:VALARM
+END:VEVENT
+END:VCALENDAR
