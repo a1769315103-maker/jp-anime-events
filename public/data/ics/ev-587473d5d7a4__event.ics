@@ -21,18 +21,18 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-587473d5d7a4-eventday@anievent.jp
-DTSTAMP:20261210T035045Z
+DTSTAMP:20261210T055924Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:【開催】「名探偵コナン」USJ「クールジャパン 
  2027」詳細発表! 新一が追った事件に挑むリアル脱出
  ゲームや、平次・安室たちのライブレストランも
-LOCATION:公式記事参照 (未定)
+LOCATION:公式記事参照 (鳥取県)
 DESCRIPTION:イベント: 「名探偵コナン」USJ「クールジャ
  パン 2027」詳細発表! 新一が追った事件に挑むリアル
  脱出ゲームや、平次・安室たちのライブレストラン
  も\n時間: 詳細は公式記事参照\n会場: 公式記事参照 (
- 未定)\nURL: https://animeanime.jp/article/2026/12/09/105476.html
+ 鳥取県)\nURL: https://animeanime.jp/article/2026/12/09/105476.html
 URL:https://animeanime.jp/article/2026/12/09/105476.html
 BEGIN:VALARM
 ACTION:DISPLAY
