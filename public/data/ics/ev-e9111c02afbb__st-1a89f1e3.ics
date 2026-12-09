@@ -1,0 +1,61 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:うすた京介ワールド ポップアップストア in 
+ 福岡/広島 12月18日より開催!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-e9111c02afbb-st-1a89f1e3@anievent.jp
+DTSTAMP:20261209T184632Z
+DTSTART;TZID=Asia/Tokyo:20261209T100000
+DTEND;TZID=Asia/Tokyo:20261209T103000
+SUMMARY:【受付開始】うすた京介ワールド ポップアップ
+ ストア in 福岡/広島 12月18日より開催!（チケット受付
+ ）
+LOCATION:【福岡】フタバ図書TSUTAYA イオンモール福岡店 
+ 【広島】フタバ図書TSUTAY (広島県)
+DESCRIPTION:イベント: うすた京介ワールド ポップアップ
+ ストア in 福岡/広島 12月18日より開催!\n受付段階: チ
+ ケット受付\n開催日: 2026-12-18 詳細は記事・公式参照\n
+ 会場: 【福岡】フタバ図書TSUTAYA イオンモール福岡店 
+ 【広島】フタバ図書TSUTAY（広島県）\n受付開始: 2026/12
+ /09 10:00 JST\n受付締切: 2027/01/16 23:59 JST\n公式・チケッ
+ トURL: https://collabo-cafe.com/events/collabo/usutaworld-exhibition-p
+ op-up-store-tsutaya-2026/
+URL:https://collabo-cafe.com/events/collabo/usutaworld-exhibition-pop-up
+ -store-tsutaya-2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: うすた京介ワールド ポップア
+ ップストア in 福岡/広島 12月18日より開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: うすた京介ワールド ポ
+ ップアップストア in 福岡/広島 12月18日より開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: うすた京介ワ
+ ールド ポップアップストア in 福岡/広島 12月18日より
+ 開催!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,62 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:目の表現をアップデート。映画「ジュラシ
+ ック・ワールド/炎の王国」から幼いブルーが再び1/2
+ スケールで登場。
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-e82a2f711468-st-9fee7671@anievent.jp
+DTSTAMP:20261209T184632Z
+DTSTART;TZID=Asia/Tokyo:20261209T120000
+DTEND;TZID=Asia/Tokyo:20261209T123000
+SUMMARY:【受付開始】目の表現をアップデート。映画「
+ ジュラシック・ワールド/炎の王国」から幼いブルー
+ が再び1/2スケールで登場。（予約受付）
+LOCATION:各メーカー公式通販・ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: 目の表現をアップデート。映画「
+ ジュラシック・ワールド/炎の王国」から幼いブルー
+ が再び1/2スケールで登場。\n受付段階: 予約受付\n開
+ 催日: 2026-12-09 予約受付中\n会場: 各メーカー公式通販
+ ・ホビーショップ（全国・オンライン）\n受付開始: 2
+ 026/12/09 12:00 JST\n公式・チケットURL: https://hobby.watch.impr
+ ess.co.jp/docs/news/2163304.html
+URL:https://hobby.watch.impress.co.jp/docs/news/2163304.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 目の表現をアップデート。映
+ 画「ジュラシック・ワールド/炎の王国」から幼いブ
+ ルーが再び1/2スケールで登場。
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 目の表現をアップデート
+ 。映画「ジュラシック・ワールド/炎の王国」から幼
+ いブルーが再び1/2スケールで登場。
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 目の表現をア
+ ップデート。映画「ジュラシック・ワールド/炎の王
+ 国」から幼いブルーが再び1/2スケールで登場。
+END:VALARM
+END:VEVENT
+END:VCALENDAR

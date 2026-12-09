@@ -1,0 +1,45 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:2026年一番“推せた”女性声優は?【中間結果
+ 発表】早見沙織、戸松遥、花澤香菜... アニメでもラ
+ イブでもファンを魅了
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-ad0ec3e0ad29-eventday@anievent.jp
+DTSTAMP:20261209T184632Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:【開催】2026年一番“推せた”女性声優は?【中
+ 間結果発表】早見沙織、戸松遥、花澤香菜... アニメ
+ でもライブでもファンを魅了
+LOCATION:公式記事参照 (未定)
+DESCRIPTION:イベント: 2026年一番“推せた”女性声優は?
+ 【中間結果発表】早見沙織、戸松遥、花澤香菜... ア
+ ニメでもライブでもファンを魅了\n時間: 詳細は公式
+ 記事参照\n会場: 公式記事参照 (未定)\nURL: https://animean
+ ime.jp/article/2026/12/09/105481.html
+URL:https://animeanime.jp/article/2026/12/09/105481.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 2026年一番“推せた”女性声優は?
+ 【中間結果発表】早見沙織、戸松遥、花澤香菜... ア
+ ニメでもライブでもファンを魅了
+END:VALARM
+END:VEVENT
+END:VCALENDAR

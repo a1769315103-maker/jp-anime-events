@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「名探偵コナン」USJ「クールジャパン 2027」
+ 詳細発表! 新一が追った事件に挑むリアル脱出ゲーム
+ や、平次・安室たちのライブレストランも
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-587473d5d7a4-eventday@anievent.jp
+DTSTAMP:20261209T184632Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:【開催】「名探偵コナン」USJ「クールジャパン 
+ 2027」詳細発表! 新一が追った事件に挑むリアル脱出
+ ゲームや、平次・安室たちのライブレストランも
+LOCATION:公式記事参照 (未定)
+DESCRIPTION:イベント: 「名探偵コナン」USJ「クールジャ
+ パン 2027」詳細発表! 新一が追った事件に挑むリアル
+ 脱出ゲームや、平次・安室たちのライブレストラン
+ も\n時間: 詳細は公式記事参照\n会場: 公式記事参照 (
+ 未定)\nURL: https://animeanime.jp/article/2026/12/09/105476.html
+URL:https://animeanime.jp/article/2026/12/09/105476.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 「名探偵コナン」USJ「クールジャ
+ パン 2027」詳細発表! 新一が追った事件に挑むリアル
+ 脱出ゲームや、平次・安室たちのライブレストラン
+ も
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,45 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:お仕事アニメの金字塔『SHIROBAKO』実写映画
+ 化決定!アニメの脚本を手掛けた横手美智子が実写映
+ 画の脚本も担当
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-e5c01c597ec2-eventday@anievent.jp
+DTSTAMP:20261209T184632Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:【開催】お仕事アニメの金字塔『SHIROBAKO』実写
+ 映画化決定!アニメの脚本を手掛けた横手美智子が実
+ 写映画の脚本も担当
+LOCATION:神奈川県 (神奈川県)
+DESCRIPTION:イベント: お仕事アニメの金字塔『SHIROBAKO』
+ 実写映画化決定!アニメの脚本を手掛けた横手美智子
+ が実写映画の脚本も担当\n時間: 詳細はSPICE・イープ
+ ラス参照\n会場: 神奈川県 (神奈川県)\nURL: https://eplus.j
+ p/sf/word/0000005799
+URL:https://eplus.jp/sf/word/0000005799
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: お仕事アニメの金字塔『SHIROBAKO』
+ 実写映画化決定!アニメの脚本を手掛けた横手美智子
+ が実写映画の脚本も担当
+END:VALARM
+END:VEVENT
+END:VCALENDAR

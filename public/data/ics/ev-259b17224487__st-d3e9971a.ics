@@ -1,0 +1,62 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:アクションフィギュア「S.H.MonsterArts キング
+ ギドラ (2026)」の2次発送分がプレバンにて12月11日16時
+ より予約開始
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-259b17224487-st-d3e9971a@anievent.jp
+DTSTAMP:20261209T184632Z
+DTSTART;TZID=Asia/Tokyo:20261211T160000
+DTEND;TZID=Asia/Tokyo:20261211T163000
+SUMMARY:【受付開始】アクションフィギュア「S.H.MonsterAr
+ ts キングギドラ (2026)」の2次発送分がプレバンにて12
+ 月11日16時より予約開始（予約受付）
+LOCATION:各メーカー公式通販・ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: アクションフィギュア「S.H.MonsterAr
+ ts キングギドラ (2026)」の2次発送分がプレバンにて12
+ 月11日16時より予約開始\n受付段階: 予約受付\n開催日:
+  2027-07-01 2027年7月発送予定\n会場: 各メーカー公式通
+ 販・ホビーショップ（全国・オンライン）\n受付開始
+ : 2026/12/11 16:00 JST\n公式・チケットURL: https://hobby.watch.i
+ mpress.co.jp/docs/news/2163328.html
+URL:https://hobby.watch.impress.co.jp/docs/news/2163328.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: アクションフィギュア「S.H.Mon
+ sterArts キングギドラ (2026)」の2次発送分がプレバンに
+ て12月11日16時より予約開始
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: アクションフィギュア「
+ S.H.MonsterArts キングギドラ (2026)」の2次発送分がプレ
+ バンにて12月11日16時より予約開始
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: アクションフ
+ ィギュア「S.H.MonsterArts キングギドラ (2026)」の2次発
+ 送分がプレバンにて12月11日16時より予約開始
+END:VALARM
+END:VEVENT
+END:VCALENDAR
