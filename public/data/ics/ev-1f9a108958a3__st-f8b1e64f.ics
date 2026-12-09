@@ -1,0 +1,58 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:アイナナ 共鳴のアルカソング フェア in ア
+ ニメイト 4月17日開催!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-1f9a108958a3-st-f8b1e64f@anievent.jp
+DTSTAMP:20261209T162855Z
+DTSTART;TZID=Asia/Tokyo:20261208T100000
+DTEND;TZID=Asia/Tokyo:20261208T103000
+SUMMARY:【受付開始】アイナナ 共鳴のアルカソング フ
+ ェア in アニメイト 4月17日開催!（チケット受付）
+LOCATION:1月8日より開催! 2026.12.9 日本三國 カフェ in 洒
+ 落CAFE有楽町 (東京都)
+DESCRIPTION:イベント: アイナナ 共鳴のアルカソング フ
+ ェア in アニメイト 4月17日開催!\n受付段階: チケット
+ 受付\n開催日: 2027-04-17 詳細は記事・公式参照\n会場: 1
+ 月8日より開催! 2026.12.9 日本三國 カフェ in 洒落CAFE有
+ 楽町（東京都）\n受付開始: 2026/12/08 10:00 JST\n受付締切
+ : 2027/01/10 23:59 JST\n公式・チケットURL: https://collabo-cafe.
+ com/events/collabo/idolish7-arca-song-fair-animate-2027/
+URL:https://collabo-cafe.com/events/collabo/idolish7-arca-song-fair-anim
+ ate-2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: アイナナ 共鳴のアルカソング
+  フェア in アニメイト 4月17日開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: アイナナ 共鳴のアルカ
+ ソング フェア in アニメイト 4月17日開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: アイナナ 共鳴
+ のアルカソング フェア in アニメイト 4月17日開催!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

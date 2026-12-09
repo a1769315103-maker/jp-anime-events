@@ -1,0 +1,58 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:アニメ30周年記念「名探偵コナン 30号殺人事
+ 件」Blu-ray発売決定!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-c00d12a00c92-st-fc6581bc@anievent.jp
+DTSTAMP:20261209T162855Z
+DTSTART;TZID=Asia/Tokyo:20261208T100000
+DTEND;TZID=Asia/Tokyo:20261208T103000
+SUMMARY:【受付開始】アニメ30周年記念「名探偵コナン 3
+ 0号殺人事件」Blu-ray発売決定!（チケット受付）
+LOCATION:1月8日より開催! HELLO KITTY’S SWEETS MARKET in 3 (東
+ 京都)
+DESCRIPTION:イベント: アニメ30周年記念「名探偵コナン 3
+ 0号殺人事件」Blu-ray発売決定!\n受付段階: チケット受
+ 付\n開催日: 2026-12-09 詳細は記事・公式参照\n会場: 1月
+ 8日より開催! HELLO KITTY’S SWEETS MARKET in 3（東京都）\n
+ 受付開始: 2026/12/08 10:00 JST\n受付締切: 2027/01/10 23:59 JST\
+ n公式・チケットURL: https://collabo-cafe.com/events/collabo/cona
+ n-30go-blu-ray-bzone-anime-store-goods2026/
+URL:https://collabo-cafe.com/events/collabo/conan-30go-blu-ray-bzone-ani
+ me-store-goods2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: アニメ30周年記念「名探偵コ
+ ナン 30号殺人事件」Blu-ray発売決定!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: アニメ30周年記念「名探
+ 偵コナン 30号殺人事件」Blu-ray発売決定!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: アニメ30周年記
+ 念「名探偵コナン 30号殺人事件」Blu-ray発売決定!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
