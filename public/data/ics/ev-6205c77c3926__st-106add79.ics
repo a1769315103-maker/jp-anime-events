@@ -1,0 +1,61 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:アズールレーン「レースクイーン」描き下
+ ろしグッズ 3月一般発売!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-6205c77c3926-st-106add79@anievent.jp
+DTSTAMP:20261210T163222Z
+DTSTART;TZID=Asia/Tokyo:20261128T100000
+DTEND;TZID=Asia/Tokyo:20261128T103000
+SUMMARY:【受付開始】アズールレーン「レースクイーン
+ 」描き下ろしグッズ 3月一般発売!（チケット受付）
+LOCATION:完売の人気グッズが手に入る! 眩しすぎるレー
+ スクイーン姿のゴールデン・ハインドさんた (東京都
+ )
+DESCRIPTION:イベント: アズールレーン「レースクイーン
+ 」描き下ろしグッズ 3月一般発売!\n受付段階: チケッ
+ ト受付\n開催日: 2026-12-10 詳細は記事・公式参照\n会場
+ : 完売の人気グッズが手に入る! 眩しすぎるレースク
+ イーン姿のゴールデン・ハインドさんた（東京都）\n
+ 受付開始: 2026/11/28 10:00 JST\n受付締切: 2026/12/21 23:59 JST\
+ n公式・チケットURL: https://collabo-cafe.com/events/collabo/azur
+ lane-racequeen-armabianca-anime-store-goods2026/
+URL:https://collabo-cafe.com/events/collabo/azurlane-racequeen-armabianc
+ a-anime-store-goods2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: アズールレーン「レースクイ
+ ーン」描き下ろしグッズ 3月一般発売!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: アズールレーン「レース
+ クイーン」描き下ろしグッズ 3月一般発売!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: アズールレー
+ ン「レースクイーン」描き下ろしグッズ 3月一般発売
+ !
+END:VALARM
+END:VEVENT
+END:VCALENDAR
