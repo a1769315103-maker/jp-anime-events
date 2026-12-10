@@ -1,0 +1,57 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「東京レイヴンズ」最終巻 第18巻 SHAMAN*TALE 1
+ 月20日発売!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-7d3fe1ef4350-st-a02e99f7@anievent.jp
+DTSTAMP:20261210T100729Z
+DTSTART;TZID=Asia/Tokyo:20261209T100000
+DTEND;TZID=Asia/Tokyo:20261209T103000
+SUMMARY:【受付開始】「東京レイヴンズ」最終巻 第18巻 
+ SHAMAN*TALE 1月20日発売!（先行販売）
+LOCATION:1月8日より開催! ポップアップストアをもっと
+ 見る 原画展・展示会の一覧 うさまる展 (東京都)
+DESCRIPTION:イベント: 「東京レイヴンズ」最終巻 第18巻 
+ SHAMAN*TALE 1月20日発売!\n受付段階: 先行販売\n開催日: 20
+ 27-01-20 詳細は記事・公式参照\n会場: 1月8日より開催! 
+ ポップアップストアをもっと見る 原画展・展示会の
+ 一覧 うさまる展（東京都）\n受付開始: 2026/12/09 10:00 J
+ ST\n受付締切: 2026/12/16 23:59 JST\n公式・チケットURL: https
+ ://collabo-cafe.com/events/collabo/tokyo-ravens-novel18-release/
+URL:https://collabo-cafe.com/events/collabo/tokyo-ravens-novel18-release/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 「東京レイヴンズ」最終巻 第
+ 18巻 SHAMAN*TALE 1月20日発売!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 「東京レイヴンズ」最終
+ 巻 第18巻 SHAMAN*TALE 1月20日発売!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 「東京レイヴ
+ ンズ」最終巻 第18巻 SHAMAN*TALE 1月20日発売!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
