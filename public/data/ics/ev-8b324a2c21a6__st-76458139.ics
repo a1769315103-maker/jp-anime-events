@@ -1,0 +1,68 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「聖闘士星矢」より可動フィギュア「聖闘
+ 士聖衣神話EX シードラゴンカノン -ORIGINAL COLOR EDITION-
+ 」が登場12月11日16時から「魂ウェブ商店」にて予約
+ …
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-8b324a2c21a6-st-76458139@anievent.jp
+DTSTAMP:20261211T003310Z
+DTSTART;TZID=Asia/Tokyo:20261211T160000
+DTEND;TZID=Asia/Tokyo:20261211T163000
+SUMMARY:【受付開始】「聖闘士星矢」より可動フィギュ
+ ア「聖闘士聖衣神話EX シードラゴンカノン -ORIGINAL COL
+ OR EDITION-」が登場12月11日16時から「魂ウェブ商店」に
+ て予約…（予約受付）
+LOCATION:各メーカー公式通販・ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: 「聖闘士星矢」より可動フィギュ
+ ア「聖闘士聖衣神話EX シードラゴンカノン -ORIGINAL COL
+ OR EDITION-」が登場12月11日16時から「魂ウェブ商店」に
+ て予約…\n受付段階: 予約受付\n開催日: 2027-05-01 2027年
+ 5月発送予定\n会場: 各メーカー公式通販・ホビーショ
+ ップ（全国・オンライン）\n受付開始: 2026/12/11 16:00 JS
+ T\n公式・チケットURL: https://hobby.watch.impress.co.jp/docs/new
+ s/2163491.html
+URL:https://hobby.watch.impress.co.jp/docs/news/2163491.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 「聖闘士星矢」より可動フィ
+ ギュア「聖闘士聖衣神話EX シードラゴンカノン -ORIGIN
+ AL COLOR EDITION-」が登場12月11日16時から「魂ウェブ商店
+ 」にて予約…
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 「聖闘士星矢」より可動
+ フィギュア「聖闘士聖衣神話EX シードラゴンカノン -
+ ORIGINAL COLOR EDITION-」が登場12月11日16時から「魂ウェブ
+ 商店」にて予約…
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 「聖闘士星矢
+ 」より可動フィギュア「聖闘士聖衣神話EX シードラ
+ ゴンカノン -ORIGINAL COLOR EDITION-」が登場12月11日16時か
+ ら「魂ウェブ商店」にて予約…
+END:VALARM
+END:VEVENT
+END:VCALENDAR
