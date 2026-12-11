@@ -20,7 +20,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-880f578dc04e-st-17de7ab5@anievent.jp
-DTSTAMP:20261211T142614Z
+DTSTAMP:20261211T162728Z
 DTSTART;TZID=Asia/Tokyo:20261211T122541
 DTEND;TZID=Asia/Tokyo:20261211T125541
 SUMMARY:【受付開始】【ブルーアーカイブ】ネオンマッ
@@ -30,10 +30,10 @@ LOCATION:全国ホビーショップ・オンライン通販 (全国・
  オンライン)
 DESCRIPTION:イベント: 【ブルーアーカイブ】ネオンマッ
  クス「コハル(水着)」フィギュア【あみあみ予約開始
- 】\n受付段階: 予約受付\n開催日: 2027-09-01 2027年9月発
- 売予定\n会場: 全国ホビーショップ・オンライン通販
- （全国・オンライン）\n受付開始: 2026/12/11 12:25 JST\n公
- 式・チケットURL: https://figsoku.net/blog-entry-542415.html
+ 】\n受付段階: 予約受付\n開催日: 2027-09-01 予約受付中\
+ n会場: 全国ホビーショップ・オンライン通販（全国
+ ・オンライン）\n受付開始: 2026/12/11 12:25 JST\n公式・チ
+ ケットURL: https://figsoku.net/blog-entry-542415.html
 URL:https://figsoku.net/blog-entry-542415.html
 BEGIN:VALARM
 ACTION:DISPLAY
