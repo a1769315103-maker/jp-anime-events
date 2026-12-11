@@ -1,0 +1,43 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:宝塚コスプレ回遊フェス(花のみちセルカ・
+ 武庫川河川敷・文化芸術センター コスプレ撮影会)
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-5094192052b9-eventday@anievent.jp
+DTSTAMP:20261211T183902Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:【開催】宝塚コスプレ回遊フェス(花のみちセル
+ カ・武庫川河川敷・文化芸術センター コスプレ撮影
+ 会)
+LOCATION:更衣室) (未定)
+DESCRIPTION:イベント: 宝塚コスプレ回遊フェス(花のみち
+ セルカ・武庫川河川敷・文化芸術センター コスプレ
+ 撮影会)\n時間: 11:00〜\n会場: 更衣室) (未定)\nURL: https:/
+ /piro-to.com/e/ef9dfd50-82f4-4fce-b831-e4664bf8342e
+URL:https://piro-to.com/e/ef9dfd50-82f4-4fce-b831-e4664bf8342e
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 宝塚コスプレ回遊フェス(花のみち
+ セルカ・武庫川河川敷・文化芸術センター コスプレ
+ 撮影会)
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,60 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:映画ちいかわ 興収193.8億円突破! ロッテルダ
+ ム映画祭出品決定
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-e0ce1b6a1755-st-ab1dbfa1@anievent.jp
+DTSTAMP:20261211T183902Z
+DTSTART;TZID=Asia/Tokyo:20261212T100000
+DTEND;TZID=Asia/Tokyo:20261212T103000
+SUMMARY:【受付開始】映画ちいかわ 興収193.8億円突破! 
+ ロッテルダム映画祭出品決定（チケット受付）
+LOCATION:にて開催決定!箸置きやランチョンマット、お
+ 茶碗などのイベント記念商品が販売され、商品 (東京
+ 都)
+DESCRIPTION:イベント: 映画ちいかわ 興収193.8億円突破! 
+ ロッテルダム映画祭出品決定\n受付段階: チケット受
+ 付\n開催日: 2026-12-11 詳細は記事・公式参照\n会場: に
+ て開催決定!箸置きやランチョンマット、お茶碗など
+ のイベント記念商品が販売され、商品（東京都）\n受
+ 付開始: 2026/12/12 10:00 JST\n受付締切: 2026/12/12 23:59 JST\n
+ 公式・チケットURL: https://collabo-cafe.com/events/collabo/chiik
+ awa-movie-ningyo-rotterdam-boxoffice-2026/
+URL:https://collabo-cafe.com/events/collabo/chiikawa-movie-ningyo-rotter
+ dam-boxoffice-2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 映画ちいかわ 興収193.8億円突
+ 破! ロッテルダム映画祭出品決定
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 映画ちいかわ 興収193.8億
+ 円突破! ロッテルダム映画祭出品決定
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 映画ちいかわ 
+ 興収193.8億円突破! ロッテルダム映画祭出品決定
+END:VALARM
+END:VEVENT
+END:VCALENDAR

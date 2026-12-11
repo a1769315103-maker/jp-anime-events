@@ -1,0 +1,65 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:『赤毛のアン』アニメコンサートの開催が
+ 決定 スペシャルサポーターは山田栄子、高島雅羅、
+ 大和田りつこ、羽佐間道夫
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-c726882b451d-st-aa60e80c@anievent.jp
+DTSTAMP:20261211T183902Z
+DTSTART;TZID=Asia/Tokyo:20270220T100000
+DTEND;TZID=Asia/Tokyo:20270220T103000
+SUMMARY:【受付開始】『赤毛のアン』アニメコンサート
+ の開催が決定 スペシャルサポーターは山田栄子、高
+ 島雅羅、大和田りつこ、羽佐間道夫（一般発売）
+LOCATION:】東京オペラシティ コンサートホール 【 料金
+ 】12\,000円(税込) 全席指定 ※4歳か (東京都)
+DESCRIPTION:イベント: 『赤毛のアン』アニメコンサート
+ の開催が決定 スペシャルサポーターは山田栄子、高
+ 島雅羅、大和田りつこ、羽佐間道夫\n受付段階: 一般
+ 発売\n開催日: 2027-05-08 詳細はSPICE・イープラス参照\n
+ 会場: 】東京オペラシティ コンサートホール 【 料金
+ 】12\,000円(税込) 全席指定 ※4歳か（東京都）\n受付開
+ 始: 2027/02/20 10:00 JST\n公式・チケットURL: https://eplus.jp/a
+ nne/?utm_source=spice.eplus.jp&utm_medium=referral&utm_campaign=351103
+URL:https://eplus.jp/anne/?utm_source=spice.eplus.jp&utm_medium=referral
+ &utm_campaign=351103
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 『赤毛のアン』アニメコンサ
+ ートの開催が決定 スペシャルサポーターは山田栄子
+ 、高島雅羅、大和田りつこ、羽佐間道夫
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 『赤毛のアン』アニメコ
+ ンサートの開催が決定 スペシャルサポーターは山田
+ 栄子、高島雅羅、大和田りつこ、羽佐間道夫
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 『赤毛のアン
+ 』アニメコンサートの開催が決定 スペシャルサポー
+ ターは山田栄子、高島雅羅、大和田りつこ、羽佐間
+ 道夫
+END:VALARM
+END:VEVENT
+END:VCALENDAR

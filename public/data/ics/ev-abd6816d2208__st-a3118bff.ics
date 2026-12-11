@@ -1,0 +1,58 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:劇場版 薬屋のひとりごと カフェ in 新宿・
+ 横浜 好評開催中!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-abd6816d2208-st-a3118bff@anievent.jp
+DTSTAMP:20261211T183902Z
+DTSTART;TZID=Asia/Tokyo:20270101T100000
+DTEND;TZID=Asia/Tokyo:20270101T103000
+SUMMARY:【受付開始】劇場版 薬屋のひとりごと カフェ i
+ n 新宿・横浜 好評開催中!（チケット受付）
+LOCATION:新宿バルト9 café oase 横浜ブルク13 cafe OASE メニ
+ ュー 特製 (東京都)
+DESCRIPTION:イベント: 劇場版 薬屋のひとりごと カフェ i
+ n 新宿・横浜 好評開催中!\n受付段階: チケット受付\n
+ 開催日: 2026-12-11 詳細は記事・公式参照\n会場: 新宿バ
+ ルト9 café oase 横浜ブルク13 cafe OASE メニュー 特製（
+ 東京都）\n受付開始: 2027/01/01 10:00 JST\n受付締切: 2027/01
+ /01 23:59 JST\n公式・チケットURL: https://collabo-cafe.com/event
+ s/collabo/kusuriya-movie-hiho-tjoy-cafe-shinjuku-yokohama-2026/
+URL:https://collabo-cafe.com/events/collabo/kusuriya-movie-hiho-tjoy-caf
+ e-shinjuku-yokohama-2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 劇場版 薬屋のひとりごと カ
+ フェ in 新宿・横浜 好評開催中!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 劇場版 薬屋のひとりご
+ と カフェ in 新宿・横浜 好評開催中!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 劇場版 薬屋の
+ ひとりごと カフェ in 新宿・横浜 好評開催中!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

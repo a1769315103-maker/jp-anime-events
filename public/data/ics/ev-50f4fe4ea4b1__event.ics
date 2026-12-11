@@ -1,0 +1,44 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:センラ、初のソロ日本武道館公演で満員の
+ 景色――10年歌い続けた先にたどり着いた場所
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-50f4fe4ea4b1-eventday@anievent.jp
+DTSTAMP:20261211T183902Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:【開催】センラ、初のソロ日本武道館公演で満
+ 員の景色――10年歌い続けた先にたどり着いた場所
+LOCATION:| SPICE - エンタメ特化型情報メディア スパイス 
+ ホームへ戻る 特集 RUSH B (東京都)
+DESCRIPTION:イベント: センラ、初のソロ日本武道館公演
+ で満員の景色――10年歌い続けた先にたどり着いた場
+ 所\n時間: 詳細はSPICE・イープラス参照\n会場: | SPICE - 
+ エンタメ特化型情報メディア スパイス ホームへ戻る
+  特集 RUSH B (東京都)\nURL: https://eplus.jp/sf/word/0000061331
+URL:https://eplus.jp/sf/word/0000061331
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: センラ、初のソロ日本武道館公演
+ で満員の景色――10年歌い続けた先にたどり着いた場
+ 所
+END:VALARM
+END:VEVENT
+END:VCALENDAR

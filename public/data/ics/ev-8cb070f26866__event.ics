@@ -21,18 +21,22 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-8cb070f26866-eventday@anievent.jp
-DTSTAMP:20261211T162728Z
+DTSTAMP:20261211T183902Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:【開催】「ジョジョ」承太郎やDIOが縁起物の“
  熊手”を背負うッ! 描き下ろし全17種のビジュが圧巻
  ッ!!【パルコでイベント開催】
-LOCATION:全国・オンライン (全国・オンライン)
+LOCATION:に前田真宏の巨大壁面画が登場!松原秀典のド
+ ローイング作品もグッズ化 「パンダコパンダ (全国
+ ・オンライン)
 DESCRIPTION:イベント: 「ジョジョ」承太郎やDIOが縁起物
  の“熊手”を背負うッ! 描き下ろし全17種のビジュが
  圧巻ッ!!【パルコでイベント開催】\n時間: 詳細は公
- 式記事参照\n会場: 全国・オンライン (全国・オンラ
- イン)\nURL: https://animeanime.jp/article/2026/12/10/105519.html
+ 式記事参照\n会場: に前田真宏の巨大壁面画が登場!松
+ 原秀典のドローイング作品もグッズ化 「パンダコパ
+ ンダ (全国・オンライン)\nURL: https://animeanime.jp/article/2
+ 026/12/10/105519.html
 URL:https://animeanime.jp/article/2026/12/10/105519.html
 BEGIN:VALARM
 ACTION:DISPLAY
