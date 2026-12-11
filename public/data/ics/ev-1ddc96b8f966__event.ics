@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「ドールズフロントライン2:エクシリウム」
+ より「ソップ 10周年アニバーサリーver.」が2028年1月
+ に発売
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-1ddc96b8f966-eventday@anievent.jp
+DTSTAMP:20261211T142614Z
+DTSTART;VALUE=DATE:20280101
+DTEND;VALUE=DATE:20280102
+SUMMARY:【開催】「ドールズフロントライン2:エクシリ
+ ウム」より「ソップ 10周年アニバーサリーver.」が2028
+ 年1月に発売
+LOCATION:各メーカー公式通販・ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: 「ドールズフロントライン2:エク
+ シリウム」より「ソップ 10周年アニバーサリーver.」
+ が2028年1月に発売\n時間: 2028年1月発売予定\n会場: 各
+ メーカー公式通販・ホビーショップ (全国・オンライ
+ ン)\nURL: https://hobby.watch.impress.co.jp/docs/news/2164023.html
+URL:https://hobby.watch.impress.co.jp/docs/news/2164023.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 「ドールズフロントライン2:エク
+ シリウム」より「ソップ 10周年アニバーサリーver.」
+ が2028年1月に発売
+END:VALARM
+END:VEVENT
+END:VCALENDAR
