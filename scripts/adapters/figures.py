@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
 """
 日本人物类手办精品多源采集适配器（严格遵循 robots.txt 合规要求，已移除電撃ホビー与にじめん）：
-  1) fig速 RSS（最快开订/今日发售提醒，自动升级去除 -200x150 后缀拿高清原图）
-  2) HOBBY Watch RDF（Impress官方，提取正文「受注期間：開始～締切」与高清产品大图）
-  3) メガホビ MegaHouse 発売カレンダー（G.E.M. / るかっぷ Lookup / P.O.P 按月发售日程）
-  4) ALTER アルター 公式サイト（高精度收藏级比例手办新作与开订情報）
+  1) fig速 RSS（最快开订/今日发售提醒，单轮最多 50 条，自动升级去除 -200x150 后缀拿高清原图）
+  2) HOBBY Watch RDF（Impress官方，读取前 20 篇正文提取「受注期間：開始～締切」与高清产品大图）
+  3) GSC 公式（カホタンブログ RSS：直连 Good Smile / Max Factory / FREEing 主打粘土人・figma・比例手办与官图）
+  4) メガホビ MegaHouse 発売カレンダー（G.E.M. / るかっぷ Lookup / P.O.P 按月发售日程）
+  5) ALTER アルター 公式サイト（高精度收藏级比例手办新作与开订情報）
 """
 
 from __future__ import annotations
@@ -28,16 +29,22 @@ from models import (
     upgrade_hd_image_url,
 )
 
-# 人物类手办（比例手办、可动手办、粘土人、Lookup、大热景品/一番赏手办）白名单
+# 人物类手办（比例手办、可动手办、粘土人、Lookup、大热景品/一番赏手办及主流厂牌）白名单
 FIGURE_INCLUDE_KEYWORDS = [
     "フィギュア", "スケール", "美少女", "男・美少年", "可動フィギュア",
     "ねんどろいど", "FIGMA", "POP UP PARADE", "S.H.FIGUARTS", "超像可動",
     "るかっぷ", "G.E.M.", "PORTRAIT.OF.PIRATES", "P.O.P", "LUMINASTA",
     "ぬーどるストッパー", "プライズフィギュア", "一番くじ", "1/7", "1/8", "1/6", "1/4",
-    "バニー", "デフォルメフィギュア", "スタチュー", "F:NEX", "TENITOL", "KDcolle",
+    "バニー", "デフォルメフィギュア", "スタチュー", "F:NEX", "TENITOL", "KDCOLLE",
+    "グッスマ", "グッドスマイル", "GOOD SMILE", "コトブキヤ", "寿屋",
+    "アニプレックス", "ANIPLEX", "渋谷スクランブル", "渋スク", "SHIBUYA SCRAMBLE",
+    "スピリテイル", "SPIRITALE", "デザインココ", "DESIGN COCO",
+    "マックスファクトリー", "MAX FACTORY", "FREEING", "APEX", "MYETHOS",
+    "アルター", "ALTER", "G.S.COLLECTION", "ぷちげき",
 ]
 
 # 严格排除：高达拼装、机甲、食玩、扭蛋、特摄、工具素体、毛绒杂货、成人向与促销杂讯
+# 注意：精确排除「ワンフェス 入場券/ガイドブック」，避免误杀标注 WF 限定的手办
 FIGURE_EXCLUDE_KEYWORDS = [
     "ガンダム", "ガンプラ", "ロボット", "ロボ魂", "プラモ", "プラモデル",
     "超合金", "メタルビルド", "METAL BUILD", "HG ", "MG ", "RG ", "PG ",
@@ -46,16 +53,17 @@ FIGURE_EXCLUDE_KEYWORDS = [
     "フットモデル", "ハンドモデル", "ARTIST SUPPORT ITEM", "工具", "塗料",
     "ぬいぐるみ", "ちびぐるみ", "缶バッジ", "アクリルスタンド", "アパレル",
     "アダルトフィギュア", "R18", "R-18", "Amazonセール", "ブラックフライデー",
-    "Kindle本", "ワンフェス", "入場券", "福袋",
+    "Kindle本", "ワンフェス 入場券", "優先入場券", "ガイドブック", "入場券", "福袋",
 ]
 
 
 class FigureAdapter(BaseAdapter):
-    """聚合 4 个合规手办媒体与大厂官网，自动提取「予約受付（開始～締切）」多阶段时间线与高清产品图。"""
+    """聚合 5 个合规手办媒体与大厂官网，自动提取「予約受付（開始～締切）」多阶段时间线与高清产品图。"""
 
-    name = "フィギュア統合（fig速・HOBBY Watch・メガホビ・ALTER）"
+    name = "フィギュア統合（fig速・HOBBY Watch・GSC公式・メガホビ・ALTER）"
     FIGSOKU_FEED = "https://figsoku.net/feed"
     HOBBY_WATCH_RDF = "https://hobby.watch.impress.co.jp/data/rss/1.0/hbw/feed.rdf"
+    GSC_KAHOTAN_FEED = "https://rssblog.ameba.jp/gsc-mikatan/rss20.xml"
     MEGAHOBBY_URL = "https://www.megahobby.jp/products/sale_calender/"
     ALTER_ORIGIN = "https://alter-web.jp"
     request_interval = 0.55
@@ -71,6 +79,7 @@ class FigureAdapter(BaseAdapter):
         for fn in (
             self._collect_figsoku,
             self._collect_hobby_watch,
+            self._collect_gsc_official,
             self._collect_megahobby,
             self._collect_alter,
         ):
@@ -104,7 +113,8 @@ class FigureAdapter(BaseAdapter):
         root = ET.fromstring(xml_text)
 
         content_tag = "{http://purl.org/rss/1.0/modules/content/}encoded"
-        for item in root.findall(".//item")[:25]:
+        # 集中开订日/展会日一次最多可发 40-50 条，调高配额至 50 避免漏单
+        for item in root.findall(".//item")[:50]:
             raw_title = (item.findtext("title") or "").strip()
             link = (item.findtext("link") or "").strip()
             pub_raw = (item.findtext("pubDate") or "").strip()
@@ -191,7 +201,8 @@ class FigureAdapter(BaseAdapter):
         }
 
         detail_fetched = 0
-        for item in root.findall("rss:item", ns)[:30]:
+        # 调高 HOBBY Watch 列表与正文扫描上限（45/20），补齐高峰日更多手办的「受注期間」截止倒计时
+        for item in root.findall("rss:item", ns)[:45]:
             raw_title = (item.findtext("rss:title", default="", namespaces=ns) or "").strip()
             link = (item.findtext("rss:link", default="", namespaces=ns) or "").strip()
             dc_date = (item.findtext("dc:date", default="", namespaces=ns) or "").strip()
@@ -207,10 +218,10 @@ class FigureAdapter(BaseAdapter):
             pub_dt = self._parse_iso_dt(dc_date) or now
             pub_ymd = pub_dt.strftime("%Y-%m-%d")
 
-            # 抓取详情页 <article> 正文（最多10篇，耗时<5秒），避开页眉导航栏干扰，精准提取「受注期間 / 予約受付期間 / 発売予定」与高清产品图
+            # 抓取详情页 <article> 正文（最多 20 篇），避开页眉导航栏干扰，精准提取「受注期間 / 予約受付期間 / 発売予定」与高清产品图
             article_plain = desc_clean
             img_url = ""
-            if detail_fetched < 10:
+            if detail_fetched < 20:
                 try:
                     art_html = self.fetch_text(link)
                     detail_fetched += 1
@@ -269,7 +280,84 @@ class FigureAdapter(BaseAdapter):
             )
         return items
 
-    # 3. メガホビ MegaHouse 発売カレンダー（G.E.M. / るかっぷ / P.O.P）
+    # 3. GSC 公式（グッドスマイルカンパニー公式カホタンブログ RSS，直连粘土人/figma/比例手办）
+    def _collect_gsc_official(
+        self, now: datetime, updated: str, today_str: str
+    ) -> List[Dict[str, Any]]:
+        items: List[Dict[str, Any]] = []
+        xml_text = self.fetch_text(self.GSC_KAHOTAN_FEED)
+        root = ET.fromstring(xml_text)
+
+        for item in root.findall(".//item")[:15]:
+            raw_title = (item.findtext("title") or "").strip()
+            link = (item.findtext("link") or "").strip()
+            pub_raw = (item.findtext("pubDate") or "").strip()
+            desc_raw = (item.findtext("description") or "").strip()
+            if not raw_title or not link:
+                continue
+            if raw_title.startswith("PR:") or "PR：" in raw_title:
+                continue
+
+            # 清理博客常见套话前缀/后缀，突出商品名
+            cleaned_t = re.sub(r"^(?:ご予約受付中[♪！!]*\s*)", "", html.unescape(raw_title))
+            cleaned_t = re.sub(r"をご紹介[!！♪]*$", "", cleaned_t).strip()
+            title = clean_event_title(f"【GSC公式】{cleaned_t}")
+
+            desc_html = html.unescape(desc_raw)
+            desc_clean = normalize_text(re.sub(r"<[^>]+>", " ", desc_html))
+            if not self._is_valid_character_figure(f"{title} {desc_clean[:240]}", require_include=False):
+                continue
+
+            # 从博客正文首张官方高清实拍图提取（排除 Ameba 统计像素）
+            img_url = ""
+            for im in re.finditer(r'<img[^>]+src="(https?://stat\.ameba\.jp/user_images/[^"]+)"', desc_html, re.I):
+                img_url = upgrade_hd_image_url(im.group(1))
+                if img_url:
+                    break
+
+            pub_dt = self._parse_rfc822_dt(pub_raw) or now
+            pub_ymd = pub_dt.strftime("%Y-%m-%d")
+            combined = f"{title} {desc_clean[:1200]}"
+            event_date, time_label = self._extract_release_date(combined, pub_ymd, now)
+            if event_date < today_str:
+                event_date = today_str
+            if time_label == "新作・予約情報" and ("予約受付中" in raw_title or "ご予約受付中" in desc_clean[:240]):
+                time_label = "予約受付中"
+
+            event_id = make_event_id(title, event_date, "GSC公式")
+            stages = self._extract_preorder_stages(combined, link, event_id, pub_dt, now)
+
+            tags = ["フィギュア", "グッドスマイルカンパニー"]
+            for qm in re.finditer(r"[『「]([^』」]{2,24})[』」]", cleaned_t):
+                w = qm.group(1).strip()
+                if w and w not in tags:
+                    tags.append(w)
+
+            items.append(
+                {
+                    "id": event_id,
+                    "title": title,
+                    "category": "figure",
+                    "event_date": event_date,
+                    "event_end_date": event_date,
+                    "event_time": time_label,
+                    "region": "全国・その他",
+                    "prefecture": "全国・オンライン",
+                    "venue": "グッドスマイルカンパニー公式ショップ・あみあみ等",
+                    "tags": tags[:6],
+                    "cast": [],
+                    "url": link,
+                    "image_url": img_url,
+                    "source": "GSC公式",
+                    "updated_at": updated,
+                    "summary": desc_clean[:180],
+                    "search_text": f"{title} グッドスマイルカンパニー {desc_clean[:220]}"[:420],
+                    "ticket_stages": stages,
+                }
+            )
+        return items
+
+    # 4. メガホビ MegaHouse 発売カレンダー（G.E.M. / るかっぷ / P.O.P）
     def _collect_megahobby(
         self, now: datetime, updated: str, today_str: str
     ) -> List[Dict[str, Any]]:
