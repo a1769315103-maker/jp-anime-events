@@ -1,0 +1,60 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:【ブルーアーカイブ】ネオンマックス「コ
+ ハル(水着)」フィギュア【あみあみ予約開始】
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-880f578dc04e-st-17de7ab5@anievent.jp
+DTSTAMP:20261211T122716Z
+DTSTART;TZID=Asia/Tokyo:20261211T122541
+DTEND;TZID=Asia/Tokyo:20261211T125541
+SUMMARY:【受付開始】【ブルーアーカイブ】ネオンマッ
+ クス「コハル(水着)」フィギュア【あみあみ予約開始
+ 】（予約受付）
+LOCATION:全国ホビーショップ・オンライン通販 (全国・
+ オンライン)
+DESCRIPTION:イベント: 【ブルーアーカイブ】ネオンマッ
+ クス「コハル(水着)」フィギュア【あみあみ予約開始
+ 】\n受付段階: 予約受付\n開催日: 2027-09-01 2027年9月発
+ 売予定\n会場: 全国ホビーショップ・オンライン通販
+ （全国・オンライン）\n受付開始: 2026/12/11 12:25 JST\n公
+ 式・チケットURL: https://figsoku.net/blog-entry-542415.html
+URL:https://figsoku.net/blog-entry-542415.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 【ブルーアーカイブ】ネオン
+ マックス「コハル(水着)」フィギュア【あみあみ予約
+ 開始】
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 【ブルーアーカイブ】ネ
+ オンマックス「コハル(水着)」フィギュア【あみあみ
+ 予約開始】
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 【ブルーアー
+ カイブ】ネオンマックス「コハル(水着)」フィギュア
+ 【あみあみ予約開始】
+END:VALARM
+END:VEVENT
+END:VCALENDAR

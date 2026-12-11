@@ -1,0 +1,59 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:教育番組 ポップアップストア in 静岡PARCO 12
+ 月24日より開催!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-7a548156fc9d-st-6d650fe0@anievent.jp
+DTSTAMP:20261211T122716Z
+DTSTART;TZID=Asia/Tokyo:20261201T100000
+DTEND;TZID=Asia/Tokyo:20261201T103000
+SUMMARY:【受付開始】教育番組 ポップアップストア in 
+ 静岡PARCO 12月24日より開催!（チケット受付）
+LOCATION:静岡PARCO 5F イベントスペース (静岡県静岡市葵
+ 区紺屋町6-7) 公式サイト (静岡県)
+DESCRIPTION:イベント: 教育番組 ポップアップストア in 
+ 静岡PARCO 12月24日より開催!\n受付段階: チケット受付\n
+ 開催日: 2026-12-24 詳細は記事・公式参照\n会場: 静岡PAR
+ CO 5F イベントスペース (静岡県静岡市葵区紺屋町6-7) 
+ 公式サイト（静岡県）\n受付開始: 2026/12/01 10:00 JST\n受
+ 付締切: 2027/02/28 23:59 JST\n公式・チケットURL: https://coll
+ abo-cafe.com/events/collabo/kyoiku-tv-winter-sale-popup-shizuoka-parco-
+ 2026/
+URL:https://collabo-cafe.com/events/collabo/kyoiku-tv-winter-sale-popup-
+ shizuoka-parco-2026/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 教育番組 ポップアップストア
+  in 静岡PARCO 12月24日より開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 教育番組 ポップアップ
+ ストア in 静岡PARCO 12月24日より開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 教育番組 ポッ
+ プアップストア in 静岡PARCO 12月24日より開催!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

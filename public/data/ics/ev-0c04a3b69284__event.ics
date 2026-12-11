@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ネオンマックス、「学園アイドルマスター
+ 」のフィギュア「篠澤広 ハッピーミルフィーユVer.」
+ を2027年1月に発売延期
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-0c04a3b69284-eventday@anievent.jp
+DTSTAMP:20261211T122716Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:【開催】ネオンマックス、「学園アイドルマス
+ ター」のフィギュア「篠澤広 ハッピーミルフィーユV
+ er.」を2027年1月に発売延期
+LOCATION:各メーカー公式通販・ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: ネオンマックス、「学園アイドル
+ マスター」のフィギュア「篠澤広 ハッピーミルフィ
+ ーユVer.」を2027年1月に発売延期\n時間: 2027年1月発売
+ 予定\n会場: 各メーカー公式通販・ホビーショップ (
+ 全国・オンライン)\nURL: https://hobby.watch.impress.co.jp/docs/
+ news/2163979.html
+URL:https://hobby.watch.impress.co.jp/docs/news/2163979.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: ネオンマックス、「学園アイドル
+ マスター」のフィギュア「篠澤広 ハッピーミルフィ
+ ーユVer.」を2027年1月に発売延期
+END:VALARM
+END:VEVENT
+END:VCALENDAR
