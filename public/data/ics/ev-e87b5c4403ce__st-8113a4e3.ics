@@ -1,0 +1,59 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:落第忍者乱太郎 公式ストーリーガイド 発売
+ 5日で重版決定! 完売店続出
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-e87b5c4403ce-st-8113a4e3@anievent.jp
+DTSTAMP:20261211T221016Z
+DTSTART;TZID=Asia/Tokyo:20261215T100000
+DTEND;TZID=Asia/Tokyo:20261215T103000
+SUMMARY:【受付開始】落第忍者乱太郎 公式ストーリーガ
+ イド 発売5日で重版決定! 完売店続出（チケット受付
+ ）
+LOCATION:会場は詳細ページ参照 (東京都)
+DESCRIPTION:イベント: 落第忍者乱太郎 公式ストーリーガ
+ イド 発売5日で重版決定! 完売店続出\n受付段階: チケ
+ ット受付\n開催日: 2026-12-11 詳細は記事・公式参照\n会
+ 場: 会場は詳細ページ参照（東京都）\n受付開始: 2026/
+ 12/15 10:00 JST\n受付締切: 2027/01/11 23:59 JST\n公式・チケッ
+ トURL: https://collabo-cafe.com/events/collabo/rakudai-ninja-rantaro-s
+ tory-guide-reprint/
+URL:https://collabo-cafe.com/events/collabo/rakudai-ninja-rantaro-story-
+ guide-reprint/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 落第忍者乱太郎 公式ストーリ
+ ーガイド 発売5日で重版決定! 完売店続出
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 落第忍者乱太郎 公式ス
+ トーリーガイド 発売5日で重版決定! 完売店続出
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 落第忍者乱太
+ 郎 公式ストーリーガイド 発売5日で重版決定! 完売店
+ 続出
+END:VALARM
+END:VEVENT
+END:VCALENDAR
