@@ -1,0 +1,59 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:魔法少女まどか☆マギカ カフェ in 横浜みな
+ とみらい 1.15 開催!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-c347821e23b9-st-44e94179@anievent.jp
+DTSTAMP:20261212T002728Z
+DTSTART;TZID=Asia/Tokyo:20270219T100000
+DTEND;TZID=Asia/Tokyo:20270219T103000
+SUMMARY:【受付開始】魔法少女まどか☆マギカ カフェ in
+  横浜みなとみらい 1.15 開催!（チケット受付）
+LOCATION:Cafe Fan Base(カフェ ファンベース) 神奈川県横浜
+ 市西区みなとみらい2 (神奈川県)
+DESCRIPTION:イベント: 魔法少女まどか☆マギカ カフェ in
+  横浜みなとみらい 1.15 開催!\n受付段階: チケット受
+ 付\n開催日: 2027-01-15 詳細は記事・公式参照\n会場: Cafe
+  Fan Base(カフェ ファンベース) 神奈川県横浜市西区み
+ なとみらい2（神奈川県）\n受付開始: 2027/02/19 10:00 JST\
+ n受付締切: 2027/03/15 23:59 JST\n公式・チケットURL: https://
+ collabo-cafe.com/events/collabo/madoka-magica-cafe-fan-base-yokohama202
+ 7/
+URL:https://collabo-cafe.com/events/collabo/madoka-magica-cafe-fan-base-
+ yokohama2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 魔法少女まどか☆マギカ カフ
+ ェ in 横浜みなとみらい 1.15 開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 魔法少女まどか☆マギカ
+  カフェ in 横浜みなとみらい 1.15 開催!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 魔法少女まど
+ か☆マギカ カフェ in 横浜みなとみらい 1.15 開催!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

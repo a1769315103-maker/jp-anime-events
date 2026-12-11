@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:第16弾キャラクター「プラディス」、第17弾
+ 完全新作ディアーズなどが公開【#アルカナディア】
+ 新モチーフ「エルフシリーズ」発表
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-a41a98617617-eventday@anievent.jp
+DTSTAMP:20261212T002728Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:【開催】第16弾キャラクター「プラディス」、
+ 第17弾完全新作ディアーズなどが公開【#アルカナデ
+ ィア】新モチーフ「エルフシリーズ」発表
+LOCATION:各メーカー公式通販・ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: 第16弾キャラクター「プラディス
+ 」、第17弾完全新作ディアーズなどが公開【#アルカ
+ ナディア】新モチーフ「エルフシリーズ」発表\n時間
+ : 新作・予約情報\n会場: 各メーカー公式通販・ホビ
+ ーショップ (全国・オンライン)\nURL: https://hobby.watch.im
+ press.co.jp/docs/news/2164240.html
+URL:https://hobby.watch.impress.co.jp/docs/news/2164240.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 第16弾キャラクター「プラディス
+ 」、第17弾完全新作ディアーズなどが公開【#アルカ
+ ナディア】新モチーフ「エルフシリーズ」発表
+END:VALARM
+END:VEVENT
+END:VCALENDAR
