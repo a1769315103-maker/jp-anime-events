@@ -1,47 +1,47 @@
-BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//AniEvent JP//Ticket Tracker//JA
-CALSCALE:GREGORIAN
-METHOD:PUBLISH
-X-WR-CALNAME:【メガハウス】ヤマトガールズコレクショ
- ン 宇宙戦艦ヤマト ヤマトよ永遠に REBEL3199 森雪デザ
- リアムスーツVer.
-X-WR-TIMEZONE:Asia/Tokyo
-REFRESH-INTERVAL;VALUE=DURATION:PT2H
-X-PUBLISHED-TTL:PT2H
-BEGIN:VTIMEZONE
-TZID:Asia/Tokyo
-X-LIC-LOCATION:Asia/Tokyo
-BEGIN:STANDARD
-TZOFFSETFROM:+0900
-TZOFFSETTO:+0900
-TZNAME:JST
-DTSTART:19700101T000000
-END:STANDARD
-END:VTIMEZONE
-BEGIN:VEVENT
-UID:ev-73436f1d390d-eventday@anievent.jp
-DTSTAMP:20261212T122221Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261228
-SUMMARY:【開催】【メガハウス】ヤマトガールズコレク
- ション 宇宙戦艦ヤマト ヤマトよ永遠に REBEL3199 森雪
- デザリアムスーツVer.
-LOCATION:全国ホビーショップ・プレミアムバンダイ等 (
- 全国・オンライン)
-DESCRIPTION:イベント: 【メガハウス】ヤマトガールズコ
- レクション 宇宙戦艦ヤマト ヤマトよ永遠に REBEL3199 
- 森雪デザリアムスーツVer.\n時間: 2026年12月下旬発売予
- 定\n会場: 全国ホビーショップ・プレミアムバンダイ
- 等 (全国・オンライン)\nURL: https://www.megahobby.jp/products/
- item/5961/
-URL:https://www.megahobby.jp/products/item/5961/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:明日開催: 【メガハウス】ヤマトガールズコ
- レクション 宇宙戦艦ヤマト ヤマトよ永遠に REBEL3199 
- 森雪デザリアムスーツVer.
-END:VALARM
-END:VEVENT
-END:VCALENDAR
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:【メガハウス】ヤマトガールズコレクショ
+ ン 宇宙戦艦ヤマト ヤマトよ永遠に REBEL3199 森雪デザ
+ リアムスーツVer.
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-73436f1d390d-eventday@anievent.jp
+DTSTAMP:20261212T123823Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:【開催】【メガハウス】ヤマトガールズコレク
+ ション 宇宙戦艦ヤマト ヤマトよ永遠に REBEL3199 森雪
+ デザリアムスーツVer.
+LOCATION:全国ホビーショップ・プレミアムバンダイ等 (
+ 全国・オンライン)
+DESCRIPTION:イベント: 【メガハウス】ヤマトガールズコ
+ レクション 宇宙戦艦ヤマト ヤマトよ永遠に REBEL3199 
+ 森雪デザリアムスーツVer.\n時間: 2026年12月下旬発売予
+ 定\n会場: 全国ホビーショップ・プレミアムバンダイ
+ 等 (全国・オンライン)\nURL: https://www.megahobby.jp/products/
+ item/5961/
+URL:https://www.megahobby.jp/products/item/5961/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 【メガハウス】ヤマトガールズコ
+ レクション 宇宙戦艦ヤマト ヤマトよ永遠に REBEL3199 
+ 森雪デザリアムスーツVer.
+END:VALARM
+END:VEVENT
+END:VCALENDAR

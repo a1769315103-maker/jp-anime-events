@@ -1,46 +1,46 @@
-BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//AniEvent JP//Ticket Tracker//JA
-CALSCALE:GREGORIAN
-METHOD:PUBLISH
-X-WR-CALNAME:ここまで泣ける展覧会があっただろうか―? 
- 「Dr.STONE」展でたどる、千空たちの3700年【レポ】
-X-WR-TIMEZONE:Asia/Tokyo
-REFRESH-INTERVAL;VALUE=DURATION:PT2H
-X-PUBLISHED-TTL:PT2H
-BEGIN:VTIMEZONE
-TZID:Asia/Tokyo
-X-LIC-LOCATION:Asia/Tokyo
-BEGIN:STANDARD
-TZOFFSETFROM:+0900
-TZOFFSETTO:+0900
-TZNAME:JST
-DTSTART:19700101T000000
-END:STANDARD
-END:VTIMEZONE
-BEGIN:VEVENT
-UID:ev-893a951ce70b-eventday@anievent.jp
-DTSTAMP:20261212T122221Z
-DTSTART;VALUE=DATE:20261210
-DTEND;VALUE=DATE:20270105
-SUMMARY:【開催】ここまで泣ける展覧会があっただろう
- か―? 「Dr.STONE」展でたどる、千空たちの3700年【レポ
- 】
-LOCATION:のモチーフは、第4期第37話のラストに登場する
- 「科学王国の博物館」 (東京都)
-DESCRIPTION:イベント: ここまで泣ける展覧会があっただ
- ろうか―? 「Dr.STONE」展でたどる、千空たちの3700年【
- レポ】\n時間: 詳細は公式記事参照\n会場: のモチーフ
- は、第4期第37話のラストに登場する「科学王国の博
- 物館」 (東京都)\nURL: https://animeanime.jp/article/2026/12/10/10
- 5517.html
-URL:https://animeanime.jp/article/2026/12/10/105517.html
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:明日開催: ここまで泣ける展覧会があっただ
- ろうか―? 「Dr.STONE」展でたどる、千空たちの3700年【
- レポ】
-END:VALARM
-END:VEVENT
-END:VCALENDAR
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ここまで泣ける展覧会があっただろうか―? 
+ 「Dr.STONE」展でたどる、千空たちの3700年【レポ】
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-893a951ce70b-eventday@anievent.jp
+DTSTAMP:20261212T123823Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20270105
+SUMMARY:【開催】ここまで泣ける展覧会があっただろう
+ か―? 「Dr.STONE」展でたどる、千空たちの3700年【レポ
+ 】
+LOCATION:のモチーフは、第4期第37話のラストに登場する
+ 「科学王国の博物館」 (東京都)
+DESCRIPTION:イベント: ここまで泣ける展覧会があっただ
+ ろうか―? 「Dr.STONE」展でたどる、千空たちの3700年【
+ レポ】\n時間: 詳細は公式記事参照\n会場: のモチーフ
+ は、第4期第37話のラストに登場する「科学王国の博
+ 物館」 (東京都)\nURL: https://animeanime.jp/article/2026/12/10/10
+ 5517.html
+URL:https://animeanime.jp/article/2026/12/10/105517.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: ここまで泣ける展覧会があっただ
+ ろうか―? 「Dr.STONE」展でたどる、千空たちの3700年【
+ レポ】
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,43 +1,43 @@
-BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//AniEvent JP//Ticket Tracker//JA
-CALSCALE:GREGORIAN
-METHOD:PUBLISH
-X-WR-CALNAME:【メガハウス】ちょこりんコレクション 名
- 探偵コナン
-X-WR-TIMEZONE:Asia/Tokyo
-REFRESH-INTERVAL;VALUE=DURATION:PT2H
-X-PUBLISHED-TTL:PT2H
-BEGIN:VTIMEZONE
-TZID:Asia/Tokyo
-X-LIC-LOCATION:Asia/Tokyo
-BEGIN:STANDARD
-TZOFFSETFROM:+0900
-TZOFFSETTO:+0900
-TZNAME:JST
-DTSTART:19700101T000000
-END:STANDARD
-END:VTIMEZONE
-BEGIN:VEVENT
-UID:ev-9a26390a08f7-eventday@anievent.jp
-DTSTAMP:20261212T122221Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261228
-SUMMARY:【開催】【メガハウス】ちょこりんコレクショ
- ン 名探偵コナン
-LOCATION:全国ホビーショップ・プレミアムバンダイ等 (
- 全国・オンライン)
-DESCRIPTION:イベント: 【メガハウス】ちょこりんコレク
- ション 名探偵コナン\n時間: 2026年12月下旬発売予定\n
- 会場: 全国ホビーショップ・プレミアムバンダイ等 (
- 全国・オンライン)\nURL: https://www.megahobby.jp/products/item/
- 5963/
-URL:https://www.megahobby.jp/products/item/5963/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:明日開催: 【メガハウス】ちょこりんコレク
- ション 名探偵コナン
-END:VALARM
-END:VEVENT
-END:VCALENDAR
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:【メガハウス】ちょこりんコレクション 名
+ 探偵コナン
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-9a26390a08f7-eventday@anievent.jp
+DTSTAMP:20261212T123823Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:【開催】【メガハウス】ちょこりんコレクショ
+ ン 名探偵コナン
+LOCATION:全国ホビーショップ・プレミアムバンダイ等 (
+ 全国・オンライン)
+DESCRIPTION:イベント: 【メガハウス】ちょこりんコレク
+ ション 名探偵コナン\n時間: 2026年12月下旬発売予定\n
+ 会場: 全国ホビーショップ・プレミアムバンダイ等 (
+ 全国・オンライン)\nURL: https://www.megahobby.jp/products/item/
+ 5963/
+URL:https://www.megahobby.jp/products/item/5963/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 【メガハウス】ちょこりんコレク
+ ション 名探偵コナン
+END:VALARM
+END:VEVENT
+END:VCALENDAR

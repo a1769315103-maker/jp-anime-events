@@ -1,0 +1,58 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:名探偵コナン ふたりの名探偵 特報解禁! 2027
+ 年4月16日公開!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-f0f1402d087d-st-d4006f7d@anievent.jp
+DTSTAMP:20261212T123823Z
+DTSTART;TZID=Asia/Tokyo:20261203T100000
+DTEND;TZID=Asia/Tokyo:20261203T103000
+SUMMARY:【受付開始】名探偵コナン ふたりの名探偵 特
+ 報解禁! 2027年4月16日公開!（チケット受付）
+LOCATION:2027年1月より開催! GERA 思い出し笑い POP UP in 渋
+ 谷ヒカリエ (東京都)
+DESCRIPTION:イベント: 名探偵コナン ふたりの名探偵 特
+ 報解禁! 2027年4月16日公開!\n受付段階: チケット受付\n
+ 開催日: 2027-04-16 全国劇場公開\n会場: 2027年1月より開
+ 催! GERA 思い出し笑い POP UP in 渋谷ヒカリエ（東京都
+ ）\n受付開始: 2026/12/03 10:00 JST\n受付締切: 2026/12/11 23:59
+  JST\n公式・チケットURL: https://collabo-cafe.com/events/collabo
+ /detective-conan-movie30-futari-no-meitantei-trailer-2027/
+URL:https://collabo-cafe.com/events/collabo/detective-conan-movie30-futa
+ ri-no-meitantei-trailer-2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 名探偵コナン ふたりの名探偵
+  特報解禁! 2027年4月16日公開!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 名探偵コナン ふたりの
+ 名探偵 特報解禁! 2027年4月16日公開!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 名探偵コナン 
+ ふたりの名探偵 特報解禁! 2027年4月16日公開!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

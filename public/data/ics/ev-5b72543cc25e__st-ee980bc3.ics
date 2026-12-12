@@ -1,0 +1,64 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:劇場版『チェンソーマン レゼ篇』-CINEMA LIVE 
+ 2027- が27年2月にパシフィコ横浜 国立大ホールにて開
+ 催
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-5b72543cc25e-st-ee980bc3@anievent.jp
+DTSTAMP:20261212T123823Z
+DTSTART;TZID=Asia/Tokyo:20261222T235900
+DTEND;TZID=Asia/Tokyo:20261223T002900
+SUMMARY:【受付開始】劇場版『チェンソーマン レゼ篇』
+ -CINEMA LIVE 2027- が27年2月にパシフィコ横浜 国立大ホー
+ ルにて開催（先行抽選）
+LOCATION:パシフィコ横浜 国立大ホール composer 牛尾憲輔 
+ musician band ma (神奈川県)
+DESCRIPTION:イベント: 劇場版『チェンソーマン レゼ篇』
+ -CINEMA LIVE 2027- が27年2月にパシフィコ横浜 国立大ホー
+ ルにて開催\n受付段階: 先行抽選\n開催日: 2027-02-13 詳
+ 細はSPICE・イープラス参照\n会場: パシフィコ横浜 国
+ 立大ホール composer 牛尾憲輔 musician band ma（神奈川県
+ ）\n受付開始: 2026/12/22 23:59 JST\n公式・チケットURL: http
+ s://eplus.jp/sf/detail/4633120001?utm_source=spice.eplus.jp&utm_medium=
+ referral&utm_campaign=351076
+URL:https://eplus.jp/sf/detail/4633120001?utm_source=spice.eplus.jp&utm_
+ medium=referral&utm_campaign=351076
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 劇場版『チェンソーマン レゼ
+ 篇』-CINEMA LIVE 2027- が27年2月にパシフィコ横浜 国立大
+ ホールにて開催
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 劇場版『チェンソーマン
+  レゼ篇』-CINEMA LIVE 2027- が27年2月にパシフィコ横浜 
+ 国立大ホールにて開催
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 劇場版『チェ
+ ンソーマン レゼ篇』-CINEMA LIVE 2027- が27年2月にパシフ
+ ィコ横浜 国立大ホールにて開催
+END:VALARM
+END:VEVENT
+END:VCALENDAR

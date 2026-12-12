@@ -54,10 +54,11 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "chore: update anime events and notification state [skip ci]"
             if ! git push; then
-              # 若运行期间手机端同步了 watchlist.json 导致分支领先，备份新数据后硬重置再覆盖重推，彻底避免 stash 冲突标记
+              # 若运行期间手机端同步了 watchlist.json 导致分支领先，先 fetch 最新远端，备份新数据后硬重置再覆盖重推
               mkdir -p /tmp/ci_sync_backup/public /tmp/ci_sync_backup/state
               cp -r public/data /tmp/ci_sync_backup/public/
               cp -r state/* /tmp/ci_sync_backup/state/ 2>/dev/null || true
+              git fetch origin main
               git reset --hard origin/main
               rm -rf public/data
               cp -r /tmp/ci_sync_backup/public/data public/

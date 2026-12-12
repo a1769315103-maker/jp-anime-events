@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:『アズールレーン』より、「白鳳」が端正
+ なイラストのポーズそのままに1/7スケールフィギュ
+ ア化!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-4889c2e01f66-eventday@anievent.jp
+DTSTAMP:20261212T123823Z
+DTSTART;VALUE=DATE:20280328
+DTEND;VALUE=DATE:20280329
+SUMMARY:【開催】『アズールレーン』より、「白鳳」が
+ 端正なイラストのポーズそのままに1/7スケールフィ
+ ギュア化!
+LOCATION:あみあみ・全国アニメショップ (全国・オンラ
+ イン)
+DESCRIPTION:イベント: 『アズールレーン』より、「白鳳
+ 」が端正なイラストのポーズそのままに1/7スケール
+ フィギュア化!\n時間: 2028年3月発売予定\n会場: あみあ
+ み・全国アニメショップ (全国・オンライン)\nURL: http
+ s://news.amiami.jp/topics/2026/12/578001.html
+URL:https://news.amiami.jp/topics/2026/12/578001.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 『アズールレーン』より、「白鳳
+ 」が端正なイラストのポーズそのままに1/7スケール
+ フィギュア化!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

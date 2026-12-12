@@ -1,49 +1,49 @@
-BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//AniEvent JP//Ticket Tracker//JA
-CALSCALE:GREGORIAN
-METHOD:PUBLISH
-X-WR-CALNAME:【メガハウス】サイバーフォーミュラコレ
- クション -Heritage Edition- DX 新世紀GPXサイバーフォーミ
- ュラ スゴウレガード10V5000&スーパーアスラーダ0…
-X-WR-TIMEZONE:Asia/Tokyo
-REFRESH-INTERVAL;VALUE=DURATION:PT2H
-X-PUBLISHED-TTL:PT2H
-BEGIN:VTIMEZONE
-TZID:Asia/Tokyo
-X-LIC-LOCATION:Asia/Tokyo
-BEGIN:STANDARD
-TZOFFSETFROM:+0900
-TZOFFSETTO:+0900
-TZNAME:JST
-DTSTART:19700101T000000
-END:STANDARD
-END:VTIMEZONE
-BEGIN:VEVENT
-UID:ev-1247aa710268-eventday@anievent.jp
-DTSTAMP:20261212T122221Z
-DTSTART;VALUE=DATE:20261227
-DTEND;VALUE=DATE:20261228
-SUMMARY:【開催】【メガハウス】サイバーフォーミュラ
- コレクション -Heritage Edition- DX 新世紀GPXサイバーフォ
- ーミュラ スゴウレガード10V5000&スーパーアスラーダ0
- …
-LOCATION:全国ホビーショップ・プレミアムバンダイ等 (
- 全国・オンライン)
-DESCRIPTION:イベント: 【メガハウス】サイバーフォーミ
- ュラコレクション -Heritage Edition- DX 新世紀GPXサイバー
- フォーミュラ スゴウレガード10V5000&スーパーアスラ
- ーダ0…\n時間: 2026年12月下旬発売予定\n会場: 全国ホ
- ビーショップ・プレミアムバンダイ等 (全国・オンラ
- イン)\nURL: https://www.megahobby.jp/products/item/5770/
-URL:https://www.megahobby.jp/products/item/5770/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:明日開催: 【メガハウス】サイバーフォーミ
- ュラコレクション -Heritage Edition- DX 新世紀GPXサイバー
- フォーミュラ スゴウレガード10V5000&スーパーアスラ
- ーダ0…
-END:VALARM
-END:VEVENT
-END:VCALENDAR
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:【メガハウス】サイバーフォーミュラコレ
+ クション -Heritage Edition- DX 新世紀GPXサイバーフォーミ
+ ュラ スゴウレガード10V5000&スーパーアスラーダ0…
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-1247aa710268-eventday@anievent.jp
+DTSTAMP:20261212T123823Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:【開催】【メガハウス】サイバーフォーミュラ
+ コレクション -Heritage Edition- DX 新世紀GPXサイバーフォ
+ ーミュラ スゴウレガード10V5000&スーパーアスラーダ0
+ …
+LOCATION:全国ホビーショップ・プレミアムバンダイ等 (
+ 全国・オンライン)
+DESCRIPTION:イベント: 【メガハウス】サイバーフォーミ
+ ュラコレクション -Heritage Edition- DX 新世紀GPXサイバー
+ フォーミュラ スゴウレガード10V5000&スーパーアスラ
+ ーダ0…\n時間: 2026年12月下旬発売予定\n会場: 全国ホ
+ ビーショップ・プレミアムバンダイ等 (全国・オンラ
+ イン)\nURL: https://www.megahobby.jp/products/item/5770/
+URL:https://www.megahobby.jp/products/item/5770/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 【メガハウス】サイバーフォーミ
+ ュラコレクション -Heritage Edition- DX 新世紀GPXサイバー
+ フォーミュラ スゴウレガード10V5000&スーパーアスラ
+ ーダ0…
+END:VALARM
+END:VEVENT
+END:VCALENDAR

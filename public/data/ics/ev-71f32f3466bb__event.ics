@@ -1,43 +1,43 @@
-BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//AniEvent JP//Ticket Tracker//JA
-CALSCALE:GREGORIAN
-METHOD:PUBLISH
-X-WR-CALNAME:『ラブライブ!』 西木野真姫 僕たちはひと
- つの光ver. ノンスケールフィギュア
-X-WR-TIMEZONE:Asia/Tokyo
-REFRESH-INTERVAL;VALUE=DURATION:PT2H
-X-PUBLISHED-TTL:PT2H
-BEGIN:VTIMEZONE
-TZID:Asia/Tokyo
-X-LIC-LOCATION:Asia/Tokyo
-BEGIN:STANDARD
-TZOFFSETFROM:+0900
-TZOFFSETTO:+0900
-TZNAME:JST
-DTSTART:19700101T000000
-END:STANDARD
-END:VTIMEZONE
-BEGIN:VEVENT
-UID:ev-71f32f3466bb-eventday@anievent.jp
-DTSTAMP:20261212T122221Z
-DTSTART;VALUE=DATE:20270801
-DTEND;VALUE=DATE:20270802
-SUMMARY:【開催】『ラブライブ!』 西木野真姫 僕たちは
- ひとつの光ver. ノンスケールフィギュア
-LOCATION:カドカワストア・全国ホビーショップ (全国・
- オンライン)
-DESCRIPTION:イベント: 『ラブライブ!』 西木野真姫 僕た
- ちはひとつの光ver. ノンスケールフィギュア\n時間: 20
- 27年8月発売\n会場: カドカワストア・全国ホビーショ
- ップ (全国・オンライン)\nURL: https://kdcolle.kadokawa.co.jp/
- product/ll/4550687016352.html
-URL:https://kdcolle.kadokawa.co.jp/product/ll/4550687016352.html
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:明日開催: 『ラブライブ!』 西木野真姫 僕た
- ちはひとつの光ver. ノンスケールフィギュア
-END:VALARM
-END:VEVENT
-END:VCALENDAR
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:『ラブライブ!』 西木野真姫 僕たちはひと
+ つの光ver. ノンスケールフィギュア
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-71f32f3466bb-eventday@anievent.jp
+DTSTAMP:20261212T123823Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270802
+SUMMARY:【開催】『ラブライブ!』 西木野真姫 僕たちは
+ ひとつの光ver. ノンスケールフィギュア
+LOCATION:カドカワストア・全国ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: 『ラブライブ!』 西木野真姫 僕た
+ ちはひとつの光ver. ノンスケールフィギュア\n時間: 20
+ 27年8月発売\n会場: カドカワストア・全国ホビーショ
+ ップ (全国・オンライン)\nURL: https://kdcolle.kadokawa.co.jp/
+ product/ll/4550687016352.html
+URL:https://kdcolle.kadokawa.co.jp/product/ll/4550687016352.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 『ラブライブ!』 西木野真姫 僕た
+ ちはひとつの光ver. ノンスケールフィギュア
+END:VALARM
+END:VEVENT
+END:VCALENDAR

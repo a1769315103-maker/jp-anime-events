@@ -1,56 +1,56 @@
-BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//AniEvent JP//Ticket Tracker//JA
-CALSCALE:GREGORIAN
-METHOD:PUBLISH
-X-WR-CALNAME:シン・宮村優子ちゃんねる (仮)×キュアメイ
- ドカフェ 声優・宮村優子さんの夢のメイド喫茶が開
- 催!
-X-WR-TIMEZONE:Asia/Tokyo
-REFRESH-INTERVAL;VALUE=DURATION:PT2H
-X-PUBLISHED-TTL:PT2H
-BEGIN:VTIMEZONE
-TZID:Asia/Tokyo
-X-LIC-LOCATION:Asia/Tokyo
-BEGIN:STANDARD
-TZOFFSETFROM:+0900
-TZOFFSETTO:+0900
-TZNAME:JST
-DTSTART:19700101T000000
-END:STANDARD
-END:VTIMEZONE
-BEGIN:VEVENT
-UID:ev-0d97f727cdf1-eventday@anievent.jp
-DTSTAMP:20261212T122221Z
-DTSTART;VALUE=DATE:20261209
-DTEND;VALUE=DATE:20261221
-SUMMARY:【開催】シン・宮村優子ちゃんねる (仮)×キュ
- アメイドカフェ 声優・宮村優子さんの夢のメイド喫
- 茶が開催!
-LOCATION:キュアメイドカフェ(CURE MAID CAFÉ) [オノデンビ
- ル4F ジーストア・ (未定)
-DESCRIPTION:イベント: シン・宮村優子ちゃんねる (仮)×
- キュアメイドカフェ 声優・宮村優子さんの夢のメイ
- ド喫茶が開催!\n時間: 詳細は公式記事参照\n会場: キ
- ュアメイドカフェ(CURE MAID CAFÉ) [オノデンビル4F ジー
- ストア・ (未定)\nURL: https://seigura.com/news/180051/?utm_source
- =rss&utm_medium=rss&utm_campaign=%25e3%2582%25b7%25e3%2583%25b3%25e3%25
- 83%25bb%25e5%25ae%25ae%25e6%259d%2591%25e5%2584%25aa%25e5%25ad%2590%25e
- 3%2581%25a1%25e3%2582%2583%25e3%2582%2593%25e3%2581%25ad%25e3%2582%258b
- -%25e4%25bb%25aex%25e3%2582%25ad%25e3%2583%25a5%25e3%2582%25a2%25e3%258
- 3%25a1%25e3%2582%25a4%25e3%2583%2589%25e3%2582%25ab%25e3%2583%2595
-URL:https://seigura.com/news/180051/?utm_source=rss&utm_medium=rss&utm_c
- ampaign=%25e3%2582%25b7%25e3%2583%25b3%25e3%2583%25bb%25e5%25ae%25ae%25
- e6%259d%2591%25e5%2584%25aa%25e5%25ad%2590%25e3%2581%25a1%25e3%2582%258
- 3%25e3%2582%2593%25e3%2581%25ad%25e3%2582%258b-%25e4%25bb%25aex%25e3%25
- 82%25ad%25e3%2583%25a5%25e3%2582%25a2%25e3%2583%25a1%25e3%2582%25a4%25e
- 3%2583%2589%25e3%2582%25ab%25e3%2583%2595
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:明日開催: シン・宮村優子ちゃんねる (仮)×
- キュアメイドカフェ 声優・宮村優子さんの夢のメイ
- ド喫茶が開催!
-END:VALARM
-END:VEVENT
-END:VCALENDAR
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:シン・宮村優子ちゃんねる (仮)×キュアメイ
+ ドカフェ 声優・宮村優子さんの夢のメイド喫茶が開
+ 催!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-0d97f727cdf1-eventday@anievent.jp
+DTSTAMP:20261212T123823Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261221
+SUMMARY:【開催】シン・宮村優子ちゃんねる (仮)×キュ
+ アメイドカフェ 声優・宮村優子さんの夢のメイド喫
+ 茶が開催!
+LOCATION:キュアメイドカフェ(CURE MAID CAFÉ) [オノデンビ
+ ル4F ジーストア・ (未定)
+DESCRIPTION:イベント: シン・宮村優子ちゃんねる (仮)×
+ キュアメイドカフェ 声優・宮村優子さんの夢のメイ
+ ド喫茶が開催!\n時間: 詳細は公式記事参照\n会場: キ
+ ュアメイドカフェ(CURE MAID CAFÉ) [オノデンビル4F ジー
+ ストア・ (未定)\nURL: https://seigura.com/news/180051/?utm_source
+ =rss&utm_medium=rss&utm_campaign=%25e3%2582%25b7%25e3%2583%25b3%25e3%25
+ 83%25bb%25e5%25ae%25ae%25e6%259d%2591%25e5%2584%25aa%25e5%25ad%2590%25e
+ 3%2581%25a1%25e3%2582%2583%25e3%2582%2593%25e3%2581%25ad%25e3%2582%258b
+ -%25e4%25bb%25aex%25e3%2582%25ad%25e3%2583%25a5%25e3%2582%25a2%25e3%258
+ 3%25a1%25e3%2582%25a4%25e3%2583%2589%25e3%2582%25ab%25e3%2583%2595
+URL:https://seigura.com/news/180051/?utm_source=rss&utm_medium=rss&utm_c
+ ampaign=%25e3%2582%25b7%25e3%2583%25b3%25e3%2583%25bb%25e5%25ae%25ae%25
+ e6%259d%2591%25e5%2584%25aa%25e5%25ad%2590%25e3%2581%25a1%25e3%2582%258
+ 3%25e3%2582%2593%25e3%2581%25ad%25e3%2582%258b-%25e4%25bb%25aex%25e3%25
+ 82%25ad%25e3%2583%25a5%25e3%2582%25a2%25e3%2583%25a1%25e3%2582%25a4%25e
+ 3%2583%2589%25e3%2582%25ab%25e3%2583%2595
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: シン・宮村優子ちゃんねる (仮)×
+ キュアメイドカフェ 声優・宮村優子さんの夢のメイ
+ ド喫茶が開催!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,43 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:TVアニメ「二十世紀電氣目録」京アニ描き下
+ ろしのイベントビジュアル公開
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-af2bec833787-eventday@anievent.jp
+DTSTAMP:20261212T123823Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:【開催】TVアニメ「二十世紀電氣目録」京アニ
+ 描き下ろしのイベントビジュアル公開
+LOCATION:東京都 ヒューリックホール東京 出演:内田雄馬
+ 、雨宮天、内山昂輝、小野大輔 この記事 (東京都)
+DESCRIPTION:イベント: TVアニメ「二十世紀電氣目録」京
+ アニ描き下ろしのイベントビジュアル公開\n時間: 詳
+ 細は公式記事参照\n会場: 東京都 ヒューリックホール
+ 東京 出演:内田雄馬、雨宮天、内山昂輝、小野大輔 
+ この記事 (東京都)\nURL: https://natalie.mu/comic/news/702405
+URL:https://natalie.mu/comic/news/702405
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: TVアニメ「二十世紀電氣目録」京
+ アニ描き下ろしのイベントビジュアル公開
+END:VALARM
+END:VEVENT
+END:VCALENDAR

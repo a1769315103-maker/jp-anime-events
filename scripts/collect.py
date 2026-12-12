@@ -83,12 +83,18 @@ def normalize_event(raw: Dict[str, Any], updated_fallback: str) -> Dict[str, Any
     for st in raw.get("ticket_stages") or []:
         st_name = normalize_text(st.get("name") or "チケット受付")
         st_start = st.get("start_at")
+        st_end = st.get("end_at")
+        # 票务时间守卫：过滤开始晚于截止，或开始日期晚于明确活动结束日的倒挂阶段
+        if st_start and st_end and str(st_start) > str(st_end):
+            continue
+        if st_start and event_end_date and str(st_start)[:10] > event_end_date:
+            continue
         stages.append(
             {
                 "id": st.get("id") or make_stage_id(event_id, st_name, st_start),
                 "name": st_name,
                 "start_at": st_start,
-                "end_at": st.get("end_at"),
+                "end_at": st_end,
                 "result_at": st.get("result_at"),
                 "url": st.get("url") or raw.get("url", ""),
             }
