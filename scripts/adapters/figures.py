@@ -149,10 +149,10 @@ class FigureAdapter(BaseAdapter):
             pub_ymd = pub_dt.strftime("%Y-%m-%d")
             combined = f"{title} {desc_clean}"
             event_date, time_label = self._extract_release_date(combined, pub_ymd, now)
-            if event_date < today_str:
+            if event_date and event_date < today_str:
                 event_date = today_str
 
-            event_id = make_event_id(title, event_date, "fig速")
+            event_id = make_event_id(title, event_date or "tbd", "fig速")
             stages = self._extract_preorder_stages(combined, link, event_id, pub_dt, now)
 
             tags = ["フィギュア"]
@@ -244,10 +244,10 @@ class FigureAdapter(BaseAdapter):
 
             combined = f"{title} {article_plain[:1500]}"
             event_date, time_label = self._extract_release_date(combined, pub_ymd, now)
-            if event_date < today_str:
+            if event_date and event_date < today_str:
                 event_date = today_str
 
-            event_id = make_event_id(title, event_date, "HOBBY Watch")
+            event_id = make_event_id(title, event_date or "tbd", "HOBBY Watch")
             stages = self._extract_preorder_stages(combined, link, event_id, pub_dt, now)
 
             tags = ["フィギュア"]
@@ -317,14 +317,14 @@ class FigureAdapter(BaseAdapter):
 
             pub_dt = self._parse_rfc822_dt(pub_raw) or now
             pub_ymd = pub_dt.strftime("%Y-%m-%d")
-            combined = f"{title} {desc_clean[:1200]}"
+            combined = f"{title} {desc_clean[:3000]}"
             event_date, time_label = self._extract_release_date(combined, pub_ymd, now)
-            if event_date < today_str:
+            if event_date and event_date < today_str:
                 event_date = today_str
-            if time_label == "新作・予約情報" and ("予約受付中" in raw_title or "ご予約受付中" in desc_clean[:240]):
+            if time_label in {"発売時期未定", "新作・予約情報"} and ("予約受付中" in raw_title or "ご予約受付中" in desc_clean[:240]):
                 time_label = "予約受付中"
 
-            event_id = make_event_id(title, event_date, "GSC公式")
+            event_id = make_event_id(title, event_date or "tbd", "GSC公式")
             stages = self._extract_preorder_stages(combined, link, event_id, pub_dt, now)
 
             tags = ["フィギュア", "グッドスマイルカンパニー"]
@@ -594,14 +594,15 @@ class FigureAdapter(BaseAdapter):
             if 1 <= mo <= 12:
                 return f"{y:04d}-{mo:02d}-01", f"{y}年{mo}月{m_ym.group(3)}"
 
-        if "本日発売" in text:
+        if "本日発売" in text or "本日より順次発売" in text:
             return fallback_ymd, "本日発売"
+        # 未写明确发售日/发售月时返回空字符串，前端显示「発売時期未定」，不再假冒成当天发售
         if "予約開始" in text or "予約受付" in text or "受注期間" in text:
-            return fallback_ymd, "予約受付中"
+            return "", "予約受付中"
         if "彩色原型" in text or "原型公開" in text:
-            return fallback_ymd, "新作発表・原型公開"
+            return "", "新作発表・原型公開"
 
-        return fallback_ymd, "新作・予約情報"
+        return "", "発売時期未定"
 
     def _extract_preorder_stages(
         self,

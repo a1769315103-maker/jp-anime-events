@@ -116,14 +116,34 @@ export const EventCard: React.FC<EventCardProps> = ({
     onNotify('カレンダーファイル（.ics）を開きました（開始1日前・1時間前・15分前通知付）');
   };
 
-  // 紧凑日期格式（如 2/7 或 12/24〜12/27）
+  // 按活动类型区分简洁日期前缀与未定文案（保持折叠卡片简洁，一眼分清举办/会期/公开/发售）
+  const dateMeta =
+    event.category === 'movie'
+      ? { prefix: '公開', tbd: '公開日未定', detailLabel: '公開日' }
+      : event.category === 'figure'
+        ? { prefix: '発売', tbd: '発売時期未定', detailLabel: '発売予定' }
+        : event.category === 'exhibition' || event.category === 'collabo'
+          ? { prefix: '会期', tbd: '会期未定', detailLabel: '会期' }
+          : { prefix: '開催', tbd: '日程未定', detailLabel: '開催日' };
+
   const fmtCompactYmd = (ymd: string) =>
     ymd.replace(/^\d{4}-0?/, '').replace(/-0?/, '/');
-  const compactDate = event.event_date
-    ? event.event_end_date && event.event_end_date !== event.event_date
-      ? `${fmtCompactYmd(event.event_date)}〜${fmtCompactYmd(event.event_end_date)}`
-      : fmtCompactYmd(event.event_date)
-    : '未定';
+
+  let compactDate = dateMeta.tbd;
+  if (event.event_date) {
+    if (
+      event.category === 'figure' &&
+      event.event_date.endsWith('-01') &&
+      /発売予定|発送予定/.test(event.event_time || '')
+    ) {
+      const [yy, mm] = event.event_date.split('-');
+      compactDate = `${dateMeta.prefix} ${yy}/${Number(mm)}月`;
+    } else if (event.event_end_date && event.event_end_date !== event.event_date) {
+      compactDate = `${dateMeta.prefix} ${fmtCompactYmd(event.event_date)}〜${fmtCompactYmd(event.event_end_date)}`;
+    } else {
+      compactDate = `${dateMeta.prefix} ${fmtCompactYmd(event.event_date)}`;
+    }
+  }
 
   const hasCountdown =
     primary.status === 'upcoming_soon' ||
@@ -328,9 +348,11 @@ export const EventCard: React.FC<EventCardProps> = ({
 
           <div className="event-card__meta">
             <div className="meta-row">
-              <span className="meta-label">開催日</span>
+              <span className="meta-label">{dateMeta.detailLabel}</span>
               <span className="meta-value">
-                {formatEventDateJa(event.event_date, event.event_end_date)}
+                {event.event_date
+                  ? formatEventDateJa(event.event_date, event.event_end_date)
+                  : dateMeta.tbd}
                 {event.event_time ? `・${event.event_time}` : ''}
               </span>
             </div>
@@ -383,7 +405,11 @@ export const EventCard: React.FC<EventCardProps> = ({
                 {STATUS_LABELS[primary.status]}
               </span>
               <span className="stage-highlight__name">
-                {primary.stage ? primary.stage.name : 'チケット情報'}
+                {primary.stage
+                  ? primary.stage.name
+                  : event.category === 'figure'
+                    ? '予約情報'
+                    : 'チケット情報'}
               </span>
             </div>
             <div className="stage-highlight__countdown">

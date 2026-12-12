@@ -178,17 +178,21 @@ VENUE_COLLABO_HINTS = [
     "アニメイト", "ゲーマーズ", "マルイ", "丸井", "ロフト", "パルコ", "カフェ", "CAFE", "ストア", "STORE",
 ]
 
-# 票务阶段识别关键词（按优先级排序）
+# 票务阶段识别关键词（按优先级排序，细分各类先行预约与一般发售）
 STAGE_PATTERNS: List[Tuple[str, str]] = [
-    (r"最速先行[^\s、。・\n]{0,12}", "最速先行抽選"),
-    (r"CD封入先行[^\s、。・\n]{0,12}|Blu-ray[^、。\n]{0,12}先行|BD[^、。\n]{0,10}先行", "CD・BD封入先行"),
-    (r"ファンクラブ先行|FC先行[^\s、。・\n]{0,10}", "FC先行抽選"),
-    (r"オフィシャル[^\s、。・\n]{0,10}先行|公式[^\s、。・\n]{0,10}先行", "オフィシャル先行"),
-    (r"プレオーダー[^\s、。・\n]{0,8}|プレイガイド先行[^\s、。・\n]{0,8}", "プレオーダー"),
+    (r"最速先行[^\s、。・\n:：]{0,12}", "最速先行抽選"),
+    (r"CD封入先行[^\s、。・\n:：]{0,12}|Blu-ray[^、。\n]{0,12}先行|BD[^、。\n]{0,10}先行", "CD・BD封入先行"),
+    (r"ファンクラブ先行|FC先行[^\s、。・\n:：]{0,10}", "FC先行抽選"),
+    (r"オフィシャル[^\s、。・\n:：]{0,10}先行|公式[^\s、。・\n:：]{0,10}先行", "オフィシャル先行"),
+    (r"プレオーダー[^\s、。・\n:：]{0,8}|プレイガイド先行[^\s、。・\n:：]{0,8}|プレリザーブ[^\s、。・\n:：]{0,8}", "プレオーダー"),
     (r"一次先行|1次先行|第1弾先行", "1次先行抽選"),
     (r"二次先行|2次先行|第2弾先行", "2次先行抽選"),
+    (r"先着先行[^\s、。・\n:：]{0,8}", "先着先行"),
     (r"抽選先行|先行抽選|先行受付|先行販売", "先行抽選受付"),
+    (r"一般発売（前売券）|一般発売\(前売券\)", "一般発売（前売券）"),
+    (r"一般発売（当日券）|一般発売\(当日券\)", "一般発売（当日券）"),
     (r"一般発売|一般販売|一般受付", "一般発売"),
+    (r"当日券[^\s、。・\n:：]{0,8}", "当日券"),
 ]
 
 
@@ -850,25 +854,88 @@ def _infer_smart_year(
     return year
 
 
+def extract_event_date_range_from_text(
+    text: str, reference_year: Optional[int] = None
+) -> Tuple[str, str]:
+    """
+    从详情页正文中定向提取真正的「公演期間 / 公演日時 / 開催期間 / 開催日 / 会期」，
+    支持单日与起止区间，绝不误把票务受付日或文章发布日当作举办日。
+    未找到明确举办日时返回 ("", "")，由前端展示为「日程未定」。
+    """
+    if not text:
+        return "", ""
+    norm = normalize_text(text)
+    now = now_jst()
+    base_year = reference_year or now.year
+
+    # 按置信度从高到低依次匹配明确的举办/公演/会期标签
+    label_patterns = [
+        r"(?:公演期間|公演日時|公演日程|上演期間|上演日程)",
+        r"(?:開催期間|開催日時|開催日|会期|展示期間)",
+        r"(?:日程|日時)",
+    ]
+    date_part = (
+        r"(?:(?P<y1>20\d{2})\s*[年/\.-]\s*)?"
+        r"(?P<m1>\d{1,2})\s*[月/\.-]\s*(?P<d1>\d{1,2})\s*日?"
+        r"(?:\s*[（(][月火水木金土日祝][）)])?"
+        r"(?:\s*[〜～~\-ー－→]\s*"
+        r"(?:(?P<y2>20\d{2})\s*[年/\.-]\s*)?"
+        r"(?:(?P<m2>\d{1,2})\s*[月/\.-]\s*)?"
+        r"(?P<d2>\d{1,2})\s*日?)?"
+    )
+
+    for lbl in label_patterns:
+        pat = re.compile(rf"{lbl}\s*[:：は]?\s*[^0-9\n]{{0,14}}{date_part}")
+        for m in pat.finditer(norm):
+            # 防止命中「受付日時」「発売日時」「抽選日程」
+            before = norm[max(0, m.start() - 10) : m.start()]
+            if any(w in before for w in ["受付", "発売", "販売", "抽選", "応募", "申込", "予約", "締切", "当落"]):
+                continue
+            m1, d1 = int(m.group("m1")), int(m.group("d1"))
+            if not (1 <= m1 <= 12 and 1 <= d1 <= 31):
+                continue
+            y1 = int(m.group("y1")) if m.group("y1") else base_year
+            if not m.group("y1") and now.month >= 10 and m1 <= 4:
+                y1 = now.year + 1
+            dt1 = _parse_single_dt(y1, m1, d1)
+            if not dt1:
+                continue
+            start_ymd = dt1.strftime("%Y-%m-%d")
+
+            if m.group("d2"):
+                m2 = int(m.group("m2")) if m.group("m2") else m1
+                d2 = int(m.group("d2"))
+                if 1 <= m2 <= 12 and 1 <= d2 <= 31:
+                    y2 = int(m.group("y2")) if m.group("y2") else (y1 + 1 if (m2, d2) < (m1, d1) else y1)
+                    dt2 = _parse_single_dt(y2, m2, d2)
+                    if dt2 and dt2 >= dt1:
+                        return start_ymd, dt2.strftime("%Y-%m-%d")
+            return start_ymd, start_ymd
+
+    return "", ""
+
+
 def parse_ticket_stages_from_text(
     text: str,
     default_url: str,
     reference_year: Optional[int] = None,
     event_id: str = "ev",
     event_date: Optional[str] = None,
+    event_end_date: Optional[str] = None,
 ) -> List[Dict[str, Any]]:
     """
     从日语活动介绍/新闻正文中解析多阶段票务受付时间线。
-    支持：
-      - 2026年12月5日(土) 12:00～12月15日(火) 23:59
-      - 12/5(土)10:00〜12/20(日)23:59
-      - 当落発表：2026年12月20日(日) 15:00
+    严格区分「举办日/会期」与「先行/一般售票时间」：
+      - 绝不把 開催期間/公演期間/会期 误判为チケット受付；
+      - 绝不把ぴあ卡片里紧跟场馆/地区的公演日误判为受付期；
+      - 若已知明确的 event_end_date，自动剔除 start_at 晚于活动结束日的误抓阶段。
     """
     if not text:
         return []
 
     norm = normalize_text(text)
     base_year = reference_year or now_jst().year
+    effective_end = event_end_date or event_date or ""
 
     # 日期时间区间正则（支持有无年份、有无星期、全半角波浪线/连字符）
     dt_range_re = re.compile(
@@ -888,17 +955,25 @@ def parse_ticket_stages_from_text(
     seen_ranges = set()
 
     for m in dt_range_re.finditer(norm):
-        start_pos = max(0, m.start() - 50)
-        end_pos = min(len(norm), m.end() + 50)
+        start_pos = max(0, m.start() - 55)
+        end_pos = min(len(norm), m.end() + 55)
         context_before = norm[start_pos : m.start()]
+        context_after = norm[m.end() : end_pos]
         context_around = norm[start_pos:end_pos]
 
-        # 过滤掉明显是「開催期間」「展示期間」「公演日時」而不是售票时间的区间
-        if any(w in context_before[-16:] for w in ["開催期間", "開催日時", "展示期間", "会期", "公演日程", "放送日時"]):
-            if not any(w in context_around for w in ["受付", "先行", "発売", "抽選", "チケット", "申込"]):
+        # 1) 严格排除明确是「举办/公演/会期/放送」的日期区间（即使附近提到票价也绝不误判）
+        if any(
+            w in context_before[-22:]
+            for w in ["開催期間", "開催日時", "開催日", "展示期間", "会期", "公演期間", "公演日時", "公演日程", "上演期間", "放送日時"]
+        ):
+            continue
+
+        # 2) 排除ぴあ列表行中紧跟「都道府県/场馆」的公演日区间（而非受付时刻）
+        if not m.group("h1") and not m.group("h2"):
+            if re.match(r"^\s*(?:北海道|青森|岩手|宮城|秋田|山形|福島|茨城|栃木|群馬|埼玉|千葉|東京|神奈川|新潟|富山|石川|福井|山梨|長野|岐阜|静岡|愛知|三重|滋賀|京都|大阪|兵庫|奈良|和歌山|鳥取|島根|岡山|広島|山口|徳島|香川|愛媛|高知|福岡|佐賀|長崎|熊本|大分|宮崎|鹿児島|沖縄|[^\s]{2,14}(?:ホール|アリーナ|ドーム|劇場|シアター|座|メッセ|Zepp))", context_after):
                 continue
 
-        # 判断是否像票务阶段
+        # 3) 判断票务阶段名称（必须在前文命中明确票务词，避免泛抓无关日期）
         stage_name = None
         for pat, fallback_label in STAGE_PATTERNS:
             sm = re.search(pat, context_before)
@@ -908,14 +983,14 @@ def parse_ticket_stages_from_text(
                 break
 
         if not stage_name:
-            if any(w in context_around for w in ["チケット", "受付", "先行", "抽選", "発売", "申込", "応募"]):
+            if any(w in context_before[-24:] for w in ["受付期間", "販売期間", "抽選期間", "応募期間", "申込期間", "受注期間", "予約期間"]):
                 stage_name = "チケット受付"
             else:
                 continue
 
         m1 = int(m.group("m1"))
         d1 = int(m.group("d1"))
-        y1 = _infer_smart_year(m.group("y1"), m1, d1, base_year, event_date)
+        y1 = _infer_smart_year(m.group("y1"), m1, d1, base_year, effective_end or event_date)
         h1 = int(m.group("h1")) if m.group("h1") else 10
         min1 = int(m.group("min1")) if m.group("min1") else 0
 
@@ -937,6 +1012,11 @@ def parse_ticket_stages_from_text(
         dt2 = _parse_single_dt(y2, m2, d2, h2, min2)
         if not dt1 or not dt2 or dt2 < dt1:
             continue
+
+        # 4) 逻辑防线：售票开始日绝不应晚于已知的活动结束日（防止吸进侧边栏其他活动）
+        if effective_end and re.match(r"^20\d{2}-\d{2}-\d{2}$", effective_end):
+            if dt1.strftime("%Y-%m-%d") > effective_end:
+                continue
 
         range_key = (dt1.isoformat(), dt2.isoformat())
         if range_key in seen_ranges:

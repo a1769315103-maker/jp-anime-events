@@ -11,6 +11,7 @@ from urllib.parse import urljoin
 from adapters.base import BaseAdapter
 from models import (
     extract_cast_from_text,
+    extract_event_date_range_from_text,
     extract_hd_image_from_html,
     extract_search_snippet,
     infer_category,
@@ -85,13 +86,8 @@ class PiaAnimeAdapter(BaseAdapter):
         )
         plain = normalize_text(html.unescape(re.sub(r"<[^>]+>", "\n", cleaned)))
 
-        # 提取公演日（YYYY/M/D 或 YYYY年M月D日）
-        date_m = re.search(r"(20\d{2})[/年](\d{1,2})[/月](\d{1,2})", plain)
-        if date_m:
-            y, mo, d = int(date_m.group(1)), int(date_m.group(2)), int(date_m.group(3))
-            event_date = f"{y:04d}-{mo:02d}-{d:02d}"
-        else:
-            event_date = now_jst().strftime("%Y-%m-%d")
+        # 定向提取ぴあ详情页真正的「公演期間 / 公演日時 / 開催期間」，避免误抓售票开始日
+        event_date, event_end_date = extract_event_date_range_from_text(plain, reference_year=current_year)
 
         # 提取场馆和都道府県（优先从场馆与标题识别，避免导航栏「北海道」误判）
         venue_m = re.search(r"(?:会場|開催場所)\s*[:：]\s*([^\n]{2,45})", plain)
@@ -102,9 +98,14 @@ class PiaAnimeAdapter(BaseAdapter):
         venue = venue_raw or (pref if pref != "未定" else "チケットぴあ詳細参照")
 
         category = infer_category(title, plain[:500])
-        event_id = make_event_id(title, event_date)
+        event_id = make_event_id(title, event_date or "tbd")
         stages = parse_ticket_stages_from_text(
-            plain, url, reference_year=current_year, event_id=event_id, event_date=event_date
+            plain,
+            url,
+            reference_year=current_year,
+            event_id=event_id,
+            event_date=event_date,
+            event_end_date=event_end_date,
         )
 
         tags: List[str] = ["チケットぴあ"]
@@ -119,7 +120,7 @@ class PiaAnimeAdapter(BaseAdapter):
             "title": title,
             "category": category,
             "event_date": event_date,
-            "event_end_date": event_date,
+            "event_end_date": event_end_date,
             "event_time": "開演・受付詳細はぴあ参照",
             "region": region,
             "prefecture": pref,

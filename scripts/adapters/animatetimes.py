@@ -11,6 +11,7 @@ from typing import Any, Dict, List, Tuple
 from adapters.base import BaseAdapter
 from models import (
     extract_cast_from_text,
+    extract_event_date_range_from_text,
     extract_hd_image_from_html,
     extract_search_snippet,
     infer_category,
@@ -136,21 +137,10 @@ class AnimeNewsRssAdapter(BaseAdapter):
                 except Exception:
                     pass
 
-            # 优先匹配「開催日」「会期」「日程」附近的日期
-            date_m = re.search(
-                r"(?:開催日|開催期間|会期|公演日|日程)[^0-9]{0,14}(?:(20\d{2})\s*年\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*日",
-                article_text,
-            ) or re.search(r"(?:(20\d{2})\s*年\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*日", combined)
-
-            if date_m:
-                y = int(date_m.group(1)) if date_m.group(1) else current_year
-                mo, d = int(date_m.group(2)), int(date_m.group(3))
-                # 若未写年份且月份早于当前月超过 2 个月，推断为次年
-                if not date_m.group(1) and mo < now_jst().month - 2:
-                    y += 1
-                event_date = f"{y:04d}-{mo:02d}-{d:02d}"
-            else:
-                event_date = now_jst().strftime("%Y-%m-%d")
+            # 定向提取真正的「開催日 / 開催期間 / 会期 / 公演日」，找不到则留空（日程未定），不假冒成今天
+            event_date, event_end_date = extract_event_date_range_from_text(
+                article_text, reference_year=current_year
+            )
 
             venue_m = re.search(r"(?:会場|場所|開催場所)\s*[:：]?\s*([^\n。]{2,42})", article_text)
             venue = normalize_text(venue_m.group(1)) if venue_m else ""
@@ -160,9 +150,14 @@ class AnimeNewsRssAdapter(BaseAdapter):
                 venue = pref if pref != "未定" else "公式記事参照"
 
             category = infer_category(title, desc)
-            event_id = make_event_id(title, event_date)
+            event_id = make_event_id(title, event_date or "tbd")
             stages = parse_ticket_stages_from_text(
-                article_text, link, reference_year=current_year, event_id=event_id, event_date=event_date
+                article_text,
+                link,
+                reference_year=current_year,
+                event_id=event_id,
+                event_date=event_date,
+                event_end_date=event_end_date,
             )
 
             tags: List[str] = []
@@ -180,7 +175,7 @@ class AnimeNewsRssAdapter(BaseAdapter):
                     "title": title,
                     "category": category,
                     "event_date": event_date,
-                    "event_end_date": event_date,
+                    "event_end_date": event_end_date,
                     "event_time": "詳細は公式記事参照",
                     "region": region,
                     "prefecture": pref,

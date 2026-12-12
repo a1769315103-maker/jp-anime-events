@@ -50,16 +50,17 @@ def load_json_safe(path: Path, default: Any) -> Any:
 
 
 def normalize_event(raw: Dict[str, Any], updated_fallback: str) -> Dict[str, Any]:
-    """确保每条活动记录字段完整且符合前端与推送契约。"""
+    """确保每条活动记录字段完整且符合前端与推送契约（允许 event_date 为空表示日程未定）。"""
     title = clean_event_title(raw.get("title", ""))
-    event_date = raw.get("event_date") or now_jst().strftime("%Y-%m-%d")
+    event_date = (raw.get("event_date") or "").strip()
+    event_end_date = (raw.get("event_end_date") or event_date).strip()
     venue = normalize_text(raw.get("venue") or "会場未定")
     pref = raw.get("prefecture")
     region = raw.get("region")
     if not pref or not region:
         pref, region = infer_prefecture_and_region(f"{venue} {title}")
 
-    event_id = raw.get("id") or make_event_id(title, event_date, venue)
+    event_id = raw.get("id") or make_event_id(title, event_date or "tbd", venue)
     raw_cat = LEGACY_CATEGORY_MAP.get(raw.get("category") or "", raw.get("category") or "")
     extra_for_cat = " ".join(
         [
@@ -111,7 +112,7 @@ def normalize_event(raw: Dict[str, Any], updated_fallback: str) -> Dict[str, Any
         "title": title,
         "category": category,
         "event_date": event_date,
-        "event_end_date": raw.get("event_end_date") or event_date,
+        "event_end_date": event_end_date,
         "event_time": normalize_text(raw.get("event_time") or "時間は公式情報参照"),
         "region": region,
         "prefecture": pref,
@@ -448,9 +449,16 @@ def run_collection(
                     known_people.add(a_clean)
 
     # 规范化、过滤非动画内容、与历史记录智能语义比对（合并新情报并保留原 ID）、过滤已过举办日活动、本轮智能去重合并
+    # 跳过已下线的 コラボカフェ 旧数据，避免重新带回
+    tbd_cutoff_iso = (now - timedelta(days=45)).isoformat()
     active_prev_events: List[Dict[str, Any]] = [
         e for e in prev_events
-        if isinstance(e, dict) and (e.get("event_end_date") or e.get("event_date") or "") >= cutoff_date
+        if isinstance(e, dict)
+        and e.get("source") != "コラボカフェ"
+        and (
+            (e.get("event_end_date") or e.get("event_date") or "") >= cutoff_date
+            or (not e.get("event_date") and (e.get("first_seen_at") or "") >= tbd_cutoff_iso)
+        )
     ]
 
     dedup_list: List[Dict[str, Any]] = []
@@ -462,7 +470,11 @@ def run_collection(
         ev = normalize_event(raw, now_iso)
         if not ev["title"]:
             continue
-        if (ev.get("event_end_date") or ev.get("event_date") or "") < cutoff_date:
+        # 有明确日期且已过举办日则过滤；日程未定(event_date=="")保留最近45天内的新情报
+        ev_end = ev.get("event_end_date") or ev.get("event_date") or ""
+        if ev_end and ev_end < cutoff_date:
+            continue
+        if not ev_end and (ev.get("first_seen_at") or now_iso) < tbd_cutoff_iso:
             continue
         is_anime_ok, anime_reason = is_anime_related_event(ev, known_people)
         if not is_anime_ok:
@@ -533,7 +545,7 @@ def run_collection(
         dedup_list,
         key=lambda e: (
             e["ticket_stages"][0]["start_at"] if e.get("ticket_stages") and e["ticket_stages"][0].get("start_at") else "9999-12-31T23:59:59+09:00",
-            e.get("event_date", "9999-12-31"),
+            e.get("event_date") or "9999-12-31",
         ),
     )
 
