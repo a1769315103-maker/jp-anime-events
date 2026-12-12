@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//AniEvent JP//Ticket Tracker//JA
@@ -22,7 +21,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-12065c9a3cb0-eventday@anievent.jp
-DTSTAMP:20261212T121650Z
+DTSTAMP:20261212T122221Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
 SUMMARY:【開催】「一番くじ 学園アイドルマスター Part7
@@ -46,52 +45,3 @@ DESCRIPTION:明日開催: 「一番くじ 学園アイドルマスター
 END:VALARM
 END:VEVENT
 END:VCALENDAR
-=======
-BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//AniEvent JP//Ticket Tracker//JA
-CALSCALE:GREGORIAN
-METHOD:PUBLISH
-X-WR-CALNAME:「一番くじ 学園アイドルマスター Part7」本
- 日より順次発売!葛城リーリヤ、紫雲清夏、姫崎莉波
- が「Gracemaster」で1/7スケールフィギュア化
-X-WR-TIMEZONE:Asia/Tokyo
-REFRESH-INTERVAL;VALUE=DURATION:PT2H
-X-PUBLISHED-TTL:PT2H
-BEGIN:VTIMEZONE
-TZID:Asia/Tokyo
-X-LIC-LOCATION:Asia/Tokyo
-BEGIN:STANDARD
-TZOFFSETFROM:+0900
-TZOFFSETTO:+0900
-TZNAME:JST
-DTSTART:19700101T000000
-END:STANDARD
-END:VTIMEZONE
-BEGIN:VEVENT
-UID:ev-12065c9a3cb0-eventday@anievent.jp
-DTSTAMP:20261212T121439Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-SUMMARY:【開催】「一番くじ 学園アイドルマスター Part7
- 」本日より順次発売!葛城リーリヤ、紫雲清夏、姫崎
- 莉波が「Gracemaster」で1/7スケールフィギュア化
-LOCATION:各メーカー公式通販・ホビーショップ (全国・
- オンライン)
-DESCRIPTION:イベント: 「一番くじ 学園アイドルマスター
-  Part7」本日より順次発売!葛城リーリヤ、紫雲清夏、
- 姫崎莉波が「Gracemaster」で1/7スケールフィギュア化\n
- 時間: 本日発売\n会場: 各メーカー公式通販・ホビー
- ショップ (全国・オンライン)\nURL: https://hobby.watch.impre
- ss.co.jp/docs/news/2163858.html
-URL:https://hobby.watch.impress.co.jp/docs/news/2163858.html
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:明日開催: 「一番くじ 学園アイドルマスター
-  Part7」本日より順次発売!葛城リーリヤ、紫雲清夏、
- 姫崎莉波が「Gracemaster」で1/7スケールフィギュア化
-END:VALARM
-END:VEVENT
-END:VCALENDAR
->>>>>>> c1a0d7efc (feat(sources): remove Piroto/Gamers and add AmiAmi News, FURYU, KDcolle, Seigura, Medicos)

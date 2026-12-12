@@ -1,12 +1,9 @@
-<<<<<<< HEAD
 BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//AniEvent JP//Ticket Tracker//JA
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:『機動警察パトレイバー EZY』File 3第二弾ビ
- ジュアル&本予告映像解禁!『EZY』出渕&『灰色の魔女
- 』押井両監督登壇イベント決定
+X-WR-CALNAME:機動警察パトレイバー EZY File 3
 X-WR-TIMEZONE:Asia/Tokyo
 REFRESH-INTERVAL;VALUE=DURATION:PT2H
 X-PUBLISHED-TTL:PT2H
@@ -22,76 +19,20 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-b4bd9399ea46-eventday@anievent.jp
-DTSTAMP:20261212T121650Z
+DTSTAMP:20261212T122221Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
-SUMMARY:【開催】『機動警察パトレイバー EZY』File 3第二
- 弾ビジュアル&本予告映像解禁!『EZY』出渕&『灰色の
- 魔女』押井両監督登壇イベント決定
-LOCATION:川崎チネチッタ(神奈川県川崎市川崎区小川町4
- −1) ■登壇者(予定):出渕 裕、押井 守 (神奈川県)
-DESCRIPTION:イベント: 『機動警察パトレイバー EZY』File 3
- 第二弾ビジュアル&本予告映像解禁!『EZY』出渕&『灰
- 色の魔女』押井両監督登壇イベント決定\n時間: 全国
- 劇場公開\n会場: 川崎チネチッタ(神奈川県川崎市川崎
- 区小川町4−1) ■登壇者(予定):出渕 裕、押井 守 (神奈
- 川県)\nURL: https://www.animatetimes.com/tag/details.php?id=24917
+SUMMARY:【開催】機動警察パトレイバー EZY File 3
+LOCATION:全国の映画館(劇場公開) (全国・オンライン)
+DESCRIPTION:イベント: 機動警察パトレイバー EZY File 3\n時
+ 間: 全国劇場公開\n会場: 全国の映画館(劇場公開) (全
+ 国・オンライン)\nURL: https://www.animatetimes.com/tag/details.p
+ hp?id=24917
 URL:https://www.animatetimes.com/tag/details.php?id=24917
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D
-DESCRIPTION:明日開催: 『機動警察パトレイバー EZY』File 3
- 第二弾ビジュアル&本予告映像解禁!『EZY』出渕&『灰
- 色の魔女』押井両監督登壇イベント決定
+DESCRIPTION:明日開催: 機動警察パトレイバー EZY File 3
 END:VALARM
 END:VEVENT
 END:VCALENDAR
-=======
-BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//AniEvent JP//Ticket Tracker//JA
-CALSCALE:GREGORIAN
-METHOD:PUBLISH
-X-WR-CALNAME:『機動警察パトレイバー EZY』File 3第二弾ビ
- ジュアル&本予告映像解禁!『EZY』出渕&『灰色の魔女
- 』押井両監督登壇イベント決定
-X-WR-TIMEZONE:Asia/Tokyo
-REFRESH-INTERVAL;VALUE=DURATION:PT2H
-X-PUBLISHED-TTL:PT2H
-BEGIN:VTIMEZONE
-TZID:Asia/Tokyo
-X-LIC-LOCATION:Asia/Tokyo
-BEGIN:STANDARD
-TZOFFSETFROM:+0900
-TZOFFSETTO:+0900
-TZNAME:JST
-DTSTART:19700101T000000
-END:STANDARD
-END:VTIMEZONE
-BEGIN:VEVENT
-UID:ev-b4bd9399ea46-eventday@anievent.jp
-DTSTAMP:20261212T121439Z
-DTSTART;VALUE=DATE:20270305
-DTEND;VALUE=DATE:20270306
-SUMMARY:【開催】『機動警察パトレイバー EZY』File 3第二
- 弾ビジュアル&本予告映像解禁!『EZY』出渕&『灰色の
- 魔女』押井両監督登壇イベント決定
-LOCATION:川崎チネチッタ(神奈川県川崎市川崎区小川町4
- −1) ■登壇者(予定):出渕 裕、押井 守 (神奈川県)
-DESCRIPTION:イベント: 『機動警察パトレイバー EZY』File 3
- 第二弾ビジュアル&本予告映像解禁!『EZY』出渕&『灰
- 色の魔女』押井両監督登壇イベント決定\n時間: 全国
- 劇場公開\n会場: 川崎チネチッタ(神奈川県川崎市川崎
- 区小川町4−1) ■登壇者(予定):出渕 裕、押井 守 (神奈
- 川県)\nURL: https://www.animatetimes.com/tag/details.php?id=24917
-URL:https://www.animatetimes.com/tag/details.php?id=24917
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:明日開催: 『機動警察パトレイバー EZY』File 3
- 第二弾ビジュアル&本予告映像解禁!『EZY』出渕&『灰
- 色の魔女』押井両監督登壇イベント決定
-END:VALARM
-END:VEVENT
-END:VCALENDAR
->>>>>>> c1a0d7efc (feat(sources): remove Piroto/Gamers and add AmiAmi News, FURYU, KDcolle, Seigura, Medicos)

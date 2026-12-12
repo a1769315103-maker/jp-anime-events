@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//AniEvent JP//Ticket Tracker//JA
@@ -21,7 +20,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-b8d84246d557-eventday@anievent.jp
-DTSTAMP:20261212T121650Z
+DTSTAMP:20261212T122221Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:【開催】【出演者変更】DIALOGUE+ 4th Album「NOVEL+」
@@ -42,48 +41,3 @@ DESCRIPTION:明日開催: 【出演者変更】DIALOGUE+ 4th Album「NOV
 END:VALARM
 END:VEVENT
 END:VCALENDAR
-=======
-BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//AniEvent JP//Ticket Tracker//JA
-CALSCALE:GREGORIAN
-METHOD:PUBLISH
-X-WR-CALNAME:【出演者変更】DIALOGUE+ 4th Album「NOVEL+」発売
- 記念 スペシャルガラポン抽選会
-X-WR-TIMEZONE:Asia/Tokyo
-REFRESH-INTERVAL;VALUE=DURATION:PT2H
-X-PUBLISHED-TTL:PT2H
-BEGIN:VTIMEZONE
-TZID:Asia/Tokyo
-X-LIC-LOCATION:Asia/Tokyo
-BEGIN:STANDARD
-TZOFFSETFROM:+0900
-TZOFFSETTO:+0900
-TZNAME:JST
-DTSTART:19700101T000000
-END:STANDARD
-END:VTIMEZONE
-BEGIN:VEVENT
-UID:ev-b8d84246d557-eventday@anievent.jp
-DTSTAMP:20261212T121439Z
-DTSTART;VALUE=DATE:20270131
-DTEND;VALUE=DATE:20270201
-SUMMARY:【開催】【出演者変更】DIALOGUE+ 4th Album「NOVEL+」
- 発売記念 スペシャルガラポン抽選会
-LOCATION:株式会社ポニーキャニオン 3Fイベントスペース
-  (未定)
-DESCRIPTION:イベント: 【出演者変更】DIALOGUE+ 4th Album「NOV
- EL+」発売記念 スペシャルガラポン抽選会\n時間: 開場
-  13:45 開演 14:00 終演 15:00\n会場: 株式会社ポニーキャ
- ニオン 3Fイベントスペース (未定)\nURL: https://www.eventer
- note.com/events/487534
-URL:https://www.eventernote.com/events/487534
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:明日開催: 【出演者変更】DIALOGUE+ 4th Album「NOV
- EL+」発売記念 スペシャルガラポン抽選会
-END:VALARM
-END:VEVENT
-END:VCALENDAR
->>>>>>> c1a0d7efc (feat(sources): remove Piroto/Gamers and add AmiAmi News, FURYU, KDcolle, Seigura, Medicos)

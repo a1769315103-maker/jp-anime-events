@@ -1,44 +1,44 @@
-BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//AniEvent JP//Ticket Tracker//JA
-CALSCALE:GREGORIAN
-METHOD:PUBLISH
-X-WR-CALNAME:『ライザのアトリエ3 ~終わりの錬金術士と
- 秘密の鍵~』 ライザ(ライザリン・シュタウト)
-X-WR-TIMEZONE:Asia/Tokyo
-REFRESH-INTERVAL;VALUE=DURATION:PT2H
-X-PUBLISHED-TTL:PT2H
-BEGIN:VTIMEZONE
-TZID:Asia/Tokyo
-X-LIC-LOCATION:Asia/Tokyo
-BEGIN:STANDARD
-TZOFFSETFROM:+0900
-TZOFFSETTO:+0900
-TZNAME:JST
-DTSTART:19700101T000000
-END:STANDARD
-END:VTIMEZONE
-BEGIN:VEVENT
-UID:ev-aa8b39fc3f5c-eventday@anievent.jp
-DTSTAMP:20261212T121439Z
-DTSTART;VALUE=DATE:20270201
-DTEND;VALUE=DATE:20270202
-SUMMARY:【開催】『ライザのアトリエ3 ~終わりの錬金術
- 士と秘密の鍵~』 ライザ(ライザリン・シュタウト)
-LOCATION:カドカワストア・全国ホビーショップ (全国・
- オンライン)
-DESCRIPTION:イベント: 『ライザのアトリエ3 ~終わりの錬
- 金術士と秘密の鍵~』 ライザ(ライザリン・シュタウ
- ト)\n時間: 2027年2月発売\n会場: カドカワストア・全国
- ホビーショップ (全国・オンライン)\nURL: https://kdcolle.
- kadokawa.co.jp/product/raiza/4935228858309.html
-URL:https://kdcolle.kadokawa.co.jp/product/raiza/4935228858309.html
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:明日開催: 『ライザのアトリエ3 ~終わりの錬
- 金術士と秘密の鍵~』 ライザ(ライザリン・シュタウ
- ト)
-END:VALARM
-END:VEVENT
-END:VCALENDAR
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:『ライザのアトリエ3 ~終わりの錬金術士と
+ 秘密の鍵~』 ライザ(ライザリン・シュタウト)
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-aa8b39fc3f5c-eventday@anievent.jp
+DTSTAMP:20261212T122221Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:【開催】『ライザのアトリエ3 ~終わりの錬金術
+ 士と秘密の鍵~』 ライザ(ライザリン・シュタウト)
+LOCATION:カドカワストア・全国ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: 『ライザのアトリエ3 ~終わりの錬
+ 金術士と秘密の鍵~』 ライザ(ライザリン・シュタウ
+ ト)\n時間: 2027年2月発売\n会場: カドカワストア・全国
+ ホビーショップ (全国・オンライン)\nURL: https://kdcolle.
+ kadokawa.co.jp/product/raiza/4935228858309.html
+URL:https://kdcolle.kadokawa.co.jp/product/raiza/4935228858309.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 『ライザのアトリエ3 ~終わりの錬
+ 金術士と秘密の鍵~』 ライザ(ライザリン・シュタウ
+ ト)
+END:VALARM
+END:VEVENT
+END:VCALENDAR

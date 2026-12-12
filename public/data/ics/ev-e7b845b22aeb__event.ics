@@ -1,47 +1,47 @@
-BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//AniEvent JP//Ticket Tracker//JA
-CALSCALE:GREGORIAN
-METHOD:PUBLISH
-X-WR-CALNAME:『涼宮ハルヒ』シリーズ×『この素晴らしい
- 世界に祝福を!』涼宮ハルヒ めぐみんver. KADOKAWAスペ
- シャルセット
-X-WR-TIMEZONE:Asia/Tokyo
-REFRESH-INTERVAL;VALUE=DURATION:PT2H
-X-PUBLISHED-TTL:PT2H
-BEGIN:VTIMEZONE
-TZID:Asia/Tokyo
-X-LIC-LOCATION:Asia/Tokyo
-BEGIN:STANDARD
-TZOFFSETFROM:+0900
-TZOFFSETTO:+0900
-TZNAME:JST
-DTSTART:19700101T000000
-END:STANDARD
-END:VTIMEZONE
-BEGIN:VEVENT
-UID:ev-e7b845b22aeb-eventday@anievent.jp
-DTSTAMP:20261212T121439Z
-DTSTART;VALUE=DATE:20270301
-DTEND;VALUE=DATE:20270302
-SUMMARY:【開催】『涼宮ハルヒ』シリーズ×『この素晴
- らしい世界に祝福を!』涼宮ハルヒ めぐみんver. KADOKAW
- Aスペシャルセット
-LOCATION:カドカワストア・全国ホビーショップ (全国・
- オンライン)
-DESCRIPTION:イベント: 『涼宮ハルヒ』シリーズ×『この
- 素晴らしい世界に祝福を!』涼宮ハルヒ めぐみんver. K
- ADOKAWAスペシャルセット\n時間: 2027年3月発売\n会場: カ
- ドカワストア・全国ホビーショップ (全国・オンライ
- ン)\nURL: https://kdcolle.kadokawa.co.jp/product/haruhi/4550687180664.
- html
-URL:https://kdcolle.kadokawa.co.jp/product/haruhi/4550687180664.html
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:明日開催: 『涼宮ハルヒ』シリーズ×『この
- 素晴らしい世界に祝福を!』涼宮ハルヒ めぐみんver. K
- ADOKAWAスペシャルセット
-END:VALARM
-END:VEVENT
-END:VCALENDAR
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:『涼宮ハルヒ』シリーズ×『この素晴らしい
+ 世界に祝福を!』涼宮ハルヒ めぐみんver. KADOKAWAスペ
+ シャルセット
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-e7b845b22aeb-eventday@anievent.jp
+DTSTAMP:20261212T122221Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:【開催】『涼宮ハルヒ』シリーズ×『この素晴
+ らしい世界に祝福を!』涼宮ハルヒ めぐみんver. KADOKAW
+ Aスペシャルセット
+LOCATION:カドカワストア・全国ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: 『涼宮ハルヒ』シリーズ×『この
+ 素晴らしい世界に祝福を!』涼宮ハルヒ めぐみんver. K
+ ADOKAWAスペシャルセット\n時間: 2027年3月発売\n会場: カ
+ ドカワストア・全国ホビーショップ (全国・オンライ
+ ン)\nURL: https://kdcolle.kadokawa.co.jp/product/haruhi/4550687180664.
+ html
+URL:https://kdcolle.kadokawa.co.jp/product/haruhi/4550687180664.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 『涼宮ハルヒ』シリーズ×『この
+ 素晴らしい世界に祝福を!』涼宮ハルヒ めぐみんver. K
+ ADOKAWAスペシャルセット
+END:VALARM
+END:VEVENT
+END:VCALENDAR

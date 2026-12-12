@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:〈後編〉十周年記念特別公演 舞台『刀剣乱
+ 舞』陽伝 月と太陽と星々よ ライブビューイング
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-dbbbbb4ec736-eventday@anievent.jp
+DTSTAMP:20261212T122221Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:【開催】〈後編〉十周年記念特別公演 舞台『刀
+ 剣乱舞』陽伝 月と太陽と星々よ ライブビューイング
+LOCATION:広島県 (広島県)
+DESCRIPTION:イベント: 〈後編〉十周年記念特別公演 舞台
+ 『刀剣乱舞』陽伝 月と太陽と星々よ ライブビューイ
+ ング\n時間: 開演・受付詳細はぴあ参照\n会場: 広島県
+  (広島県)\nURL: https://t.pia.jp/pia/event/event.do?eventCd=2640595
+URL:https://t.pia.jp/pia/event/event.do?eventCd=2640595
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 〈後編〉十周年記念特別公演 舞台
+ 『刀剣乱舞』陽伝 月と太陽と星々よ ライブビューイ
+ ング
+END:VALARM
+END:VEVENT
+END:VCALENDAR

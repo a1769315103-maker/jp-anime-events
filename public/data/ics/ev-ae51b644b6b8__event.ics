@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//AniEvent JP//Ticket Tracker//JA
@@ -22,7 +21,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-ae51b644b6b8-eventday@anievent.jp
-DTSTAMP:20261212T121650Z
+DTSTAMP:20261212T122221Z
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270302
 SUMMARY:【開催】「オルネラ」など今後発売予定の「ア
@@ -45,51 +44,3 @@ DESCRIPTION:明日開催: 「オルネラ」など今後発売予定の
 END:VALARM
 END:VEVENT
 END:VCALENDAR
-=======
-BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//AniEvent JP//Ticket Tracker//JA
-CALSCALE:GREGORIAN
-METHOD:PUBLISH
-X-WR-CALNAME:「オルネラ」など今後発売予定の「アルカ
- ナディア」パッケージイラストを公開 【#アルカナデ
- ィア】
-X-WR-TIMEZONE:Asia/Tokyo
-REFRESH-INTERVAL;VALUE=DURATION:PT2H
-X-PUBLISHED-TTL:PT2H
-BEGIN:VTIMEZONE
-TZID:Asia/Tokyo
-X-LIC-LOCATION:Asia/Tokyo
-BEGIN:STANDARD
-TZOFFSETFROM:+0900
-TZOFFSETTO:+0900
-TZNAME:JST
-DTSTART:19700101T000000
-END:STANDARD
-END:VTIMEZONE
-BEGIN:VEVENT
-UID:ev-ae51b644b6b8-eventday@anievent.jp
-DTSTAMP:20261212T121439Z
-DTSTART;VALUE=DATE:20270301
-DTEND;VALUE=DATE:20270302
-SUMMARY:【開催】「オルネラ」など今後発売予定の「ア
- ルカナディア」パッケージイラストを公開 【#アルカ
- ナディア】
-LOCATION:各メーカー公式通販・ホビーショップ (全国・
- オンライン)
-DESCRIPTION:イベント: 「オルネラ」など今後発売予定の
- 「アルカナディア」パッケージイラストを公開 【#ア
- ルカナディア】\n時間: 2027年3月発売予定\n会場: 各メ
- ーカー公式通販・ホビーショップ (全国・オンライン
- )\nURL: https://hobby.watch.impress.co.jp/docs/news/2164244.html
-URL:https://hobby.watch.impress.co.jp/docs/news/2164244.html
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:明日開催: 「オルネラ」など今後発売予定の
- 「アルカナディア」パッケージイラストを公開 【#ア
- ルカナディア】
-END:VALARM
-END:VEVENT
-END:VCALENDAR
->>>>>>> c1a0d7efc (feat(sources): remove Piroto/Gamers and add AmiAmi News, FURYU, KDcolle, Seigura, Medicos)
