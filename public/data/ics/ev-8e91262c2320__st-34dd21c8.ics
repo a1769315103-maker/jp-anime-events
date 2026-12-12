@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//AniEvent JP//Ticket Tracker//JA
@@ -63,3 +64,70 @@ DESCRIPTION:まもなく受付開始（15分前）: ミュージカル
 END:VALARM
 END:VEVENT
 END:VCALENDAR
+=======
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ミュージカル『テニスの王子様』4thシーズ
+ ン、ステージショットカード付ツインウエハース2種
+ の発売が決定
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-8e91262c2320-st-34dd21c8@anievent.jp
+DTSTAMP:20261212T121439Z
+DTSTART;TZID=Asia/Tokyo:20270313T100000
+DTEND;TZID=Asia/Tokyo:20270313T103000
+SUMMARY:【受付開始】ミュージカル『テニスの王子様』4
+ thシーズン、ステージショットカード付ツインウエハ
+ ース2種の発売が決定（チケット受付）
+LOCATION:東京公演 2027年1月17日(日)~1月24日(日)Kanadevia Hall
+  大阪公 (東京都)
+DESCRIPTION:イベント: ミュージカル『テニスの王子様』4
+ thシーズン、ステージショットカード付ツインウエハ
+ ース2種の発売が決定\n受付段階: チケット受付\n開催
+ 日: 2027-01-17 詳細はSPICE・イープラス参照\n会場: 東京
+ 公演 2027年1月17日(日)~1月24日(日)Kanadevia Hall 大阪公（
+ 東京都）\n受付開始: 2027/03/13 10:00 JST\n受付締切: 2027/03
+ /22 23:59 JST\n公式・チケットURL: https://eplus.jp/sf/detail/047
+ 3460001?utm_source=spice.eplus.jp&utm_medium=referral&utm_campaign=3511
+ 37
+URL:https://eplus.jp/sf/detail/0473460001?utm_source=spice.eplus.jp&utm_
+ medium=referral&utm_campaign=351137
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: ミュージカル『テニスの王子
+ 様』4thシーズン、ステージショットカード付ツイン
+ ウエハース2種の発売が決定
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: ミュージカル『テニスの
+ 王子様』4thシーズン、ステージショットカード付ツ
+ インウエハース2種の発売が決定
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: ミュージカル
+ 『テニスの王子様』4thシーズン、ステージショット
+ カード付ツインウエハース2種の発売が決定
+END:VALARM
+END:VEVENT
+END:VCALENDAR
+>>>>>>> c1a0d7efc (feat(sources): remove Piroto/Gamers and add AmiAmi News, FURYU, KDcolle, Seigura, Medicos)

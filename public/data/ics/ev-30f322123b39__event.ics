@@ -1,0 +1,43 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:『ゼロの使い魔』ルイズ 20th Anniversary non scal
+ e model KADOKAWAスペシャルセット
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-30f322123b39-eventday@anievent.jp
+DTSTAMP:20261212T121439Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:【開催】『ゼロの使い魔』ルイズ 20th Anniversary n
+ on scale model KADOKAWAスペシャルセット
+LOCATION:カドカワストア・全国ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: 『ゼロの使い魔』ルイズ 20th Anniver
+ sary non scale model KADOKAWAスペシャルセット\n時間: 2027年2
+ 月発売\n会場: カドカワストア・全国ホビーショップ 
+ (全国・オンライン)\nURL: https://kdcolle.kadokawa.co.jp/product
+ /zero-t/4550687084382.html
+URL:https://kdcolle.kadokawa.co.jp/product/zero-t/4550687084382.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 『ゼロの使い魔』ルイズ 20th Anniver
+ sary non scale model KADOKAWAスペシャルセット
+END:VALARM
+END:VEVENT
+END:VCALENDAR

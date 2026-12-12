@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//AniEvent JP//Ticket Tracker//JA
@@ -51,3 +52,58 @@ DESCRIPTION:まもなく受付開始（15分前）: AnimeJapan 2027 パ
 END:VALARM
 END:VEVENT
 END:VCALENDAR
+=======
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:AnimeJapan 2027 パブリックデイ
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:manual-animejapan-2027-stage-aj-fast@anievent.jp
+DTSTAMP:20261212T121439Z
+DTSTART;TZID=Asia/Tokyo:20261205T120000
+DTEND;TZID=Asia/Tokyo:20261205T123000
+SUMMARY:【受付開始】AnimeJapan 2027 パブリックデイ（ステ
+ ージ応募権付入場券(最速先行抽選)）
+LOCATION:東京ビッグサイト 東展示棟 (東京都)
+DESCRIPTION:イベント: AnimeJapan 2027 パブリックデイ\n受付
+ 段階: ステージ応募権付入場券(最速先行抽選)\n開催
+ 日: 2027-03-27 09:00〜17:00\n会場: 東京ビッグサイト 東展
+ 示棟（東京都）\n受付開始: 2026/12/05 12:00 JST\n受付締切
+ : 2026/12/20 23:59 JST\n当落発表: 2026/12/25 15:00 JST\n公式・
+ チケットURL: https://www.anime-japan.jp/tickets/
+URL:https://www.anime-japan.jp/tickets/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: AnimeJapan 2027 パブリックデイ
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: AnimeJapan 2027 パブリック
+ デイ
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: AnimeJapan 2027 パ
+ ブリックデイ
+END:VALARM
+END:VEVENT
+END:VCALENDAR
+>>>>>>> c1a0d7efc (feat(sources): remove Piroto/Gamers and add AmiAmi News, FURYU, KDcolle, Seigura, Medicos)

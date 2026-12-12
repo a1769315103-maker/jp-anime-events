@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//AniEvent JP//Ticket Tracker//JA
@@ -39,3 +40,46 @@ DESCRIPTION:明日開催: 「薬屋のひとりごと」“馬閃VS李
 END:VALARM
 END:VEVENT
 END:VCALENDAR
+=======
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「薬屋のひとりごと」“馬閃VS李白”の推し
+ キャラ対決!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-4f1fb0c1a94e-eventday@anievent.jp
+DTSTAMP:20261212T121439Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:【開催】「薬屋のひとりごと」“馬閃VS李白”
+ の推しキャラ対決!
+LOCATION:に駆けつけた (未定)
+DESCRIPTION:イベント: 「薬屋のひとりごと」“馬閃VS李
+ 白”の推しキャラ対決!\n時間: 詳細は公式記事参照\n
+ 会場: に駆けつけた (未定)\nURL: https://animeanime.jp/article
+ /2026/12/11/105530.html
+URL:https://animeanime.jp/article/2026/12/11/105530.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 「薬屋のひとりごと」“馬閃VS李
+ 白”の推しキャラ対決!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
+>>>>>>> c1a0d7efc (feat(sources): remove Piroto/Gamers and add AmiAmi News, FURYU, KDcolle, Seigura, Medicos)

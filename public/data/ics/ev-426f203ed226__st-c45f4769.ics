@@ -1,0 +1,64 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:西日本最大級の春フェス『EIGHT BALL FESTIVAL 202
+ 7』第1弾発表で秦 基博、フォーリミ、Age Factory、SHANK
+ ら20組出演決定
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-426f203ed226-st-c45f4769@anievent.jp
+DTSTAMP:20261212T121439Z
+DTSTART;TZID=Asia/Tokyo:20261211T120000
+DTEND;TZID=Asia/Tokyo:20261211T123000
+SUMMARY:【受付開始】西日本最大級の春フェス『EIGHT BALL
+  FESTIVAL 2027』第1弾発表で秦 基博、フォーリミ、Age Fac
+ tory、SHANKら20組出演決定（オフィシャルウェブ先行）
+LOCATION:コンベックス岡山( http://www.convex-okayama.co.jp ) : (
+ 岡山県)
+DESCRIPTION:イベント: 西日本最大級の春フェス『EIGHT BALL
+  FESTIVAL 2027』第1弾発表で秦 基博、フォーリミ、Age Fac
+ tory、SHANKら20組出演決定\n受付段階: オフィシャルウ
+ ェブ先行\n開催日: 2027-03-27 詳細はSPICE・イープラス参
+ 照\n会場: コンベックス岡山( http://www.convex-okayama.co.jp 
+ ) :（岡山県）\n受付開始: 2026/12/11 12:00 JST\n受付締切: 2
+ 027/02/01 23:59 JST\n公式・チケットURL: https://eplus.jp/eightba
+ ll/?utm_source=spice.eplus.jp&utm_medium=referral&utm_campaign=351139
+URL:https://eplus.jp/eightball/?utm_source=spice.eplus.jp&utm_medium=ref
+ erral&utm_campaign=351139
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 西日本最大級の春フェス『EIGH
+ T BALL FESTIVAL 2027』第1弾発表で秦 基博、フォーリミ、A
+ ge Factory、SHANKら20組出演決定
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 西日本最大級の春フェス
+ 『EIGHT BALL FESTIVAL 2027』第1弾発表で秦 基博、フォーリ
+ ミ、Age Factory、SHANKら20組出演決定
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 西日本最大級
+ の春フェス『EIGHT BALL FESTIVAL 2027』第1弾発表で秦 基博
+ 、フォーリミ、Age Factory、SHANKら20組出演決定
+END:VALARM
+END:VEVENT
+END:VCALENDAR

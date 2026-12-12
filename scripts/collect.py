@@ -365,13 +365,19 @@ def run_collection(
     events_path = output_dir / "events.json"
 
     # 读取上一次有效数据：既用于单源失败降级，也用于保留历史 first_seen_at 与已补全的完整标题/详情
+    # 同时剔除已下线数据源（コラボカフェ / ピロト / ゲーマーズ），避免旧数据残留或被重新带回
+    retired_sources = {"コラボカフェ", "ピロト", "ゲーマーズ"}
     prev_payload = load_json_safe(events_path, {})
-    prev_events = prev_payload.get("events", []) if isinstance(prev_payload, dict) else []
+    raw_prev_events = prev_payload.get("events", []) if isinstance(prev_payload, dict) else []
+    prev_events = [
+        e for e in raw_prev_events
+        if isinstance(e, dict) and str(e.get("source") or "") not in retired_sources
+    ]
     prev_by_url: Dict[str, Dict[str, Any]] = {
-        e["url"]: e for e in prev_events if isinstance(e, dict) and e.get("url")
+        e["url"]: e for e in prev_events if e.get("url")
     }
     prev_by_id: Dict[str, Dict[str, Any]] = {
-        e["id"]: e for e in prev_events if isinstance(e, dict) and e.get("id")
+        e["id"]: e for e in prev_events if e.get("id")
     }
 
     source_reports: List[Dict[str, Any]] = []
@@ -442,19 +448,18 @@ def run_collection(
     # 从强动画源本轮抓到的 cast 自动学习新声优/动画歌手
     for raw in collected:
         src = str(raw.get("source") or "")
-        if any(ts in src for ts in ["アニメハック", "アニメ・展示会ニュース", "チケットぴあ"]):
+        if any(ts in src for ts in ["アニメハック", "アニメ・展示会ニュース", "チケットぴあ", "声優グランプリ"]):
             for actor in raw.get("cast") or []:
                 a_clean = normalize_text(str(actor))
                 if is_valid_person_name(a_clean):
                     known_people.add(a_clean)
 
     # 规范化、过滤非动画内容、与历史记录智能语义比对（合并新情报并保留原 ID）、过滤已过举办日活动、本轮智能去重合并
-    # 跳过已下线的 コラボカフェ 旧数据，避免重新带回
     tbd_cutoff_iso = (now - timedelta(days=45)).isoformat()
     active_prev_events: List[Dict[str, Any]] = [
         e for e in prev_events
         if isinstance(e, dict)
-        and e.get("source") != "コラボカフェ"
+        and str(e.get("source") or "") not in retired_sources
         and (
             (e.get("event_end_date") or e.get("event_date") or "") >= cutoff_date
             or (not e.get("event_date") and (e.get("first_seen_at") or "") >= tbd_cutoff_iso)

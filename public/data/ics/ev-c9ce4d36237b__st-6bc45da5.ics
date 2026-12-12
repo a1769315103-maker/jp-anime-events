@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//AniEvent JP//Ticket Tracker//JA
@@ -54,3 +55,61 @@ DESCRIPTION:まもなく受付開始（15分前）: 【GSC公式】「
 END:VALARM
 END:VEVENT
 END:VCALENDAR
+=======
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:【GSC公式】「初音ミクシンフォニー 10th Anniv
+ ersary Ver.」
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-c9ce4d36237b-st-6bc45da5@anievent.jp
+DTSTAMP:20261212T121439Z
+DTSTART;TZID=Asia/Tokyo:20261007T170000
+DTEND;TZID=Asia/Tokyo:20261007T173000
+SUMMARY:【受付開始】【GSC公式】「初音ミクシンフォニ
+ ー 10th Anniversary Ver.」（予約受付）
+LOCATION:グッドスマイルカンパニー公式ショップ・あみ
+ あみ等 (全国・オンライン)
+DESCRIPTION:イベント: 【GSC公式】「初音ミクシンフォニ
+ ー 10th Anniversary Ver.」\n受付段階: 予約受付\n開催日: 20
+ 26-12-12 予約受付中\n会場: グッドスマイルカンパニー
+ 公式ショップ・あみあみ等（全国・オンライン）\n受
+ 付開始: 2026/10/07 17:00 JST\n公式・チケットURL: https://ameb
+ lo.jp/gsc-mikatan/entry-12979370734.html
+URL:https://ameblo.jp/gsc-mikatan/entry-12979370734.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 【GSC公式】「初音ミクシンフ
+ ォニー 10th Anniversary Ver.」
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 【GSC公式】「初音ミクシ
+ ンフォニー 10th Anniversary Ver.」
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 【GSC公式】「
+ 初音ミクシンフォニー 10th Anniversary Ver.」
+END:VALARM
+END:VEVENT
+END:VCALENDAR
+>>>>>>> c1a0d7efc (feat(sources): remove Piroto/Gamers and add AmiAmi News, FURYU, KDcolle, Seigura, Medicos)

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//AniEvent JP//Ticket Tracker//JA
@@ -36,3 +37,43 @@ DESCRIPTION:明日開催: 「真・侍伝 YAIBA」第2期プレミアム
 END:VALARM
 END:VEVENT
 END:VCALENDAR
+=======
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「真・侍伝 YAIBA」第2期プレミアム上映会
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-17fb54ab4cfc-eventday@anievent.jp
+DTSTAMP:20261212T121439Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:【開催】「真・侍伝 YAIBA」第2期プレミアム上映会
+LOCATION:会場は詳細ページ参照 (東京都)
+DESCRIPTION:イベント: 「真・侍伝 YAIBA」第2期プレミアム
+ 上映会\n時間: 9:50〜\n会場: 会場は詳細ページ参照 (東
+ 京都)\nURL: https://anime.eiga.com/event/175014/
+URL:https://anime.eiga.com/event/175014/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 「真・侍伝 YAIBA」第2期プレミアム
+ 上映会
+END:VALARM
+END:VEVENT
+END:VCALENDAR
+>>>>>>> c1a0d7efc (feat(sources): remove Piroto/Gamers and add AmiAmi News, FURYU, KDcolle, Seigura, Medicos)

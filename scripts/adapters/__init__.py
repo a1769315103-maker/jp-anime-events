@@ -1,15 +1,15 @@
 # -*- coding: utf-8 -*-
-"""日本活动・映画・フィギュア数据源适配器包（10大适配器，覆盖20个日本合规公开源，已下线コラボカフェ）。"""
+"""日本活动・映画・フィギュア・グッズ数据源适配器包（10大适配器，覆盖23个日本合规公开源，已下线コラボカフェ・ピロト・ゲーマーズ）。"""
 
+from adapters.amiami_news import AmiamiNewsAdapter
 from adapters.anime_eiga import AnimeHackAdapter
 from adapters.anime_movies import AnimeMovieAdapter
 from adapters.animatetimes import AnimeNewsRssAdapter
 from adapters.eventernote import EventernoteAdapter
 from adapters.figures import FigureAdapter
-from adapters.gamers import GamersAdapter
 from adapters.gengaten import GengatenAdapter
+from adapters.medicos import MedicosAdapter
 from adapters.pia_anime import PiaAnimeAdapter
-from adapters.piroto import PirotoAdapter
 from adapters.spice import SpiceAdapter
 
 ALL_ADAPTERS = [
@@ -18,9 +18,9 @@ ALL_ADAPTERS = [
     PiaAnimeAdapter,
     SpiceAdapter,
     GengatenAdapter,
-    GamersAdapter,
-    PirotoAdapter,
     AnimeNewsRssAdapter,
+    AmiamiNewsAdapter,
+    MedicosAdapter,
     EventernoteAdapter,
     FigureAdapter,
 ]

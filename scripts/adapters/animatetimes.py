@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""アニメ！アニメ！ / コミックナタリー / 音楽ナタリー 公开 RSS + 正文票务时间深度解析适配器。"""
+"""アニメ！アニメ！ / コミックナタリー / 音楽ナタリー / 声優グランプリ 公开 RSS + 正文票务时间深度解析适配器。"""
 
 from __future__ import annotations
 
@@ -49,6 +49,7 @@ class AnimeNewsRssAdapter(BaseAdapter):
         ("アニメ！アニメ！", "https://animeanime.jp/rss/index.rdf", False),
         ("コミックナタリー", "https://natalie.mu/comic/feed/news", False),
         ("音楽ナタリー", "https://natalie.mu/music/feed/news", True),
+        ("声優グランプリ", "https://seigura.com/feed/", False),
     ]
     MAX_ARTICLE_FETCH_PER_FEED = 10
 
@@ -118,6 +119,11 @@ class AnimeNewsRssAdapter(BaseAdapter):
 
             if not any(w in combined for w in EVENT_TRIGGER_WORDS):
                 continue
+            # 声優グランプリ跳过纯杂志封面/读者抽奖宣传贴（除非标题明确含活动/演唱会/朗读剧词）
+            if source_label == "声優グランプリ":
+                if any(nw in title for nw in ["表紙", "読者プレゼント", "サイン入りポラ", "グラビア", "アナザーカバー"]):
+                    if not any(ew in title for ew in ["イベント", "ライブ", "コンサート", "朗読劇", "トークショー", "フェス", "開催"]):
+                        continue
             if need_anime_filter and not any(k.lower() in combined.lower() for k in ANIME_MUSIC_FILTER):
                 continue
 

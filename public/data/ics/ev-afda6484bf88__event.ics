@@ -1,0 +1,39 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ヰ世界情緒 普遍体「ネモフィラ」
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-afda6484bf88-eventday@anievent.jp
+DTSTAMP:20261212T121439Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:【開催】ヰ世界情緒 普遍体「ネモフィラ」
+LOCATION:カドカワストア・全国ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: ヰ世界情緒 普遍体「ネモフィラ」
+ \n時間: 2027年1月発売\n会場: カドカワストア・全国ホ
+ ビーショップ (全国・オンライン)\nURL: https://kdcolle.kad
+ okawa.co.jp/product/isejyo/4942330405758.html
+URL:https://kdcolle.kadokawa.co.jp/product/isejyo/4942330405758.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: ヰ世界情緒 普遍体「ネモフィラ」
+END:VALARM
+END:VEVENT
+END:VCALENDAR

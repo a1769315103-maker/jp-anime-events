@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//AniEvent JP//Ticket Tracker//JA
@@ -58,3 +59,65 @@ DESCRIPTION:まもなく受付開始（15分前）: ガールズバン
 END:VALARM
 END:VEVENT
 END:VCALENDAR
+=======
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ガールズバンドクライ THE MOVIE 2027年5月21日
+ 公開! あらすじ・スタッフ・キャスト
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-f67bc3c87563-st-d7006bc1@anievent.jp
+DTSTAMP:20261212T121439Z
+DTSTART;TZID=Asia/Tokyo:20261228T100000
+DTEND;TZID=Asia/Tokyo:20261228T103000
+SUMMARY:【受付開始】ガールズバンドクライ THE MOVIE 2027
+ 年5月21日公開! あらすじ・スタッフ・キャスト（チケ
+ ット受付）
+LOCATION:12月4日より開催! 期間 : 2026年12月4日〜12月13日 
+ 「ガールズバンド (東京都)
+DESCRIPTION:イベント: ガールズバンドクライ THE MOVIE 2027
+ 年5月21日公開! あらすじ・スタッフ・キャスト\n受付
+ 段階: チケット受付\n開催日: 2027-05-21 全国劇場公開\n
+ 会場: 12月4日より開催! 期間 : 2026年12月4日〜12月13日 
+ 「ガールズバンド（東京都）\n受付開始: 2026/12/28 10:00
+  JST\n受付締切: 2026/12/29 23:59 JST\n公式・チケットURL: htt
+ ps://collabo-cafe.com/events/collabo/girls-band-cry-the-movie-2027/
+URL:https://collabo-cafe.com/events/collabo/girls-band-cry-the-movie-2027/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: ガールズバンドクライ THE MOVIE
+  2027年5月21日公開! あらすじ・スタッフ・キャスト
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: ガールズバンドクライ TH
+ E MOVIE 2027年5月21日公開! あらすじ・スタッフ・キャス
+ ト
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: ガールズバン
+ ドクライ THE MOVIE 2027年5月21日公開! あらすじ・スタッ
+ フ・キャスト
+END:VALARM
+END:VEVENT
+END:VCALENDAR
+>>>>>>> c1a0d7efc (feat(sources): remove Piroto/Gamers and add AmiAmi News, FURYU, KDcolle, Seigura, Medicos)

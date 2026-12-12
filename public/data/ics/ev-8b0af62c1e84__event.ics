@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//AniEvent JP//Ticket Tracker//JA
@@ -39,3 +40,46 @@ DESCRIPTION:明日開催: ラブライブ!虹ヶ咲学園スクールア
 END:VALARM
 END:VEVENT
 END:VCALENDAR
+=======
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ラブライブ!虹ヶ咲学園スクールアイドル同
+ 好会 完結編 最終章
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-8b0af62c1e84-eventday@anievent.jp
+DTSTAMP:20261212T121439Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:【開催】ラブライブ!虹ヶ咲学園スクールアイド
+ ル同好会 完結編 最終章
+LOCATION:全国の映画館(劇場公開) (全国・オンライン)
+DESCRIPTION:イベント: ラブライブ!虹ヶ咲学園スクールア
+ イドル同好会 完結編 最終章\n時間: 全国劇場公開\n会
+ 場: 全国の映画館(劇場公開) (全国・オンライン)\nURL: 
+ https://www.animatetimes.com/tag/details.php?id=23400
+URL:https://www.animatetimes.com/tag/details.php?id=23400
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: ラブライブ!虹ヶ咲学園スクールア
+ イドル同好会 完結編 最終章
+END:VALARM
+END:VEVENT
+END:VCALENDAR
+>>>>>>> c1a0d7efc (feat(sources): remove Piroto/Gamers and add AmiAmi News, FURYU, KDcolle, Seigura, Medicos)

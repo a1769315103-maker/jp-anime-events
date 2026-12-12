@@ -1,0 +1,43 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:『涼宮ハルヒの憂鬱』 涼宮ハルヒ アニメ20
+ 周年記念ver. KADOKAWAスペシャルセット
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-c9b2857f4b3e-eventday@anievent.jp
+DTSTAMP:20261212T121439Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:【開催】『涼宮ハルヒの憂鬱』 涼宮ハルヒ ア
+ ニメ20周年記念ver. KADOKAWAスペシャルセット
+LOCATION:カドカワストア・全国ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: 『涼宮ハルヒの憂鬱』 涼宮ハルヒ
+  アニメ20周年記念ver. KADOKAWAスペシャルセット\n時間: 
+ 2027年2月発売\n会場: カドカワストア・全国ホビーシ
+ ョップ (全国・オンライン)\nURL: https://kdcolle.kadokawa.co.
+ jp/product/haruhi/4550687014440.html
+URL:https://kdcolle.kadokawa.co.jp/product/haruhi/4550687014440.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 『涼宮ハルヒの憂鬱』 涼宮ハルヒ
+  アニメ20周年記念ver. KADOKAWAスペシャルセット
+END:VALARM
+END:VEVENT
+END:VCALENDAR

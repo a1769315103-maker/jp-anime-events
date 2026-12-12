@@ -1,0 +1,43 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「花村えい子の画とことば」12月より秋田で
+ 開催、コラボカフェやグッズも登場
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-e8720124e9af-eventday@anievent.jp
+DTSTAMP:20261212T121439Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20270424
+SUMMARY:【開催】「花村えい子の画とことば」12月より
+ 秋田で開催、コラボカフェやグッズも登場
+LOCATION:では、2027年2月26日に発売されるアートブック
+ 「Eiko HANAMURA 少女 (秋田県)
+DESCRIPTION:イベント: 「花村えい子の画とことば」12月
+ より秋田で開催、コラボカフェやグッズも登場\n時間
+ : 詳細は公式記事参照\n会場: では、2027年2月26日に発
+ 売されるアートブック「Eiko HANAMURA 少女 (秋田県)\nURL:
+  https://natalie.mu/comic/news/702365
+URL:https://natalie.mu/comic/news/702365
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 「花村えい子の画とことば」12月
+ より秋田で開催、コラボカフェやグッズも登場
+END:VALARM
+END:VEVENT
+END:VCALENDAR

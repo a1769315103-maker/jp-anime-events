@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//AniEvent JP//Ticket Tracker//JA
@@ -43,3 +44,50 @@ DESCRIPTION:明日開催: 『機動警察パトレイバー EZY』×『
 END:VALARM
 END:VEVENT
 END:VCALENDAR
+=======
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:『機動警察パトレイバー EZY』×『装甲騎兵
+ ボトムズ 灰色の魔女』 スタッフトーク付きスペシャ
+ ルコラボ上映会
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-589e2570d8ff-eventday@anievent.jp
+DTSTAMP:20261212T121439Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:【開催】『機動警察パトレイバー EZY』×『装甲
+ 騎兵ボトムズ 灰色の魔女』 スタッフトーク付きスペ
+ シャルコラボ上映会
+LOCATION:会場は詳細ページ参照 (神奈川県)
+DESCRIPTION:イベント: 『機動警察パトレイバー EZY』×『
+ 装甲騎兵ボトムズ 灰色の魔女』 スタッフトーク付き
+ スペシャルコラボ上映会\n時間: 15:00〜\n会場: 会場は
+ 詳細ページ参照 (神奈川県)\nURL: https://anime.eiga.com/event
+ /175046/
+URL:https://anime.eiga.com/event/175046/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 『機動警察パトレイバー EZY』×『
+ 装甲騎兵ボトムズ 灰色の魔女』 スタッフトーク付き
+ スペシャルコラボ上映会
+END:VALARM
+END:VEVENT
+END:VCALENDAR
+>>>>>>> c1a0d7efc (feat(sources): remove Piroto/Gamers and add AmiAmi News, FURYU, KDcolle, Seigura, Medicos)

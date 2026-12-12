@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//AniEvent JP//Ticket Tracker//JA
@@ -56,3 +57,63 @@ DESCRIPTION:まもなく受付開始（15分前）: 夢限大みゅー
 END:VALARM
 END:VEVENT
 END:VCALENDAR
+=======
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:夢限大みゅーたいぷ お渡し会 ブシロード新
+ 春大発表会2027
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-4e8ee1827a5e-st-c41ef4c2@anievent.jp
+DTSTAMP:20261212T121439Z
+DTSTART;TZID=Asia/Tokyo:20261119T120000
+DTEND;TZID=Asia/Tokyo:20261119T123000
+SUMMARY:【受付開始】夢限大みゅーたいぷ お渡し会 ブ
+ シロード新春大発表会2027（2次先行）
+LOCATION:にて対象商品をご予約いただいたお客様に、夢
+ 限大みゅーたいぷのメンバーからイベント限定のオ
+ リジナル (東京都)
+DESCRIPTION:イベント: 夢限大みゅーたいぷ お渡し会 ブ
+ シロード新春大発表会2027\n受付段階: 2次先行\n開催日
+ : 2027-01-08 時間は公式情報参照\n会場: にて対象商品を
+ ご予約いただいたお客様に、夢限大みゅーたいぷの
+ メンバーからイベント限定のオリジナル（東京都）\n
+ 受付開始: 2026/11/19 12:00 JST\n受付締切: 2026/12/06 23:59 JST\
+ n公式・チケットURL: https://anime.eiga.com/event/175030/
+URL:https://anime.eiga.com/event/175030/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 夢限大みゅーたいぷ お渡し会
+  ブシロード新春大発表会2027
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 夢限大みゅーたいぷ お
+ 渡し会 ブシロード新春大発表会2027
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 夢限大みゅー
+ たいぷ お渡し会 ブシロード新春大発表会2027
+END:VALARM
+END:VEVENT
+END:VCALENDAR
+>>>>>>> c1a0d7efc (feat(sources): remove Piroto/Gamers and add AmiAmi News, FURYU, KDcolle, Seigura, Medicos)

@@ -4,14 +4,17 @@
   1) fig速 RSS（最快开订/今日发售提醒，单轮最多 50 条，自动升级去除 -200x150 后缀拿高清原图）
   2) HOBBY Watch RDF（Impress官方，读取前 20 篇正文提取「受注期間：開始～締切」与高清产品大图）
   3) GSC 公式（カホタンブログ RSS：直连 Good Smile / Max Factory / FREEing 主打粘土人・figma・比例手办与官图）
-  4) メガホビ MegaHouse 発売カレンダー（G.E.M. / るかっぷ Lookup / P.O.P 按月发售日程）
-  5) ALTER アルター 公式サイト（高精度收藏级比例手办新作与开订情報）
+  4) FURYU HOBBY MALL JSON（F:NEX / TENITOL 官方新品与高清官图）
+  5) KDcolle 公式（KADOKAWA 角川官方比例手办新品与发售月）
+  6) メガホビ MegaHouse 発売カレンダー（G.E.M. / るかっぷ Lookup / P.O.P 按月发售日程）
+  7) ALTER アルター 公式サイト（高精度收藏级比例手办新作与开订情報）
 """
 
 from __future__ import annotations
 
 import email.utils
 import html
+import json
 import re
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta
@@ -58,12 +61,15 @@ FIGURE_EXCLUDE_KEYWORDS = [
 
 
 class FigureAdapter(BaseAdapter):
-    """聚合 5 个合规手办媒体与大厂官网，自动提取「予約受付（開始～締切）」多阶段时间线与高清产品图。"""
+    """聚合 7 个合规手办媒体与大厂官网，自动提取「予約受付（開始～締切）」多阶段时间线与高清产品图。"""
 
-    name = "フィギュア統合（fig速・HOBBY Watch・GSC公式・メガホビ・ALTER）"
+    name = "フィギュア統合（fig速・HOBBY Watch・GSC・FURYU・KDcolle・メガホビ・ALTER）"
     FIGSOKU_FEED = "https://figsoku.net/feed"
     HOBBY_WATCH_RDF = "https://hobby.watch.impress.co.jp/data/rss/1.0/hbw/feed.rdf"
     GSC_KAHOTAN_FEED = "https://rssblog.ameba.jp/gsc-mikatan/rss20.xml"
+    FURYU_HM_JSON = "https://furyu-hm.com/products.json?limit=40"
+    KDCOLLE_URL = "https://kdcolle.kadokawa.co.jp/product/"
+    KDCOLLE_ORIGIN = "https://kdcolle.kadokawa.co.jp"
     MEGAHOBBY_URL = "https://www.megahobby.jp/products/sale_calender/"
     ALTER_ORIGIN = "https://alter-web.jp"
     request_interval = 0.55
@@ -80,6 +86,8 @@ class FigureAdapter(BaseAdapter):
             self._collect_figsoku,
             self._collect_hobby_watch,
             self._collect_gsc_official,
+            self._collect_furyu_hm,
+            self._collect_kdcolle,
             self._collect_megahobby,
             self._collect_alter,
         ):
@@ -543,6 +551,190 @@ class FigureAdapter(BaseAdapter):
                     "summary": f"{display_name}（{rel_text or time_label}）",
                     "search_text": f"{title} {work_title} ALTER アルター",
                     "ticket_stages": stages,
+                }
+            )
+        return items
+
+    # 6. FURYU HOBBY MALL（F:NEX / TENITOL 官方 Shopify JSON）
+    def _collect_furyu_hm(
+        self, now: datetime, updated: str, today_str: str
+    ) -> List[Dict[str, Any]]:
+        items: List[Dict[str, Any]] = []
+        raw_json = self.fetch_text(self.FURYU_HM_JSON)
+        data = json.loads(raw_json)
+        products = data.get("products") if isinstance(data, dict) else []
+        if not isinstance(products, list):
+            return items
+
+        skip_tags = {"fhm-point", "発売予定", "予約受付中", "予約終了", "在庫あり", "再販"}
+        for prod in products[:30]:
+            if not isinstance(prod, dict):
+                continue
+            raw_title = normalize_text(str(prod.get("title") or ""))
+            handle = str(prod.get("handle") or "").strip()
+            if not raw_title or not handle:
+                continue
+
+            body_html = str(prod.get("body_html") or "")
+            body_text = normalize_text(html.unescape(re.sub(r"<[^>]+>", " ", body_html)))
+            raw_tags = prod.get("tags") or []
+            if isinstance(raw_tags, str):
+                raw_tags = [t.strip() for t in raw_tags.split(",") if t.strip()]
+            work_tags = [
+                normalize_text(str(t))
+                for t in raw_tags
+                if normalize_text(str(t))
+                and normalize_text(str(t)) not in skip_tags
+                and not str(t).startswith("fhm-")
+                and len(str(t)) <= 35
+            ]
+
+            combined = f"{raw_title} {' '.join(work_tags)} {body_text[:400]}"
+            if not self._is_valid_character_figure(combined, require_include=False):
+                continue
+
+            ev_url = f"https://furyu-hm.com/products/{handle}"
+            images = prod.get("images") or []
+            image_url = ""
+            if images and isinstance(images[0], dict):
+                image_url = upgrade_hd_image_url(str(images[0].get("src") or ""))
+
+            pub_dt = self._parse_iso_dt(str(prod.get("published_at") or prod.get("created_at") or "")) or now
+            event_date, time_label = self._extract_release_date(
+                f"{raw_title} {body_text}", "", now
+            )
+            if event_date and event_date < today_str:
+                continue
+
+            title = clean_event_title(raw_title)
+            if not title:
+                continue
+            event_id = make_event_id(title, event_date or "tbd", "FURYU HOBBY MALL")
+            stages = self._extract_preorder_stages(
+                f"{raw_title} {body_text}", pub_dt, event_id, ev_url, now
+            )
+
+            tags = ["フィギュア", "FURYU"]
+            for brand in ("F:NEX", "TENITOL", "ぬーどるストッパー"):
+                if brand.upper() in raw_title.upper() and brand not in tags:
+                    tags.append(brand)
+            for wt in work_tags[:3]:
+                if wt not in tags:
+                    tags.append(wt)
+
+            summary = (
+                f"{work_tags[0]} / {time_label}"
+                if work_tags
+                else f"FURYU HOBBY MALL 公式新作（{time_label}）"
+            )
+            items.append(
+                {
+                    "id": event_id,
+                    "title": title,
+                    "category": "figure",
+                    "event_date": event_date,
+                    "event_end_date": event_date,
+                    "event_time": time_label,
+                    "region": "全国・その他",
+                    "prefecture": "全国・オンライン",
+                    "venue": "FURYU HOBBY MALL・全国ホビーショップ",
+                    "tags": tags[:6],
+                    "cast": [],
+                    "url": ev_url,
+                    "image_url": image_url,
+                    "source": "FURYU HOBBY MALL",
+                    "updated_at": updated,
+                    "summary": summary[:180],
+                    "search_text": f"{title} {' '.join(work_tags)} FURYU F:NEX TENITOL {body_text[:180]}",
+                    "ticket_stages": stages,
+                }
+            )
+        return items
+
+    # 7. KDcolle 公式（KADOKAWA 角川比例手办）
+    def _collect_kdcolle(
+        self, now: datetime, updated: str, today_str: str
+    ) -> List[Dict[str, Any]]:
+        items: List[Dict[str, Any]] = []
+        html_text = self.fetch_text(self.KDCOLLE_URL)
+        cards = re.findall(
+            r'<li[^>]+class=["\'][^"\']*product-list__item[^"\']*["\'][^>]*>(.*?)</li>',
+            html_text,
+            re.S | re.I,
+        )
+        seen_urls = set()
+
+        for block in cards[:35]:
+            href_m = re.search(r'<a[^>]+href=["\']([^"\']+)["\']', block, re.I)
+            name_m = re.search(
+                r'class=["\'][^"\']*product-list__item-name[^"\']*["\'][^>]*>(.*?)</div>',
+                block,
+                re.S | re.I,
+            )
+            date_m = re.search(
+                r'class=["\'][^"\']*product-list__item-date[^"\']*["\'][^>]*>(.*?)</div>',
+                block,
+                re.S | re.I,
+            )
+            img_m = re.search(r'<img[^>]+src=["\']([^"\']+)["\']', block, re.I)
+            if not href_m or not name_m:
+                continue
+
+            ev_url = urljoin(self.KDCOLLE_ORIGIN, html.unescape(href_m.group(1)).strip())
+            if ev_url in seen_urls:
+                continue
+            seen_urls.add(ev_url)
+
+            raw_title = normalize_text(html.unescape(re.sub(r"<[^>]+>", " ", name_m.group(1))))
+            date_text = (
+                normalize_text(html.unescape(re.sub(r"<[^>]+>", " ", date_m.group(1))))
+                if date_m
+                else ""
+            )
+            if not raw_title or not self._is_valid_character_figure(raw_title, require_include=False):
+                continue
+
+            event_date, time_label = self._extract_release_date(
+                f"{raw_title} {date_text}", "", now
+            )
+            if event_date and event_date < today_str:
+                continue
+
+            title = clean_event_title(raw_title)
+            if not title:
+                continue
+            event_id = make_event_id(title, event_date or "tbd", "KDcolle")
+            image_url = (
+                upgrade_hd_image_url(urljoin(self.KDCOLLE_ORIGIN, html.unescape(img_m.group(1)).strip()))
+                if img_m
+                else ""
+            )
+
+            tags = ["フィギュア", "KDcolle", "KADOKAWA"]
+            work_m = re.search(r"『([^』]{2,30})』", raw_title)
+            if work_m and work_m.group(1) not in tags:
+                tags.insert(1, work_m.group(1))
+
+            items.append(
+                {
+                    "id": event_id,
+                    "title": title,
+                    "category": "figure",
+                    "event_date": event_date,
+                    "event_end_date": event_date,
+                    "event_time": time_label or (date_text if date_text else "発売時期未定"),
+                    "region": "全国・その他",
+                    "prefecture": "全国・オンライン",
+                    "venue": "カドカワストア・全国ホビーショップ",
+                    "tags": tags[:6],
+                    "cast": [],
+                    "url": ev_url,
+                    "image_url": image_url,
+                    "source": "KDcolle",
+                    "updated_at": updated,
+                    "summary": f"{title}（{date_text or time_label}）",
+                    "search_text": f"{title} KDcolle KADOKAWA 角川 フィギュア {date_text}",
+                    "ticket_stages": [],
                 }
             )
         return items
