@@ -1,62 +1,62 @@
-BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//AniEvent JP//Ticket Tracker//JA
-CALSCALE:GREGORIAN
-METHOD:PUBLISH
-X-WR-CALNAME:TVアニメ『その着せ替え人形は恋をする』よ
- り、「喜多川海夢 -黒江雫 Ver.-」の1/4スケールフィギ
- ュアが予約開始!
-X-WR-TIMEZONE:Asia/Tokyo
-REFRESH-INTERVAL;VALUE=DURATION:PT2H
-X-PUBLISHED-TTL:PT2H
-BEGIN:VTIMEZONE
-TZID:Asia/Tokyo
-X-LIC-LOCATION:Asia/Tokyo
-BEGIN:STANDARD
-TZOFFSETFROM:+0900
-TZOFFSETTO:+0900
-TZNAME:JST
-DTSTART:19700101T000000
-END:STANDARD
-END:VTIMEZONE
-BEGIN:VEVENT
-UID:ev-74cfbffab986-st-3a548650@anievent.jp
-DTSTAMP:20261212T123823Z
-DTSTART;TZID=Asia/Tokyo:20261202T121154
-DTEND;TZID=Asia/Tokyo:20261202T124154
-SUMMARY:【受付開始】TVアニメ『その着せ替え人形は恋
- をする』より、「喜多川海夢 -黒江雫 Ver.-」の1/4スケ
- ールフィギュアが予約開始!（予約受付）
-LOCATION:あみあみ・全国アニメショップ (全国・オンラ
- イン)
-DESCRIPTION:イベント: TVアニメ『その着せ替え人形は恋
- をする』より、「喜多川海夢 -黒江雫 Ver.-」の1/4スケ
- ールフィギュアが予約開始!\n受付段階: 予約受付\n開
- 催日: 2027-08-28 2027年8月発売予定\n会場: あみあみ・全
- 国アニメショップ（全国・オンライン）\n受付開始: 2
- 026/12/02 12:11 JST\n公式・チケットURL: https://news.amiami.jp/t
- opics/2026/12/576324.html
-URL:https://news.amiami.jp/topics/2026/12/576324.html
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:明日受付開始: TVアニメ『その着せ替え人形
- は恋をする』より、「喜多川海夢 -黒江雫 Ver.-」の1/4
- スケールフィギュアが予約開始!
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT1H
-DESCRIPTION:1時間後に受付開始: TVアニメ『その着せ替え
- 人形は恋をする』より、「喜多川海夢 -黒江雫 Ver.-」
- の1/4スケールフィギュアが予約開始!
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT15M
-DESCRIPTION:まもなく受付開始（15分前）: TVアニメ『その
- 着せ替え人形は恋をする』より、「喜多川海夢 -黒江
- 雫 Ver.-」の1/4スケールフィギュアが予約開始!
-END:VALARM
-END:VEVENT
-END:VCALENDAR
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:TVアニメ『その着せ替え人形は恋をする』よ
+ り、「喜多川海夢 -黒江雫 Ver.-」の1/4スケールフィギ
+ ュアが予約開始!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-74cfbffab986-st-3a548650@anievent.jp
+DTSTAMP:20261212T124649Z
+DTSTART;TZID=Asia/Tokyo:20261202T121154
+DTEND;TZID=Asia/Tokyo:20261202T124154
+SUMMARY:【受付開始】TVアニメ『その着せ替え人形は恋
+ をする』より、「喜多川海夢 -黒江雫 Ver.-」の1/4スケ
+ ールフィギュアが予約開始!（予約受付）
+LOCATION:あみあみ・全国アニメショップ (全国・オンラ
+ イン)
+DESCRIPTION:イベント: TVアニメ『その着せ替え人形は恋
+ をする』より、「喜多川海夢 -黒江雫 Ver.-」の1/4スケ
+ ールフィギュアが予約開始!\n受付段階: 予約受付\n開
+ 催日: 2027-08-28 2027年8月発売予定\n会場: あみあみ・全
+ 国アニメショップ（全国・オンライン）\n受付開始: 2
+ 026/12/02 12:11 JST\n公式・チケットURL: https://news.amiami.jp/t
+ opics/2026/12/576324.html
+URL:https://news.amiami.jp/topics/2026/12/576324.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: TVアニメ『その着せ替え人形
+ は恋をする』より、「喜多川海夢 -黒江雫 Ver.-」の1/4
+ スケールフィギュアが予約開始!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: TVアニメ『その着せ替え
+ 人形は恋をする』より、「喜多川海夢 -黒江雫 Ver.-」
+ の1/4スケールフィギュアが予約開始!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: TVアニメ『その
+ 着せ替え人形は恋をする』より、「喜多川海夢 -黒江
+ 雫 Ver.-」の1/4スケールフィギュアが予約開始!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

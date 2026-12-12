@@ -1,56 +1,56 @@
-BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//AniEvent JP//Ticket Tracker//JA
-CALSCALE:GREGORIAN
-METHOD:PUBLISH
-X-WR-CALNAME:【GSC公式】「G.S.Collection 初音ミク チアリー
- ディングVer.」
-X-WR-TIMEZONE:Asia/Tokyo
-REFRESH-INTERVAL;VALUE=DURATION:PT2H
-X-PUBLISHED-TTL:PT2H
-BEGIN:VTIMEZONE
-TZID:Asia/Tokyo
-X-LIC-LOCATION:Asia/Tokyo
-BEGIN:STANDARD
-TZOFFSETFROM:+0900
-TZOFFSETTO:+0900
-TZNAME:JST
-DTSTART:19700101T000000
-END:STANDARD
-END:VTIMEZONE
-BEGIN:VEVENT
-UID:ev-6485ced58e99-st-53ad91d2@anievent.jp
-DTSTAMP:20261212T123823Z
-DTSTART;TZID=Asia/Tokyo:20261207T170000
-DTEND;TZID=Asia/Tokyo:20261207T173000
-SUMMARY:【受付開始】【GSC公式】「G.S.Collection 初音ミク 
- チアリーディングVer.」（予約受付）
-LOCATION:グッドスマイルカンパニー公式ショップ・あみ
- あみ等 (全国・オンライン)
-DESCRIPTION:イベント: 【GSC公式】「G.S.Collection 初音ミク 
- チアリーディングVer.」\n受付段階: 予約受付\n開催日:
-  2026-12-12 予約受付中\n会場: グッドスマイルカンパニ
- ー公式ショップ・あみあみ等（全国・オンライン）\n
- 受付開始: 2026/12/07 17:00 JST\n公式・チケットURL: https://a
- meblo.jp/gsc-mikatan/entry-12981665632.html
-URL:https://ameblo.jp/gsc-mikatan/entry-12981665632.html
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:明日受付開始: 【GSC公式】「G.S.Collection 初音
- ミク チアリーディングVer.」
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT1H
-DESCRIPTION:1時間後に受付開始: 【GSC公式】「G.S.Collection 
- 初音ミク チアリーディングVer.」
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT15M
-DESCRIPTION:まもなく受付開始（15分前）: 【GSC公式】「G.
- S.Collection 初音ミク チアリーディングVer.」
-END:VALARM
-END:VEVENT
-END:VCALENDAR
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:【GSC公式】「G.S.Collection 初音ミク チアリー
+ ディングVer.」
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-6485ced58e99-st-53ad91d2@anievent.jp
+DTSTAMP:20261212T124649Z
+DTSTART;TZID=Asia/Tokyo:20261207T170000
+DTEND;TZID=Asia/Tokyo:20261207T173000
+SUMMARY:【受付開始】【GSC公式】「G.S.Collection 初音ミク 
+ チアリーディングVer.」（予約受付）
+LOCATION:グッドスマイルカンパニー公式ショップ・あみ
+ あみ等 (全国・オンライン)
+DESCRIPTION:イベント: 【GSC公式】「G.S.Collection 初音ミク 
+ チアリーディングVer.」\n受付段階: 予約受付\n開催日:
+  2026-12-12 予約受付中\n会場: グッドスマイルカンパニ
+ ー公式ショップ・あみあみ等（全国・オンライン）\n
+ 受付開始: 2026/12/07 17:00 JST\n公式・チケットURL: https://a
+ meblo.jp/gsc-mikatan/entry-12981665632.html
+URL:https://ameblo.jp/gsc-mikatan/entry-12981665632.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 【GSC公式】「G.S.Collection 初音
+ ミク チアリーディングVer.」
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 【GSC公式】「G.S.Collection 
+ 初音ミク チアリーディングVer.」
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 【GSC公式】「G.
+ S.Collection 初音ミク チアリーディングVer.」
+END:VALARM
+END:VEVENT
+END:VCALENDAR

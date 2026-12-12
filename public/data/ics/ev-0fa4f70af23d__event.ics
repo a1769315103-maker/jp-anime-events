@@ -1,49 +1,49 @@
-BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//AniEvent JP//Ticket Tracker//JA
-CALSCALE:GREGORIAN
-METHOD:PUBLISH
-X-WR-CALNAME:TVアニメ『ふつつかな悪女ではございますが
- 』第2クールOPテーマはyama「My SiStar」に決定!楽曲を使
- 用した第2クール本予告公開
-X-WR-TIMEZONE:Asia/Tokyo
-REFRESH-INTERVAL;VALUE=DURATION:PT2H
-X-PUBLISHED-TTL:PT2H
-BEGIN:VTIMEZONE
-TZID:Asia/Tokyo
-X-LIC-LOCATION:Asia/Tokyo
-BEGIN:STANDARD
-TZOFFSETFROM:+0900
-TZOFFSETTO:+0900
-TZNAME:JST
-DTSTART:19700101T000000
-END:STANDARD
-END:VTIMEZONE
-BEGIN:VEVENT
-UID:ev-0fa4f70af23d-eventday@anievent.jp
-DTSTAMP:20261212T123823Z
-DTSTART;VALUE=DATE:20270110
-DTEND;VALUE=DATE:20270111
-SUMMARY:【開催】TVアニメ『ふつつかな悪女ではござい
- ますが』第2クールOPテーマはyama「My SiStar」に決定!楽
- 曲を使用した第2クール本予告公開
-LOCATION:animate hall BLACK(アニメイト池袋本店 北館9F) 配信
- :ABEMAにて (東京都)
-DESCRIPTION:イベント: TVアニメ『ふつつかな悪女ではご
- ざいますが』第2クールOPテーマはyama「My SiStar」に決
- 定!楽曲を使用した第2クール本予告公開\n時間: 詳細
- はSPICE・イープラス参照\n会場: animate hall BLACK(アニメ
- イト池袋本店 北館9F) 配信:ABEMAにて (東京都)\nURL: https
- ://eplus.jp/sf/word/0000122060?utm_source=spice.eplus.jp&utm_medium=ref
- erral&utm_campaign=351116
-URL:https://eplus.jp/sf/word/0000122060?utm_source=spice.eplus.jp&utm_me
- dium=referral&utm_campaign=351116
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:明日開催: TVアニメ『ふつつかな悪女ではご
- ざいますが』第2クールOPテーマはyama「My SiStar」に決
- 定!楽曲を使用した第2クール本予告公開
-END:VALARM
-END:VEVENT
-END:VCALENDAR
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:TVアニメ『ふつつかな悪女ではございますが
+ 』第2クールOPテーマはyama「My SiStar」に決定!楽曲を使
+ 用した第2クール本予告公開
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-0fa4f70af23d-eventday@anievent.jp
+DTSTAMP:20261212T124649Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:【開催】TVアニメ『ふつつかな悪女ではござい
+ ますが』第2クールOPテーマはyama「My SiStar」に決定!楽
+ 曲を使用した第2クール本予告公開
+LOCATION:animate hall BLACK(アニメイト池袋本店 北館9F) 配信
+ :ABEMAにて (東京都)
+DESCRIPTION:イベント: TVアニメ『ふつつかな悪女ではご
+ ざいますが』第2クールOPテーマはyama「My SiStar」に決
+ 定!楽曲を使用した第2クール本予告公開\n時間: 詳細
+ はSPICE・イープラス参照\n会場: animate hall BLACK(アニメ
+ イト池袋本店 北館9F) 配信:ABEMAにて (東京都)\nURL: https
+ ://eplus.jp/sf/word/0000122060?utm_source=spice.eplus.jp&utm_medium=ref
+ erral&utm_campaign=351116
+URL:https://eplus.jp/sf/word/0000122060?utm_source=spice.eplus.jp&utm_me
+ dium=referral&utm_campaign=351116
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: TVアニメ『ふつつかな悪女ではご
+ ざいますが』第2クールOPテーマはyama「My SiStar」に決
+ 定!楽曲を使用した第2クール本予告公開
+END:VALARM
+END:VEVENT
+END:VCALENDAR

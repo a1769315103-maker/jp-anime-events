@@ -1,40 +1,40 @@
-BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//AniEvent JP//Ticket Tracker//JA
-CALSCALE:GREGORIAN
-METHOD:PUBLISH
-X-WR-CALNAME:ゴールデンカムイ 劇場先行版「暴走列車編」
-X-WR-TIMEZONE:Asia/Tokyo
-REFRESH-INTERVAL;VALUE=DURATION:PT2H
-X-PUBLISHED-TTL:PT2H
-BEGIN:VTIMEZONE
-TZID:Asia/Tokyo
-X-LIC-LOCATION:Asia/Tokyo
-BEGIN:STANDARD
-TZOFFSETFROM:+0900
-TZOFFSETTO:+0900
-TZNAME:JST
-DTSTART:19700101T000000
-END:STANDARD
-END:VTIMEZONE
-BEGIN:VEVENT
-UID:ev-1be54e072f56-eventday@anievent.jp
-DTSTAMP:20261212T123823Z
-DTSTART;VALUE=DATE:20270326
-DTEND;VALUE=DATE:20270327
-SUMMARY:【開催】ゴールデンカムイ 劇場先行版「暴走列
- 車編」
-LOCATION:全国の映画館(劇場公開) (全国・オンライン)
-DESCRIPTION:イベント: ゴールデンカムイ 劇場先行版「暴
- 走列車編」\n時間: 全国劇場公開\n会場: 全国の映画館
- (劇場公開) (全国・オンライン)\nURL: https://www.animatetime
- s.com/tag/details.php?id=29512
-URL:https://www.animatetimes.com/tag/details.php?id=29512
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:明日開催: ゴールデンカムイ 劇場先行版「暴
- 走列車編」
-END:VALARM
-END:VEVENT
-END:VCALENDAR
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ゴールデンカムイ 劇場先行版「暴走列車編」
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-1be54e072f56-eventday@anievent.jp
+DTSTAMP:20261212T124649Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:【開催】ゴールデンカムイ 劇場先行版「暴走列
+ 車編」
+LOCATION:全国の映画館(劇場公開) (全国・オンライン)
+DESCRIPTION:イベント: ゴールデンカムイ 劇場先行版「暴
+ 走列車編」\n時間: 全国劇場公開\n会場: 全国の映画館
+ (劇場公開) (全国・オンライン)\nURL: https://www.animatetime
+ s.com/tag/details.php?id=29512
+URL:https://www.animatetimes.com/tag/details.php?id=29512
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: ゴールデンカムイ 劇場先行版「暴
+ 走列車編」
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,58 +1,58 @@
-BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//AniEvent JP//Ticket Tracker//JA
-CALSCALE:GREGORIAN
-METHOD:PUBLISH
-X-WR-CALNAME:『僕のヒーローアカデミア』TVアニメ10周年
- 記念展 OUR HERO 入場日時指定券【前期】
-X-WR-TIMEZONE:Asia/Tokyo
-REFRESH-INTERVAL;VALUE=DURATION:PT2H
-X-PUBLISHED-TTL:PT2H
-BEGIN:VTIMEZONE
-TZID:Asia/Tokyo
-X-LIC-LOCATION:Asia/Tokyo
-BEGIN:STANDARD
-TZOFFSETFROM:+0900
-TZOFFSETTO:+0900
-TZNAME:JST
-DTSTART:19700101T000000
-END:STANDARD
-END:VTIMEZONE
-BEGIN:VEVENT
-UID:ev-79a7a79e5438-st-c2350e6c@anievent.jp
-DTSTAMP:20261212T123823Z
-DTSTART;TZID=Asia/Tokyo:20270116T100000
-DTEND;TZID=Asia/Tokyo:20270116T103000
-SUMMARY:【受付開始】『僕のヒーローアカデミア』TVア
- ニメ10周年記念展 OUR HERO 入場日時指定券【前期】（
- チケット受付）
-LOCATION:北海道 (北海道)
-DESCRIPTION:イベント: 『僕のヒーローアカデミア』TVア
- ニメ10周年記念展 OUR HERO 入場日時指定券【前期】\n受
- 付段階: チケット受付\n開催日: 2027-01-16 開演・受付詳
- 細はぴあ参照\n会場: 北海道（北海道）\n受付開始: 202
- 7/01/16 10:00 JST\n受付締切: 2027/02/07 23:59 JST\n公式・チケ
- ットURL: https://t.pia.jp/pia/event/event.do?eventBundleCd=b2669547
-URL:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2669547
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:明日受付開始: 『僕のヒーローアカデミア』T
- Vアニメ10周年記念展 OUR HERO 入場日時指定券【前期】
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT1H
-DESCRIPTION:1時間後に受付開始: 『僕のヒーローアカデミ
- ア』TVアニメ10周年記念展 OUR HERO 入場日時指定券【前
- 期】
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT15M
-DESCRIPTION:まもなく受付開始（15分前）: 『僕のヒーロ
- ーアカデミア』TVアニメ10周年記念展 OUR HERO 入場日時
- 指定券【前期】
-END:VALARM
-END:VEVENT
-END:VCALENDAR
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:『僕のヒーローアカデミア』TVアニメ10周年
+ 記念展 OUR HERO 入場日時指定券【前期】
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-79a7a79e5438-st-c2350e6c@anievent.jp
+DTSTAMP:20261212T124649Z
+DTSTART;TZID=Asia/Tokyo:20270116T100000
+DTEND;TZID=Asia/Tokyo:20270116T103000
+SUMMARY:【受付開始】『僕のヒーローアカデミア』TVア
+ ニメ10周年記念展 OUR HERO 入場日時指定券【前期】（
+ チケット受付）
+LOCATION:北海道 (北海道)
+DESCRIPTION:イベント: 『僕のヒーローアカデミア』TVア
+ ニメ10周年記念展 OUR HERO 入場日時指定券【前期】\n受
+ 付段階: チケット受付\n開催日: 2027-01-16 開演・受付詳
+ 細はぴあ参照\n会場: 北海道（北海道）\n受付開始: 202
+ 7/01/16 10:00 JST\n受付締切: 2027/02/07 23:59 JST\n公式・チケ
+ ットURL: https://t.pia.jp/pia/event/event.do?eventBundleCd=b2669547
+URL:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2669547
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 『僕のヒーローアカデミア』T
+ Vアニメ10周年記念展 OUR HERO 入場日時指定券【前期】
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 『僕のヒーローアカデミ
+ ア』TVアニメ10周年記念展 OUR HERO 入場日時指定券【前
+ 期】
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 『僕のヒーロ
+ ーアカデミア』TVアニメ10周年記念展 OUR HERO 入場日時
+ 指定券【前期】
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,63 +1,63 @@
-BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//AniEvent JP//Ticket Tracker//JA
-CALSCALE:GREGORIAN
-METHOD:PUBLISH
-X-WR-CALNAME:大阪・なんばでストリーマーたちがゲーム
- 配信企画「ストグラ」をリアルで演じる 舞台『STGR ME
- TROPOLIS -OSAKA-』が開催
-X-WR-TIMEZONE:Asia/Tokyo
-REFRESH-INTERVAL;VALUE=DURATION:PT2H
-X-PUBLISHED-TTL:PT2H
-BEGIN:VTIMEZONE
-TZID:Asia/Tokyo
-X-LIC-LOCATION:Asia/Tokyo
-BEGIN:STANDARD
-TZOFFSETFROM:+0900
-TZOFFSETTO:+0900
-TZNAME:JST
-DTSTART:19700101T000000
-END:STANDARD
-END:VTIMEZONE
-BEGIN:VEVENT
-UID:ev-48db8b874045-st-fba506b2@anievent.jp
-DTSTAMP:20261212T123823Z
-DTSTART;TZID=Asia/Tokyo:20261108T100000
-DTEND;TZID=Asia/Tokyo:20261108T103000
-SUMMARY:【受付開始】大阪・なんばでストリーマーたち
- がゲーム配信企画「ストグラ」をリアルで演じる 舞
- 台『STGR METROPOLIS -OSAKA-』が開催（一般発売）
-LOCATION:Zepp Namba (OSAKA) (大阪府大阪市浪速区敷津東2丁目
- 1-39) 【第1部 (大阪府)
-DESCRIPTION:イベント: 大阪・なんばでストリーマーたち
- がゲーム配信企画「ストグラ」をリアルで演じる 舞
- 台『STGR METROPOLIS -OSAKA-』が開催\n受付段階: 一般発売\n
- 開催日: 2026-12-12 詳細はSPICE・イープラス参照\n会場: Z
- epp Namba (OSAKA) (大阪府大阪市浪速区敷津東2丁目1-39) 【
- 第1部（大阪府）\n受付開始: 2026/11/08 10:00 JST\n受付締
- 切: 2026/12/11 23:59 JST\n公式・チケットURL: https://eplus.jp/s
- tgr_metropolis
-URL:https://eplus.jp/stgr_metropolis
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:明日受付開始: 大阪・なんばでストリーマー
- たちがゲーム配信企画「ストグラ」をリアルで演じ
- る 舞台『STGR METROPOLIS -OSAKA-』が開催
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT1H
-DESCRIPTION:1時間後に受付開始: 大阪・なんばでストリー
- マーたちがゲーム配信企画「ストグラ」をリアルで
- 演じる 舞台『STGR METROPOLIS -OSAKA-』が開催
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT15M
-DESCRIPTION:まもなく受付開始（15分前）: 大阪・なんば
- でストリーマーたちがゲーム配信企画「ストグラ」
- をリアルで演じる 舞台『STGR METROPOLIS -OSAKA-』が開催
-END:VALARM
-END:VEVENT
-END:VCALENDAR
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:大阪・なんばでストリーマーたちがゲーム
+ 配信企画「ストグラ」をリアルで演じる 舞台『STGR ME
+ TROPOLIS -OSAKA-』が開催
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-48db8b874045-st-fba506b2@anievent.jp
+DTSTAMP:20261212T124649Z
+DTSTART;TZID=Asia/Tokyo:20261108T100000
+DTEND;TZID=Asia/Tokyo:20261108T103000
+SUMMARY:【受付開始】大阪・なんばでストリーマーたち
+ がゲーム配信企画「ストグラ」をリアルで演じる 舞
+ 台『STGR METROPOLIS -OSAKA-』が開催（一般発売）
+LOCATION:Zepp Namba (OSAKA) (大阪府大阪市浪速区敷津東2丁目
+ 1-39) 【第1部 (大阪府)
+DESCRIPTION:イベント: 大阪・なんばでストリーマーたち
+ がゲーム配信企画「ストグラ」をリアルで演じる 舞
+ 台『STGR METROPOLIS -OSAKA-』が開催\n受付段階: 一般発売\n
+ 開催日: 2026-12-12 詳細はSPICE・イープラス参照\n会場: Z
+ epp Namba (OSAKA) (大阪府大阪市浪速区敷津東2丁目1-39) 【
+ 第1部（大阪府）\n受付開始: 2026/11/08 10:00 JST\n受付締
+ 切: 2026/12/11 23:59 JST\n公式・チケットURL: https://eplus.jp/s
+ tgr_metropolis
+URL:https://eplus.jp/stgr_metropolis
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 大阪・なんばでストリーマー
+ たちがゲーム配信企画「ストグラ」をリアルで演じ
+ る 舞台『STGR METROPOLIS -OSAKA-』が開催
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 大阪・なんばでストリー
+ マーたちがゲーム配信企画「ストグラ」をリアルで
+ 演じる 舞台『STGR METROPOLIS -OSAKA-』が開催
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 大阪・なんば
+ でストリーマーたちがゲーム配信企画「ストグラ」
+ をリアルで演じる 舞台『STGR METROPOLIS -OSAKA-』が開催
+END:VALARM
+END:VEVENT
+END:VCALENDAR

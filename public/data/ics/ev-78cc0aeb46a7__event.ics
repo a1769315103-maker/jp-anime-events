@@ -1,41 +1,41 @@
-BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//AniEvent JP//Ticket Tracker//JA
-CALSCALE:GREGORIAN
-METHOD:PUBLISH
-X-WR-CALNAME:TVアニメ『桃源暗鬼』~日光・華厳の滝編~ス
- ペシャルイベント(仮)
-X-WR-TIMEZONE:Asia/Tokyo
-REFRESH-INTERVAL;VALUE=DURATION:PT2H
-X-PUBLISHED-TTL:PT2H
-BEGIN:VTIMEZONE
-TZID:Asia/Tokyo
-X-LIC-LOCATION:Asia/Tokyo
-BEGIN:STANDARD
-TZOFFSETFROM:+0900
-TZOFFSETTO:+0900
-TZNAME:JST
-DTSTART:19700101T000000
-END:STANDARD
-END:VTIMEZONE
-BEGIN:VEVENT
-UID:ev-78cc0aeb46a7-eventday@anievent.jp
-DTSTAMP:20261212T123823Z
-DTSTART;VALUE=DATE:20270227
-DTEND;VALUE=DATE:20270228
-SUMMARY:【開催】TVアニメ『桃源暗鬼』~日光・華厳の滝
- 編~スペシャルイベント(仮)
-LOCATION:会場は詳細ページ参照 (東京都)
-DESCRIPTION:イベント: TVアニメ『桃源暗鬼』~日光・華厳
- の滝編~スペシャルイベント(仮)\n時間: 時間は公式情
- 報参照\n会場: 会場は詳細ページ参照 (東京都)\nURL: htt
- ps://anime.eiga.com/event/174923/
-URL:https://anime.eiga.com/event/174923/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:明日開催: TVアニメ『桃源暗鬼』~日光・華厳
- の滝編~スペシャルイベント(仮)
-END:VALARM
-END:VEVENT
-END:VCALENDAR
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:TVアニメ『桃源暗鬼』~日光・華厳の滝編~ス
+ ペシャルイベント(仮)
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-78cc0aeb46a7-eventday@anievent.jp
+DTSTAMP:20261212T124649Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:【開催】TVアニメ『桃源暗鬼』~日光・華厳の滝
+ 編~スペシャルイベント(仮)
+LOCATION:会場は詳細ページ参照 (東京都)
+DESCRIPTION:イベント: TVアニメ『桃源暗鬼』~日光・華厳
+ の滝編~スペシャルイベント(仮)\n時間: 時間は公式情
+ 報参照\n会場: 会場は詳細ページ参照 (東京都)\nURL: htt
+ ps://anime.eiga.com/event/174923/
+URL:https://anime.eiga.com/event/174923/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: TVアニメ『桃源暗鬼』~日光・華厳
+ の滝編~スペシャルイベント(仮)
+END:VALARM
+END:VEVENT
+END:VCALENDAR

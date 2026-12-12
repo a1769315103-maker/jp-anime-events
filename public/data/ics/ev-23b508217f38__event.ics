@@ -1,43 +1,43 @@
-BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//AniEvent JP//Ticket Tracker//JA
-CALSCALE:GREGORIAN
-METHOD:PUBLISH
-X-WR-CALNAME:『ゼロの使い魔』ルイズ 20th Anniversary Full sca
- le bust model
-X-WR-TIMEZONE:Asia/Tokyo
-REFRESH-INTERVAL;VALUE=DURATION:PT2H
-X-PUBLISHED-TTL:PT2H
-BEGIN:VTIMEZONE
-TZID:Asia/Tokyo
-X-LIC-LOCATION:Asia/Tokyo
-BEGIN:STANDARD
-TZOFFSETFROM:+0900
-TZOFFSETTO:+0900
-TZNAME:JST
-DTSTART:19700101T000000
-END:STANDARD
-END:VTIMEZONE
-BEGIN:VEVENT
-UID:ev-23b508217f38-eventday@anievent.jp
-DTSTAMP:20261212T123823Z
-DTSTART;VALUE=DATE:20270101
-DTEND;VALUE=DATE:20270102
-SUMMARY:【開催】『ゼロの使い魔』ルイズ 20th Anniversary F
- ull scale bust model
-LOCATION:カドカワストア・全国ホビーショップ (全国・
- オンライン)
-DESCRIPTION:イベント: 『ゼロの使い魔』ルイズ 20th Anniver
- sary Full scale bust model\n時間: 2027年1月発売\n会場: カド
- カワストア・全国ホビーショップ (全国・オンライン
- )\nURL: https://kdcolle.kadokawa.co.jp/product/zero-t/4550687084375.htm
- l
-URL:https://kdcolle.kadokawa.co.jp/product/zero-t/4550687084375.html
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:明日開催: 『ゼロの使い魔』ルイズ 20th Anniver
- sary Full scale bust model
-END:VALARM
-END:VEVENT
-END:VCALENDAR
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:『ゼロの使い魔』ルイズ 20th Anniversary Full sca
+ le bust model
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-23b508217f38-eventday@anievent.jp
+DTSTAMP:20261212T124649Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:【開催】『ゼロの使い魔』ルイズ 20th Anniversary F
+ ull scale bust model
+LOCATION:カドカワストア・全国ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: 『ゼロの使い魔』ルイズ 20th Anniver
+ sary Full scale bust model\n時間: 2027年1月発売\n会場: カド
+ カワストア・全国ホビーショップ (全国・オンライン
+ )\nURL: https://kdcolle.kadokawa.co.jp/product/zero-t/4550687084375.htm
+ l
+URL:https://kdcolle.kadokawa.co.jp/product/zero-t/4550687084375.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 『ゼロの使い魔』ルイズ 20th Anniver
+ sary Full scale bust model
+END:VALARM
+END:VEVENT
+END:VCALENDAR
