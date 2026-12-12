@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「日本三國」青輝&芳経が「ウィスパリング
+ チェア」に腰掛ける♪ 描き下ろしグッズ満載のPOP UP 
+ SHOP開催!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-61c259c8c290-eventday@anievent.jp
+DTSTAMP:20261212T181151Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20270112
+SUMMARY:【開催】「日本三國」青輝&芳経が「ウィスパリ
+ ングチェア」に腰掛ける♪ 描き下ろしグッズ満載のP
+ OP UP SHOP開催!
+LOCATION:POP Culture Style IKEBUKURO (C)松木いっか/小学館/日 (
+ 全国・オンライン)
+DESCRIPTION:イベント: 「日本三國」青輝&芳経が「ウィス
+ パリングチェア」に腰掛ける♪ 描き下ろしグッズ満
+ 載のPOP UP SHOP開催!\n時間: 詳細は公式記事参照\n会場: 
+ POP Culture Style IKEBUKURO (C)松木いっか/小学館/日 (全国・
+ オンライン)\nURL: https://animeanime.jp/article/2026/12/12/105573.
+ html
+URL:https://animeanime.jp/article/2026/12/12/105573.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 「日本三國」青輝&芳経が「ウィス
+ パリングチェア」に腰掛ける♪ 描き下ろしグッズ満
+ 載のPOP UP SHOP開催!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
