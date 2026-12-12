@@ -179,6 +179,7 @@ export const EventCard: React.FC<EventCardProps> = ({
                   alt={event.title}
                   className="banner-thumb"
                   loading="lazy"
+                  referrerPolicy="no-referrer"
                   onError={() => setImgBroken(true)}
                 />
               </div>
@@ -298,6 +299,7 @@ export const EventCard: React.FC<EventCardProps> = ({
                 alt={event.title}
                 className="detail-cover-img"
                 loading="lazy"
+                referrerPolicy="no-referrer"
                 onError={() => setImgBroken(true)}
               />
             </a>

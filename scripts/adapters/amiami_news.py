@@ -57,6 +57,7 @@ class AmiamiNewsAdapter(BaseAdapter):
 
         events: List[Dict[str, Any]] = []
         fetched_details = 0
+        consecutive_errors = 0
 
         for item in root.findall(".//item")[:30]:
             raw_title = normalize_text(html.unescape(item.findtext("title") or ""))
@@ -92,13 +93,14 @@ class AmiamiNewsAdapter(BaseAdapter):
 
             pub_dt = self._parse_rfc822_dt(pub_raw) or now
 
-            # 礼貌抓取文章详情页拿高清官图、准确发售月/会期与预约时间
+            # 礼貌抓取文章详情页拿高清官图、准确发售月/会期与预约时间；连续遇 3 次 403/拦截即礼貌停止
             image_url = ""
             body_text = desc
-            if fetched_details < self.MAX_DETAIL_FETCH:
+            if fetched_details < self.MAX_DETAIL_FETCH and consecutive_errors < 3:
                 try:
                     detail_html = self.fetch_text(link)
                     fetched_details += 1
+                    consecutive_errors = 0
                     image_url = extract_hd_image_from_html(detail_html, link)
                     body_m = re.search(
                         r'<div[^>]+class=["\'][^"\']*(?:entry-content|article-body|post-content)[^"\']*["\'][^>]*>(.*?)</div>',
@@ -114,7 +116,7 @@ class AmiamiNewsAdapter(BaseAdapter):
                             html.unescape(re.sub(r"<[^>]+>", " ", detail_html))
                         )[:2200]
                 except Exception:
-                    pass
+                    consecutive_errors += 1
 
             full_text = f"{raw_title} {body_text}"
             event_date, event_end_date, time_label = self._extract_dates(

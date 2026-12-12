@@ -312,8 +312,31 @@ def merge_events(
 
 def _enrich_missing_images(events: List[Dict[str, Any]], max_fetch: int = 55) -> None:
     """对仍缺少图片的近期重点活动，轻量抓取一次详情页 og:image / 主图（过滤默认 Logo 并升级高清 URL）。"""
+    import re
     import time
     import urllib.request
+
+    # 阶段 1：跨源同作品 + 同角色/商品名自动借图（无需额外网络请求，优先补足受限于详情页拦截的条目）
+    with_img = [e for e in events if e.get("image_url")]
+    cross_enriched = 0
+    for ev in events:
+        if ev.get("image_url"):
+            continue
+        t = str(ev.get("title") or "")
+        works = re.findall(r"『([^』]{2,25})』", t)
+        chars = re.findall(r"「([^」]{2,20})」", t)
+        if not (works and chars):
+            continue
+        for other in with_img:
+            if other.get("category") != ev.get("category"):
+                continue
+            ot = f"{other.get('title', '')} {' '.join(other.get('tags') or [])}"
+            if any(w in ot for w in works) and any(c in ot for c in chars):
+                ev["image_url"] = other["image_url"]
+                cross_enriched += 1
+                break
+    if cross_enriched:
+        print(f"[INFO] クロスソース画像補完: {cross_enriched} 件に同作品・同キャラのクリア画像を補完")
 
     ua = {
         "User-Agent": (
@@ -321,10 +344,12 @@ def _enrich_missing_images(events: List[Dict[str, Any]], max_fetch: int = 55) ->
             "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
         )
     }
-    # 优先补抓有票务阶段、近期举办或电影/手办/展演条目
+    # 阶段 2：优先补抓有票务阶段、近期举办或电影/手办/展演条目（跳过已明确拦截详情页的 news.amiami.jp）
     candidates = [
         ev for ev in events
-        if not ev.get("image_url") and str(ev.get("url", "")).startswith("http")
+        if not ev.get("image_url")
+        and str(ev.get("url", "")).startswith("http")
+        and "news.amiami.jp/" not in str(ev.get("url", ""))
     ]
     candidates.sort(
         key=lambda e: (
