@@ -1,0 +1,63 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:【サイバーパンク:エッジランナーズ】フィ
+ グゼロ「デイビッド・マルティネス」「ルーシー」
+ 可動フィギュア【再販決定】
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-476922468418-st-454238a0@anievent.jp
+DTSTAMP:20261212T140957Z
+DTSTART;TZID=Asia/Tokyo:20261212T140055
+DTEND;TZID=Asia/Tokyo:20261212T143055
+SUMMARY:【受付開始】【サイバーパンク:エッジランナー
+ ズ】フィグゼロ「デイビッド・マルティネス」「ル
+ ーシー」可動フィギュア【再販決定】（予約受付）
+LOCATION:全国ホビーショップ・オンライン通販 (全国・
+ オンライン)
+DESCRIPTION:イベント: 【サイバーパンク:エッジランナー
+ ズ】フィグゼロ「デイビッド・マルティネス」「ル
+ ーシー」可動フィギュア【再販決定】\n受付段階: 予
+ 約受付\n開催日:  予約受付中\n会場: 全国ホビーショ
+ ップ・オンライン通販（全国・オンライン）\n受付開
+ 始: 2026/12/12 14:00 JST\n公式・チケットURL: https://figsoku.ne
+ t/blog-entry-542656.html
+URL:https://figsoku.net/blog-entry-542656.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 【サイバーパンク:エッジラン
+ ナーズ】フィグゼロ「デイビッド・マルティネス」
+ 「ルーシー」可動フィギュア【再販決定】
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 【サイバーパンク:エッ
+ ジランナーズ】フィグゼロ「デイビッド・マルティ
+ ネス」「ルーシー」可動フィギュア【再販決定】
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 【サイバーパ
+ ンク:エッジランナーズ】フィグゼロ「デイビッド・
+ マルティネス」「ルーシー」可動フィギュア【再販
+ 決定】
+END:VALARM
+END:VEVENT
+END:VCALENDAR
