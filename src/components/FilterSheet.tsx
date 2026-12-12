@@ -18,17 +18,16 @@ interface FilterSheetProps {
   onReset: () => void;
   onClose: () => void;
   resultCount: number;
+  hasOtherEvents?: boolean;
 }
 
-const CATEGORIES: EventCategory[] = [
+const CORE_CATEGORIES: EventCategory[] = [
   'live',
   'seiyu',
   'stage',
   'movie',
   'exhibition',
-  'collabo',
   'figure',
-  'other',
 ];
 
 export const FilterSheet: React.FC<FilterSheetProps> = ({
@@ -43,8 +42,13 @@ export const FilterSheet: React.FC<FilterSheetProps> = ({
   onReset,
   onClose,
   resultCount,
+  hasOtherEvents = false,
 }) => {
   if (!open) return null;
+
+  const visibleCategories: EventCategory[] = hasOtherEvents
+    ? [...CORE_CATEGORIES, 'other']
+    : CORE_CATEGORIES;
 
   return (
     <div className="sheet-backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-label="絞り込み条件">
@@ -62,7 +66,7 @@ export const FilterSheet: React.FC<FilterSheetProps> = ({
           <section className="filter-section">
             <h3>イベント種別</h3>
             <div className="chip-grid">
-              {CATEGORIES.map((cat) => {
+              {visibleCategories.map((cat) => {
                 const active = selectedCategories.includes(cat);
                 return (
                   <button

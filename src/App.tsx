@@ -968,6 +968,7 @@ export const App: React.FC = () => {
         onReset={resetFilters}
         onClose={() => setFilterOpen(false)}
         resultCount={filteredEvents.length}
+        hasOtherEvents={allEvents.some((e) => e.category === 'other')}
       />
 
       <IgnoreSheet

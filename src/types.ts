@@ -4,7 +4,6 @@ export type EventCategory =
   | 'stage'
   | 'movie'
   | 'exhibition'
-  | 'collabo'
   | 'figure'
   | 'other';
 
@@ -109,15 +108,14 @@ export const CATEGORY_LABELS: Record<EventCategory, string> = {
   seiyu: '声優・トーク・朗読',
   stage: '舞台・上映会',
   movie: 'アニメ映画',
-  exhibition: '原画展・展示会',
-  collabo: 'コラボ・物販・同人',
+  exhibition: '展示・物販・同人',
   figure: 'フィギュア',
   other: '総合・その他',
 };
 
-/** 兼容旧版缓存中的 goods / doujin，统一归一化为 6 大标准分类 */
+/** 兼容旧版缓存中的 collabo / goods / doujin，统一归一化为 6 大核心分类 */
 export function normalizeCategory(cat: string | undefined): EventCategory {
-  if (cat === 'goods' || cat === 'doujin') return 'collabo';
+  if (cat === 'collabo' || cat === 'goods' || cat === 'doujin') return 'exhibition';
   if (cat && cat in CATEGORY_LABELS) return cat as EventCategory;
   return 'other';
 }

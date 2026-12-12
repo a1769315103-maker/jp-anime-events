@@ -10,7 +10,6 @@ import {
   EyeOff,
   Film,
   Frame,
-  Gift,
   Heart,
   MapPin,
   Mic,
@@ -88,8 +87,6 @@ export const EventCard: React.FC<EventCardProps> = ({
         return <Film size={18} />;
       case 'exhibition':
         return <Frame size={18} />;
-      case 'collabo':
-        return <Gift size={18} />;
       case 'figure':
         return <Package size={18} />;
       default:
@@ -122,7 +119,7 @@ export const EventCard: React.FC<EventCardProps> = ({
       ? { prefix: '公開', tbd: '公開日未定', detailLabel: '公開日' }
       : event.category === 'figure'
         ? { prefix: '発売', tbd: '発売時期未定', detailLabel: '発売予定' }
-        : event.category === 'exhibition' || event.category === 'collabo'
+        : event.category === 'exhibition'
           ? { prefix: '会期', tbd: '会期未定', detailLabel: '会期' }
           : { prefix: '開催', tbd: '日程未定', detailLabel: '開催日' };
 

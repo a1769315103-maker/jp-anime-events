@@ -36,7 +36,7 @@ ANIMEHACK_TAG_CATEGORY = {
     "舞台": "stage",
     "展示": "exhibition",
     "展示会": "exhibition",
-    "コラボ": "collabo",
+    "コラボ": "exhibition",
     # 「総合イベント」不硬编码为 other，交由多信号 infer_category 按标题/场馆/出演者细分
 }
 

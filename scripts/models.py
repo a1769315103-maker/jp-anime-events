@@ -97,22 +97,22 @@ VENUE_HINTS: Dict[str, str] = {
     "広島": "広島県",
 }
 
-# 8 大精细活动分类（含独立的アニメ映画与フィギュア分类）
+# 6 大核心活动分类 + other 兜底（将原 collabo / goods / doujin 合并入 exhibition「展示・物販・同人」）
 VALID_CATEGORIES = {
     "live",        # ライブ・コンサート
     "seiyu",       # 声優・トーク・朗読
     "stage",       # 舞台・上映会
     "movie",       # アニメ映画
-    "exhibition",  # 原画展・展示会
-    "collabo",     # コラボ・物販・同人
+    "exhibition",  # 展示・物販・同人
     "figure",      # フィギュア
     "other",       # 総合・その他
 }
 
 # 旧分类兼容映射（兼容历史缓存数据）
 LEGACY_CATEGORY_MAP = {
-    "goods": "collabo",
-    "doujin": "collabo",
+    "collabo": "exhibition",
+    "goods": "exhibition",
+    "doujin": "exhibition",
 }
 
 EXHIBITION_STRONG = [
@@ -325,7 +325,6 @@ def infer_category(
         "seiyu": 0,
         "stage": 0,
         "exhibition": 0,
-        "collabo": 0,
     }
 
     # 1. 标题强特征匹配
@@ -334,9 +333,9 @@ def infer_category(
     ):
         scores["exhibition"] += 11
     if any(k.upper() in t_upper for k in COLLABO_STRONG):
-        scores["collabo"] += 12
+        scores["exhibition"] += 12
     elif any(k.upper() in t_upper for k in COLLABO_MEDIUM):
-        scores["collabo"] += 6
+        scores["exhibition"] += 6
 
     if any(k.upper() in t_upper for k in STAGE_STRONG):
         scores["stage"] += 11
@@ -355,10 +354,10 @@ def infer_category(
 
     # 2. 辅助文本（tags / summary / search_text）弱特征补判
     if extra_upper:
-        if any(k.upper() in extra_upper for k in EXHIBITION_STRONG):
+        if any(k.upper() in extra_upper for k in EXHIBITION_STRONG) or any(
+            k.upper() in extra_upper for k in COLLABO_STRONG
+        ):
             scores["exhibition"] += 3
-        if any(k.upper() in extra_upper for k in COLLABO_STRONG):
-            scores["collabo"] += 3
         if any(k.upper() in extra_upper for k in STAGE_STRONG):
             scores["stage"] += 3
         if any(k.upper() in extra_upper for k in LIVE_STRONG):
@@ -369,21 +368,19 @@ def infer_category(
     # 3. 来源站点先验加权
     if "原画展" in src_norm:
         scores["exhibition"] += 10
-    if "コラボカフェ" in src_norm:
-        scores["collabo"] += 8
     if "ゲーマーズ" in src_norm:
-        scores["collabo"] += 6
+        scores["exhibition"] += 6
 
     # 4. 场馆特征加权
     if venue_upper and "未定" not in venue_upper and "詳細" not in venue_upper:
-        if any(h in venue_upper for h in VENUE_EXHIBITION_HINTS):
+        if any(h in venue_upper for h in VENUE_EXHIBITION_HINTS) or any(
+            h in venue_upper for h in VENUE_COLLABO_HINTS
+        ):
             scores["exhibition"] += 5
         if any(h in venue_upper for h in VENUE_STAGE_HINTS):
             scores["stage"] += 4
         if any(h in venue_upper for h in VENUE_LIVE_HINTS):
             scores["live"] += 4
-        if any(h in venue_upper for h in VENUE_COLLABO_HINTS):
-            scores["collabo"] += 4
 
     # 5. 出演者/Eventernote 兜底先验（仅在尚未命中强信号时辅助归类）
     max_so_far = max(scores.values())
