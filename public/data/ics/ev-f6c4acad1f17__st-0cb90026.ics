@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:【お兄ちゃんはおしまい!】Re▼Dress「緒山み
  はり てんさいTシャツVer.〜大人な下着に挑戦!~」1/4フ
- ィギュア【彩色原型公開】
+ ィギュア【彩色原型公開・画像追加】
 X-WR-TIMEZONE:Asia/Tokyo
 REFRESH-INTERVAL;VALUE=DURATION:PT2H
 X-PUBLISHED-TTL:PT2H
@@ -21,35 +21,37 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-f6c4acad1f17-st-0cb90026@anievent.jp
-DTSTAMP:20261214T191540Z
+DTSTAMP:20261214T223317Z
 DTSTART;TZID=Asia/Tokyo:20261214T184018
 DTEND;TZID=Asia/Tokyo:20261214T191018
 SUMMARY:【受付開始】【お兄ちゃんはおしまい!】Re▼Dres
  s「緒山みはり てんさいTシャツVer.〜大人な下着に挑
- 戦!~」1/4フィギュア【彩色原型公開】（予約受付）
+ 戦!~」1/4フィギュア【彩色原型公開・画像追加】（予
+ 約受付）
 LOCATION:全国ホビーショップ・オンライン通販 (全国・
  オンライン)
 DESCRIPTION:イベント: 【お兄ちゃんはおしまい!】Re▼Dres
  s「緒山みはり てんさいTシャツVer.〜大人な下着に挑
- 戦!~」1/4フィギュア【彩色原型公開】\n受付段階: 予
- 約受付\n開催日:  予約受付中\n会場: 全国ホビーショ
- ップ・オンライン通販（全国・オンライン）\n受付開
- 始: 2026/12/14 18:40 JST\n公式・チケットURL: https://figsoku.ne
- t/blog-entry-542865.html
+ 戦!~」1/4フィギュア【彩色原型公開・画像追加】\n受
+ 付段階: 予約受付\n開催日:  予約受付中\n会場: 全国ホ
+ ビーショップ・オンライン通販（全国・オンライン
+ ）\n受付開始: 2026/12/14 18:40 JST\n公式・チケットURL: http
+ s://figsoku.net/blog-entry-542865.html
 URL:https://figsoku.net/blog-entry-542865.html
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D
 DESCRIPTION:明日受付開始: 【お兄ちゃんはおしまい!】Re
  ▼Dress「緒山みはり てんさいTシャツVer.〜大人な下着
- に挑戦!~」1/4フィギュア【彩色原型公開】
+ に挑戦!~」1/4フィギュア【彩色原型公開・画像追加】
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT1H
 DESCRIPTION:1時間後に受付開始: 【お兄ちゃんはおしまい
  !】Re▼Dress「緒山みはり てんさいTシャツVer.〜大人な
- 下着に挑戦!~」1/4フィギュア【彩色原型公開】
+ 下着に挑戦!~」1/4フィギュア【彩色原型公開・画像追
+ 加】
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -57,7 +59,7 @@ TRIGGER:-PT15M
 DESCRIPTION:まもなく受付開始（15分前）: 【お兄ちゃん
  はおしまい!】Re▼Dress「緒山みはり てんさいTシャツV
  er.〜大人な下着に挑戦!~」1/4フィギュア【彩色原型公
- 開】
+ 開・画像追加】
 END:VALARM
 END:VEVENT
 END:VCALENDAR
