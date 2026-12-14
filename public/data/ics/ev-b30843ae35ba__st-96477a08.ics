@@ -1,0 +1,62 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「カプコンフィギュアビルダー クリエイタ
+ ーズモデル」でモンハンワイルズの「護竜リオレウ
+ ス」が2027年7月に発売
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-b30843ae35ba-st-96477a08@anievent.jp
+DTSTAMP:20261214T191540Z
+DTSTART;TZID=Asia/Tokyo:20261214T175725
+DTEND;TZID=Asia/Tokyo:20261214T182725
+SUMMARY:【受付開始】「カプコンフィギュアビルダー ク
+ リエイターズモデル」でモンハンワイルズの「護竜
+ リオレウス」が2027年7月に発売（予約受付）
+LOCATION:各メーカー公式通販・ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: 「カプコンフィギュアビルダー ク
+ リエイターズモデル」でモンハンワイルズの「護竜
+ リオレウス」が2027年7月に発売\n受付段階: 予約受付\n
+ 開催日: 2027-07-01 2027年7月発売予定\n会場: 各メーカー
+ 公式通販・ホビーショップ（全国・オンライン）\n受
+ 付開始: 2026/12/14 17:57 JST\n公式・チケットURL: https://hobb
+ y.watch.impress.co.jp/docs/news/2164685.html
+URL:https://hobby.watch.impress.co.jp/docs/news/2164685.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 「カプコンフィギュアビルダ
+ ー クリエイターズモデル」でモンハンワイルズの「
+ 護竜リオレウス」が2027年7月に発売
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 「カプコンフィギュアビ
+ ルダー クリエイターズモデル」でモンハンワイルズ
+ の「護竜リオレウス」が2027年7月に発売
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 「カプコンフ
+ ィギュアビルダー クリエイターズモデル」でモンハ
+ ンワイルズの「護竜リオレウス」が2027年7月に発売
+END:VALARM
+END:VEVENT
+END:VCALENDAR
