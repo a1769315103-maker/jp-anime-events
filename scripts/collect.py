@@ -470,11 +470,31 @@ def run_collection(
                 known_people.add(xn)
 
     watchlist_data = load_json_safe(PROJECT_ROOT / "config" / "watchlist.json", {})
+    seen_event_ids: set[str] = set()
+    forced_new_event_ids: set[str] = set()
+    ignored_event_ids: set[str] = set()
     if isinstance(watchlist_data, dict):
         for kw in watchlist_data.get("keywords") or []:
             kw_clean = normalize_text(str(kw))
             if is_valid_person_name(kw_clean):
                 known_people.add(kw_clean)
+        seen_event_ids = {str(x) for x in (watchlist_data.get("seen_event_ids") or []) if x}
+        forced_new_event_ids = {str(x) for x in (watchlist_data.get("forced_new_event_ids") or []) if x}
+        ignored_event_ids = {str(x) for x in (watchlist_data.get("ignored_event_ids") or []) if x}
+
+    # 过期活动保留策略：仅清理已取消 NEW 的过期活动；仍处于 NEW 状态（未看过且在 72h 窗口内，或手动标回 NEW）的过期活动继续保留
+    new_retention_cutoff_iso = (now - timedelta(hours=72)).isoformat()
+
+    def _is_still_new_for_retention(ev_obj: Dict[str, Any]) -> bool:
+        ev_id = str(ev_obj.get("id") or "")
+        if ev_id and ev_id in ignored_event_ids:
+            return False
+        if ev_id and ev_id in forced_new_event_ids:
+            return True
+        if ev_id and ev_id in seen_event_ids:
+            return False
+        first_seen = str(ev_obj.get("first_seen_at") or ev_obj.get("updated_at") or now_iso)
+        return first_seen >= new_retention_cutoff_iso
 
     # 从强动画源本轮抓到的 cast 自动学习新声优/动画歌手
     for raw in collected:
@@ -485,7 +505,7 @@ def run_collection(
                 if is_valid_person_name(a_clean):
                     known_people.add(a_clean)
 
-    # 规范化、过滤非动画内容、与历史记录智能语义比对（合并新情报并保留原 ID）、过滤已过举办日活动、本轮智能去重合并
+    # 规范化、过滤非动画内容、与历史记录智能语义比对（合并新情报并保留原 ID）、过滤已取消 NEW 的过期活动、本轮智能去重合并
     tbd_cutoff_iso = (now - timedelta(days=45)).isoformat()
     active_prev_events: List[Dict[str, Any]] = [
         e for e in prev_events
@@ -494,6 +514,7 @@ def run_collection(
         and (
             (e.get("event_end_date") or e.get("event_date") or "") >= cutoff_date
             or (not e.get("event_date") and (e.get("first_seen_at") or "") >= tbd_cutoff_iso)
+            or _is_still_new_for_retention(e)
         )
     ]
 
@@ -506,11 +527,17 @@ def run_collection(
         ev = normalize_event(raw, now_iso)
         if not ev["title"]:
             continue
-        # 有明确日期且已过举办日则过滤；日程未定(event_date=="")保留最近45天内的新情报
+        # 先查历史记录以获取真实 id 与 first_seen_at，避免新抓到的过期活动误判 NEW 状态
+        prev_hint = prev_by_url.get(ev.get("url", "")) or prev_by_id.get(ev["id"])
+        check_ev = prev_hint if prev_hint else ev
+        # 有明确日期且已过举办日时：
+        # 1) 从未收录过的已过期旧档不入库；
+        # 2) 已收录过且仍带 NEW（未看过取消 NEW）的活动继续保留，看过取消 NEW 后才过期删除
         ev_end = ev.get("event_end_date") or ev.get("event_date") or ""
         if ev_end and ev_end < cutoff_date:
-            continue
-        if not ev_end and (ev.get("first_seen_at") or now_iso) < tbd_cutoff_iso:
+            if not (prev_hint and _is_still_new_for_retention(prev_hint)):
+                continue
+        if not ev_end and (check_ev.get("first_seen_at") or now_iso) < tbd_cutoff_iso:
             continue
         is_anime_ok, anime_reason = is_anime_related_event(ev, known_people)
         if not is_anime_ok:
@@ -560,9 +587,30 @@ def run_collection(
         else:
             dedup_list.append(ev)
 
+    # 保留历史中已过举办日但仍处于 NEW（未看过取消 NEW）的活动（即使原网站已将其下架）
+    retained_expired_new = 0
+    dedup_ids = {str(e.get("id") or "") for e in dedup_list}
+    for pe in prev_events:
+        if not isinstance(pe, dict):
+            continue
+        if str(pe.get("source") or "") in retired_sources:
+            continue
+        pe_id = str(pe.get("id") or "")
+        if not pe_id or pe_id in dedup_ids:
+            continue
+        pe_end = str(pe.get("event_end_date") or pe.get("event_date") or "")
+        if pe_end and pe_end < cutoff_date and _is_still_new_for_retention(pe):
+            kept = normalize_event(pe, pe.get("first_seen_at") or pe.get("updated_at") or now_iso)
+            kept["id"] = pe_id
+            kept["first_seen_at"] = pe.get("first_seen_at") or pe.get("updated_at") or now_iso
+            dedup_list.append(kept)
+            dedup_ids.add(pe_id)
+            retained_expired_new += 1
+
     print(
         f"[INFO] アニメ関連フィルタ除外 {filtered_non_anime} 件（学習済み声優・アーティスト {len(known_people)} 名） / "
         f"スマート重複排除: 本回重複統合 {merged_dup_count} 件 / 履歴突き合わせ継続 {merged_hist_count} 件"
+        + (f" / 未読NEW期限切れ保持 {retained_expired_new} 件" if retained_expired_new else "")
     )
 
     try:

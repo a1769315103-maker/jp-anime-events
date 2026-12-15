@@ -267,8 +267,7 @@ export const App: React.FC = () => {
       forcedNewEventIds: nextForced,
       seenUpdateAt: nextSeenUpdateAt,
     };
-    setPrefs(next);
-    savePreferences(next);
+    updatePrefs(next);
     setSessionFrozenTiers((prev) => (eventId in prev ? prev : { ...prev, [eventId]: 0 }));
   };
 
@@ -283,8 +282,7 @@ export const App: React.FC = () => {
       seenEventIds: nextSeen,
       forcedNewEventIds: nextForced,
     };
-    setPrefs(next);
-    savePreferences(next);
+    updatePrefs(next);
     showToast('「NEW」マークを付け直しました');
   };
 
@@ -298,8 +296,7 @@ export const App: React.FC = () => {
       seenEventIds: mergedSeen,
       forcedNewEventIds: [],
     };
-    setPrefs(next);
-    savePreferences(next);
+    updatePrefs(next);
     setSessionFrozenTiers({});
     setOnlyNew(false);
     showToast(`${count}件のNEWをすべて既読にしました`);
@@ -393,13 +390,29 @@ export const App: React.FC = () => {
     return `${y}-${m}-${day}`;
   }, [Math.floor(nowMs / 60000)]);
 
-  // 只保留今天及未来的有效活动进入主流程（并兼容旧版 goods/doujin 归一化到 6 大分类）
+  // 过期活动删除只限于没有 NEW 的活动：仍带 NEW（或本次刚点开正在阅读）的过期活动继续保留，看过取消 NEW 后才自动移除
   const allEvents: AnimeEvent[] = useMemo(() => {
     const raw = payload?.events ?? [];
+    const WINDOW_MS = 48 * 3600 * 1000;
+    const seenSet = new Set(prefs.seenEventIds);
+    const forcedSet = new Set(prefs.forcedNewEventIds);
+
     return raw
-      .filter((ev) => (ev.event_end_date || ev.event_date || '9999-12-31') >= todayJstYmd)
-      .map((ev) => ({ ...ev, category: normalizeCategory(ev.category) }));
-  }, [payload, todayJstYmd]);
+      .map((ev) => ({ ...ev, category: normalizeCategory(ev.category) }))
+      .filter((ev) => {
+        const endYmd = ev.event_end_date || ev.event_date || '9999-12-31';
+        if (endYmd >= todayJstYmd) return true;
+        // 已过期：若正在本次会话中展开阅读（已原位冻结），先保留避免点开瞬间消失
+        if (ev.id in sessionFrozenTiers) return true;
+        // 若已被标为興味なし，不再作为 NEW 保留
+        if (getEventIgnoreReason(ev, prefs)) return false;
+        // 手动标回 NEW，或 48 小时内入库且尚未看过 -> 保留，等看过取消 NEW 后再过期删除
+        if (forcedSet.has(ev.id)) return true;
+        if (seenSet.has(ev.id)) return false;
+        const firstMs = parseMs(ev.first_seen_at || ev.updated_at);
+        return firstMs !== null && nowMs - firstMs <= WINDOW_MS;
+      });
+  }, [payload, todayJstYmd, prefs, sessionFrozenTiers, Math.floor(nowMs / 60000)]);
 
   // 自动将已收藏活动的最新信息同步保存到本地 favoriteSnapshots（保障过期后永久可回顾）
   useEffect(() => {
