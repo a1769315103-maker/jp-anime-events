@@ -1,0 +1,66 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:三谷幸喜 作・演出の新作書き下ろし舞台『M
+ r.&Mrs.Smizu スミズ夫妻』の上演が27年に決定 柿澤勇人
+ 、宮澤エマ、迫田孝也が出演
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-4ef61349d59b-st-850033cf@anievent.jp
+DTSTAMP:20261215T100412Z
+DTSTART;TZID=Asia/Tokyo:20270303T110000
+DTEND;TZID=Asia/Tokyo:20270303T113000
+SUMMARY:【受付開始】三谷幸喜 作・演出の新作書き下ろ
+ し舞台『Mr.&Mrs.Smizu スミズ夫妻』の上演が27年に決定 
+ 柿澤勇人、宮澤エマ、迫田孝也が出演（一般発売）
+LOCATION:東京芸術劇場プレイハウス 主催:ホリプロ/フジ
+ テレビジョン < 料金(全席指定・税込)> (東京都)
+DESCRIPTION:イベント: 三谷幸喜 作・演出の新作書き下ろ
+ し舞台『Mr.&Mrs.Smizu スミズ夫妻』の上演が27年に決定 
+ 柿澤勇人、宮澤エマ、迫田孝也が出演\n受付段階: 一
+ 般発売\n開催日: 2027-05-08 詳細はSPICE・イープラス参照
+ \n会場: 東京芸術劇場プレイハウス 主催:ホリプロ/フ
+ ジテレビジョン < 料金(全席指定・税込)>（東京都）\n
+ 受付開始: 2027/03/03 11:00 JST\n公式・チケットURL: https://e
+ plus.jp/smizu/?utm_source=spice.eplus.jp&utm_medium=referral&utm_campai
+ gn=351199
+URL:https://eplus.jp/smizu/?utm_source=spice.eplus.jp&utm_medium=referra
+ l&utm_campaign=351199
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 三谷幸喜 作・演出の新作書き
+ 下ろし舞台『Mr.&Mrs.Smizu スミズ夫妻』の上演が27年に
+ 決定 柿澤勇人、宮澤エマ、迫田孝也が出演
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 三谷幸喜 作・演出の新
+ 作書き下ろし舞台『Mr.&Mrs.Smizu スミズ夫妻』の上演が
+ 27年に決定 柿澤勇人、宮澤エマ、迫田孝也が出演
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 三谷幸喜 作・
+ 演出の新作書き下ろし舞台『Mr.&Mrs.Smizu スミズ夫妻』
+ の上演が27年に決定 柿澤勇人、宮澤エマ、迫田孝也
+ が出演
+END:VALARM
+END:VEVENT
+END:VCALENDAR
