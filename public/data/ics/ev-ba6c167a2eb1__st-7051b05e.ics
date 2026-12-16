@@ -1,0 +1,62 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:【鳴潮】KURO GAMES「WUWA ちょこんと座り シリ
+ ーズ ブラインドボックスフィギュア」トレフィグ【
+ 予約開始】
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-ba6c167a2eb1-st-7051b05e@anievent.jp
+DTSTAMP:20261216T113318Z
+DTSTART;TZID=Asia/Tokyo:20261216T110804
+DTEND;TZID=Asia/Tokyo:20261216T113804
+SUMMARY:【受付開始】【鳴潮】KURO GAMES「WUWA ちょこんと
+ 座り シリーズ ブラインドボックスフィギュア」トレ
+ フィグ【予約開始】（予約受付）
+LOCATION:全国ホビーショップ・オンライン通販 (全国・
+ オンライン)
+DESCRIPTION:イベント: 【鳴潮】KURO GAMES「WUWA ちょこんと
+ 座り シリーズ ブラインドボックスフィギュア」トレ
+ フィグ【予約開始】\n受付段階: 予約受付\n開催日: 202
+ 7-11-01 2027年11月発売\n会場: 全国ホビーショップ・オ
+ ンライン通販（全国・オンライン）\n受付開始: 2026/12
+ /16 11:08 JST\n公式・チケットURL: https://figsoku.net/blog-entry
+ -543186.html
+URL:https://figsoku.net/blog-entry-543186.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 【鳴潮】KURO GAMES「WUWA ちょこ
+ んと座り シリーズ ブラインドボックスフィギュア」
+ トレフィグ【予約開始】
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 【鳴潮】KURO GAMES「WUWA ち
+ ょこんと座り シリーズ ブラインドボックスフィギュ
+ ア」トレフィグ【予約開始】
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 【鳴潮】KURO GAM
+ ES「WUWA ちょこんと座り シリーズ ブラインドボック
+ スフィギュア」トレフィグ【予約開始】
+END:VALARM
+END:VEVENT
+END:VCALENDAR
