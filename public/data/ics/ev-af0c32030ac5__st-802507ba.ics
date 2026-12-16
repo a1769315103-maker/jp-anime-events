@@ -4,7 +4,8 @@ PRODID:-//AniEvent JP//Ticket Tracker//JA
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:【ドールズフロントライン】RainNeko「UMP45&UMP
- 9 薄暮軌跡&拂暁曳航 Ver.」フィギュア【予約開始】
+ 9 薄暮軌跡&拂暁曳航 Ver.」フィギュア【あみあみ予約
+ 開始】
 X-WR-TIMEZONE:Asia/Tokyo
 REFRESH-INTERVAL;VALUE=DURATION:PT2H
 X-PUBLISHED-TTL:PT2H
@@ -20,41 +21,41 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-af0c32030ac5-st-802507ba@anievent.jp
-DTSTAMP:20261216T113318Z
+DTSTAMP:20261216T133434Z
 DTSTART;TZID=Asia/Tokyo:20261216T110137
 DTEND;TZID=Asia/Tokyo:20261216T113137
 SUMMARY:【受付開始】【ドールズフロントライン】RainNek
- o「UMP45&UMP9 薄暮軌跡&拂暁曳航 Ver.」フィギュア【予
- 約開始】（予約受付）
+ o「UMP45&UMP9 薄暮軌跡&拂暁曳航 Ver.」フィギュア【あ
+ みあみ予約開始】（予約受付）
 LOCATION:全国ホビーショップ・オンライン通販 (全国・
  オンライン)
 DESCRIPTION:イベント: 【ドールズフロントライン】RainNek
- o「UMP45&UMP9 薄暮軌跡&拂暁曳航 Ver.」フィギュア【予
- 約開始】\n受付段階: 予約受付\n開催日:  予約受付中\n
- 会場: 全国ホビーショップ・オンライン通販（全国・
- オンライン）\n受付開始: 2026/12/16 11:01 JST\n公式・チケ
- ットURL: https://figsoku.net/blog-entry-543184.html
+ o「UMP45&UMP9 薄暮軌跡&拂暁曳航 Ver.」フィギュア【あ
+ みあみ予約開始】\n受付段階: 予約受付\n開催日:  予
+ 約受付中\n会場: 全国ホビーショップ・オンライン通
+ 販（全国・オンライン）\n受付開始: 2026/12/16 11:01 JST\n
+ 公式・チケットURL: https://figsoku.net/blog-entry-543184.html
 URL:https://figsoku.net/blog-entry-543184.html
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D
 DESCRIPTION:明日受付開始: 【ドールズフロントライン】R
  ainNeko「UMP45&UMP9 薄暮軌跡&拂暁曳航 Ver.」フィギュア
- 【予約開始】
+ 【あみあみ予約開始】
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT1H
 DESCRIPTION:1時間後に受付開始: 【ドールズフロントライ
  ン】RainNeko「UMP45&UMP9 薄暮軌跡&拂暁曳航 Ver.」フィギ
- ュア【予約開始】
+ ュア【あみあみ予約開始】
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT15M
 DESCRIPTION:まもなく受付開始（15分前）: 【ドールズフ
  ロントライン】RainNeko「UMP45&UMP9 薄暮軌跡&拂暁曳航 Ve
- r.」フィギュア【予約開始】
+ r.」フィギュア【あみあみ予約開始】
 END:VALARM
 END:VEVENT
 END:VCALENDAR

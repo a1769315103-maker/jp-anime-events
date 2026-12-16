@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「ドールズフロントライン」よりフィギュ
+ ア「UMP45&UMP9 薄暮軌跡&拂暁曳航 Ver.」が2028年1月に発
+ 売
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-b7e7e57de8dc-eventday@anievent.jp
+DTSTAMP:20261216T133434Z
+DTSTART;VALUE=DATE:20280101
+DTEND;VALUE=DATE:20280102
+SUMMARY:【開催】「ドールズフロントライン」よりフィ
+ ギュア「UMP45&UMP9 薄暮軌跡&拂暁曳航 Ver.」が2028年1月
+ に発売
+LOCATION:各メーカー公式通販・ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: 「ドールズフロントライン」より
+ フィギュア「UMP45&UMP9 薄暮軌跡&拂暁曳航 Ver.」が2028
+ 年1月に発売\n時間: 2028年1月発売予定\n会場: 各メーカ
+ ー公式通販・ホビーショップ (全国・オンライン)\nURL
+ : https://hobby.watch.impress.co.jp/docs/news/2165239.html
+URL:https://hobby.watch.impress.co.jp/docs/news/2165239.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 「ドールズフロントライン」より
+ フィギュア「UMP45&UMP9 薄暮軌跡&拂暁曳航 Ver.」が2028
+ 年1月に発売
+END:VALARM
+END:VEVENT
+END:VCALENDAR
