@@ -1,0 +1,55 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:TVアニメ『アオのハコ』展~開けるたび、好
+ きになる~
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-c0a8c45adb40-st-6a455c61@anievent.jp
+DTSTAMP:20261216T193934Z
+DTSTART;TZID=Asia/Tokyo:20270201T100000
+DTEND;TZID=Asia/Tokyo:20270201T103000
+SUMMARY:【受付開始】TVアニメ『アオのハコ』展~開ける
+ たび、好きになる~（一般発売）
+LOCATION:東京都 (東京都)
+DESCRIPTION:イベント: TVアニメ『アオのハコ』展~開ける
+ たび、好きになる~\n受付段階: 一般発売\n開催日: 2027-
+ 01-29 開演・受付詳細はぴあ参照\n会場: 東京都（東京
+ 都）\n受付開始: 2027/02/01 10:00 JST\n受付締切: 2027/02/14 23
+ :59 JST\n公式・チケットURL: https://t.pia.jp/pia/event/event.do?
+ eventBundleCd=b2672663
+URL:https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672663
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: TVアニメ『アオのハコ』展~開
+ けるたび、好きになる~
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: TVアニメ『アオのハコ』
+ 展~開けるたび、好きになる~
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: TVアニメ『アオ
+ のハコ』展~開けるたび、好きになる~
+END:VALARM
+END:VEVENT
+END:VCALENDAR
