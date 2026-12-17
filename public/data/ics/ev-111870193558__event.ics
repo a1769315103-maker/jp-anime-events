@@ -1,0 +1,51 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:望月けい氏のオリジナルキャラクター「三
+ つ編みちゃん」が1/7スケールフィギュアで登場!2027年
+ 9月発売予定フィギュアのために描き下ろしたイラス
+ トを立体化
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-111870193558-eventday@anievent.jp
+DTSTAMP:20261217T133358Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270902
+SUMMARY:【開催】望月けい氏のオリジナルキャラクター
+ 「三つ編みちゃん」が1/7スケールフィギュアで登場!2
+ 027年9月発売予定フィギュアのために描き下ろしたイ
+ ラストを立体化
+LOCATION:各メーカー公式通販・ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: 望月けい氏のオリジナルキャラク
+ ター「三つ編みちゃん」が1/7スケールフィギュアで
+ 登場!2027年9月発売予定フィギュアのために描き下ろ
+ したイラストを立体化\n時間: 2027年9月発売予定\n会場
+ : 各メーカー公式通販・ホビーショップ (全国・オン
+ ライン)\nURL: https://hobby.watch.impress.co.jp/docs/news/2165614.ht
+ ml
+URL:https://hobby.watch.impress.co.jp/docs/news/2165614.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 望月けい氏のオリジナルキャラク
+ ター「三つ編みちゃん」が1/7スケールフィギュアで
+ 登場!2027年9月発売予定フィギュアのために描き下ろ
+ したイラストを立体化
+END:VALARM
+END:VEVENT
+END:VCALENDAR

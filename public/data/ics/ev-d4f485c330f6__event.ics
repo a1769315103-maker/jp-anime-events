@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「シノビNEXUS -閃乱カグラ-」より「紅姫」が
+ 白い忍転身姿で1/4スケールフィギュア化!2027年5月発
+ 売予定特徴的なジャケットは脱着可能
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-d4f485c330f6-eventday@anievent.jp
+DTSTAMP:20261217T133358Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:【開催】「シノビNEXUS -閃乱カグラ-」より「紅
+ 姫」が白い忍転身姿で1/4スケールフィギュア化!2027年
+ 5月発売予定特徴的なジャケットは脱着可能
+LOCATION:各メーカー公式通販・ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: 「シノビNEXUS -閃乱カグラ-」より
+ 「紅姫」が白い忍転身姿で1/4スケールフィギュア化!2
+ 027年5月発売予定特徴的なジャケットは脱着可能\n時
+ 間: 2027年5月発売予定\n会場: 各メーカー公式通販・ホ
+ ビーショップ (全国・オンライン)\nURL: https://hobby.watch
+ .impress.co.jp/docs/news/2165598.html
+URL:https://hobby.watch.impress.co.jp/docs/news/2165598.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 「シノビNEXUS -閃乱カグラ-」より
+ 「紅姫」が白い忍転身姿で1/4スケールフィギュア化!2
+ 027年5月発売予定特徴的なジャケットは脱着可能
+END:VALARM
+END:VEVENT
+END:VCALENDAR
