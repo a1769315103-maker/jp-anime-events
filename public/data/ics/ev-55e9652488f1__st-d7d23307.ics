@@ -1,0 +1,59 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:【しおこんぶ氏イラスト】MJ Atelier「野々原
+ 柚花」美少女フィギュア【予約開始】
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-55e9652488f1-st-d7d23307@anievent.jp
+DTSTAMP:20261218T013040Z
+DTSTART;TZID=Asia/Tokyo:20261218T000258
+DTEND;TZID=Asia/Tokyo:20261218T003258
+SUMMARY:【受付開始】【しおこんぶ氏イラスト】MJ Atelier
+ 「野々原柚花」美少女フィギュア【予約開始】（予
+ 約受付）
+LOCATION:全国ホビーショップ・オンライン通販 (全国・
+ オンライン)
+DESCRIPTION:イベント: 【しおこんぶ氏イラスト】MJ Atelier
+ 「野々原柚花」美少女フィギュア【予約開始】\n受付
+ 段階: 予約受付\n開催日: 2027-06-01 2027年6月発売予定\n
+ 会場: 全国ホビーショップ・オンライン通販（全国・
+ オンライン）\n受付開始: 2026/12/18 00:02 JST\n公式・チケ
+ ットURL: https://figsoku.net/blog-entry-543615.html
+URL:https://figsoku.net/blog-entry-543615.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 【しおこんぶ氏イラスト】MJ A
+ telier「野々原柚花」美少女フィギュア【予約開始】
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 【しおこんぶ氏イラスト
+ 】MJ Atelier「野々原柚花」美少女フィギュア【予約開
+ 始】
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 【しおこんぶ
+ 氏イラスト】MJ Atelier「野々原柚花」美少女フィギュ
+ ア【予約開始】
+END:VALARM
+END:VEVENT
+END:VCALENDAR
