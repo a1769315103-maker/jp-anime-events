@@ -1,0 +1,68 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「夏目友人帳」ニャンコ先生や「ヴァンパ
+ イア騎士」の美麗“証明写真”が手に入る!?「LaLa原
+ 画展」名古屋会場にファン必見の新グッズ8種が登場
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-c55fa4a192aa-st-cf6fa611@anievent.jp
+DTSTAMP:20261218T133548Z
+DTSTART;TZID=Asia/Tokyo:20261127T100000
+DTEND;TZID=Asia/Tokyo:20261127T103000
+SUMMARY:【受付開始】「夏目友人帳」ニャンコ先生や「
+ ヴァンパイア騎士」の美麗“証明写真”が手に入る!?
+ 「LaLa原画展」名古屋会場にファン必見の新グッズ8種
+ が登場（チケット受付）
+LOCATION:にファン必見の新グッズ8種が登場 | アニメ!ア
+ ニメ! メールマガジン ホーム 20 (愛知県)
+DESCRIPTION:イベント: 「夏目友人帳」ニャンコ先生や「
+ ヴァンパイア騎士」の美麗“証明写真”が手に入る!?
+ 「LaLa原画展」名古屋会場にファン必見の新グッズ8種
+ が登場\n受付段階: チケット受付\n開催日: 2027-02-14 詳
+ 細は公式記事参照\n会場: にファン必見の新グッズ8種
+ が登場 | アニメ!アニメ! メールマガジン ホーム 20（
+ 愛知県）\n受付開始: 2026/11/27 10:00 JST\n受付締切: 2026/12
+ /11 23:59 JST\n当落発表: 2026/12/16 15:00 JST\n公式・チケッ
+ トURL: https://animeanime.jp/article/2026/12/18/105723.html
+URL:https://animeanime.jp/article/2026/12/18/105723.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 「夏目友人帳」ニャンコ先生
+ や「ヴァンパイア騎士」の美麗“証明写真”が手に
+ 入る!?「LaLa原画展」名古屋会場にファン必見の新グ
+ ッズ8種が登場
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 「夏目友人帳」ニャンコ
+ 先生や「ヴァンパイア騎士」の美麗“証明写真”が
+ 手に入る!?「LaLa原画展」名古屋会場にファン必見の
+ 新グッズ8種が登場
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 「夏目友人帳
+ 」ニャンコ先生や「ヴァンパイア騎士」の美麗“証
+ 明写真”が手に入る!?「LaLa原画展」名古屋会場にフ
+ ァン必見の新グッズ8種が登場
+END:VALARM
+END:VEVENT
+END:VCALENDAR

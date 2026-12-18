@@ -1,0 +1,53 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:舞台『転生した大聖女は、聖女であること
+ をひた隠す ―騎士団入団編―』公演CM&本西彩希帆・
+ 井阪郁巳・小松準弥らキャスト7名のコメント動画が
+ 公開
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-dad206a50613-eventday@anievent.jp
+DTSTAMP:20261218T133548Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270125
+SUMMARY:【開催】舞台『転生した大聖女は、聖女である
+ ことをひた隠す ―騎士団入団編―』公演CM&本西彩希
+ 帆・井阪郁巳・小松準弥らキャスト7名のコメント動
+ 画が公開
+LOCATION:シアター1010 所在地:東京都足立区千住3-92 千住
+ ミルディスI番館 10F・11F (東京都)
+DESCRIPTION:イベント: 舞台『転生した大聖女は、聖女で
+ あることをひた隠す ―騎士団入団編―』公演CM&本西
+ 彩希帆・井阪郁巳・小松準弥らキャスト7名のコメン
+ ト動画が公開\n時間: 詳細はSPICE・イープラス参照\n会
+ 場: シアター1010 所在地:東京都足立区千住3-92 千住ミ
+ ルディスI番館 10F・11F (東京都)\nURL: https://eplus.jp/daisei
+ jo_stage/?utm_source=spice.eplus.jp&utm_medium=referral&utm_campaign=35
+ 1294
+URL:https://eplus.jp/daiseijo_stage/?utm_source=spice.eplus.jp&utm_mediu
+ m=referral&utm_campaign=351294
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 舞台『転生した大聖女は、聖女で
+ あることをひた隠す ―騎士団入団編―』公演CM&本西
+ 彩希帆・井阪郁巳・小松準弥らキャスト7名のコメン
+ ト動画が公開
+END:VALARM
+END:VEVENT
+END:VCALENDAR

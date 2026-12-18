@@ -1,0 +1,68 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「イマーシブシアター『魔法使いの約束』~
+ 祝福香るアンサンブルの調べ~」キービジュアル、出
+ 演キャスト、あらすじなど公演詳細が解禁
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-62674ff37bc8-st-ceb2ada1@anievent.jp
+DTSTAMP:20261218T133548Z
+DTSTART;TZID=Asia/Tokyo:20261218T120000
+DTEND;TZID=Asia/Tokyo:20261218T123000
+SUMMARY:【受付開始】「イマーシブシアター『魔法使い
+ の約束』~祝福香るアンサンブルの調べ~」キービジュ
+ アル、出演キャスト、あらすじなど公演詳細が解禁
+ （先行抽選）
+LOCATION:では領民たちが、領主による<祝福のリュート>
+ の演奏を心待ちにしている (神奈川県)
+DESCRIPTION:イベント: 「イマーシブシアター『魔法使い
+ の約束』~祝福香るアンサンブルの調べ~」キービジュ
+ アル、出演キャスト、あらすじなど公演詳細が解禁\n
+ 受付段階: 先行抽選\n開催日: 2027-03-07 詳細はSPICE・イ
+ ープラス参照\n会場: では領民たちが、領主による<祝
+ 福のリュート>の演奏を心待ちにしている（神奈川県
+ ）\n受付開始: 2026/12/18 12:00 JST\n受付締切: 2027/01/04 23:59
+  JST\n当落発表: 2027/01/08 13:00 JST\n公式・チケットURL: htt
+ ps://eplus.jp/sf/word/0000144820
+URL:https://eplus.jp/sf/word/0000144820
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 「イマーシブシアター『魔法
+ 使いの約束』~祝福香るアンサンブルの調べ~」キービ
+ ジュアル、出演キャスト、あらすじなど公演詳細が
+ 解禁
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 「イマーシブシアター『
+ 魔法使いの約束』~祝福香るアンサンブルの調べ~」キ
+ ービジュアル、出演キャスト、あらすじなど公演詳
+ 細が解禁
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 「イマーシブ
+ シアター『魔法使いの約束』~祝福香るアンサンブル
+ の調べ~」キービジュアル、出演キャスト、あらすじ
+ など公演詳細が解禁
+END:VALARM
+END:VEVENT
+END:VCALENDAR

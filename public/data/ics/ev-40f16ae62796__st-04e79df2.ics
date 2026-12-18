@@ -4,8 +4,8 @@ PRODID:-//AniEvent JP//Ticket Tracker//JA
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:【勝利の女神:NIKKE】ホビーサクラ「シンデ
- レラ:クリスタルウェーブ」フィギュア【予約開始・
- 豪華版追加】
+ レラ:クリスタルウェーブ」フィギュア【DMM予約開始
+ ・豪華版追加】
 X-WR-TIMEZONE:Asia/Tokyo
 REFRESH-INTERVAL;VALUE=DURATION:PT2H
 X-PUBLISHED-TTL:PT2H
@@ -21,42 +21,42 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-40f16ae62796-st-04e79df2@anievent.jp
-DTSTAMP:20261218T113439Z
+DTSTAMP:20261218T133548Z
 DTSTART;TZID=Asia/Tokyo:20261218T111512
 DTEND;TZID=Asia/Tokyo:20261218T114512
 SUMMARY:【受付開始】【勝利の女神:NIKKE】ホビーサクラ
- 「シンデレラ:クリスタルウェーブ」フィギュア【予
- 約開始・豪華版追加】（予約受付）
+ 「シンデレラ:クリスタルウェーブ」フィギュア【DMM
+ 予約開始・豪華版追加】（予約受付）
 LOCATION:全国ホビーショップ・オンライン通販 (全国・
  オンライン)
 DESCRIPTION:イベント: 【勝利の女神:NIKKE】ホビーサクラ
- 「シンデレラ:クリスタルウェーブ」フィギュア【予
- 約開始・豪華版追加】\n受付段階: 予約受付\n開催日: 
- 2027-10-01 2027年10月発売予定\n会場: 全国ホビーショッ
- プ・オンライン通販（全国・オンライン）\n受付開始
- : 2026/12/18 11:15 JST\n公式・チケットURL: https://figsoku.net/b
- log-entry-543684.html
+ 「シンデレラ:クリスタルウェーブ」フィギュア【DMM
+ 予約開始・豪華版追加】\n受付段階: 予約受付\n開催
+ 日: 2027-10-01 予約受付中\n会場: 全国ホビーショップ・
+ オンライン通販（全国・オンライン）\n受付開始: 2026
+ /12/18 11:15 JST\n公式・チケットURL: https://figsoku.net/blog-en
+ try-543684.html
 URL:https://figsoku.net/blog-entry-543684.html
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D
 DESCRIPTION:明日受付開始: 【勝利の女神:NIKKE】ホビーサ
  クラ「シンデレラ:クリスタルウェーブ」フィギュア
- 【予約開始・豪華版追加】
+ 【DMM予約開始・豪華版追加】
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT1H
 DESCRIPTION:1時間後に受付開始: 【勝利の女神:NIKKE】ホビ
  ーサクラ「シンデレラ:クリスタルウェーブ」フィギ
- ュア【予約開始・豪華版追加】
+ ュア【DMM予約開始・豪華版追加】
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT15M
 DESCRIPTION:まもなく受付開始（15分前）: 【勝利の女神:N
  IKKE】ホビーサクラ「シンデレラ:クリスタルウェーブ
- 」フィギュア【予約開始・豪華版追加】
+ 」フィギュア【DMM予約開始・豪華版追加】
 END:VALARM
 END:VEVENT
 END:VCALENDAR
