@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:藤崎竜「封神演義」連載開始30周年記念!初
+ の大型原画展が27年4月開催 描きおろしキービジュア
+ ル公開
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-34940a3bccb9-eventday@anievent.jp
+DTSTAMP:20261218T213058Z
+DTSTART;VALUE=DATE:20270421
+DTEND;VALUE=DATE:20270511
+SUMMARY:【開催】藤崎竜「封神演義」連載開始30周年記
+ 念!初の大型原画展が27年4月開催 描きおろしキービジ
+ ュアル公開
+LOCATION:では、原画を用いた展覧会オリジナルグッズも
+ 多数販売される (神奈川県)
+DESCRIPTION:イベント: 藤崎竜「封神演義」連載開始30周
+ 年記念!初の大型原画展が27年4月開催 描きおろしキー
+ ビジュアル公開\n時間: 詳細は公式記事参照\n会場: で
+ は、原画を用いた展覧会オリジナルグッズも多数販
+ 売される (神奈川県)\nURL: https://animeanime.jp/article/2026/12
+ /18/105748.html
+URL:https://animeanime.jp/article/2026/12/18/105748.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 藤崎竜「封神演義」連載開始30周
+ 年記念!初の大型原画展が27年4月開催 描きおろしキー
+ ビジュアル公開
+END:VALARM
+END:VEVENT
+END:VCALENDAR

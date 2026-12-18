@@ -1,0 +1,45 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「ガンダムSEED FREEDOM ZERO」を日付が変わった
+ 瞬間から観れる! 最速上映&鈴村健一ら登壇の舞台挨
+ 拶が決定
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-76f09aad6669-eventday@anievent.jp
+DTSTAMP:20261218T213058Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:【開催】「ガンダムSEED FREEDOM ZERO」を日付が変
+ わった瞬間から観れる! 最速上映&鈴村健一ら登壇の
+ 舞台挨拶が決定
+LOCATION:公式記事参照 (未定)
+DESCRIPTION:イベント: 「ガンダムSEED FREEDOM ZERO」を日付
+ が変わった瞬間から観れる! 最速上映&鈴村健一ら登
+ 壇の舞台挨拶が決定\n時間: 詳細は公式記事参照\n会
+ 場: 公式記事参照 (未定)\nURL: https://animeanime.jp/article/20
+ 26/12/18/105745.html
+URL:https://animeanime.jp/article/2026/12/18/105745.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 「ガンダムSEED FREEDOM ZERO」を日付
+ が変わった瞬間から観れる! 最速上映&鈴村健一ら登
+ 壇の舞台挨拶が決定
+END:VALARM
+END:VEVENT
+END:VCALENDAR
