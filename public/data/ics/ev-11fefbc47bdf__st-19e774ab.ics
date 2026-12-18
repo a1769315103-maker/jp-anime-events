@@ -1,0 +1,65 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ゴールデンヘッドプラス、「ブルーアーカ
+ イブ」の1/7スケールフィギュア「アロナ」と「プラ
+ ナ」を再販決定!12月21日より予約開始
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-11fefbc47bdf-st-19e774ab@anievent.jp
+DTSTAMP:20261218T153225Z
+DTSTART;TZID=Asia/Tokyo:20261221T120000
+DTEND;TZID=Asia/Tokyo:20261221T123000
+SUMMARY:【受付開始】ゴールデンヘッドプラス、「ブル
+ ーアーカイブ」の1/7スケールフィギュア「アロナ」
+ と「プラナ」を再販決定!12月21日より予約開始（予約
+ 受付）
+LOCATION:各メーカー公式通販・ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: ゴールデンヘッドプラス、「ブル
+ ーアーカイブ」の1/7スケールフィギュア「アロナ」
+ と「プラナ」を再販決定!12月21日より予約開始\n受付
+ 段階: 予約受付\n開催日:  予約受付中\n会場: 各メーカ
+ ー公式通販・ホビーショップ（全国・オンライン）\n
+ 受付開始: 2026/12/21 12:00 JST\n公式・チケットURL: https://h
+ obby.watch.impress.co.jp/docs/news/2166038.html
+URL:https://hobby.watch.impress.co.jp/docs/news/2166038.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: ゴールデンヘッドプラス、「
+ ブルーアーカイブ」の1/7スケールフィギュア「アロ
+ ナ」と「プラナ」を再販決定!12月21日より予約開始
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: ゴールデンヘッドプラス
+ 、「ブルーアーカイブ」の1/7スケールフィギュア「
+ アロナ」と「プラナ」を再販決定!12月21日より予約開
+ 始
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: ゴールデンヘ
+ ッドプラス、「ブルーアーカイブ」の1/7スケールフ
+ ィギュア「アロナ」と「プラナ」を再販決定!12月21日
+ より予約開始
+END:VALARM
+END:VEVENT
+END:VCALENDAR
