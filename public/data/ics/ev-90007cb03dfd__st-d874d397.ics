@@ -1,0 +1,67 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「ハイキュー」可愛すぎて直視できない...! 
+ 日向たちが話しかけてくるかのような「ジャンフェ
+ ス」グッズを通販でも手に入れよう♪
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-90007cb03dfd-st-d874d397@anievent.jp
+DTSTAMP:20261219T133043Z
+DTSTART;TZID=Asia/Tokyo:20261216T120000
+DTEND;TZID=Asia/Tokyo:20261216T123000
+SUMMARY:【受付開始】「ハイキュー」可愛すぎて直視で
+ きない...! 日向たちが話しかけてくるかのような「ジ
+ ャンフェス」グッズを通販でも手に入れよう♪（チ
+ ケット受付）
+LOCATION:通販サイト「THEキャラ」 ※一部商品につきま
+ しては、数量限定となる場合がございます (未定)
+DESCRIPTION:イベント: 「ハイキュー」可愛すぎて直視で
+ きない...! 日向たちが話しかけてくるかのような「ジ
+ ャンフェス」グッズを通販でも手に入れよう♪\n受付
+ 段階: チケット受付\n開催日:  詳細は公式記事参照\n
+ 会場: 通販サイト「THEキャラ」 ※一部商品につきま
+ しては、数量限定となる場合がございます（未定）\n
+ 受付開始: 2026/12/16 12:00 JST\n受付締切: 2026/12/20 17:59 JST\
+ n公式・チケットURL: https://animeanime.jp/article/2026/12/19/105
+ 766.html
+URL:https://animeanime.jp/article/2026/12/19/105766.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 「ハイキュー」可愛すぎて直
+ 視できない...! 日向たちが話しかけてくるかのような
+ 「ジャンフェス」グッズを通販でも手に入れよう♪
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 「ハイキュー」可愛すぎ
+ て直視できない...! 日向たちが話しかけてくるかのよ
+ うな「ジャンフェス」グッズを通販でも手に入れよ
+ う♪
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 「ハイキュー
+ 」可愛すぎて直視できない...! 日向たちが話しかけて
+ くるかのような「ジャンフェス」グッズを通販でも
+ 手に入れよう♪
+END:VALARM
+END:VEVENT
+END:VCALENDAR
