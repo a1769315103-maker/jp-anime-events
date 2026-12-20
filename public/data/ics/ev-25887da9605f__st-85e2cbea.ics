@@ -1,0 +1,67 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ウルトラセブン60周年記念シンフォニックコ
+ ンサート『ウルトラセブンへの想い』開催が決定 ゲ
+ ストに森次晃嗣を迎えたトークショーも
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-25887da9605f-st-85e2cbea@anievent.jp
+DTSTAMP:20261220T233905Z
+DTSTART;TZID=Asia/Tokyo:20261226T100000
+DTEND;TZID=Asia/Tokyo:20261226T103000
+SUMMARY:【受付開始】ウルトラセブン60周年記念シンフ
+ ォニックコンサート『ウルトラセブンへの想い』開
+ 催が決定 ゲストに森次晃嗣を迎えたトークショーも
+ （一般販売）
+LOCATION:東京オペラシティ コンサートホール(〒163-1403
+ 東京都新宿区西新宿3-20-2) 時 (東京都)
+DESCRIPTION:イベント: ウルトラセブン60周年記念シンフ
+ ォニックコンサート『ウルトラセブンへの想い』開
+ 催が決定 ゲストに森次晃嗣を迎えたトークショーも\
+ n受付段階: 一般販売\n開催日: 2027-01-18 詳細はSPICE・イ
+ ープラス参照\n会場: 東京オペラシティ コンサートホ
+ ール(〒163-1403東京都新宿区西新宿3-20-2) 時（東京都）
+ \n受付開始: 2026/12/26 10:00 JST\n公式・チケットURL: https:/
+ /eplus.jp/ultraseven-60th/
+URL:https://eplus.jp/ultraseven-60th/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: ウルトラセブン60周年記念シ
+ ンフォニックコンサート『ウルトラセブンへの想い
+ 』開催が決定 ゲストに森次晃嗣を迎えたトークショ
+ ーも
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: ウルトラセブン60周年記
+ 念シンフォニックコンサート『ウルトラセブンへの
+ 想い』開催が決定 ゲストに森次晃嗣を迎えたトーク
+ ショーも
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: ウルトラセブ
+ ン60周年記念シンフォニックコンサート『ウルトラセ
+ ブンへの想い』開催が決定 ゲストに森次晃嗣を迎え
+ たトークショーも
+END:VALARM
+END:VEVENT
+END:VCALENDAR
