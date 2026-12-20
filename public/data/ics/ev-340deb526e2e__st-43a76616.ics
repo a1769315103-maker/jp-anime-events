@@ -1,67 +1,67 @@
-BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//AniEvent JP//Ticket Tracker//JA
-CALSCALE:GREGORIAN
-METHOD:PUBLISH
-X-WR-CALNAME:『少女☆歌劇レヴュースタァライト』シー
- クフェルト音楽学院中等部による単独ライブ『Reflecti
- on』&舞台3作品の一挙上映会開催が決定
-X-WR-TIMEZONE:Asia/Tokyo
-REFRESH-INTERVAL;VALUE=DURATION:PT2H
-X-PUBLISHED-TTL:PT2H
-BEGIN:VTIMEZONE
-TZID:Asia/Tokyo
-X-LIC-LOCATION:Asia/Tokyo
-BEGIN:STANDARD
-TZOFFSETFROM:+0900
-TZOFFSETTO:+0900
-TZNAME:JST
-DTSTART:19700101T000000
-END:STANDARD
-END:VTIMEZONE
-BEGIN:VEVENT
-UID:ev-340deb526e2e-st-43a76616@anievent.jp
-DTSTAMP:20261220T092013Z
-DTSTART;TZID=Asia/Tokyo:20261216T100000
-DTEND;TZID=Asia/Tokyo:20261216T103000
-SUMMARY:【受付開始】『少女☆歌劇レヴュースタァライ
- ト』シークフェルト音楽学院中等部による単独ライ
- ブ『Reflection』&舞台3作品の一挙上映会開催が決定（
- 最速先行受付期間）
-LOCATION:harevutai(東京都豊島区東池袋1-19Hareza池袋) 時間: 
- 【昼公演】開演1 (東京都)
-DESCRIPTION:イベント: 『少女☆歌劇レヴュースタァライ
- ト』シークフェルト音楽学院中等部による単独ライ
- ブ『Reflection』&舞台3作品の一挙上映会開催が決定\n受
- 付段階: 最速先行受付期間\n開催日: 2027-02-27 詳細はSPI
- CE・イープラス参照\n会場: harevutai(東京都豊島区東池
- 袋1-19Hareza池袋) 時間: 【昼公演】開演1（東京都）\n受
- 付開始: 2026/12/16 10:00 JST\n受付締切: 2027/01/10 23:59 JST\n
- 公式・チケットURL: https://eplus.jp/siegfeld_reflection/
-URL:https://eplus.jp/siegfeld_reflection/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:明日受付開始: 『少女☆歌劇レヴュースタァ
- ライト』シークフェルト音楽学院中等部による単独
- ライブ『Reflection』&舞台3作品の一挙上映会開催が決
- 定
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT1H
-DESCRIPTION:1時間後に受付開始: 『少女☆歌劇レヴュース
- タァライト』シークフェルト音楽学院中等部による
- 単独ライブ『Reflection』&舞台3作品の一挙上映会開催
- が決定
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT15M
-DESCRIPTION:まもなく受付開始（15分前）: 『少女☆歌劇
- レヴュースタァライト』シークフェルト音楽学院中
- 等部による単独ライブ『Reflection』&舞台3作品の一挙
- 上映会開催が決定
-END:VALARM
-END:VEVENT
-END:VCALENDAR
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:『少女☆歌劇レヴュースタァライト』シー
+ クフェルト音楽学院中等部による単独ライブ『Reflecti
+ on』&舞台3作品の一挙上映会開催が決定
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-340deb526e2e-st-43a76616@anievent.jp
+DTSTAMP:20261220T105755Z
+DTSTART;TZID=Asia/Tokyo:20261216T100000
+DTEND;TZID=Asia/Tokyo:20261216T103000
+SUMMARY:【受付開始】『少女☆歌劇レヴュースタァライ
+ ト』シークフェルト音楽学院中等部による単独ライ
+ ブ『Reflection』&舞台3作品の一挙上映会開催が決定（
+ 最速先行受付期間）
+LOCATION:harevutai(東京都豊島区東池袋1-19Hareza池袋) 時間: 
+ 【昼公演】開演1 (東京都)
+DESCRIPTION:イベント: 『少女☆歌劇レヴュースタァライ
+ ト』シークフェルト音楽学院中等部による単独ライ
+ ブ『Reflection』&舞台3作品の一挙上映会開催が決定\n受
+ 付段階: 最速先行受付期間\n開催日: 2027-02-27 詳細はSPI
+ CE・イープラス参照\n会場: harevutai(東京都豊島区東池
+ 袋1-19Hareza池袋) 時間: 【昼公演】開演1（東京都）\n受
+ 付開始: 2026/12/16 10:00 JST\n受付締切: 2027/01/10 23:59 JST\n
+ 公式・チケットURL: https://eplus.jp/siegfeld_reflection/
+URL:https://eplus.jp/siegfeld_reflection/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 『少女☆歌劇レヴュースタァ
+ ライト』シークフェルト音楽学院中等部による単独
+ ライブ『Reflection』&舞台3作品の一挙上映会開催が決
+ 定
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 『少女☆歌劇レヴュース
+ タァライト』シークフェルト音楽学院中等部による
+ 単独ライブ『Reflection』&舞台3作品の一挙上映会開催
+ が決定
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 『少女☆歌劇
+ レヴュースタァライト』シークフェルト音楽学院中
+ 等部による単独ライブ『Reflection』&舞台3作品の一挙
+ 上映会開催が決定
+END:VALARM
+END:VEVENT
+END:VCALENDAR

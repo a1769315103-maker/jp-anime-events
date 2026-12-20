@@ -1,65 +1,65 @@
-BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//AniEvent JP//Ticket Tracker//JA
-CALSCALE:GREGORIAN
-METHOD:PUBLISH
-X-WR-CALNAME:「呪術廻戦」乙骨や秤、綺羅羅たちが応援
- してくれる! 思わず頑張れそうな“応援団”グッズ「
- ジャンフェス」で先行販売
-X-WR-TIMEZONE:Asia/Tokyo
-REFRESH-INTERVAL;VALUE=DURATION:PT2H
-X-PUBLISHED-TTL:PT2H
-BEGIN:VTIMEZONE
-TZID:Asia/Tokyo
-X-LIC-LOCATION:Asia/Tokyo
-BEGIN:STANDARD
-TZOFFSETFROM:+0900
-TZOFFSETTO:+0900
-TZNAME:JST
-DTSTART:19700101T000000
-END:STANDARD
-END:VTIMEZONE
-BEGIN:VEVENT
-UID:ev-493ac9a76313-st-7ad859ea@anievent.jp
-DTSTAMP:20261220T092013Z
-DTSTART;TZID=Asia/Tokyo:20261216T120000
-DTEND;TZID=Asia/Tokyo:20261216T123000
-SUMMARY:【受付開始】「呪術廻戦」乙骨や秤、綺羅羅た
- ちが応援してくれる! 思わず頑張れそうな“応援団”
- グッズ「ジャンフェス」で先行販売（チケット受付
- ）
-LOCATION:通販サイト「THEキャラ」 ※一部商品につきま
- しては、数量限定となる場合がございます (未定)
-DESCRIPTION:イベント: 「呪術廻戦」乙骨や秤、綺羅羅た
- ちが応援してくれる! 思わず頑張れそうな“応援団”
- グッズ「ジャンフェス」で先行販売\n受付段階: チケ
- ット受付\n開催日:  詳細は公式記事参照\n会場: 通販
- サイト「THEキャラ」 ※一部商品につきましては、数
- 量限定となる場合がございます（未定）\n受付開始: 2
- 026/12/16 12:00 JST\n受付締切: 2026/12/20 17:59 JST\n公式・チ
- ケットURL: https://animeanime.jp/article/2026/12/19/105763.html
-URL:https://animeanime.jp/article/2026/12/19/105763.html
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:明日受付開始: 「呪術廻戦」乙骨や秤、綺羅
- 羅たちが応援してくれる! 思わず頑張れそうな“応援
- 団”グッズ「ジャンフェス」で先行販売
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT1H
-DESCRIPTION:1時間後に受付開始: 「呪術廻戦」乙骨や秤、
- 綺羅羅たちが応援してくれる! 思わず頑張れそうな“
- 応援団”グッズ「ジャンフェス」で先行販売
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT15M
-DESCRIPTION:まもなく受付開始（15分前）: 「呪術廻戦」
- 乙骨や秤、綺羅羅たちが応援してくれる! 思わず頑張
- れそうな“応援団”グッズ「ジャンフェス」で先行
- 販売
-END:VALARM
-END:VEVENT
-END:VCALENDAR
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「呪術廻戦」乙骨や秤、綺羅羅たちが応援
+ してくれる! 思わず頑張れそうな“応援団”グッズ「
+ ジャンフェス」で先行販売
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-493ac9a76313-st-7ad859ea@anievent.jp
+DTSTAMP:20261220T105755Z
+DTSTART;TZID=Asia/Tokyo:20261216T120000
+DTEND;TZID=Asia/Tokyo:20261216T123000
+SUMMARY:【受付開始】「呪術廻戦」乙骨や秤、綺羅羅た
+ ちが応援してくれる! 思わず頑張れそうな“応援団”
+ グッズ「ジャンフェス」で先行販売（チケット受付
+ ）
+LOCATION:通販サイト「THEキャラ」 ※一部商品につきま
+ しては、数量限定となる場合がございます (未定)
+DESCRIPTION:イベント: 「呪術廻戦」乙骨や秤、綺羅羅た
+ ちが応援してくれる! 思わず頑張れそうな“応援団”
+ グッズ「ジャンフェス」で先行販売\n受付段階: チケ
+ ット受付\n開催日:  詳細は公式記事参照\n会場: 通販
+ サイト「THEキャラ」 ※一部商品につきましては、数
+ 量限定となる場合がございます（未定）\n受付開始: 2
+ 026/12/16 12:00 JST\n受付締切: 2026/12/20 17:59 JST\n公式・チ
+ ケットURL: https://animeanime.jp/article/2026/12/19/105763.html
+URL:https://animeanime.jp/article/2026/12/19/105763.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 「呪術廻戦」乙骨や秤、綺羅
+ 羅たちが応援してくれる! 思わず頑張れそうな“応援
+ 団”グッズ「ジャンフェス」で先行販売
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 「呪術廻戦」乙骨や秤、
+ 綺羅羅たちが応援してくれる! 思わず頑張れそうな“
+ 応援団”グッズ「ジャンフェス」で先行販売
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 「呪術廻戦」
+ 乙骨や秤、綺羅羅たちが応援してくれる! 思わず頑張
+ れそうな“応援団”グッズ「ジャンフェス」で先行
+ 販売
+END:VALARM
+END:VEVENT
+END:VCALENDAR

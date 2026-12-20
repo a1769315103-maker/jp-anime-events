@@ -1,0 +1,59 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:TVアニメ『ゴブリンスレイヤーII』より、「
+ 女神官」が収穫祭Ver.でフィギュア化!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-97e533cabaff-st-a57a295b@anievent.jp
+DTSTAMP:20261220T105755Z
+DTSTART;TZID=Asia/Tokyo:20261216T174738
+DTEND;TZID=Asia/Tokyo:20261216T181738
+SUMMARY:【受付開始】TVアニメ『ゴブリンスレイヤーII』
+ より、「女神官」が収穫祭Ver.でフィギュア化!（予約
+ 受付）
+LOCATION:あみあみ・全国アニメショップ (全国・オンラ
+ イン)
+DESCRIPTION:イベント: TVアニメ『ゴブリンスレイヤーII』
+ より、「女神官」が収穫祭Ver.でフィギュア化!\n受付
+ 段階: 予約受付\n開催日:  発売時期未定\n会場: あみあ
+ み・全国アニメショップ（全国・オンライン）\n受付
+ 開始: 2026/12/16 17:47 JST\n公式・チケットURL: https://news.am
+ iami.jp/topics/2026/12/578486.html
+URL:https://news.amiami.jp/topics/2026/12/578486.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: TVアニメ『ゴブリンスレイヤ
+ ーII』より、「女神官」が収穫祭Ver.でフィギュア化!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: TVアニメ『ゴブリンスレ
+ イヤーII』より、「女神官」が収穫祭Ver.でフィギュ
+ ア化!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: TVアニメ『ゴブ
+ リンスレイヤーII』より、「女神官」が収穫祭Ver.で
+ フィギュア化!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

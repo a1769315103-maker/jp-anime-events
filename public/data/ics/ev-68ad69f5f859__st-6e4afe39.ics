@@ -1,65 +1,65 @@
-BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//AniEvent JP//Ticket Tracker//JA
-CALSCALE:GREGORIAN
-METHOD:PUBLISH
-X-WR-CALNAME:「ブルアカ」よりシロコの新たなフィギュ
- アが12月22日に予約開始健康的な太ももが魅力。3Dラ
- イブキービジュアルのシロコが立体化!
-X-WR-TIMEZONE:Asia/Tokyo
-REFRESH-INTERVAL;VALUE=DURATION:PT2H
-X-PUBLISHED-TTL:PT2H
-BEGIN:VTIMEZONE
-TZID:Asia/Tokyo
-X-LIC-LOCATION:Asia/Tokyo
-BEGIN:STANDARD
-TZOFFSETFROM:+0900
-TZOFFSETTO:+0900
-TZNAME:JST
-DTSTART:19700101T000000
-END:STANDARD
-END:VTIMEZONE
-BEGIN:VEVENT
-UID:ev-68ad69f5f859-st-6e4afe39@anievent.jp
-DTSTAMP:20261220T092013Z
-DTSTART;TZID=Asia/Tokyo:20261222T120000
-DTEND;TZID=Asia/Tokyo:20261222T123000
-SUMMARY:【受付開始】「ブルアカ」よりシロコの新たな
- フィギュアが12月22日に予約開始健康的な太ももが魅
- 力。3Dライブキービジュアルのシロコが立体化!（予
- 約受付）
-LOCATION:各メーカー公式通販・ホビーショップ (全国・
- オンライン)
-DESCRIPTION:イベント: 「ブルアカ」よりシロコの新たな
- フィギュアが12月22日に予約開始健康的な太ももが魅
- 力。3Dライブキービジュアルのシロコが立体化!\n受付
- 段階: 予約受付\n開催日:  予約受付中\n会場: 各メーカ
- ー公式通販・ホビーショップ（全国・オンライン）\n
- 受付開始: 2026/12/22 12:00 JST\n公式・チケットURL: https://h
- obby.watch.impress.co.jp/docs/news/2166317.html
-URL:https://hobby.watch.impress.co.jp/docs/news/2166317.html
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:明日受付開始: 「ブルアカ」よりシロコの新
- たなフィギュアが12月22日に予約開始健康的な太もも
- が魅力。3Dライブキービジュアルのシロコが立体化!
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT1H
-DESCRIPTION:1時間後に受付開始: 「ブルアカ」よりシロコ
- の新たなフィギュアが12月22日に予約開始健康的な太
- ももが魅力。3Dライブキービジュアルのシロコが立体
- 化!
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT15M
-DESCRIPTION:まもなく受付開始（15分前）: 「ブルアカ」
- よりシロコの新たなフィギュアが12月22日に予約開始
- 健康的な太ももが魅力。3Dライブキービジュアルのシ
- ロコが立体化!
-END:VALARM
-END:VEVENT
-END:VCALENDAR
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「ブルアカ」よりシロコの新たなフィギュ
+ アが12月22日に予約開始健康的な太ももが魅力。3Dラ
+ イブキービジュアルのシロコが立体化!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-68ad69f5f859-st-6e4afe39@anievent.jp
+DTSTAMP:20261220T105755Z
+DTSTART;TZID=Asia/Tokyo:20261222T120000
+DTEND;TZID=Asia/Tokyo:20261222T123000
+SUMMARY:【受付開始】「ブルアカ」よりシロコの新たな
+ フィギュアが12月22日に予約開始健康的な太ももが魅
+ 力。3Dライブキービジュアルのシロコが立体化!（予
+ 約受付）
+LOCATION:各メーカー公式通販・ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: 「ブルアカ」よりシロコの新たな
+ フィギュアが12月22日に予約開始健康的な太ももが魅
+ 力。3Dライブキービジュアルのシロコが立体化!\n受付
+ 段階: 予約受付\n開催日:  予約受付中\n会場: 各メーカ
+ ー公式通販・ホビーショップ（全国・オンライン）\n
+ 受付開始: 2026/12/22 12:00 JST\n公式・チケットURL: https://h
+ obby.watch.impress.co.jp/docs/news/2166317.html
+URL:https://hobby.watch.impress.co.jp/docs/news/2166317.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 「ブルアカ」よりシロコの新
+ たなフィギュアが12月22日に予約開始健康的な太もも
+ が魅力。3Dライブキービジュアルのシロコが立体化!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 「ブルアカ」よりシロコ
+ の新たなフィギュアが12月22日に予約開始健康的な太
+ ももが魅力。3Dライブキービジュアルのシロコが立体
+ 化!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 「ブルアカ」
+ よりシロコの新たなフィギュアが12月22日に予約開始
+ 健康的な太ももが魅力。3Dライブキービジュアルのシ
+ ロコが立体化!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

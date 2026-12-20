@@ -1,73 +1,73 @@
-BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//AniEvent JP//Ticket Tracker//JA
-CALSCALE:GREGORIAN
-METHOD:PUBLISH
-X-WR-CALNAME:2027年2月20日(土)開催、入野自由さん初の有
- 観客バースデーイベントに豊永利行さんのゲスト出
- 演が決定!
-X-WR-TIMEZONE:Asia/Tokyo
-REFRESH-INTERVAL;VALUE=DURATION:PT2H
-X-PUBLISHED-TTL:PT2H
-BEGIN:VTIMEZONE
-TZID:Asia/Tokyo
-X-LIC-LOCATION:Asia/Tokyo
-BEGIN:STANDARD
-TZOFFSETFROM:+0900
-TZOFFSETTO:+0900
-TZNAME:JST
-DTSTART:19700101T000000
-END:STANDARD
-END:VTIMEZONE
-BEGIN:VEVENT
-UID:ev-a1a3def2787b-st-e058b0f8@anievent.jp
-DTSTAMP:20261220T092013Z
-DTSTART;TZID=Asia/Tokyo:20261224T150000
-DTEND;TZID=Asia/Tokyo:20261224T153000
-SUMMARY:【受付開始】2027年2月20日(土)開催、入野自由さ
- ん初の有観客バースデーイベントに豊永利行さんの
- ゲスト出演が決定!（二次先行）
-LOCATION:品川インターシティホール(〒108-0075 東京都港
- 区港南2-15-4 品川インタ (東京都)
-DESCRIPTION:イベント: 2027年2月20日(土)開催、入野自由さ
- ん初の有観客バースデーイベントに豊永利行さんの
- ゲスト出演が決定!\n受付段階: 二次先行\n開催日: 2027-
- 02-20 詳細は公式記事参照\n会場: 品川インターシティ
- ホール(〒108-0075 東京都港区港南2-15-4 品川インタ（東
- 京都）\n受付開始: 2026/12/24 15:00 JST\n受付締切: 2027/01/05
-  23:59 JST\n当落発表: 2027/01/12 15:00 JST\n公式・チケットUR
- L: https://seigura.com/news/180167/?utm_source=rss&utm_medium=rss&utm_c
- ampaign=2027%25e5%25b9%25b42%25e6%259c%258820%25e6%2597%25a5%25e5%259c%
- 259f%25e9%2596%258b%25e5%2582%25ac%25e3%2580%2581%25e5%2585%25a5%25e9%2
- 587%258e%25e8%2587%25aa%25e7%2594%25b1%25e3%2581%2595%25e3%2582%2593%25
- e5%2588%259d%25e3%2581%25ae%25e6%259c%2589%25e8%25a6%25b3%25e5%25ae%25a
- 2%25e3%2583%2590%25e3%2583%25bc%25e3%2582%25b9
-URL:https://seigura.com/news/180167/?utm_source=rss&utm_medium=rss&utm_c
- ampaign=2027%25e5%25b9%25b42%25e6%259c%258820%25e6%2597%25a5%25e5%259c%
- 259f%25e9%2596%258b%25e5%2582%25ac%25e3%2580%2581%25e5%2585%25a5%25e9%2
- 587%258e%25e8%2587%25aa%25e7%2594%25b1%25e3%2581%2595%25e3%2582%2593%25
- e5%2588%259d%25e3%2581%25ae%25e6%259c%2589%25e8%25a6%25b3%25e5%25ae%25a
- 2%25e3%2583%2590%25e3%2583%25bc%25e3%2582%25b9
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:明日受付開始: 2027年2月20日(土)開催、入野自
- 由さん初の有観客バースデーイベントに豊永利行さ
- んのゲスト出演が決定!
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT1H
-DESCRIPTION:1時間後に受付開始: 2027年2月20日(土)開催、入
- 野自由さん初の有観客バースデーイベントに豊永利
- 行さんのゲスト出演が決定!
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-PT15M
-DESCRIPTION:まもなく受付開始（15分前）: 2027年2月20日(土
- )開催、入野自由さん初の有観客バースデーイベント
- に豊永利行さんのゲスト出演が決定!
-END:VALARM
-END:VEVENT
-END:VCALENDAR
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:2027年2月20日(土)開催、入野自由さん初の有
+ 観客バースデーイベントに豊永利行さんのゲスト出
+ 演が決定!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-a1a3def2787b-st-e058b0f8@anievent.jp
+DTSTAMP:20261220T105755Z
+DTSTART;TZID=Asia/Tokyo:20261224T150000
+DTEND;TZID=Asia/Tokyo:20261224T153000
+SUMMARY:【受付開始】2027年2月20日(土)開催、入野自由さ
+ ん初の有観客バースデーイベントに豊永利行さんの
+ ゲスト出演が決定!（二次先行）
+LOCATION:品川インターシティホール(〒108-0075 東京都港
+ 区港南2-15-4 品川インタ (東京都)
+DESCRIPTION:イベント: 2027年2月20日(土)開催、入野自由さ
+ ん初の有観客バースデーイベントに豊永利行さんの
+ ゲスト出演が決定!\n受付段階: 二次先行\n開催日: 2027-
+ 02-20 詳細は公式記事参照\n会場: 品川インターシティ
+ ホール(〒108-0075 東京都港区港南2-15-4 品川インタ（東
+ 京都）\n受付開始: 2026/12/24 15:00 JST\n受付締切: 2027/01/05
+  23:59 JST\n当落発表: 2027/01/12 15:00 JST\n公式・チケットUR
+ L: https://seigura.com/news/180167/?utm_source=rss&utm_medium=rss&utm_c
+ ampaign=2027%25e5%25b9%25b42%25e6%259c%258820%25e6%2597%25a5%25e5%259c%
+ 259f%25e9%2596%258b%25e5%2582%25ac%25e3%2580%2581%25e5%2585%25a5%25e9%2
+ 587%258e%25e8%2587%25aa%25e7%2594%25b1%25e3%2581%2595%25e3%2582%2593%25
+ e5%2588%259d%25e3%2581%25ae%25e6%259c%2589%25e8%25a6%25b3%25e5%25ae%25a
+ 2%25e3%2583%2590%25e3%2583%25bc%25e3%2582%25b9
+URL:https://seigura.com/news/180167/?utm_source=rss&utm_medium=rss&utm_c
+ ampaign=2027%25e5%25b9%25b42%25e6%259c%258820%25e6%2597%25a5%25e5%259c%
+ 259f%25e9%2596%258b%25e5%2582%25ac%25e3%2580%2581%25e5%2585%25a5%25e9%2
+ 587%258e%25e8%2587%25aa%25e7%2594%25b1%25e3%2581%2595%25e3%2582%2593%25
+ e5%2588%259d%25e3%2581%25ae%25e6%259c%2589%25e8%25a6%25b3%25e5%25ae%25a
+ 2%25e3%2583%2590%25e3%2583%25bc%25e3%2582%25b9
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 2027年2月20日(土)開催、入野自
+ 由さん初の有観客バースデーイベントに豊永利行さ
+ んのゲスト出演が決定!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 2027年2月20日(土)開催、入
+ 野自由さん初の有観客バースデーイベントに豊永利
+ 行さんのゲスト出演が決定!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 2027年2月20日(土
+ )開催、入野自由さん初の有観客バースデーイベント
+ に豊永利行さんのゲスト出演が決定!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

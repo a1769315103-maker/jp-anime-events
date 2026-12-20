@@ -1,0 +1,49 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:作曲家・植松伸夫インタビュー『Celtic Moon』
+ から35年、FFの音楽をケルト/アイルランドの響きで再
+ 構築する新コンサート開催
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-624fdd0e8705-eventday@anievent.jp
+DTSTAMP:20261220T105755Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:【開催】作曲家・植松伸夫インタビュー『Celtic 
+ Moon』から35年、FFの音楽をケルト/アイルランドの響
+ きで再構築する新コンサート開催
+LOCATION:所沢市民文化センター ミューズ アークホール 
+ (〒359-0042 埼玉県所沢市並木一丁目 (埼玉県)
+DESCRIPTION:イベント: 作曲家・植松伸夫インタビュー『C
+ eltic Moon』から35年、FFの音楽をケルト/アイルランド
+ の響きで再構築する新コンサート開催\n時間: 詳細はS
+ PICE・イープラス参照\n会場: 所沢市民文化センター 
+ ミューズ アークホール (〒359-0042 埼玉県所沢市並木
+ 一丁目 (埼玉県)\nURL: https://eplus.jp/celtfantasy/?utm_source=sp
+ ice.eplus.jp&utm_medium=referral&utm_campaign=350711
+URL:https://eplus.jp/celtfantasy/?utm_source=spice.eplus.jp&utm_medium=r
+ eferral&utm_campaign=350711
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 作曲家・植松伸夫インタビュー『C
+ eltic Moon』から35年、FFの音楽をケルト/アイルランド
+ の響きで再構築する新コンサート開催
+END:VALARM
+END:VEVENT
+END:VCALENDAR
