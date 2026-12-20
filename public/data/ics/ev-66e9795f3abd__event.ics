@@ -1,47 +1,47 @@
-BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//AniEvent JP//Ticket Tracker//JA
-CALSCALE:GREGORIAN
-METHOD:PUBLISH
-X-WR-CALNAME:TVアニメ『その着せ替え人形は恋をする』Sea
- son 2より、「喜多川海夢」が「十六夜ありさ」のコス
- プレ姿で1/4スケールフィギュア化!
-X-WR-TIMEZONE:Asia/Tokyo
-REFRESH-INTERVAL;VALUE=DURATION:PT2H
-X-PUBLISHED-TTL:PT2H
-BEGIN:VTIMEZONE
-TZID:Asia/Tokyo
-X-LIC-LOCATION:Asia/Tokyo
-BEGIN:STANDARD
-TZOFFSETFROM:+0900
-TZOFFSETTO:+0900
-TZNAME:JST
-DTSTART:19700101T000000
-END:STANDARD
-END:VTIMEZONE
-BEGIN:VEVENT
-UID:ev-66e9795f3abd-eventday@anievent.jp
-DTSTAMP:20261220T105755Z
-DTSTART;VALUE=DATE:20270628
-DTEND;VALUE=DATE:20270629
-SUMMARY:【開催】TVアニメ『その着せ替え人形は恋をす
- る』Season 2より、「喜多川海夢」が「十六夜ありさ」
- のコスプレ姿で1/4スケールフィギュア化!
-LOCATION:あみあみ・全国アニメショップ (全国・オンラ
- イン)
-DESCRIPTION:イベント: TVアニメ『その着せ替え人形は恋
- をする』Season 2より、「喜多川海夢」が「十六夜あり
- さ」のコスプレ姿で1/4スケールフィギュア化!\n時間: 
- 2027年6月発売予定\n会場: あみあみ・全国アニメショ
- ップ (全国・オンライン)\nURL: https://news.amiami.jp/topics/2
- 026/12/578704.html
-URL:https://news.amiami.jp/topics/2026/12/578704.html
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:明日開催: TVアニメ『その着せ替え人形は恋
- をする』Season 2より、「喜多川海夢」が「十六夜あり
- さ」のコスプレ姿で1/4スケールフィギュア化!
-END:VALARM
-END:VEVENT
-END:VCALENDAR
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:TVアニメ『その着せ替え人形は恋をする』Sea
+ son 2より、「喜多川海夢」が「十六夜ありさ」のコス
+ プレ姿で1/4スケールフィギュア化!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-66e9795f3abd-eventday@anievent.jp
+DTSTAMP:20261220T110207Z
+DTSTART;VALUE=DATE:20270628
+DTEND;VALUE=DATE:20270629
+SUMMARY:【開催】TVアニメ『その着せ替え人形は恋をす
+ る』Season 2より、「喜多川海夢」が「十六夜ありさ」
+ のコスプレ姿で1/4スケールフィギュア化!
+LOCATION:あみあみ・全国アニメショップ (全国・オンラ
+ イン)
+DESCRIPTION:イベント: TVアニメ『その着せ替え人形は恋
+ をする』Season 2より、「喜多川海夢」が「十六夜あり
+ さ」のコスプレ姿で1/4スケールフィギュア化!\n時間: 
+ 2027年6月発売予定\n会場: あみあみ・全国アニメショ
+ ップ (全国・オンライン)\nURL: https://news.amiami.jp/topics/2
+ 026/12/578704.html
+URL:https://news.amiami.jp/topics/2026/12/578704.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: TVアニメ『その着せ替え人形は恋
+ をする』Season 2より、「喜多川海夢」が「十六夜あり
+ さ」のコスプレ姿で1/4スケールフィギュア化!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

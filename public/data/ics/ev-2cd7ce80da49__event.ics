@@ -1,47 +1,47 @@
-BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//AniEvent JP//Ticket Tracker//JA
-CALSCALE:GREGORIAN
-METHOD:PUBLISH
-X-WR-CALNAME:風をまといながら弓を引く!「アズールプロ
- ミリア シンフォーリア」【あみあみ展示撮り下ろし
- 】ウッドエルフの少女をフィギュア化
-X-WR-TIMEZONE:Asia/Tokyo
-REFRESH-INTERVAL;VALUE=DURATION:PT2H
-X-PUBLISHED-TTL:PT2H
-BEGIN:VTIMEZONE
-TZID:Asia/Tokyo
-X-LIC-LOCATION:Asia/Tokyo
-BEGIN:STANDARD
-TZOFFSETFROM:+0900
-TZOFFSETTO:+0900
-TZNAME:JST
-DTSTART:19700101T000000
-END:STANDARD
-END:VTIMEZONE
-BEGIN:VEVENT
-UID:ev-2cd7ce80da49-eventday@anievent.jp
-DTSTAMP:20261220T105755Z
-DTSTART;VALUE=DATE:20271001
-DTEND;VALUE=DATE:20271002
-SUMMARY:【開催】風をまといながら弓を引く!「アズール
- プロミリア シンフォーリア」【あみあみ展示撮り下
- ろし】ウッドエルフの少女をフィギュア化
-LOCATION:各メーカー公式通販・ホビーショップ (全国・
- オンライン)
-DESCRIPTION:イベント: 風をまといながら弓を引く!「アズ
- ールプロミリア シンフォーリア」【あみあみ展示撮
- り下ろし】ウッドエルフの少女をフィギュア化\n時間
- : 2027年10月発売予定\n会場: 各メーカー公式通販・ホ
- ビーショップ (全国・オンライン)\nURL: https://hobby.watch
- .impress.co.jp/docs/special/2165701.html
-URL:https://hobby.watch.impress.co.jp/docs/special/2165701.html
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:明日開催: 風をまといながら弓を引く!「アズ
- ールプロミリア シンフォーリア」【あみあみ展示撮
- り下ろし】ウッドエルフの少女をフィギュア化
-END:VALARM
-END:VEVENT
-END:VCALENDAR
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:風をまといながら弓を引く!「アズールプロ
+ ミリア シンフォーリア」【あみあみ展示撮り下ろし
+ 】ウッドエルフの少女をフィギュア化
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-2cd7ce80da49-eventday@anievent.jp
+DTSTAMP:20261220T110207Z
+DTSTART;VALUE=DATE:20271001
+DTEND;VALUE=DATE:20271002
+SUMMARY:【開催】風をまといながら弓を引く!「アズール
+ プロミリア シンフォーリア」【あみあみ展示撮り下
+ ろし】ウッドエルフの少女をフィギュア化
+LOCATION:各メーカー公式通販・ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: 風をまといながら弓を引く!「アズ
+ ールプロミリア シンフォーリア」【あみあみ展示撮
+ り下ろし】ウッドエルフの少女をフィギュア化\n時間
+ : 2027年10月発売予定\n会場: 各メーカー公式通販・ホ
+ ビーショップ (全国・オンライン)\nURL: https://hobby.watch
+ .impress.co.jp/docs/special/2165701.html
+URL:https://hobby.watch.impress.co.jp/docs/special/2165701.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 風をまといながら弓を引く!「アズ
+ ールプロミリア シンフォーリア」【あみあみ展示撮
+ り下ろし】ウッドエルフの少女をフィギュア化
+END:VALARM
+END:VEVENT
+END:VCALENDAR

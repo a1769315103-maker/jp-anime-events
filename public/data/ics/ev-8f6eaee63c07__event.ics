@@ -1,47 +1,47 @@
-BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//AniEvent JP//Ticket Tracker//JA
-CALSCALE:GREGORIAN
-METHOD:PUBLISH
-X-WR-CALNAME:【入場特典リスト 12月最新版】「映画ちい
- かわ」ついに新アイテム登場 「ゴジラ-0.0」「ビリー
- と魔法のはじまり」も新特典
-X-WR-TIMEZONE:Asia/Tokyo
-REFRESH-INTERVAL;VALUE=DURATION:PT2H
-X-PUBLISHED-TTL:PT2H
-BEGIN:VTIMEZONE
-TZID:Asia/Tokyo
-X-LIC-LOCATION:Asia/Tokyo
-BEGIN:STANDARD
-TZOFFSETFROM:+0900
-TZOFFSETTO:+0900
-TZNAME:JST
-DTSTART:19700101T000000
-END:STANDARD
-END:VTIMEZONE
-BEGIN:VEVENT
-UID:ev-8f6eaee63c07-eventday@anievent.jp
-DTSTAMP:20261220T105755Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261227
-SUMMARY:【開催】【入場特典リスト 12月最新版】「映画
- ちいかわ」ついに新アイテム登場 「ゴジラ-0.0」「ビ
- リーと魔法のはじまり」も新特典
-LOCATION:全国の上映劇場(数量限定・なくなり次第終了) 
- (全国・オンライン)
-DESCRIPTION:イベント: 【入場特典リスト 12月最新版】「
- 映画ちいかわ」ついに新アイテム登場 「ゴジラ-0.0」
- 「ビリーと魔法のはじまり」も新特典\n時間: 今週の
- 入場者特典配布\n会場: 全国の上映劇場(数量限定・な
- くなり次第終了) (全国・オンライン)\nURL: https://anime.e
- iga.com/news/column/tokuten_list/128127/
-URL:https://anime.eiga.com/news/column/tokuten_list/128127/
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:-P1D
-DESCRIPTION:明日開催: 【入場特典リスト 12月最新版】「
- 映画ちいかわ」ついに新アイテム登場 「ゴジラ-0.0」
- 「ビリーと魔法のはじまり」も新特典
-END:VALARM
-END:VEVENT
-END:VCALENDAR
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:【入場特典リスト 12月最新版】「映画ちい
+ かわ」ついに新アイテム登場 「ゴジラ-0.0」「ビリー
+ と魔法のはじまり」も新特典
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-8f6eaee63c07-eventday@anievent.jp
+DTSTAMP:20261220T110207Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261227
+SUMMARY:【開催】【入場特典リスト 12月最新版】「映画
+ ちいかわ」ついに新アイテム登場 「ゴジラ-0.0」「ビ
+ リーと魔法のはじまり」も新特典
+LOCATION:全国の上映劇場(数量限定・なくなり次第終了) 
+ (全国・オンライン)
+DESCRIPTION:イベント: 【入場特典リスト 12月最新版】「
+ 映画ちいかわ」ついに新アイテム登場 「ゴジラ-0.0」
+ 「ビリーと魔法のはじまり」も新特典\n時間: 今週の
+ 入場者特典配布\n会場: 全国の上映劇場(数量限定・な
+ くなり次第終了) (全国・オンライン)\nURL: https://anime.e
+ iga.com/news/column/tokuten_list/128127/
+URL:https://anime.eiga.com/news/column/tokuten_list/128127/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 【入場特典リスト 12月最新版】「
+ 映画ちいかわ」ついに新アイテム登場 「ゴジラ-0.0」
+ 「ビリーと魔法のはじまり」も新特典
+END:VALARM
+END:VEVENT
+END:VCALENDAR
