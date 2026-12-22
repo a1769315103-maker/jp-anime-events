@@ -4,8 +4,8 @@ PRODID:-//AniEvent JP//Ticket Tracker//JA
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:【エカニス・エニカ氏デザイン】BlissAxis「
- ナース スカーレット」1/12可動フィギュア【24日予約
- 開始】
+ ナース スカーレット」1/12可動フィギュア【商品情報
+ 公開・24日予約開始】
 X-WR-TIMEZONE:Asia/Tokyo
 REFRESH-INTERVAL;VALUE=DURATION:PT2H
 X-PUBLISHED-TTL:PT2H
@@ -21,41 +21,42 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-f0630b79ab93-st-88fe2733@anievent.jp
-DTSTAMP:20261222T213729Z
+DTSTAMP:20261222T234008Z
 DTSTART;TZID=Asia/Tokyo:20261224T120000
 DTEND;TZID=Asia/Tokyo:20261224T123000
 SUMMARY:【受付開始】【エカニス・エニカ氏デザイン】B
- lissAxis「ナース スカーレット」1/12可動フィギュア【2
- 4日予約開始】（予約受付）
+ lissAxis「ナース スカーレット」1/12可動フィギュア【
+ 商品情報公開・24日予約開始】（予約受付）
 LOCATION:全国ホビーショップ・オンライン通販 (全国・
  オンライン)
 DESCRIPTION:イベント: 【エカニス・エニカ氏デザイン】B
- lissAxis「ナース スカーレット」1/12可動フィギュア【2
- 4日予約開始】\n受付段階: 予約受付\n開催日:  予約受
- 付中\n会場: 全国ホビーショップ・オンライン通販（
- 全国・オンライン）\n受付開始: 2026/12/24 12:00 JST\n公式
- ・チケットURL: https://figsoku.net/blog-entry-544473.html
+ lissAxis「ナース スカーレット」1/12可動フィギュア【
+ 商品情報公開・24日予約開始】\n受付段階: 予約受付\n
+ 開催日:  予約受付中\n会場: 全国ホビーショップ・オ
+ ンライン通販（全国・オンライン）\n受付開始: 2026/12
+ /24 12:00 JST\n公式・チケットURL: https://figsoku.net/blog-entry
+ -544473.html
 URL:https://figsoku.net/blog-entry-544473.html
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-P1D
 DESCRIPTION:明日受付開始: 【エカニス・エニカ氏デザイ
  ン】BlissAxis「ナース スカーレット」1/12可動フィギュ
- ア【24日予約開始】
+ ア【商品情報公開・24日予約開始】
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT1H
 DESCRIPTION:1時間後に受付開始: 【エカニス・エニカ氏デ
  ザイン】BlissAxis「ナース スカーレット」1/12可動フィ
- ギュア【24日予約開始】
+ ギュア【商品情報公開・24日予約開始】
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT15M
 DESCRIPTION:まもなく受付開始（15分前）: 【エカニス・
  エニカ氏デザイン】BlissAxis「ナース スカーレット」1
- /12可動フィギュア【24日予約開始】
+ /12可動フィギュア【商品情報公開・24日予約開始】
 END:VALARM
 END:VEVENT
 END:VCALENDAR
