@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:映画「ダークナイト」に登場するバットマ
+ ンの宿敵「ジョーカー」が1/12スケールアクションフ
+ ィギュアで登場
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-a907d8d59352-eventday@anievent.jp
+DTSTAMP:20261222T174400Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270902
+SUMMARY:【開催】映画「ダークナイト」に登場するバッ
+ トマンの宿敵「ジョーカー」が1/12スケールアクショ
+ ンフィギュアで登場
+LOCATION:各メーカー公式通販・ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: 映画「ダークナイト」に登場する
+ バットマンの宿敵「ジョーカー」が1/12スケールアク
+ ションフィギュアで登場\n時間: 2027年9月発売予定\n会
+ 場: 各メーカー公式通販・ホビーショップ (全国・オ
+ ンライン)\nURL: https://hobby.watch.impress.co.jp/docs/news/2167018
+ .html
+URL:https://hobby.watch.impress.co.jp/docs/news/2167018.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 映画「ダークナイト」に登場する
+ バットマンの宿敵「ジョーカー」が1/12スケールアク
+ ションフィギュアで登場
+END:VALARM
+END:VEVENT
+END:VCALENDAR
