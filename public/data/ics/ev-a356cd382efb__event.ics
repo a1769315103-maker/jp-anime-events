@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「一番くじ 新テニスの王子様 -オレは上に
+ 行くよ-」本日より順次発売!越前、手塚、不二がMASTER
+ LISE EXPIECEでフィギュア化
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-a356cd382efb-eventday@anievent.jp
+DTSTAMP:20261224T044703Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:【開催】「一番くじ 新テニスの王子様 -オレは
+ 上に行くよ-」本日より順次発売!越前、手塚、不二が
+ MASTERLISE EXPIECEでフィギュア化
+LOCATION:各メーカー公式通販・ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: 「一番くじ 新テニスの王子様 -オ
+ レは上に行くよ-」本日より順次発売!越前、手塚、不
+ 二がMASTERLISE EXPIECEでフィギュア化\n時間: 本日発売\n
+ 会場: 各メーカー公式通販・ホビーショップ (全国・
+ オンライン)\nURL: https://hobby.watch.impress.co.jp/docs/news/2167
+ 129.html
+URL:https://hobby.watch.impress.co.jp/docs/news/2167129.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 「一番くじ 新テニスの王子様 -オ
+ レは上に行くよ-」本日より順次発売!越前、手塚、不
+ 二がMASTERLISE EXPIECEでフィギュア化
+END:VALARM
+END:VEVENT
+END:VCALENDAR
