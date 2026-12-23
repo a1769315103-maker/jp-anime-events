@@ -1,0 +1,66 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:『ムーラン・ルージュ!ザ・ミュージカル』
+ キービジュアル&公演日程が解禁 平原綾香/愛希れい
+ か、甲斐翔真/小林唯/水江建太ら出演
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-675d1b43cb13-st-a334c0ef@anievent.jp
+DTSTAMP:20261223T134147Z
+DTSTART;TZID=Asia/Tokyo:20270320T100000
+DTEND;TZID=Asia/Tokyo:20270320T103000
+SUMMARY:【受付開始】『ムーラン・ルージュ!ザ・ミュー
+ ジカル』キービジュアル&公演日程が解禁 平原綾香/
+ 愛希れいか、甲斐翔真/小林唯/水江建太ら出演（一般
+ 発売）
+LOCATION:】EXシアター有明 【公演日程】 2027年6月4日(金)
+ 初日~8月29日(日)千穐楽 プ (神奈川県)
+DESCRIPTION:イベント: 『ムーラン・ルージュ!ザ・ミュー
+ ジカル』キービジュアル&公演日程が解禁 平原綾香/
+ 愛希れいか、甲斐翔真/小林唯/水江建太ら出演\n受付
+ 段階: 一般発売\n開催日: 2027-06-04 詳細はSPICE・イープ
+ ラス参照\n会場: 】EXシアター有明 【公演日程】 2027
+ 年6月4日(金)初日~8月29日(日)千穐楽 プ（神奈川県）\n
+ 受付開始: 2027/03/20 10:00 JST\n公式・チケットURL: https://e
+ plus.jp/sf/word/0000157500
+URL:https://eplus.jp/sf/word/0000157500
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 『ムーラン・ルージュ!ザ・ミ
+ ュージカル』キービジュアル&公演日程が解禁 平原綾
+ 香/愛希れいか、甲斐翔真/小林唯/水江建太ら出演
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 『ムーラン・ルージュ!
+ ザ・ミュージカル』キービジュアル&公演日程が解禁 
+ 平原綾香/愛希れいか、甲斐翔真/小林唯/水江建太ら
+ 出演
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 『ムーラン・
+ ルージュ!ザ・ミュージカル』キービジュアル&公演日
+ 程が解禁 平原綾香/愛希れいか、甲斐翔真/小林唯/水
+ 江建太ら出演
+END:VALARM
+END:VEVENT
+END:VCALENDAR
