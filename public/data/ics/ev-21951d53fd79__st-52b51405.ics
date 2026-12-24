@@ -21,7 +21,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-21951d53fd79-st-52b51405@anievent.jp
-DTSTAMP:20261224T201702Z
+DTSTAMP:20261225T030443Z
 DTSTART;TZID=Asia/Tokyo:20261224T170556
 DTEND;TZID=Asia/Tokyo:20261224T173556
 SUMMARY:【受付開始】【ユミアのアトリエ】キューズQ「
@@ -31,11 +31,10 @@ LOCATION:全国ホビーショップ・オンライン通販 (全国・
  オンライン)
 DESCRIPTION:イベント: 【ユミアのアトリエ】キューズQ「
  ユミア・リースフェルト 水着Style」フィギュア【明
- 日予約開始】\n受付段階: 予約受付\n開催日: 2027-10-01 2
- 027年10月発売予定\n会場: 全国ホビーショップ・オン
- ライン通販（全国・オンライン）\n受付開始: 2026/12/24
-  17:05 JST\n公式・チケットURL: https://figsoku.net/blog-entry-54
- 4845.html
+ 日予約開始】\n受付段階: 予約受付\n開催日: 2027-10-01 
+ 予約受付中\n会場: 全国ホビーショップ・オンライン
+ 通販（全国・オンライン）\n受付開始: 2026/12/24 17:05 JS
+ T\n公式・チケットURL: https://figsoku.net/blog-entry-544845.html
 URL:https://figsoku.net/blog-entry-544845.html
 BEGIN:VALARM
 ACTION:DISPLAY
