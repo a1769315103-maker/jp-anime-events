@@ -1,0 +1,63 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「ゴールデンカムイ」初の大規模アニメ展
+ 覧会が開催決定ッ! 杉元やアシㇼパら10人の描き下ろ
+ しビジュお披露目ッ!!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-653e313503e0-st-95fd63e4@anievent.jp
+DTSTAMP:20261224T201702Z
+DTSTART;TZID=Asia/Tokyo:20270220T120000
+DTEND;TZID=Asia/Tokyo:20270220T123000
+SUMMARY:【受付開始】「ゴールデンカムイ」初の大規模
+ アニメ展覧会が開催決定ッ! 杉元やアシㇼパら10人の
+ 描き下ろしビジュお披露目ッ!!（先行抽選）
+LOCATION:のチケットは、「チケットぴあ」にて2027年1月2
+ 8日(木)10時より日時指定券を対 (東京都)
+DESCRIPTION:イベント: 「ゴールデンカムイ」初の大規模
+ アニメ展覧会が開催決定ッ! 杉元やアシㇼパら10人の
+ 描き下ろしビジュお披露目ッ!!\n受付段階: 先行抽選\n
+ 開催日: 2027-03-26 詳細は公式記事参照\n会場: のチケッ
+ トは、「チケットぴあ」にて2027年1月28日(木)10時より
+ 日時指定券を対（東京都）\n受付開始: 2027/02/20 12:00 JS
+ T\n公式・チケットURL: https://animeanime.jp/article/2026/12/24/1
+ 05925.html
+URL:https://animeanime.jp/article/2026/12/24/105925.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 「ゴールデンカムイ」初の大
+ 規模アニメ展覧会が開催決定ッ! 杉元やアシㇼパら10
+ 人の描き下ろしビジュお披露目ッ!!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 「ゴールデンカムイ」初
+ の大規模アニメ展覧会が開催決定ッ! 杉元やアシㇼパ
+ ら10人の描き下ろしビジュお披露目ッ!!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 「ゴールデン
+ カムイ」初の大規模アニメ展覧会が開催決定ッ! 杉元
+ やアシㇼパら10人の描き下ろしビジュお披露目ッ!!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

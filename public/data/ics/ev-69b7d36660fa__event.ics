@@ -1,0 +1,45 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:2027年1月16日(土)よりドン・キホーテ対象店
+ 舗にて アニメ『魔入りました!入間くん if Episode of 魔
+ フィア』 の新商品が発売決定!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-69b7d36660fa-eventday@anievent.jp
+DTSTAMP:20261224T201702Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:【開催】2027年1月16日(土)よりドン・キホーテ対
+ 象店舗にて アニメ『魔入りました!入間くん if Episode 
+ of 魔フィア』 の新商品が発売決定!
+LOCATION:MEDICOS SHOP・公式オンライン (未定)
+DESCRIPTION:イベント: 2027年1月16日(土)よりドン・キホー
+ テ対象店舗にて アニメ『魔入りました!入間くん if Ep
+ isode of 魔フィア』 の新商品が発売決定!\n時間: 詳細
+ は公式情報参照\n会場: MEDICOS SHOP・公式オンライン (
+ 未定)\nURL: https://www.medicos-e.net/newsdetail/ifmafia_donki/
+URL:https://www.medicos-e.net/newsdetail/ifmafia_donki/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 2027年1月16日(土)よりドン・キホー
+ テ対象店舗にて アニメ『魔入りました!入間くん if Ep
+ isode of 魔フィア』 の新商品が発売決定!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
