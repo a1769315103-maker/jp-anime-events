@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「ブルーアーカイブ」より秘密組織「C&C」
+ のエージェント「カリン」が制服姿で1/7スケールフ
+ ィギュア化!2028年2月発売予定
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-1c63c7a94d2d-eventday@anievent.jp
+DTSTAMP:20261224T130259Z
+DTSTART;VALUE=DATE:20280201
+DTEND;VALUE=DATE:20280202
+SUMMARY:【開催】「ブルーアーカイブ」より秘密組織「C
+ &C」のエージェント「カリン」が制服姿で1/7スケール
+ フィギュア化!2028年2月発売予定
+LOCATION:各メーカー公式通販・ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: 「ブルーアーカイブ」より秘密組
+ 織「C&C」のエージェント「カリン」が制服姿で1/7ス
+ ケールフィギュア化!2028年2月発売予定\n時間: 2028年2
+ 月発売予定\n会場: 各メーカー公式通販・ホビーショ
+ ップ (全国・オンライン)\nURL: https://hobby.watch.impress.co.
+ jp/docs/news/2167642.html
+URL:https://hobby.watch.impress.co.jp/docs/news/2167642.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 「ブルーアーカイブ」より秘密組
+ 織「C&C」のエージェント「カリン」が制服姿で1/7ス
+ ケールフィギュア化!2028年2月発売予定
+END:VALARM
+END:VEVENT
+END:VCALENDAR

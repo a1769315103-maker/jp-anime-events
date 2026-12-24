@@ -1,0 +1,49 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:【年末年始】東京のアニメ・マンガイベン
+ トまとめ39選 「薬屋のひとりごと」「ジョジョ」「
+ ハイキュー!!」カフェ、「呪術廻戦」完結展など
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-b43696842f9c-eventday@anievent.jp
+DTSTAMP:20261224T130259Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:【開催】【年末年始】東京のアニメ・マンガイ
+ ベントまとめ39選 「薬屋のひとりごと」「ジョジョ
+ 」「ハイキュー!!」カフェ、「呪術廻戦」完結展など
+LOCATION:池袋・サンシャインシティ 展示ホールA(豊島区
+ 東池袋) ●公式サイト:https:/ (東京都)
+DESCRIPTION:イベント: 【年末年始】東京のアニメ・マン
+ ガイベントまとめ39選 「薬屋のひとりごと」「ジョ
+ ジョ」「ハイキュー!!」カフェ、「呪術廻戦」完結展
+ など\n時間: 詳細は公式記事参照\n会場: 池袋・サンシ
+ ャインシティ 展示ホールA(豊島区東池袋) ●公式サイ
+ ト:https:/ (東京都)\nURL: https://animeanime.jp/article/2026/12/24/
+ 105917.html
+URL:https://animeanime.jp/article/2026/12/24/105917.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 【年末年始】東京のアニメ・マン
+ ガイベントまとめ39選 「薬屋のひとりごと」「ジョ
+ ジョ」「ハイキュー!!」カフェ、「呪術廻戦」完結展
+ など
+END:VALARM
+END:VEVENT
+END:VCALENDAR
