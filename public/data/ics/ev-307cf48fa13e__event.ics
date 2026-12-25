@@ -1,0 +1,50 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:タロットカードのアルカナに見立てたフィ
+ ギュアシリーズ「アルカナちびこれくしょん」始動!
+ 第1弾は『東方Project』の「レミリア・スカーレット」
+ が登場
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-307cf48fa13e-eventday@anievent.jp
+DTSTAMP:20261225T201710Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+SUMMARY:【開催】タロットカードのアルカナに見立てた
+ フィギュアシリーズ「アルカナちびこれくしょん」
+ 始動!第1弾は『東方Project』の「レミリア・スカーレ
+ ット」が登場
+LOCATION:各メーカー公式通販・ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: タロットカードのアルカナに見立
+ てたフィギュアシリーズ「アルカナちびこれくしょ
+ ん」始動!第1弾は『東方Project』の「レミリア・スカ
+ ーレット」が登場\n時間: 2027年11月発売予定\n会場: 各
+ メーカー公式通販・ホビーショップ (全国・オンライ
+ ン)\nURL: https://hobby.watch.impress.co.jp/docs/news/2168065.html
+URL:https://hobby.watch.impress.co.jp/docs/news/2168065.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: タロットカードのアルカナに見立
+ てたフィギュアシリーズ「アルカナちびこれくしょ
+ ん」始動!第1弾は『東方Project』の「レミリア・スカ
+ ーレット」が登場
+END:VALARM
+END:VEVENT
+END:VCALENDAR

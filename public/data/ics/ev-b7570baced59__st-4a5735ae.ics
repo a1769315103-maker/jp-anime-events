@@ -1,0 +1,64 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「名探偵コナン」劇場版30周年記念コンサー
+ トが大阪&東京で開催!オーケストラと名シーン映像で
+ 30作品の軌跡をたどる
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-b7570baced59-st-4a5735ae@anievent.jp
+DTSTAMP:20261225T201710Z
+DTSTART;TZID=Asia/Tokyo:20261224T170000
+DTEND;TZID=Asia/Tokyo:20261224T173000
+SUMMARY:【受付開始】「名探偵コナン」劇場版30周年記
+ 念コンサートが大阪&東京で開催!オーケストラと名シ
+ ーン映像で30作品の軌跡をたどる（オフィシャル最速
+ 先行）
+LOCATION:Asueアリーナ大阪 東京公演|5月1日(土)17:00開演・
+ 2日(日)15:00開 (大阪府)
+DESCRIPTION:イベント: 「名探偵コナン」劇場版30周年記
+ 念コンサートが大阪&東京で開催!オーケストラと名シ
+ ーン映像で30作品の軌跡をたどる\n受付段階: オフィ
+ シャル最速先行\n開催日: 2027-03-06 詳細は公式記事参
+ 照\n会場: Asueアリーナ大阪 東京公演|5月1日(土)17:00開
+ 演・2日(日)15:00開（大阪府）\n受付開始: 2026/12/24 17:00 
+ JST\n公式・チケットURL: https://animeanime.jp/article/2026/12/25
+ /105970.html
+URL:https://animeanime.jp/article/2026/12/25/105970.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 「名探偵コナン」劇場版30周
+ 年記念コンサートが大阪&東京で開催!オーケストラと
+ 名シーン映像で30作品の軌跡をたどる
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 「名探偵コナン」劇場版
+ 30周年記念コンサートが大阪&東京で開催!オーケスト
+ ラと名シーン映像で30作品の軌跡をたどる
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 「名探偵コナ
+ ン」劇場版30周年記念コンサートが大阪&東京で開催!
+ オーケストラと名シーン映像で30作品の軌跡をたどる
+END:VALARM
+END:VEVENT
+END:VCALENDAR
