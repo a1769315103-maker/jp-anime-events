@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:2027年2月13日(土)より 『おジャ魔女どれみに
+ ょん』フェア in アニメイト 開催決定!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-e0100fa579e6-eventday@anievent.jp
+DTSTAMP:20261225T125010Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:【開催】2027年2月13日(土)より 『おジャ魔女どれ
+ みにょん』フェア in アニメイト 開催決定!
+LOCATION:MEDICOS SHOP・公式オンライン (未定)
+DESCRIPTION:イベント: 2027年2月13日(土)より 『おジャ魔女
+ どれみにょん』フェア in アニメイト 開催決定!\n時間
+ : 詳細は公式情報参照\n会場: MEDICOS SHOP・公式オンラ
+ イン (未定)\nURL: https://www.medicos-e.net/newsdetail/ojamajodorem
+ ignon_valentine/
+URL:https://www.medicos-e.net/newsdetail/ojamajodoremignon_valentine/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 2027年2月13日(土)より 『おジャ魔女
+ どれみにょん』フェア in アニメイト 開催決定!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

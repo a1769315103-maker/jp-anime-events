@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ゲーム「ユミアのアトリエ」より眩しい水
+ 着姿の「ユミア・リースフェルト」がフィギュアで
+ 登場。2027年10月に発売予定
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-fabfbf3914c1-eventday@anievent.jp
+DTSTAMP:20261225T125010Z
+DTSTART;VALUE=DATE:20271001
+DTEND;VALUE=DATE:20271002
+SUMMARY:【開催】ゲーム「ユミアのアトリエ」より眩し
+ い水着姿の「ユミア・リースフェルト」がフィギュ
+ アで登場。2027年10月に発売予定
+LOCATION:各メーカー公式通販・ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: ゲーム「ユミアのアトリエ」より
+ 眩しい水着姿の「ユミア・リースフェルト」がフィ
+ ギュアで登場。2027年10月に発売予定\n時間: 2027年10月
+ 発売予定\n会場: 各メーカー公式通販・ホビーショッ
+ プ (全国・オンライン)\nURL: https://hobby.watch.impress.co.jp/
+ docs/news/2167971.html
+URL:https://hobby.watch.impress.co.jp/docs/news/2167971.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: ゲーム「ユミアのアトリエ」より
+ 眩しい水着姿の「ユミア・リースフェルト」がフィ
+ ギュアで登場。2027年10月に発売予定
+END:VALARM
+END:VEVENT
+END:VCALENDAR
