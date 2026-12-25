@@ -1,0 +1,60 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:【#メガミデバイス】「Blade Kyrias」シリーズ
+ より「クリード(信条・教義)」などの原型が公開
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-e09281329bbe-st-76a19bbf@anievent.jp
+DTSTAMP:20261226T030445Z
+DTSTART;TZID=Asia/Tokyo:20260120T120000
+DTEND;TZID=Asia/Tokyo:20260120T123000
+SUMMARY:【受付開始】【#メガミデバイス】「Blade Kyrias」
+ シリーズより「クリード(信条・教義)」などの原型が
+ 公開（予約受付）
+LOCATION:各メーカー公式通販・ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: 【#メガミデバイス】「Blade Kyrias」
+ シリーズより「クリード(信条・教義)」などの原型が
+ 公開\n受付段階: 予約受付\n開催日:  予約受付中\n会場
+ : 各メーカー公式通販・ホビーショップ（全国・オン
+ ライン）\n受付開始: 2026/01/20 12:00 JST\n公式・チケット
+ URL: https://hobby.watch.impress.co.jp/docs/news/2168312.html
+URL:https://hobby.watch.impress.co.jp/docs/news/2168312.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 【#メガミデバイス】「Blade Kyr
+ ias」シリーズより「クリード(信条・教義)」などの原
+ 型が公開
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 【#メガミデバイス】「Bl
+ ade Kyrias」シリーズより「クリード(信条・教義)」な
+ どの原型が公開
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 【#メガミデバ
+ イス】「Blade Kyrias」シリーズより「クリード(信条・
+ 教義)」などの原型が公開
+END:VALARM
+END:VEVENT
+END:VCALENDAR
