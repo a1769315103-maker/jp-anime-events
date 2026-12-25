@@ -40,7 +40,6 @@
     "刀剣乱舞"
   ],
   "seen_event_ids": [
-    "ev-8cdb82d06655",
     "ev-dda2132de792",
     "ev-a3835f1ee86f",
     "ev-bb445d0a7649",
@@ -839,7 +838,8 @@
     "ev-eaa80805616f",
     "ev-a331fc8af200",
     "ev-307cf48fa13e",
-    "ev-f9e91792ae41"
+    "ev-f9e91792ae41",
+    "ev-88cf821dc6ef"
   ],
   "forced_new_event_ids": [],
   "regions": [],
