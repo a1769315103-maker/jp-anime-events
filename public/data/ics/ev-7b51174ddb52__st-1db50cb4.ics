@@ -1,0 +1,62 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:【可動素体】GENESIS×WIND TOYS「Genesis Emen×Wind T
+ oys 細マッチョ 超可動フィギュア男性素体 」1/12可動
+ フィギュア【予約開始】
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-7b51174ddb52-st-1db50cb4@anievent.jp
+DTSTAMP:20261226T084003Z
+DTSTART;TZID=Asia/Tokyo:20261226T060016
+DTEND;TZID=Asia/Tokyo:20261226T063016
+SUMMARY:【受付開始】【可動素体】GENESIS×WIND TOYS「Genesis
+  Emen×Wind Toys 細マッチョ 超可動フィギュア男性素体 
+ 」1/12可動フィギュア【予約開始】（予約受付）
+LOCATION:全国ホビーショップ・オンライン通販 (全国・
+ オンライン)
+DESCRIPTION:イベント: 【可動素体】GENESIS×WIND TOYS「Genesis
+  Emen×Wind Toys 細マッチョ 超可動フィギュア男性素体 
+ 」1/12可動フィギュア【予約開始】\n受付段階: 予約受
+ 付\n開催日:  予約受付中\n会場: 全国ホビーショップ
+ ・オンライン通販（全国・オンライン）\n受付開始: 2
+ 026/12/26 06:00 JST\n公式・チケットURL: https://figsoku.net/blog
+ -entry-545375.html
+URL:https://figsoku.net/blog-entry-545375.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 【可動素体】GENESIS×WIND TOYS「G
+ enesis Emen×Wind Toys 細マッチョ 超可動フィギュア男性
+ 素体 」1/12可動フィギュア【予約開始】
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 【可動素体】GENESIS×WIND T
+ OYS「Genesis Emen×Wind Toys 細マッチョ 超可動フィギュア
+ 男性素体 」1/12可動フィギュア【予約開始】
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 【可動素体】GE
+ NESIS×WIND TOYS「Genesis Emen×Wind Toys 細マッチョ 超可動フ
+ ィギュア男性素体 」1/12可動フィギュア【予約開始】
+END:VALARM
+END:VEVENT
+END:VCALENDAR
