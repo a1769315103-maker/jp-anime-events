@@ -1,0 +1,49 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「サンリオ」マイスウィートピアノが“鏡
+ 餅”に!?「未年」の主役が新コスで登場♪「サンリオ
+ ピューロランド」年末年始イベントが開催【12月26日~
+ 】
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-0531e1519f3d-eventday@anievent.jp
+DTSTAMP:20261226T124722Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20270113
+SUMMARY:【開催】「サンリオ」マイスウィートピアノが
+ “鏡餅”に!?「未年」の主役が新コスで登場♪「サン
+ リオピューロランド」年末年始イベントが開催【12月
+ 26日~】
+LOCATION:東京都 (東京都)
+DESCRIPTION:イベント: 「サンリオ」マイスウィートピア
+ ノが“鏡餅”に!?「未年」の主役が新コスで登場♪「
+ サンリオピューロランド」年末年始イベントが開催
+ 【12月26日~】\n時間: 詳細は公式記事参照\n会場: 東京
+ 都 (東京都)\nURL: https://animeanime.jp/article/2026/12/26/105982.h
+ tml
+URL:https://animeanime.jp/article/2026/12/26/105982.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 「サンリオ」マイスウィートピア
+ ノが“鏡餅”に!?「未年」の主役が新コスで登場♪「
+ サンリオピューロランド」年末年始イベントが開催
+ 【12月26日~】
+END:VALARM
+END:VEVENT
+END:VCALENDAR
