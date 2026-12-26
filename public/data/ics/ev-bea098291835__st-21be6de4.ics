@@ -1,0 +1,62 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:【アルター】東方Project アルカナちびこれく
+ しょん レミリア・スカーレット -Wheel of Fortune- スケ
+ ールフィギュア
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-bea098291835-st-21be6de4@anievent.jp
+DTSTAMP:20261227T020802Z
+DTSTART;TZID=Asia/Tokyo:20261224T120000
+DTEND;TZID=Asia/Tokyo:20261224T123000
+SUMMARY:【受付開始】【アルター】東方Project アルカナ
+ ちびこれくしょん レミリア・スカーレット -Wheel of Fo
+ rtune- スケールフィギュア（予約受付）
+LOCATION:あみあみ・アニメイト等 全国パートナーショ
+ ップ (全国・オンライン)
+DESCRIPTION:イベント: 【アルター】東方Project アルカナ
+ ちびこれくしょん レミリア・スカーレット -Wheel of Fo
+ rtune- スケールフィギュア\n受付段階: 予約受付\n開催
+ 日: 2027-11-01 2027年11月発売予定\n会場: あみあみ・アニ
+ メイト等 全国パートナーショップ（全国・オンライ
+ ン）\n受付開始: 2026/12/24 12:00 JST\n公式・チケットURL: h
+ ttps://alter-web.jp/products/668/
+URL:https://alter-web.jp/products/668/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 【アルター】東方Project アル
+ カナちびこれくしょん レミリア・スカーレット -Wheel
+  of Fortune- スケールフィギュア
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 【アルター】東方Project 
+ アルカナちびこれくしょん レミリア・スカーレット 
+ -Wheel of Fortune- スケールフィギュア
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 【アルター】
+ 東方Project アルカナちびこれくしょん レミリア・ス
+ カーレット -Wheel of Fortune- スケールフィギュア
+END:VALARM
+END:VEVENT
+END:VCALENDAR
