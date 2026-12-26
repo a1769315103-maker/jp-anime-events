@@ -1,0 +1,44 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ミュージカル「ヘタリア」シリーズ初 27年
+ 秋に2作品の連続上演が決定&出演者も発表
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-acb86046aa17-eventday@anievent.jp
+DTSTAMP:20261226T194549Z
+DTSTART;VALUE=DATE:20270905
+DTEND;VALUE=DATE:20270913
+SUMMARY:【開催】ミュージカル「ヘタリア」シリーズ初 
+ 27年秋に2作品の連続上演が決定&出演者も発表
+LOCATION:日本青年館ホール 原作:「ヘタリア World★Stars
+ 」日丸屋秀和(集英社 ジャンプコ (神奈川県)
+DESCRIPTION:イベント: ミュージカル「ヘタリア」シリー
+ ズ初 27年秋に2作品の連続上演が決定&出演者も発表\n
+ 時間: 詳細はSPICE・イープラス参照\n会場: 日本青年館
+ ホール 原作:「ヘタリア World★Stars」日丸屋秀和(集英
+ 社 ジャンプコ (神奈川県)\nURL: https://eplus.jp/sf/word/00000
+ 41139
+URL:https://eplus.jp/sf/word/0000041139
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: ミュージカル「ヘタリア」シリー
+ ズ初 27年秋に2作品の連続上演が決定&出演者も発表
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -22,20 +22,22 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-0531e1519f3d-eventday@anievent.jp
-DTSTAMP:20261226T124722Z
+DTSTAMP:20261226T194549Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20270113
 SUMMARY:【開催】「サンリオ」マイスウィートピアノが
  “鏡餅”に!?「未年」の主役が新コスで登場♪「サン
  リオピューロランド」年末年始イベントが開催【12月
  26日~】
-LOCATION:東京都 (東京都)
+LOCATION:」はどこだ? 第2位・「大阪城ホール」1位は...?
+ トップ12が発表! アクセスラン (東京都)
 DESCRIPTION:イベント: 「サンリオ」マイスウィートピア
  ノが“鏡餅”に!?「未年」の主役が新コスで登場♪「
  サンリオピューロランド」年末年始イベントが開催
- 【12月26日~】\n時間: 詳細は公式記事参照\n会場: 東京
- 都 (東京都)\nURL: https://animeanime.jp/article/2026/12/26/105982.h
- tml
+ 【12月26日~】\n時間: 詳細は公式記事参照\n会場: 」は
+ どこだ? 第2位・「大阪城ホール」1位は...?トップ12が
+ 発表! アクセスラン (東京都)\nURL: https://animeanime.jp/arti
+ cle/2026/12/26/105982.html
 URL:https://animeanime.jp/article/2026/12/26/105982.html
 BEGIN:VALARM
 ACTION:DISPLAY

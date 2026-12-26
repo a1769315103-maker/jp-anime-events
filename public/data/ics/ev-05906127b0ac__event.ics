@@ -1,0 +1,46 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:長崎『Sky Jamboree 2027』開催決定、夏・稲佐山
+ 開催はファイナル
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-05906127b0ac-eventday@anievent.jp
+DTSTAMP:20261226T194549Z
+DTSTART;VALUE=DATE:20270822
+DTEND;VALUE=DATE:20270823
+SUMMARY:【開催】長崎『Sky Jamboree 2027』開催決定、夏・
+ 稲佐山開催はファイナル
+LOCATION:で生まれたオーディエンスの皆さんの想いは、
+ 2028年からも新たな形で大切に繋いでいくことを (長
+ 崎県)
+DESCRIPTION:イベント: 長崎『Sky Jamboree 2027』開催決定、
+ 夏・稲佐山開催はファイナル\n時間: 詳細はSPICE・イ
+ ープラス参照\n会場: で生まれたオーディエンスの皆
+ さんの想いは、2028年からも新たな形で大切に繋いで
+ いくことを (長崎県)\nURL: https://eplus.jp/sf/word/0000018665?u
+ tm_source=spice.eplus.jp&utm_medium=referral&utm_campaign=351503
+URL:https://eplus.jp/sf/word/0000018665?utm_source=spice.eplus.jp&utm_me
+ dium=referral&utm_campaign=351503
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 長崎『Sky Jamboree 2027』開催決定、
+ 夏・稲佐山開催はファイナル
+END:VALARM
+END:VEVENT
+END:VCALENDAR

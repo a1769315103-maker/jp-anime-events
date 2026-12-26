@@ -1,0 +1,67 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:『アイカツスターズ!~星々のProgress~』新キャ
+ ラ“すぴか”声優は永瀬アンナ 富田美憂らが登壇す
+ る公開記念舞台挨拶の開催も決定
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-145d6b463ec3-st-d28347ce@anievent.jp
+DTSTAMP:20261226T194549Z
+DTSTART;TZID=Asia/Tokyo:20261222T180000
+DTEND;TZID=Asia/Tokyo:20261222T183000
+SUMMARY:【受付開始】『アイカツスターズ!~星々のProgress
+ ~』新キャラ“すぴか”声優は永瀬アンナ 富田美憂ら
+ が登壇する公開記念舞台挨拶の開催も決定（プレオ
+ ーダー受付期間）
+LOCATION:新宿バルト9(東京都新宿区新宿3丁目1-26 新宿三
+ 丁目イーストビル9階) 上映回:11: (東京都)
+DESCRIPTION:イベント: 『アイカツスターズ!~星々のProgress
+ ~』新キャラ“すぴか”声優は永瀬アンナ 富田美憂ら
+ が登壇する公開記念舞台挨拶の開催も決定\n受付段階
+ : プレオーダー受付期間\n開催日: 2027-01-22 全国劇場公
+ 開\n会場: 新宿バルト9(東京都新宿区新宿3丁目1-26 新
+ 宿三丁目イーストビル9階) 上映回:11:（東京都）\n受
+ 付開始: 2026/12/22 18:00 JST\n受付締切: 2027/01/05 23:59 JST\n
+ 当落発表: 2027/01/08 13:00 JST\n公式・チケットURL: https://e
+ plus.jp/aikatsustars-progress-movie/
+URL:https://eplus.jp/aikatsustars-progress-movie/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 『アイカツスターズ!~星々のPr
+ ogress~』新キャラ“すぴか”声優は永瀬アンナ 富田美
+ 憂らが登壇する公開記念舞台挨拶の開催も決定
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 『アイカツスターズ!~星
+ 々のProgress~』新キャラ“すぴか”声優は永瀬アンナ 
+ 富田美憂らが登壇する公開記念舞台挨拶の開催も決
+ 定
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 『アイカツス
+ ターズ!~星々のProgress~』新キャラ“すぴか”声優は永
+ 瀬アンナ 富田美憂らが登壇する公開記念舞台挨拶の
+ 開催も決定
+END:VALARM
+END:VEVENT
+END:VCALENDAR

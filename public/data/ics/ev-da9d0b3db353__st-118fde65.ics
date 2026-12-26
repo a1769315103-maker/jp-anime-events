@@ -1,0 +1,60 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:【ノーゲーム・ノーライフ】プライム1スタ
+ ジオ「白」1/1等身大フィギュア【予約開始】
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-da9d0b3db353-st-118fde65@anievent.jp
+DTSTAMP:20261226T194549Z
+DTSTART;TZID=Asia/Tokyo:20261226T163626
+DTEND;TZID=Asia/Tokyo:20261226T170626
+SUMMARY:【受付開始】【ノーゲーム・ノーライフ】プラ
+ イム1スタジオ「白」1/1等身大フィギュア【予約開始
+ 】（予約受付）
+LOCATION:全国ホビーショップ・オンライン通販 (全国・
+ オンライン)
+DESCRIPTION:イベント: 【ノーゲーム・ノーライフ】プラ
+ イム1スタジオ「白」1/1等身大フィギュア【予約開始
+ 】\n受付段階: 予約受付\n開催日:  予約受付中\n会場: 
+ 全国ホビーショップ・オンライン通販（全国・オン
+ ライン）\n受付開始: 2026/12/26 16:36 JST\n公式・チケット
+ URL: https://figsoku.net/blog-entry-534208.html
+URL:https://figsoku.net/blog-entry-534208.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 【ノーゲーム・ノーライフ】
+ プライム1スタジオ「白」1/1等身大フィギュア【予約
+ 開始】
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 【ノーゲーム・ノーライ
+ フ】プライム1スタジオ「白」1/1等身大フィギュア【
+ 予約開始】
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 【ノーゲーム
+ ・ノーライフ】プライム1スタジオ「白」1/1等身大フ
+ ィギュア【予約開始】
+END:VALARM
+END:VEVENT
+END:VCALENDAR
