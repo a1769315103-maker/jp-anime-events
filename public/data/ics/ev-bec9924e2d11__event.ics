@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:フィギュア「PERIHAPI! おきがえちゅう ピアプ
+ ロキャラクターズ 2」2027年1月発売。「KAITO」「MEIKO」
+ 「雪ミク」が新たに登場
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-bec9924e2d11-eventday@anievent.jp
+DTSTAMP:20261229T052840Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:【開催】フィギュア「PERIHAPI! おきがえちゅう 
+ ピアプロキャラクターズ 2」2027年1月発売。「KAITO」
+ 「MEIKO」「雪ミク」が新たに登場
+LOCATION:各メーカー公式通販・ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: フィギュア「PERIHAPI! おきがえちゅ
+ う ピアプロキャラクターズ 2」2027年1月発売。「KAITO
+ 」「MEIKO」「雪ミク」が新たに登場\n時間: 2027年1月発
+ 売\n会場: 各メーカー公式通販・ホビーショップ (全
+ 国・オンライン)\nURL: https://hobby.watch.impress.co.jp/docs/new
+ s/2164990.html
+URL:https://hobby.watch.impress.co.jp/docs/news/2164990.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: フィギュア「PERIHAPI! おきがえちゅ
+ う ピアプロキャラクターズ 2」2027年1月発売。「KAITO
+ 」「MEIKO」「雪ミク」が新たに登場
+END:VALARM
+END:VEVENT
+END:VCALENDAR
