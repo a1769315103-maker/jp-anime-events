@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:「ダンガンロンパシリーズ」より「七海 千
+ 秋」が「天使と悪魔」をテーマにしたイラスト姿で
+ フィギュア化
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-92f8a9839576-eventday@anievent.jp
+DTSTAMP:20261229T130631Z
+DTSTART;VALUE=DATE:20271001
+DTEND;VALUE=DATE:20271002
+SUMMARY:【開催】「ダンガンロンパシリーズ」より「七
+ 海 千秋」が「天使と悪魔」をテーマにしたイラスト
+ 姿でフィギュア化
+LOCATION:各メーカー公式通販・ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: 「ダンガンロンパシリーズ」より
+ 「七海 千秋」が「天使と悪魔」をテーマにしたイラ
+ スト姿でフィギュア化\n時間: 2027年10月発送予定\n会
+ 場: 各メーカー公式通販・ホビーショップ (全国・オ
+ ンライン)\nURL: https://hobby.watch.impress.co.jp/docs/news/2167451
+ .html
+URL:https://hobby.watch.impress.co.jp/docs/news/2167451.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 「ダンガンロンパシリーズ」より
+ 「七海 千秋」が「天使と悪魔」をテーマにしたイラ
+ スト姿でフィギュア化
+END:VALARM
+END:VEVENT
+END:VCALENDAR

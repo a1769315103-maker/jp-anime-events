@@ -1,0 +1,64 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:にじさんじの加賀美ハヤトさんをライブの
+ 世界観たっぷりに再現した1/7スケールフィギュアが
+ 登場F:NEXから2027年10月発売予定
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-012609657298-st-7a2f29bf@anievent.jp
+DTSTAMP:20261229T130631Z
+DTSTART;TZID=Asia/Tokyo:20261229T100000
+DTEND;TZID=Asia/Tokyo:20261229T103000
+SUMMARY:【受付開始】にじさんじの加賀美ハヤトさんを
+ ライブの世界観たっぷりに再現した1/7スケールフィ
+ ギュアが登場F:NEXから2027年10月発売予定（予約受付）
+LOCATION:各メーカー公式通販・ホビーショップ (全国・
+ オンライン)
+DESCRIPTION:イベント: にじさんじの加賀美ハヤトさんを
+ ライブの世界観たっぷりに再現した1/7スケールフィ
+ ギュアが登場F:NEXから2027年10月発売予定\n受付段階: 
+ 予約受付\n開催日: 2027-10-01 2027年10月発売予定\n会場: 
+ 各メーカー公式通販・ホビーショップ（全国・オン
+ ライン）\n受付開始: 2026/12/29 10:00 JST\n受付締切: 2027/01
+ /27 23:59 JST\n公式・チケットURL: https://hobby.watch.impress.co
+ .jp/docs/news/2168441.html
+URL:https://hobby.watch.impress.co.jp/docs/news/2168441.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: にじさんじの加賀美ハヤトさ
+ んをライブの世界観たっぷりに再現した1/7スケール
+ フィギュアが登場F:NEXから2027年10月発売予定
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: にじさんじの加賀美ハヤ
+ トさんをライブの世界観たっぷりに再現した1/7スケ
+ ールフィギュアが登場F:NEXから2027年10月発売予定
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: にじさんじの
+ 加賀美ハヤトさんをライブの世界観たっぷりに再現
+ した1/7スケールフィギュアが登場F:NEXから2027年10月発
+ 売予定
+END:VALARM
+END:VEVENT
+END:VCALENDAR
