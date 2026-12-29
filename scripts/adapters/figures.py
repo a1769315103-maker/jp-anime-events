@@ -1,13 +1,12 @@
 # -*- coding: utf-8 -*-
 """
-日本人物类手办精品多源采集适配器（严格遵循 robots.txt 合规要求，已移除電撃ホビー与にじめん）：
+日本人物类手办精品多源采集适配器（严格遵循 robots.txt 合规要求，已移除電撃ホビー、にじめん与メガホビ）：
   1) fig速 RSS（最快开订/今日发售提醒，单轮最多 50 条，自动升级去除 -200x150 后缀拿高清原图）
   2) HOBBY Watch RDF（Impress官方，读取前 20 篇正文提取「受注期間：開始～締切」与高清产品大图）
   3) GSC 公式（カホタンブログ RSS：直连 Good Smile / Max Factory / FREEing 主打粘土人・figma・比例手办与官图）
   4) FURYU HOBBY MALL JSON（F:NEX / TENITOL 官方新品与高清官图）
   5) KDcolle 公式（KADOKAWA 角川官方比例手办新品与发售月）
-  6) メガホビ MegaHouse 発売カレンダー（G.E.M. / るかっぷ Lookup / P.O.P 按月发售日程）
-  7) ALTER アルター 公式サイト（高精度收藏级比例手办新作与开订情報）
+  6) ALTER アルター 公式サイト（高精度收藏级比例手办新作与开订情報）
 """
 
 from __future__ import annotations
@@ -61,16 +60,15 @@ FIGURE_EXCLUDE_KEYWORDS = [
 
 
 class FigureAdapter(BaseAdapter):
-    """聚合 7 个合规手办媒体与大厂官网，自动提取「予約受付（開始～締切）」多阶段时间线与高清产品图。"""
+    """聚合 6 个合规手办媒体与大厂官网，自动提取「予約受付（開始～締切）」多阶段时间线与高清产品图。"""
 
-    name = "フィギュア統合（fig速・HOBBY Watch・GSC・FURYU・KDcolle・メガホビ・ALTER）"
+    name = "フィギュア統合（fig速・HOBBY Watch・GSC・FURYU・KDcolle・ALTER）"
     FIGSOKU_FEED = "https://figsoku.net/feed"
     HOBBY_WATCH_RDF = "https://hobby.watch.impress.co.jp/data/rss/1.0/hbw/feed.rdf"
     GSC_KAHOTAN_FEED = "https://rssblog.ameba.jp/gsc-mikatan/rss20.xml"
     FURYU_HM_JSON = "https://furyu-hm.com/products.json?limit=40"
     KDCOLLE_URL = "https://kdcolle.kadokawa.co.jp/product/"
     KDCOLLE_ORIGIN = "https://kdcolle.kadokawa.co.jp"
-    MEGAHOBBY_URL = "https://www.megahobby.jp/products/sale_calender/"
     ALTER_ORIGIN = "https://alter-web.jp"
     request_interval = 0.55
 
@@ -88,7 +86,6 @@ class FigureAdapter(BaseAdapter):
             self._collect_gsc_official,
             self._collect_furyu_hm,
             self._collect_kdcolle,
-            self._collect_megahobby,
             self._collect_alter,
         ):
             try:

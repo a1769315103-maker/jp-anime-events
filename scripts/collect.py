@@ -396,8 +396,8 @@ def run_collection(
     events_path = output_dir / "events.json"
 
     # 读取上一次有效数据：既用于单源失败降级，也用于保留历史 first_seen_at 与已补全的完整标题/详情
-    # 同时剔除已下线数据源（コラボカフェ / ピロト / ゲーマーズ），避免旧数据残留或被重新带回
-    retired_sources = {"コラボカフェ", "ピロト", "ゲーマーズ"}
+    # 同时剔除已下线数据源（コラボカフェ / ピロト / ゲーマーズ / メガホビ），避免旧数据残留或被重新带回
+    retired_sources = {"コラボカフェ", "ピロト", "ゲーマーズ", "メガホビ"}
     prev_payload = load_json_safe(events_path, {})
     raw_prev_events = prev_payload.get("events", []) if isinstance(prev_payload, dict) else []
     prev_events = [
