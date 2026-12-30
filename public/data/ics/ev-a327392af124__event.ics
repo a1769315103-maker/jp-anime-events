@@ -1,0 +1,51 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ジミー大西の大規模原画展『ホームタウン
+ 』が京都で開催中ーー「キャンバスからはみ出せ」
+ 岡本太郎の言葉を胸に描いた巨大絵画も
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-a327392af124-eventday@anievent.jp
+DTSTAMP:20261230T202846Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20270208
+SUMMARY:【開催】ジミー大西の大規模原画展『ホームタ
+ ウン』が京都で開催中ーー「キャンバスからはみ出
+ せ」岡本太郎の言葉を胸に描いた巨大絵画も
+LOCATION:に、じぶんがずーっと住んでるつもりになって
+ 、絵を描くんです」という想いをもとに生み出され
+ た (京都府)
+DESCRIPTION:イベント: ジミー大西の大規模原画展『ホー
+ ムタウン』が京都で開催中ーー「キャンバスからは
+ み出せ」岡本太郎の言葉を胸に描いた巨大絵画も\n時
+ 間: 詳細はSPICE・イープラス参照\n会場: に、じぶんが
+ ずーっと住んでるつもりになって、絵を描くんです
+ 」という想いをもとに生み出された (京都府)\nURL: http
+ s://eplus.jp/sf/detail/4103690001-P0030005P021001?P1=0175&utm_source=sp
+ ice.eplus.jp&utm_medium=referral&utm_campaign=351114
+URL:https://eplus.jp/sf/detail/4103690001-P0030005P021001?P1=0175&utm_so
+ urce=spice.eplus.jp&utm_medium=referral&utm_campaign=351114
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: ジミー大西の大規模原画展『ホー
+ ムタウン』が京都で開催中ーー「キャンバスからは
+ み出せ」岡本太郎の言葉を胸に描いた巨大絵画も
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,45 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:劇場版30弾公開&30周年記念『名探偵コナン 
+ スペシャルコンサート2027』が大阪・東京で開催決定
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-1ef34134425b-eventday@anievent.jp
+DTSTAMP:20261230T202846Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:【開催】劇場版30弾公開&30周年記念『名探偵コ
+ ナン スペシャルコンサート2027』が大阪・東京で開催
+ 決定
+LOCATION:Asueアリーナ大阪 東京公演|5月1日(土)17:00開演・
+ 2日(日)15:00開演 会 (大阪府)
+DESCRIPTION:イベント: 劇場版30弾公開&30周年記念『名探
+ 偵コナン スペシャルコンサート2027』が大阪・東京で
+ 開催決定\n時間: 詳細はSPICE・イープラス参照\n会場: A
+ sueアリーナ大阪 東京公演|5月1日(土)17:00開演・2日(日)
+ 15:00開演 会 (大阪府)\nURL: https://eplus.jp/sf/law/privacy
+URL:https://eplus.jp/sf/law/privacy
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 劇場版30弾公開&30周年記念『名探
+ 偵コナン スペシャルコンサート2027』が大阪・東京で
+ 開催決定
+END:VALARM
+END:VEVENT
+END:VCALENDAR

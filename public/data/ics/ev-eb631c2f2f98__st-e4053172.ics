@@ -1,0 +1,65 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ミュージカル「東京リベンジャーズ」#3、キ
+ ャストコメントが到着 花垣武道役・富本惣昭、柴 大
+ 寿役・北園 涼ら6名が意気込みを語る
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-eb631c2f2f98-st-e4053172@anievent.jp
+DTSTAMP:20261230T202846Z
+DTSTART;TZID=Asia/Tokyo:20270111T100000
+DTEND;TZID=Asia/Tokyo:20270111T103000
+SUMMARY:【受付開始】ミュージカル「東京リベンジャー
+ ズ」#3、キャストコメントが到着 花垣武道役・富本
+ 惣昭、柴 大寿役・北園 涼ら6名が意気込みを語る（
+ オフィシャル2次先行）
+LOCATION:東京都 (東京都)
+DESCRIPTION:イベント: ミュージカル「東京リベンジャー
+ ズ」#3、キャストコメントが到着 花垣武道役・富本
+ 惣昭、柴 大寿役・北園 涼ら6名が意気込みを語る\n受
+ 付段階: オフィシャル2次先行\n開催日: 2027-08-24 詳細
+ はSPICE・イープラス参照\n会場: 東京都（東京都）\n受
+ 付開始: 2027/01/11 10:00 JST\n公式・チケットURL: https://eplu
+ s.jp/revengers-stage3-of/
+URL:https://eplus.jp/revengers-stage3-of/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: ミュージカル「東京リベンジ
+ ャーズ」#3、キャストコメントが到着 花垣武道役・
+ 富本惣昭、柴 大寿役・北園 涼ら6名が意気込みを語
+ る
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: ミュージカル「東京リベ
+ ンジャーズ」#3、キャストコメントが到着 花垣武道
+ 役・富本惣昭、柴 大寿役・北園 涼ら6名が意気込み
+ を語る
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: ミュージカル
+ 「東京リベンジャーズ」#3、キャストコメントが到着
+  花垣武道役・富本惣昭、柴 大寿役・北園 涼ら6名が
+ 意気込みを語る
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:高橋洋子、アジアツアー『YOKO TAKAHASHI EVANGELI
+ ON Live Tour 夜想曲-Nocturne-』ファイナルとなる東京公演
+ の開催が決定
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-401f54b248c3-eventday@anievent.jp
+DTSTAMP:20261230T202846Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:【開催】高橋洋子、アジアツアー『YOKO TAKAHASHI E
+ VANGELION Live Tour 夜想曲-Nocturne-』ファイナルとなる東
+ 京公演の開催が決定
+LOCATION:品川プリンス ステラボール(〒108-8611 東京都港
+ 区高輪4-10-30 品川プリンス (東京都)
+DESCRIPTION:イベント: 高橋洋子、アジアツアー『YOKO TAKAH
+ ASHI EVANGELION Live Tour 夜想曲-Nocturne-』ファイナルとな
+ る東京公演の開催が決定\n時間: 詳細はSPICE・イープ
+ ラス参照\n会場: 品川プリンス ステラボール(〒108-8611
+  東京都港区高輪4-10-30 品川プリンス (東京都)\nURL: http
+ s://eplus.jp/yoko-takahashi/
+URL:https://eplus.jp/yoko-takahashi/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 高橋洋子、アジアツアー『YOKO TAKAH
+ ASHI EVANGELION Live Tour 夜想曲-Nocturne-』ファイナルとな
+ る東京公演の開催が決定
+END:VALARM
+END:VEVENT
+END:VCALENDAR
