@@ -1,0 +1,71 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:『声グラゼミナール ~業界のいろは学びまSHO
+ W~』第三弾が2027年2月13日(土)に開催決定!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-da124fe056cf-st-424aa671@anievent.jp
+DTSTAMP:20261231T082009Z
+DTSTART;TZID=Asia/Tokyo:20270108T190000
+DTEND;TZID=Asia/Tokyo:20270108T193000
+SUMMARY:【受付開始】『声グラゼミナール ~業界のいろ
+ は学びまSHOW~』第三弾が2027年2月13日(土)に開催決定!
+ （先行販売）
+LOCATION:は東京・全電通労働会館にて開催いたします (
+ 東京都)
+DESCRIPTION:イベント: 『声グラゼミナール ~業界のいろ
+ は学びまSHOW~』第三弾が2027年2月13日(土)に開催決定!\n
+ 受付段階: 先行販売\n開催日: 2027-02-13 詳細は公式記事
+ 参照\n会場: は東京・全電通労働会館にて開催いたし
+ ます（東京都）\n受付開始: 2027/01/08 19:00 JST\n受付締切
+ : 2027/01/24 23:59 JST\n公式・チケットURL: https://seigura.com/n
+ ews/180577/?utm_source=rss&utm_medium=rss&utm_campaign=%25e3%2580%258e%
+ 25e5%25a3%25b0%25e3%2582%25b0%25e3%2583%25a9%25e3%2582%25bc%25e3%2583%2
+ 59f%25e3%2583%258a%25e3%2583%25bc%25e3%2583%25ab-%25ef%25bd%259e%25e6%2
+ 5a5%25ad%25e7%2595%258c%25e3%2581%25ae%25e3%2581%2584%25e3%2582%258d%25
+ e3%2581%25af%25e5%25ad%25a6%25e3%2581%25b3%25e3%2581%25beshow%25ef%25bd
+ %259e%25e3%2580%258f-2
+URL:https://seigura.com/news/180577/?utm_source=rss&utm_medium=rss&utm_c
+ ampaign=%25e3%2580%258e%25e5%25a3%25b0%25e3%2582%25b0%25e3%2583%25a9%25
+ e3%2582%25bc%25e3%2583%259f%25e3%2583%258a%25e3%2583%25bc%25e3%2583%25a
+ b-%25ef%25bd%259e%25e6%25a5%25ad%25e7%2595%258c%25e3%2581%25ae%25e3%258
+ 1%2584%25e3%2582%258d%25e3%2581%25af%25e5%25ad%25a6%25e3%2581%25b3%25e3
+ %2581%25beshow%25ef%25bd%259e%25e3%2580%258f-2
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日受付開始: 『声グラゼミナール ~業界の
+ いろは学びまSHOW~』第三弾が2027年2月13日(土)に開催決
+ 定!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT1H
+DESCRIPTION:1時間後に受付開始: 『声グラゼミナール ~業
+ 界のいろは学びまSHOW~』第三弾が2027年2月13日(土)に開
+ 催決定!
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:まもなく受付開始（15分前）: 『声グラゼミ
+ ナール ~業界のいろは学びまSHOW~』第三弾が2027年2月13
+ 日(土)に開催決定!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,59 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:2027年1月16日(土)開催『謎を解け!ミステリー
+ ファイル』にNTTドコモ・dバリューパス会員をご招待!
+ またイベントの生配信も決定!!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-a80ec6dae3f3-eventday@anievent.jp
+DTSTAMP:20261231T082009Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:【開催】2027年1月16日(土)開催『謎を解け!ミステ
+ リーファイル』にNTTドコモ・dバリューパス会員をご
+ 招待!またイベントの生配信も決定!!
+LOCATION:で目撃してください! 現地チケット完売につき
+ 、dバリューパス会員を対象に昼の部・夜の (全国・
+ オンライン)
+DESCRIPTION:イベント: 2027年1月16日(土)開催『謎を解け!ミ
+ ステリーファイル』にNTTドコモ・dバリューパス会員
+ をご招待!またイベントの生配信も決定!!\n時間: 詳細
+ は公式記事参照\n会場: で目撃してください! 現地チ
+ ケット完売につき、dバリューパス会員を対象に昼の
+ 部・夜の (全国・オンライン)\nURL: https://seigura.com/news/
+ 180614/?utm_source=rss&utm_medium=rss&utm_campaign=2027%25e5%25b9%25b41
+ %25e6%259c%258816%25e6%2597%25a5%25ef%25bc%2588%25e5%259c%259f%25ef%25b
+ c%2589%25e9%2596%258b%25e5%2582%25ac%25e3%2580%258e%25e8%25ac%258e%25e3
+ %2582%2592%25e8%25a7%25a3%25e3%2581%2591%25ef%25bc%2581%25e3%2583%259f%
+ 25e3%2582%25b9%25e3%2583%2586%25e3%2583%25aa%25e3%2583%25bc%25e3%2583%2
+ 595%25e3%2582%25a1
+URL:https://seigura.com/news/180614/?utm_source=rss&utm_medium=rss&utm_c
+ ampaign=2027%25e5%25b9%25b41%25e6%259c%258816%25e6%2597%25a5%25ef%25bc%
+ 2588%25e5%259c%259f%25ef%25bc%2589%25e9%2596%258b%25e5%2582%25ac%25e3%2
+ 580%258e%25e8%25ac%258e%25e3%2582%2592%25e8%25a7%25a3%25e3%2581%2591%25
+ ef%25bc%2581%25e3%2583%259f%25e3%2582%25b9%25e3%2583%2586%25e3%2583%25a
+ a%25e3%2583%25bc%25e3%2583%2595%25e3%2582%25a1
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 2027年1月16日(土)開催『謎を解け!ミ
+ ステリーファイル』にNTTドコモ・dバリューパス会員
+ をご招待!またイベントの生配信も決定!!
+END:VALARM
+END:VEVENT
+END:VCALENDAR
