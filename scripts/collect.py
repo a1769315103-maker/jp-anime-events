@@ -373,16 +373,27 @@ def run_collection(
     events_path = output_dir / "events.json"
 
     # 读取上一次有效数据：既用于单源失败降级，也用于保留历史 first_seen_at 与已补全的完整标题/详情
-    # 同时剔除已下线数据源（コラボカフェ / ピロト / ゲーマーズ / メガホビ），避免旧数据残留或被重新带回
+    # 同时剔除已下线数据源（コラボカフェ / ピロト / ゲーマーズ / メガホビ），避免旧数据或合并残留阶段被重新带回
     retired_sources = {"コラボカフェ", "ピロト", "ゲーマーズ", "メガホビ"}
+    retired_domains = ("collabo-cafe.com", "piro-to.com", "gamers.co.jp", "megahobby.jp")
     prev_payload = load_json_safe(events_path, {})
     raw_prev_events = prev_payload.get("events", []) if isinstance(prev_payload, dict) else []
     prev_events = [
         e for e in raw_prev_events
         if isinstance(e, dict) and str(e.get("source") or "") not in retired_sources
     ]
-    # 清理此前跨源借图给 あみあみニュース 误配的非 amiami.jp 域名图片，避免继续沿用错图
     for e in prev_events:
+        # 清洗多源合并条目中已下线来源名与对应的残留票务阶段（如旧 コラボカフェ 侧边栏错抓的假票务日期）
+        src_parts = [p.strip() for p in str(e.get("source") or "").split("/") if p.strip()]
+        clean_parts = [p for p in src_parts if p not in retired_sources]
+        if clean_parts and len(clean_parts) != len(src_parts):
+            e["source"] = " / ".join(clean_parts)
+        if isinstance(e.get("ticket_stages"), list):
+            e["ticket_stages"] = [
+                st for st in e["ticket_stages"]
+                if not any(d in str(st.get("url") or "") for d in retired_domains)
+            ]
+        # 清理此前跨源借图给 あみあみニュース 误配的非 amiami.jp 域名图片，避免继续沿用错图
         if e.get("source") == "あみあみニュース":
             img = str(e.get("image_url") or "")
             if img and "amiami.jp" not in img:
