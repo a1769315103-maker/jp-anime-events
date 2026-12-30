@@ -113,18 +113,29 @@ export const EventCard: React.FC<EventCardProps> = ({
     onNotify('カレンダーファイル（.ics）を開きました（開始1日前・1時間前・15分前通知付）');
   };
 
-  // 按活动类型区分简洁日期前缀与未定文案（保持折叠卡片简洁，一眼分清举办/会期/公开/发售）
-  const dateMeta =
-    event.category === 'movie'
-      ? { prefix: '公開', tbd: '公開日未定', detailLabel: '公開日' }
-      : event.category === 'figure'
-        ? { prefix: '発売', tbd: '発売時期未定', detailLabel: '発売予定' }
-        : event.category === 'exhibition'
-          ? { prefix: '会期', tbd: '会期未定', detailLabel: '会期' }
-          : { prefix: '開催', tbd: '日程未定', detailLabel: '開催日' };
+  const isMovie = event.category === 'movie';
+  const todayJstYmd = (() => {
+    const d = new Date(nowMs + 9 * 3600 * 1000);
+    return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+  })();
+  const currentJstYear = todayJstYmd.slice(0, 4);
 
-  const fmtCompactYmd = (ymd: string) =>
-    ymd.replace(/^\d{4}-0?/, '').replace(/-0?/, '/');
+  // 按活动类型区分简洁日期前缀与未定文案（保持折叠卡片简洁，一眼分清举办/会期/公开/发售）
+  const dateMeta = isMovie
+    ? { prefix: '公開', tbd: '公開日未定', detailLabel: '公開日' }
+    : event.category === 'figure'
+      ? { prefix: '発売', tbd: '発売時期未定', detailLabel: '発売予定' }
+      : event.category === 'exhibition'
+        ? { prefix: '会期', tbd: '会期未定', detailLabel: '会期' }
+        : { prefix: '開催', tbd: '日程未定', detailLabel: '開催日' };
+
+  const fmtCompactYmd = (ymd: string, showNextYear = false) => {
+    if (showNextYear && ymd.slice(0, 4) !== currentJstYear) {
+      const [yy, mm, dd] = ymd.split('-');
+      return `${yy}/${Number(mm)}/${Number(dd)}`;
+    }
+    return ymd.replace(/^\d{4}-0?/, '').replace(/-0?/, '/');
+  };
 
   let compactDate = dateMeta.tbd;
   if (event.event_date) {
@@ -136,11 +147,23 @@ export const EventCard: React.FC<EventCardProps> = ({
       const [yy, mm] = event.event_date.split('-');
       compactDate = `${dateMeta.prefix} ${yy}/${Number(mm)}月`;
     } else if (event.event_end_date && event.event_end_date !== event.event_date) {
-      compactDate = `${dateMeta.prefix} ${fmtCompactYmd(event.event_date)}〜${fmtCompactYmd(event.event_end_date)}`;
+      compactDate = `${dateMeta.prefix} ${fmtCompactYmd(event.event_date, isMovie)}〜${fmtCompactYmd(event.event_end_date, isMovie)}`;
     } else {
-      compactDate = `${dateMeta.prefix} ${fmtCompactYmd(event.event_date)}`;
+      compactDate = `${dateMeta.prefix} ${fmtCompactYmd(event.event_date, isMovie)}`;
     }
   }
+
+  const movieReleaseStatus = !event.event_date
+    ? '公開日未定'
+    : event.event_date <= todayJstYmd
+      ? '公開中'
+      : '公開予定';
+  const showMovieVenue =
+    !isMovie ||
+    (Boolean(event.venue) && !/全国|劇場|映画館|未定|詳細ページ/.test(event.venue));
+  const showPrefBadge =
+    !isMovie ||
+    (Boolean(event.prefecture) && event.prefecture !== '全国・オンライン' && event.prefecture !== '未定');
 
   const hasCountdown =
     primary.status === 'upcoming_soon' ||
@@ -227,22 +250,37 @@ export const EventCard: React.FC<EventCardProps> = ({
             {event.title}
           </h3>
 
-          {/* 第 2 行：票务状态徽章 + 精简倒计时 + 举办日 + 都道府県 */}
+          {/* 第 2 行：电影显示专属公开状态与公开日；其他活动显示票务状态 + 倒计时 + 举办日 + 都道府県 */}
           <div className="banner-meta">
-            <span className={`status-pill status-pill--sm status-pill--${primary.status}`}>
-              {STATUS_LABELS[primary.status]}
-            </span>
-            {hasCountdown && primary.stage && (
-              <span className="banner-countdown">
-                <Clock size={11} />
-                {primary.countdownText}
-              </span>
+            {isMovie ? (
+              <>
+                <span className="cat-badge cat-badge--movie">{movieReleaseStatus}</span>
+                <span className="banner-date">{compactDate}</span>
+                {showPrefBadge && (
+                  <span className="banner-pref">
+                    <MapPin size={10} />
+                    {event.prefecture}
+                  </span>
+                )}
+              </>
+            ) : (
+              <>
+                <span className={`status-pill status-pill--sm status-pill--${primary.status}`}>
+                  {STATUS_LABELS[primary.status]}
+                </span>
+                {hasCountdown && primary.stage && (
+                  <span className="banner-countdown">
+                    <Clock size={11} />
+                    {primary.countdownText}
+                  </span>
+                )}
+                <span className="banner-date">{compactDate}</span>
+                <span className="banner-pref">
+                  <MapPin size={10} />
+                  {event.prefecture}
+                </span>
+              </>
             )}
-            <span className="banner-date">{compactDate}</span>
-            <span className="banner-pref">
-              <MapPin size={10} />
-              {event.prefecture}
-            </span>
           </div>
           </div>
         </div>
@@ -309,10 +347,12 @@ export const EventCard: React.FC<EventCardProps> = ({
               <span className={`cat-badge cat-badge--${event.category}`}>
                 {CATEGORY_LABELS[event.category]}
               </span>
-              <span className="pref-badge">
-                <MapPin size={11} />
-                {event.region}・{event.prefecture}
-              </span>
+              {showPrefBadge && (
+                <span className="pref-badge">
+                  <MapPin size={11} />
+                  {event.region}・{event.prefecture}
+                </span>
+              )}
             </div>
 
             <div className="detail-quick-btns">
@@ -337,7 +377,7 @@ export const EventCard: React.FC<EventCardProps> = ({
               <button
                 type="button"
                 className="btn-cal btn-cal--sm"
-                onClick={() => handleAddCalendar(primary.stage)}
+                onClick={() => handleAddCalendar(isMovie ? null : primary.stage)}
               >
                 <CalendarPlus size={14} />
                 <span>カレンダー</span>
@@ -355,10 +395,12 @@ export const EventCard: React.FC<EventCardProps> = ({
                 {event.event_time ? `・${event.event_time}` : ''}
               </span>
             </div>
-            <div className="meta-row">
-              <span className="meta-label">会場</span>
-              <span className="meta-value">{event.venue}</span>
-            </div>
+            {showMovieVenue && (
+              <div className="meta-row">
+                <span className="meta-label">会場</span>
+                <span className="meta-value">{event.venue}</span>
+              </div>
+            )}
           </div>
 
           {event.updates && event.updates.length > 0 && (
@@ -397,34 +439,36 @@ export const EventCard: React.FC<EventCardProps> = ({
             </div>
           )}
 
-          {/* 当前最紧迫票务阶段 */}
-          <div className={`stage-highlight stage-highlight--${primary.status}`}>
-            <div className="stage-highlight__top">
-              <span className={`status-pill status-pill--${primary.status}`}>
-                {STATUS_LABELS[primary.status]}
-              </span>
-              <span className="stage-highlight__name">
-                {primary.stage
-                  ? primary.stage.name
-                  : event.category === 'figure'
-                    ? '予約情報'
-                    : 'チケット情報'}
-              </span>
-            </div>
-            <div className="stage-highlight__countdown">
-              <Clock size={14} />
-              <span>
-                {primary.countdownPrefix && <strong>{primary.countdownPrefix} </strong>}
-                {primary.countdownText}
-              </span>
-            </div>
-            {primary.stage && (
-              <div className="stage-highlight__period">
-                受付：{formatJstShort(primary.stage.start_at)} 〜{' '}
-                {formatJstEnd(primary.stage.end_at, primary.stage.start_at)}
+          {/* 当前最紧迫票务阶段（电影卡片不展示通用票务卡片，只保留纯电影情报） */}
+          {!isMovie && (
+            <div className={`stage-highlight stage-highlight--${primary.status}`}>
+              <div className="stage-highlight__top">
+                <span className={`status-pill status-pill--${primary.status}`}>
+                  {STATUS_LABELS[primary.status]}
+                </span>
+                <span className="stage-highlight__name">
+                  {primary.stage
+                    ? primary.stage.name
+                    : event.category === 'figure'
+                      ? '予約情報'
+                      : 'チケット情報'}
+                </span>
               </div>
-            )}
-          </div>
+              <div className="stage-highlight__countdown">
+                <Clock size={14} />
+                <span>
+                  {primary.countdownPrefix && <strong>{primary.countdownPrefix} </strong>}
+                  {primary.countdownText}
+                </span>
+              </div>
+              {primary.stage && (
+                <div className="stage-highlight__period">
+                  受付：{formatJstShort(primary.stage.start_at)} 〜{' '}
+                  {formatJstEnd(primary.stage.end_at, primary.stage.start_at)}
+                </div>
+              )}
+            </div>
+          )}
 
           {/* 完整多阶段票务时间线 */}
           <div className="timeline-panel">
@@ -475,11 +519,11 @@ export const EventCard: React.FC<EventCardProps> = ({
                   );
                 })}
               </ol>
-            ) : (
+            ) : !isMovie ? (
               <div className="timeline-empty">
                 現在、詳細な先行・一般受付スケジュールは未登録です。公式サイトをご確認ください。
               </div>
-            )}
+            ) : null}
 
             {event.tags.length > 0 && (
               <div className="tag-list">
