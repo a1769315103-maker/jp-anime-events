@@ -1,0 +1,43 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ガールズバンドクライ THE MOVIE 2027年5月21日
+ 公開! あらすじ・スタッフ・キャスト
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-f67bc3c87563-eventday@anievent.jp
+DTSTAMP:20261230T113445Z
+DTSTART;VALUE=DATE:20270521
+DTEND;VALUE=DATE:20270522
+SUMMARY:【開催】ガールズバンドクライ THE MOVIE 2027年5月
+ 21日公開! あらすじ・スタッフ・キャスト
+LOCATION:12月4日より開催! 期間 : 2026年12月4日〜12月13日 
+ 「ガールズバンド (東京都)
+DESCRIPTION:イベント: ガールズバンドクライ THE MOVIE 2027
+ 年5月21日公開! あらすじ・スタッフ・キャスト\n時間:
+  全国劇場公開\n会場: 12月4日より開催! 期間 : 2026年12
+ 月4日〜12月13日 「ガールズバンド (東京都)\nURL: https:/
+ /www.animatetimes.com/tag/details.php?id=26836
+URL:https://www.animatetimes.com/tag/details.php?id=26836
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: ガールズバンドクライ THE MOVIE 2027
+ 年5月21日公開! あらすじ・スタッフ・キャスト
+END:VALARM
+END:VEVENT
+END:VCALENDAR
