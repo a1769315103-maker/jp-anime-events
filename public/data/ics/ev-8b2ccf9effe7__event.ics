@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Roselia 10th Anniversary LIVE TOUR「Rosen-Dekade: Zueignun
+ g」愛知公演
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-8b2ccf9effe7-eventday@anievent.jp
+DTSTAMP:20270101T023908Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:【開催】Roselia 10th Anniversary LIVE TOUR「Rosen-Dekade: Z
+ ueignung」愛知公演
+LOCATION:愛知県芸術劇場 大ホール (愛知県)
+DESCRIPTION:イベント: Roselia 10th Anniversary LIVE TOUR「Rosen-Dek
+ ade: Zueignung」愛知公演\n時間: 開場 16:00 開演 17:00 終演
+  19:00\n会場: 愛知県芸術劇場 大ホール (愛知県)\nURL: ht
+ tps://www.eventernote.com/events/490972
+URL:https://www.eventernote.com/events/490972
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: Roselia 10th Anniversary LIVE TOUR「Rosen-Dek
+ ade: Zueignung」愛知公演
+END:VALARM
+END:VEVENT
+END:VCALENDAR

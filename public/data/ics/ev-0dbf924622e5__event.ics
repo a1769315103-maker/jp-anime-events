@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:『Scene0 vol.9』発売記念イベント 市ノ瀬加那
+ さん出演トークショー
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-0dbf924622e5-eventday@anievent.jp
+DTSTAMP:20270101T023908Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:【開催】『Scene0 vol.9』発売記念イベント 市ノ瀬
+ 加那さん出演トークショー
+LOCATION:!_東京都内某所 (東京都)
+DESCRIPTION:イベント: 『Scene0 vol.9』発売記念イベント 市
+ ノ瀬加那さん出演トークショー\n時間: 時間は公式情
+ 報参照\n会場: !_東京都内某所 (東京都)\nURL: https://www.e
+ venternote.com/events/504317
+URL:https://www.eventernote.com/events/504317
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 『Scene0 vol.9』発売記念イベント 市
+ ノ瀬加那さん出演トークショー
+END:VALARM
+END:VEVENT
+END:VCALENDAR
