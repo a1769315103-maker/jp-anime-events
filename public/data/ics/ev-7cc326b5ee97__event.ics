@@ -1,0 +1,52 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:みんなで幸せになろうよ「パトレイバー」
+ 後藤さん&南雲さん、隊長だらけのポップアップショ
+ ップが期間限定オープン☆ 「篠原重工」ほかグッズ
+ 福袋も!
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-7cc326b5ee97-eventday@anievent.jp
+DTSTAMP:20270101T231024Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270115
+SUMMARY:【開催】みんなで幸せになろうよ「パトレイバ
+ ー」後藤さん&南雲さん、隊長だらけのポップアップ
+ ショップが期間限定オープン☆ 「篠原重工」ほかグ
+ ッズ福袋も!
+LOCATION:”になった アニメ映画「映画ちいかわ」「名
+ 探偵コナン」の100億円超え、配信発「超か (全国・オ
+ ンライン)
+DESCRIPTION:イベント: みんなで幸せになろうよ「パトレ
+ イバー」後藤さん&南雲さん、隊長だらけのポップア
+ ップショップが期間限定オープン☆ 「篠原重工」ほ
+ かグッズ福袋も!\n時間: 詳細は公式記事参照\n会場: 
+ ”になった アニメ映画「映画ちいかわ」「名探偵コ
+ ナン」の100億円超え、配信発「超か (全国・オンライ
+ ン)\nURL: https://animeanime.jp/article/2027/01/01/106126.html
+URL:https://animeanime.jp/article/2027/01/01/106126.html
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: みんなで幸せになろうよ「パトレ
+ イバー」後藤さん&南雲さん、隊長だらけのポップア
+ ップショップが期間限定オープン☆ 「篠原重工」ほ
+ かグッズ福袋も!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

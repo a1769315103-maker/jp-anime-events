@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AniEvent JP//Ticket Tracker//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:【入場特典リスト 27年1月最新版】「映画ち
+ いかわ」元日から新特典 怒涛の新アイテム“特典ラ
+ ッシュ”はじまる
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+X-LIC-LOCATION:Asia/Tokyo
+BEGIN:STANDARD
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ev-9e2d4c768f68-eventday@anievent.jp
+DTSTAMP:20270101T231024Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270110
+SUMMARY:【開催】【入場特典リスト 27年1月最新版】「映
+ 画ちいかわ」元日から新特典 怒涛の新アイテム“特
+ 典ラッシュ”はじまる
+LOCATION:全国の上映劇場(数量限定・なくなり次第終了) 
+ (全国・オンライン)
+DESCRIPTION:イベント: 【入場特典リスト 27年1月最新版】
+ 「映画ちいかわ」元日から新特典 怒涛の新アイテム
+ “特典ラッシュ”はじまる\n時間: 今週の入場者特典
+ 配布\n会場: 全国の上映劇場(数量限定・なくなり次第
+ 終了) (全国・オンライン)\nURL: https://anime.eiga.com/news/co
+ lumn/tokuten_list/128229/
+URL:https://anime.eiga.com/news/column/tokuten_list/128229/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:明日開催: 【入場特典リスト 27年1月最新版】
+ 「映画ちいかわ」元日から新特典 怒涛の新アイテム
+ “特典ラッシュ”はじまる
+END:VALARM
+END:VEVENT
+END:VCALENDAR
