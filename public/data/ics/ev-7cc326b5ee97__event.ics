@@ -22,7 +22,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:ev-7cc326b5ee97-eventday@anievent.jp
-DTSTAMP:20270102T112208Z
+DTSTAMP:20270102T200003Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270115
 SUMMARY:【開催】みんなで幸せになろうよ「パトレイバ
@@ -30,15 +30,14 @@ SUMMARY:【開催】みんなで幸せになろうよ「パトレイバ
  ショップが期間限定オープン☆ 「篠原重工」ほかグ
  ッズ福袋も!
 LOCATION:”になった アニメ映画「映画ちいかわ」「名
- 探偵コナン」の100億円超え、配信発「超か (全国・オ
- ンライン)
+ 探偵コナン」の100億円超え、配信発「超か (沖縄県)
 DESCRIPTION:イベント: みんなで幸せになろうよ「パトレ
  イバー」後藤さん&南雲さん、隊長だらけのポップア
  ップショップが期間限定オープン☆ 「篠原重工」ほ
  かグッズ福袋も!\n時間: 詳細は公式記事参照\n会場: 
  ”になった アニメ映画「映画ちいかわ」「名探偵コ
- ナン」の100億円超え、配信発「超か (全国・オンライ
- ン)\nURL: https://animeanime.jp/article/2027/01/01/106126.html
+ ナン」の100億円超え、配信発「超か (沖縄県)\nURL: http
+ s://animeanime.jp/article/2027/01/01/106126.html
 URL:https://animeanime.jp/article/2027/01/01/106126.html
 BEGIN:VALARM
 ACTION:DISPLAY
